@@ -120,6 +120,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     verification: {
       other: {
         "naver-site-verification": "7b400fb6897cd71663cb3dc113546bb00bd5c104",
+        "yandex-verification": "9f67e0220ad416be",
       },
     },
 
