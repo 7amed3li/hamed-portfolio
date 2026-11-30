@@ -16,7 +16,7 @@ export const faqData = {
         questions: [
           {
             q: "Who is Hamed Mohamed?",
-            a: "Hamed Mohamed is a Full-Stack Engineer who builds websites, dashboards, backend APIs, QR attendance systems, and secure web applications using React, Next.js, Node.js, and PostgreSQL. He has production experience building systems used by 1,713 active users (1,666 students & 40 academics) across 6 faculties.",
+            a: "Hamed Mohamed is a Full-Stack Engineer who builds websites, dashboards, backend APIs, QR attendance systems, and secure web applications using React, Next.js, Node.js, and PostgreSQL. He has production experience building systems used by 1,713 active users (1,666 students & 40 academics + 7 admins) across 6 faculties.",
           },
           {
             q: "What does Hamed Mohamed build?",
@@ -151,7 +151,7 @@ export const faqData = {
         questions: [
           {
             q: "Can Hamed Mohamed build a QR attendance system?",
-            a: "Yes. Hamed built and deployed a QR attendance system serving 1,713 users (1,666 students & 40 academics) across 6 faculties at a university. Students scan a QR code, attendance is recorded instantly, and admins get a dashboard with reports.",
+            a: "Yes. Hamed built and deployed a QR attendance system serving 1,713 users (1,666 students & 40 academics + 7 admins) across 6 faculties at a university. Students scan a QR code, attendance is recorded instantly, and admins get a dashboard with reports.",
           },
           {
             q: "Can Hamed Mohamed build a student attendance tracking system?",
@@ -313,7 +313,7 @@ export const faqData = {
         questions: [
           {
             q: "هل يستطيع حامد بناء نظام لتسجيل الحضور عبر QR؟",
-            a: "نعم. بنى حامد ونشر نظام حضور بـ QR يخدم 1,713 مستخدم (1,666 طالب و40 أكاديمي) عبر 6 كليات. يمسح الطلاب الرمز ليتم تسجيل الحضور في ثوانٍ، ويتوفر للإدارة لوحة تحكم شاملة للتقارير.",
+            a: "نعم. بنى حامد ونشر نظام حضور بـ QR يخدم 1,713 مستخدم (1,666 طالب و40 أكاديمي و7 مسؤولين) عبر 6 كليات. يمسح الطلاب الرمز ليتم تسجيل الحضور في ثوانٍ، ويتوفر للإدارة لوحة تحكم شاملة للتقارير.",
           },
           {
             q: "هل يمكن لحامد بناء نظام مخصص لإدارة شركتي؟",
@@ -340,7 +340,7 @@ export const faqData = {
         questions: [
           {
             q: "Hamed Mohamed kimdir?",
-            a: "Hamed Mohamed; React, Next.js, Node.js ve PostgreSQL kullanarak web siteleri, yönetim panelleri, arka uç (backend) API'leri, QR yoklama sistemleri ve güvenli web uygulamaları geliştiren bir Full-Stack Mühendisidir. Günlük 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen)sı olan sistemler kurma üretim tecrübesine sahiptir.",
+            a: "Hamed Mohamed; React, Next.js, Node.js ve PostgreSQL kullanarak web siteleri, yönetim panelleri, arka uç (backend) API'leri, QR yoklama sistemleri ve güvenli web uygulamaları geliştiren bir Full-Stack Mühendisidir. Günlük 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)sı olan sistemler kurma üretim tecrübesine sahiptir.",
           },
           {
             q: "Hamed Mohamed neler geliştirir?",
@@ -434,7 +434,7 @@ export const faqData = {
         questions: [
           {
             q: "Hamed Mohamed bir QR yoklama sistemi kurabilir mi?",
-            a: "Evet. Hamed, bir üniversitenin 6 fakültesinde 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen)ye hizmet veren bir QR yoklama sistemi kurdu ve devreye aldı. Öğrenciler kodu okutur, katılım anında kaydedilir ve yöneticiler rapor alır.",
+            a: "Evet. Hamed, bir üniversitenin 6 fakültesinde 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)ye hizmet veren bir QR yoklama sistemi kurdu ve devreye aldı. Öğrenciler kodu okutur, katılım anında kaydedilir ve yöneticiler rapor alır.",
           },
           {
             q: "Hamed Mohamed özel bir iş yönetim sistemi yapabilir mi?",

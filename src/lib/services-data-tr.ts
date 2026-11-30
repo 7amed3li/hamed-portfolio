@@ -122,7 +122,7 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "Ayrı ayrı bir frontend, backend ve DevOps mühendisi işe almak yerine, tüm yığını (full-stack) ben yönetiyorum. Tek iletişim noktası. Tek tutarlı kod tabanı. Daha hızlı teslimat.",
     proof:
-      "1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen)ye hizmet veren ve yanıt süresinde %98 iyileşme sağlayan tam bir QR yoklama web sistemi (React, Node.js, PostgreSQL, yönetici paneli) geliştirdi ve üretime (production) aldı.",
+      "1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)ye hizmet veren ve yanıt süresinde %98 iyileşme sağlayan tam bir QR yoklama web sistemi (React, Node.js, PostgreSQL, yönetici paneli) geliştirdi ve üretime (production) aldı.",
     faq: [
       {
         q: "Full-stack ne anlama geliyor?",
@@ -385,9 +385,9 @@ export const servicesData: ServicePage[] = [
     ],
     technologies: ["Node.js", "React.js", "PostgreSQL", "Redis", "JWT", "Docker", "QR Kod kütüphaneleri"],
     businessValue:
-      "Manuel yoklama takibi zaman kaybettirir ve hile yapılması kolaydır. Bir QR sistemi size haftada saatlerce zaman kazandırır, doğru kayıtlar sunar ve otomatik olarak raporlar üretir. Ben 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen)nin canlı (production) olarak kullandığı böyle bir sistem inşa ettim.",
+      "Manuel yoklama takibi zaman kaybettirir ve hile yapılması kolaydır. Bir QR sistemi size haftada saatlerce zaman kazandırır, doğru kayıtlar sunar ve otomatik olarak raporlar üretir. Ben 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)nin canlı (production) olarak kullandığı böyle bir sistem inşa ettim.",
     proof:
-      "Tokat Gaziosmanpaşa Üniversitesi'nde 6 fakültedeki 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen)ye hizmet veren tam bir QR yoklama sistemi geliştirdi ve devreye aldı. Sistem, %98 gecikme azalması ve kesintilere karşı %99.9 çalışma süresi elde etti.",
+      "Tokat Gaziosmanpaşa Üniversitesi'nde 6 fakültedeki 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)ye hizmet veren tam bir QR yoklama sistemi geliştirdi ve devreye aldı. Sistem, %98 gecikme azalması ve kesintilere karşı %99.9 çalışma süresi elde etti.",
     faq: [
       {
         q: "QR yoklama sistemi nasıl çalışır?",

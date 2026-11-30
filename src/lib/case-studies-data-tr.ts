@@ -6,7 +6,7 @@ export const caseStudies: CaseStudy[] = [
     title: "QR Kodlu Yoklama Sistemi",
     metaTitle: "QR Yoklama Sistemi Örnek Olay İncelemesi | Hamed Mohamed",
     metaDescription:
-      "Hamed Mohamed'in 6 fakültede 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen) için nasıl %98 gecikme azalması ve %99.9 çalışma süresi sağlayan QR tabanlı bir yoklama sistemi kurduğunu okuyun.",
+      "Hamed Mohamed'in 6 fakültede 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici) için nasıl %98 gecikme azalması ve %99.9 çalışma süresi sağlayan QR tabanlı bir yoklama sistemi kurduğunu okuyun.",
     category: "Full-Stack Sistem · Performans Mühendisliği",
     year: "2025–Günümüz",
     tags: ["Node.js", "React.js", "PostgreSQL", "Redis", "Docker", "QR", "Yönetici Paneli"],
@@ -52,7 +52,7 @@ export const caseStudies: CaseStudy[] = [
         description: "Sistem artık saniyede 653 isteğe kadar işlem yapabiliyor, aynı anda yüzlerce öğrencinin taramasını kaldırabiliyor.",
       },
       {
-        metric: "1.713 aktif kullanıcı (1.666 öğrenci + 40 akademisyen)",
+        metric: "1.713 aktif kullanıcı (1.666 öğrenci + 40 akademisyen + 7 yönetici)",
         description: "Sistem, 6 üniversite fakültesindeki öğrenciler ve öğretim üyeleri tarafından canlı (production) olarak kullanılıyor.",
       },
       {

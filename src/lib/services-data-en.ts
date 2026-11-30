@@ -122,7 +122,7 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "Instead of hiring a frontend developer, a backend developer, and a DevOps engineer separately, Hamed handles the full stack. One point of contact. One consistent codebase. Faster delivery.",
     proof:
-      "Built a complete QR attendance web system, React frontend, Node.js backend, PostgreSQL database, admin dashboard, and deployed to production, serving 1,713 active users (1,666 students & 40 academics) across 6 faculties with 98% latency improvement.",
+      "Built a complete QR attendance web system, React frontend, Node.js backend, PostgreSQL database, admin dashboard, and deployed to production, serving 1,713 active users (1,666 students & 40 academics + 7 admins) across 6 faculties with 98% latency improvement.",
     faq: [
       {
         q: "What does full-stack mean?",
@@ -385,9 +385,9 @@ export const servicesData: ServicePage[] = [
     ],
     technologies: ["Node.js", "React.js", "PostgreSQL", "Redis", "JWT", "Docker", "QR Code libraries"],
     businessValue:
-      "Manual attendance tracking wastes time and is easy to cheat. A QR system saves hours per week, gives you accurate records, and generates reports automatically. Hamed built one that runs in production for 1,713 active users (1,666 students & 40 academics) daily.",
+      "Manual attendance tracking wastes time and is easy to cheat. A QR system saves hours per week, gives you accurate records, and generates reports automatically. Hamed built one that runs in production for 1,713 active users (1,666 students & 40 academics + 7 admins) daily.",
     proof:
-      "Built a complete QR attendance system deployed at Tokat Gaziosmanpaşa University serving 1,713 active users (1,666 students & 40 academics) across 42 courses, 13 departments & 6 faculties (Apr 2025 – Jun 2026). The system achieved 98% latency reduction (94.91ms → 1.53ms) and remediated 18 security findings.",
+      "Built a complete QR attendance system deployed at Tokat Gaziosmanpaşa University serving 1,713 active users (1,666 students & 40 academics + 7 admins) across 42 courses, 13 departments & 6 faculties (Apr 2025 – Jun 2026). The system achieved 98% latency reduction (94.91ms → 1.53ms) and remediated 18 security findings.",
     faq: [
       {
         q: "How does a QR attendance system work?",
