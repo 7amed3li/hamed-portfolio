@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { getServiceBySlug, servicesData } from "@/lib/services-data";
 import { BuyerCTA } from "@/components/ui/BuyerCTA";
+import { ClientTrustBar } from "@/components/ui/ClientTrustBar";
+import { PricingTiers } from "@/components/ui/PricingTiers";
 import { ProjectProofStrip, HowItWorks } from "@/components/ui/LandingProof";
 
 const siteUrl = "https://www.hamedmohamed.dev";
@@ -248,6 +250,8 @@ export default async function ServicePage({
           </div>
         </section>
 
+        <ClientTrustBar lang={lang} />
+
         {/* Landing page conversion sections: live proof + how it works */}
         {isLandingPage && (
           <>
@@ -464,6 +468,9 @@ export default async function ServicePage({
             </div>
           </div>
         </div>
+
+        {/* Transparent Starting Prices */}
+        <PricingTiers lang={lang} page="service" slug={slug} />
 
         {/* Bottom CTA */}
         <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-t border-border">

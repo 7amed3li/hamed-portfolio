@@ -15,6 +15,8 @@ import {
 import { servicesData } from "@/lib/services-data";
 import { hireData } from "@/lib/hire-data";
 import { BuyerCTA } from "@/components/ui/BuyerCTA";
+import { ClientTrustBar } from "@/components/ui/ClientTrustBar";
+import { PricingTiers } from "@/components/ui/PricingTiers";
 import { TactileIconBadge } from "@/components/ui/TactilePrimitives";
 
 const siteUrl = "https://www.hamedmohamed.dev";
@@ -133,6 +135,8 @@ export default async function HirePage({
         </section>
 
         {/* Stats */}
+        <ClientTrustBar lang={lang} />
+
         <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 border-b border-border">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-10">
             {data.stats.map((s: { value: string; label: string }) => (
@@ -247,6 +251,8 @@ export default async function HirePage({
         </section>
 
         {/* Contact CTA */}
+        <PricingTiers lang={lang} page="hire" />
+
         <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-16 sm:py-24">
           <div className="max-w-3xl">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-5 sm:mb-6 text-foreground">

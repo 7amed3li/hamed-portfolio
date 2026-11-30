@@ -1,6 +1,7 @@
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { Hero } from "@/components/sections/Hero";
+import { ClientTrustBar } from "@/components/ui/ClientTrustBar";
 import { About } from "@/components/sections/DragonSploit";
 import { EngineeringPrinciples } from "@/components/sections/EngineeringPrinciples";
 import { Experience } from "@/components/sections/Experience";
@@ -22,6 +23,7 @@ export default async function Home({ params }: { params: Promise<{ lang: 'en' | 
       <CustomCursor />
       <main className="min-h-screen">
         <Hero />
+        <ClientTrustBar lang={lang} />
         <About />
         <EngineeringPrinciples />
         <Experience />
