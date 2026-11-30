@@ -52,7 +52,7 @@ export function BuyerCTA({
       call: "اتصل الآن",
     },
     tr: {
-      whatsapp: variant === "sidebar" ? "WhatsApp ile İletişim" : variant === "sticky" ? "WhatsApp Teklif Al" : "WhatsApp'tan Yaz",
+      whatsapp: variant === "sidebar" ? "WhatsApp ile İletişim" : variant === "sticky" ? "WhatsApp Teklif" : "WhatsApp'tan Yaz",
       email: "E-posta Gönder",
       call: "Hemen Ara",
     },
@@ -87,7 +87,7 @@ export function BuyerCTA({
             onClick={() => handleTrack("cta_whatsapp_click")}
             className={tactileButtonClasses(
               "primary",
-              "flex items-center justify-center gap-1.5 py-3 px-3 text-xs tracking-wide text-center"
+              "flex items-center justify-center gap-1.5 py-3 px-2.5 text-xs tracking-wide text-center whitespace-nowrap"
             )}
           >
             <MessageCircle className="w-4 h-4 shrink-0" />

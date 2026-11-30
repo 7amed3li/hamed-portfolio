@@ -77,9 +77,9 @@ export function Contact() {
         <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20">
           {/* Left: info */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5 }}
             className="space-y-8 sm:space-y-10"
           >
             <p className="text-base leading-relaxed text-muted-foreground">

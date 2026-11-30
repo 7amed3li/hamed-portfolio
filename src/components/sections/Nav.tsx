@@ -71,15 +71,15 @@ export function Nav() {
       <header
         className="fixed top-0 left-0 w-full z-50 px-4 sm:px-6 lg:px-12 h-16 sm:h-20 flex items-center justify-between transition-all duration-300"
         style={{
-          backgroundColor: scrolled ? "rgba(8, 8, 8, 0.95)" : "rgba(8, 8, 8, 0.75)",
+          backgroundColor: scrolled ? "rgba(9, 11, 16, 0.96)" : "rgba(9, 11, 16, 0.85)",
           backdropFilter: "blur(16px)",
           WebkitBackdropFilter: "blur(16px)",
-          borderBottom: scrolled ? "1px solid var(--border)" : "1px solid rgba(255, 255, 255, 0.05)",
+          borderBottom: scrolled ? "1px solid var(--border)" : "1px solid rgba(35, 43, 61, 0.5)",
         }}
       >
         <Link
           href={`/${lang}`}
-          className="block"
+          className="block rounded-md overflow-hidden"
           aria-label="Hamed Mohamed - Home"
         >
           <motion.div
@@ -90,9 +90,9 @@ export function Nav() {
             <Image
               src="/logo.png"
               alt="Hamed Mohamed Logo"
-              width={48}
-              height={48}
-              className="object-contain invert mix-blend-screen opacity-90 hover:opacity-100 transition-opacity"
+              width={44}
+              height={44}
+              className="object-contain invert mix-blend-lighten contrast-125 opacity-95 hover:opacity-100 transition-opacity"
               priority
             />
           </motion.div>

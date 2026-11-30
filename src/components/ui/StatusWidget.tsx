@@ -27,7 +27,7 @@ export function StatusWidget() {
   const { isRTL, lang } = useLang();
 
   return (
-    <div className={`fixed bottom-8 ${isRTL ? "left-8" : "right-8"} z-50 hidden md:flex items-center gap-4 bg-surface border border-border py-2.5 px-4 shadow-xl`}>
+    <div className={`fixed bottom-5 ${isRTL ? "left-6" : "right-6"} z-40 hidden 2xl:flex items-center gap-3.5 bg-surface border border-border py-2 px-3.5 shadow-xl`}>
       <div className="flex items-center gap-2">
         <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
         <span className="text-xs font-mono uppercase tracking-widest text-foreground">

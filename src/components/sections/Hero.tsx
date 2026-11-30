@@ -156,17 +156,25 @@ export function Hero() {
   return (
     <section
       ref={heroRef}
-      className="min-h-[100svh] flex flex-col justify-center px-5 sm:px-6 md:px-20 lg:px-28 pt-20 sm:pt-24 pb-8 sm:pb-10 relative overflow-hidden"
+      className="flex flex-col justify-center px-5 sm:px-6 md:px-14 lg:px-24 pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 relative overflow-hidden"
     >
-      <div className="relative z-10 max-w-6xl w-full">
+      <div className="relative z-10 max-w-6xl mx-auto w-full">
         {/* Dual-Audience Positioning Line (Recruiters + B2B Clients) */}
         <div className="hero-copy inline-flex items-center gap-2.5 ps-3 py-0.5 mb-5 sm:mb-6 border-s-2 border-accent text-[11px] sm:text-xs font-mono text-muted-foreground max-w-full">
           <span className="leading-snug">
-            {lang === "ar"
-              ? "مهندس برمجيات Full-Stack (Next.js · Node.js · PostgreSQL · أمان). متاح لوظائف الدوام الكامل ومشاريع العملاء."
-              : lang === "tr"
-              ? "Full-Stack Mühendis (Next.js · Node.js · PostgreSQL · Güvenlik). Tam zamanlı roller ve seçili müşteri projelerine açık."
-              : "Full-Stack Engineer (Next.js · Node.js · PostgreSQL · Security). Open to full-time roles and select client projects."}
+            {lang === "ar" ? (
+              <>
+                مهندس برمجيات{" "}
+                <bdi dir="ltr" className="text-foreground/90">
+                  Full-Stack (Next.js · Node.js · PostgreSQL)
+                </bdi>
+                . متاح لوظائف الدوام الكامل ومشاريع العملاء.
+              </>
+            ) : lang === "tr" ? (
+              "Full-Stack Mühendis (Next.js · Node.js · PostgreSQL · Güvenlik). Tam zamanlı roller ve seçili müşteri projelerine açık."
+            ) : (
+              "Full-Stack Engineer (Next.js · Node.js · PostgreSQL · Security). Open to full-time roles and select client projects."
+            )}
           </span>
         </div>
 
@@ -179,7 +187,7 @@ export function Hero() {
               <span className="hero-title-line block">حامد</span>
             </span>
             <span className="block overflow-hidden py-0.5">
-              <span className="hero-title-line block accent-text">محمـــــــــد</span>
+              <span className="hero-title-line block accent-text">محمد</span>
             </span>
           </h1>
         ) : (
@@ -224,14 +232,14 @@ export function Hero() {
           </p>
         )}
 
-        <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3.5 md:gap-4 mb-7 sm:mb-10 relative z-20">
-          <div className="hero-cta-item w-full sm:w-auto">
-            <MagneticButton strength={60} className="w-full sm:w-auto">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:flex lg:flex-wrap lg:gap-3.5 mb-7 sm:mb-10 relative z-20 max-w-2xl lg:max-w-none">
+          <div className="hero-cta-item w-full lg:w-auto">
+            <MagneticButton strength={60} className="w-full lg:w-auto">
               <a
                 href="#projects"
                 className={tactileButtonClasses(
                   "primary",
-                  "w-full sm:w-auto flex items-center justify-center text-center gap-1.5 sm:gap-2 px-3 py-3.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm tracking-wider sm:tracking-widest leading-tight min-h-[46px]"
+                  "w-full lg:w-auto flex items-center justify-center text-center gap-1.5 sm:gap-2 px-3 py-3.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm tracking-wider sm:tracking-widest leading-tight min-h-[46px] whitespace-nowrap"
                 )}
               >
                 <ArrowDownRight className="w-3.5 h-3.5 shrink-0 rtl:rotate-90" />
@@ -239,13 +247,13 @@ export function Hero() {
               </a>
             </MagneticButton>
           </div>
-          <div className="hero-cta-item w-full sm:w-auto">
-            <MagneticButton strength={40} className="w-full sm:w-auto">
+          <div className="hero-cta-item w-full lg:w-auto">
+            <MagneticButton strength={40} className="w-full lg:w-auto">
               <a
                 href={`/${lang}/hire`}
                 className={tactileButtonClasses(
                   "accentOutline",
-                  "w-full sm:w-auto flex items-center justify-center text-center gap-1.5 sm:gap-2 px-3 py-3.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm tracking-wider sm:tracking-widest leading-tight min-h-[46px]"
+                  "w-full lg:w-auto flex items-center justify-center text-center gap-1.5 sm:gap-2 px-3 py-3.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm tracking-wider sm:tracking-widest leading-tight min-h-[46px] whitespace-nowrap"
                 )}
               >
                 <Briefcase className="w-3.5 h-3.5 shrink-0" />
@@ -253,13 +261,13 @@ export function Hero() {
               </a>
             </MagneticButton>
           </div>
-          <div className="hero-cta-item w-full sm:w-auto">
-            <MagneticButton strength={40} className="w-full sm:w-auto">
+          <div className="hero-cta-item w-full lg:w-auto">
+            <MagneticButton strength={40} className="w-full lg:w-auto">
               <a
                 href="#contact"
                 className={tactileButtonClasses(
                   "outline",
-                  "w-full sm:w-auto flex items-center justify-center text-center gap-1.5 sm:gap-2 px-3 py-3.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm tracking-wider sm:tracking-widest leading-tight min-h-[46px]"
+                  "w-full lg:w-auto flex items-center justify-center text-center gap-1.5 sm:gap-2 px-3 py-3.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm tracking-wider sm:tracking-widest leading-tight min-h-[46px] whitespace-nowrap"
                 )}
               >
                 <Send className="w-3.5 h-3.5 shrink-0" />
@@ -267,15 +275,15 @@ export function Hero() {
               </a>
             </MagneticButton>
           </div>
-          <div className="hero-cta-item w-full sm:w-auto">
-            <MagneticButton strength={40} className="w-full sm:w-auto">
+          <div className="hero-cta-item w-full lg:w-auto">
+            <MagneticButton strength={40} className="w-full lg:w-auto">
               <a
                 href="/Hamed_Mohamed_FullStack_NodeJS_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={tactileButtonClasses(
                   "subtle",
-                  "w-full sm:w-auto flex items-center justify-center text-center gap-1.5 sm:gap-2 px-3 py-3.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm tracking-wider sm:tracking-widest leading-tight min-h-[46px]"
+                  "w-full lg:w-auto flex items-center justify-center text-center gap-1.5 sm:gap-2 px-3 py-3.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm tracking-wider sm:tracking-widest leading-tight min-h-[46px] whitespace-nowrap"
                 )}
               >
                 <span>{tr.cta_resume}</span>
