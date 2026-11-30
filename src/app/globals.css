@@ -16,8 +16,8 @@
   --color-accent-dim: #a3cc5c;
   --color-dangerous: #ff3366;
   --color-brand: #c9fd74;
-  --font-display: var(--lang-font-display, var(--font-display-en)), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--lang-font-sans, var(--font-sans-en)), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--lang-font-display, var(--font-display-latin)), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--lang-font-sans, var(--font-sans-latin)), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--lang-font-mono, var(--font-jetbrains-mono)), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -32,27 +32,22 @@
     --secondary: #60a5fa;
     --accent: #c9fd74;
     --dangerous: #ff3366;
-    --lang-font-display: var(--font-display-en);
-    --lang-font-sans: var(--font-sans-en);
+    --lang-font-display: var(--font-display-latin);
+    --lang-font-sans: var(--font-sans-latin);
     --lang-font-mono: var(--font-jetbrains-mono);
   }
 
-  html[lang="en"] {
-    --lang-font-display: var(--font-display-en);
-    --lang-font-sans: var(--font-sans-en);
+  html[lang="en"],
+  html[lang="tr"] {
+    --lang-font-display: var(--font-display-latin);
+    --lang-font-sans: var(--font-sans-latin);
     --lang-font-mono: var(--font-jetbrains-mono);
   }
 
   html[lang="ar"] {
-    --lang-font-display: var(--font-display-ar);
+    --lang-font-display: var(--font-sans-ar);
     --lang-font-sans: var(--font-sans-ar);
     --lang-font-mono: var(--font-jetbrains-mono), var(--font-sans-ar);
-  }
-
-  html[lang="tr"] {
-    --lang-font-display: var(--font-display-tr);
-    --lang-font-sans: var(--font-sans-tr);
-    --lang-font-mono: var(--font-jetbrains-mono);
   }
 
   * {
@@ -71,6 +66,7 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -81,9 +77,21 @@
   h2,
   h3 {
     font-family: var(--font-display);
+    line-height: 1.15;
+    text-wrap: balance;
   }
 
-  /* Arabic typographic craft: keep cursive ligatures crisp and unspaced */
+  html:not([lang="ar"]) h1,
+  html:not([lang="ar"]) h2,
+  html:not([lang="ar"]) h3 {
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Arabic typographic craft: keep cursive ligatures crisp, unspaced, and never artificially slanted */
   html[lang="ar"] h1,
   html[lang="ar"] h2,
   html[lang="ar"] h3,
@@ -94,7 +102,13 @@
   }
 
   html[lang="ar"] body {
-    line-height: 1.72;
+    line-height: 1.75;
+  }
+
+  html[lang="ar"] em,
+  html[lang="ar"] i {
+    font-style: normal;
+    font-weight: 600;
   }
 
   ::selection {
@@ -205,6 +219,11 @@ article {
   max-width: 100%;
 }
 
+.prose p,
+.prose li {
+  max-width: 65ch;
+}
+
 pre,
 [data-rehype-pretty-code-fragment] pre,
 figure[data-rehype-pretty-code-figure] pre {
@@ -226,4 +245,3 @@ pre code {
   word-break: normal !important;
   word-wrap: normal !important;
 }
-

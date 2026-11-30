@@ -324,7 +324,7 @@ export function PricingTiers({
                         </span>
                         <span
                           dir="ltr"
-                          className="text-3xl sm:text-4xl font-bold tracking-tight accent-text"
+                          className="text-3xl sm:text-4xl font-bold tracking-tight accent-text tabular-nums"
                         >
                           {tier.price}
                         </span>
@@ -333,7 +333,7 @@ export function PricingTiers({
                       <>
                         <span
                           dir="ltr"
-                          className="text-3xl sm:text-4xl font-bold tracking-tight accent-text"
+                          className="text-3xl sm:text-4xl font-bold tracking-tight accent-text tabular-nums"
                         >
                           {tier.price}
                         </span>

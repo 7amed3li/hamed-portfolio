@@ -371,7 +371,7 @@ export function ProjectCostCalculator({
               </p>
               <div
                 dir="ltr"
-                className="text-3xl sm:text-4xl font-bold tracking-tight accent-text mb-4"
+                className="text-3xl sm:text-4xl font-bold tracking-tight accent-text tabular-nums mb-4"
               >
                 {rangeText}
               </div>

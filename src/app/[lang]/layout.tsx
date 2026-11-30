@@ -4,9 +4,6 @@ import {
   JetBrains_Mono,
   Space_Grotesk,
   IBM_Plex_Sans_Arabic,
-  Readex_Pro,
-  Plus_Jakarta_Sans,
-  DM_Sans,
 } from "next/font/google";
 import "@/app/globals.css";
 import { ConsoleMessage } from "@/components/ui/ConsoleMessage";
@@ -18,47 +15,25 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { GoogleAdsTracker } from "@/components/providers/GoogleAdsTracker";
 
-// English: Space Grotesk (display) + Inter (body)
+// Unified Latin (EN + TR with full latin-ext Turkish glyphs): Space Grotesk (display) + Inter (body)
 const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display-en",
-  subsets: ["latin"],
+  variable: "--font-display-latin",
+  subsets: ["latin", "latin-ext"],
   weight: ["500", "600", "700"],
   display: "swap",
 });
 
 const inter = Inter({
-  variable: "--font-sans-en",
-  subsets: ["latin"],
+  variable: "--font-sans-latin",
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
-// Arabic: Readex Pro (modern geometric display) + IBM Plex Sans Arabic (crisp editorial body)
-const readexPro = Readex_Pro({
-  variable: "--font-display-ar",
-  subsets: ["arabic", "latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
-
+// Arabic (RTL): IBM Plex Sans Arabic (unified geometric technical display + editorial body)
 const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-sans-ar",
   subsets: ["arabic", "latin"],
   weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-// Turkish: Plus Jakarta Sans (display, latin-ext) + DM Sans (body, latin-ext)
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-display-tr",
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "600", "700", "800"],
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  variable: "--font-sans-tr",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -357,10 +332,7 @@ export default async function LangLayout({
   const fontVars = [
     spaceGrotesk.variable,
     inter.variable,
-    readexPro.variable,
     ibmPlexArabic.variable,
-    plusJakarta.variable,
-    dmSans.variable,
     jetbrainsMono.variable,
   ].join(" ");
 

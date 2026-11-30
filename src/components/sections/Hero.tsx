@@ -422,7 +422,7 @@ export function Hero() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-8 pt-6 sm:pt-8 border-t border-border">
           {tr.stats.map((s) => (
             <div key={s.label} className="hero-stat-item">
-              <div className="text-3xl md:text-4xl font-bold tracking-tight mb-1 accent-text">
+              <div className="text-3xl md:text-4xl font-bold tracking-tight mb-1 accent-text tabular-nums">
                 <Counter to={s.to} suffix={s.suffix} />
               </div>
               <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">{s.label}</div>
