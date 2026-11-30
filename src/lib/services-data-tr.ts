@@ -4,26 +4,26 @@ export const servicesData: ServicePage[] = [
   {
     slug: "website-and-landing-page-development",
     title: "Web Sitesi ve Açılış Sayfası Geliştirme",
-    metaTitle: "Komisyonsuz Sipariş ve Rezervasyon Alan Web Siteleri | Hamed Mohamed",
+    metaTitle: "Kurumsal Web Sitesi ve Özel Web Yazılım Geliştirme | Hamed Mohamed",
     metaDescription:
-      "Restoran, otel ve küçük işletmeler için komisyonsuz sipariş ve rezervasyon alan, çok dilli web siteleri yapıyorum. Aracı yok — doğrudan benimle çalışırsınız.",
-    h1: "Komisyon Ödemeden Kendi Sitenizden Sipariş ve Rezervasyon Alın",
+      "Şirketler, klinikler, hizmet işletmeleri ve markalar için hızlı, SEO uyumlu ve müşteri kazandıran modern web siteleri geliştiriyorum. WhatsApp'tan hızlı fiyat teklifi alın.",
+    h1: "İşletmeniz ve Markanız İçin Hızlı, Modern ve Müşteri Odaklı Web Siteleri",
     intro:
-      "Ben Hamed Mohamed — İstanbul'da restoranlar, oteller ve küçük işletmeler için web siteleri yapan bir full-stack geliştiriciyim. Yaptığım sitelerde sipariş ve rezervasyonlar aracı platformlara değil, doğrudan size gelir: müşteri menünüzü görür, siparişini WhatsApp'tan size gönderir; siz komisyon ödemezsiniz. Ajansla değil, doğrudan benimle çalışırsınız ve mesajınıza 24 saat içinde dönerim.",
+      "Ben Hamed Mohamed — İstanbul'da şirketler, klinikler, hizmet işletmeleri ve markalar için yüksek dönüşümlü kurumsal web siteleri ve özel açılış sayfaları geliştiren bir full-stack yazılım geliştiricisiyim. Ajans komisyonu ve aracı olmadan doğrudan benimle çalışırsınız; projenizi 1-3 hafta içinde mobilde kusursuz ve Google SEO'ya hazır şekilde teslim ederim. WhatsApp'tan yazın, 10 dakika içinde kapsam ve ücretsiz fiyat teklifi paylaşayım.",
     forWho:
-      "Restoran ve kafe sahipleri, küçük oteller ve apartlar; sipariş ve rezervasyonlarını aracı platformların komisyonuna bırakmak istemeyen küçük işletmeler.",
+      "Kurumsal kimliğini güçlendirmek, Google'dan doğrudan müşteri ve WhatsApp/telefon talebi toplamak isteyen şirketler, klinikler, doktorlar, danışmanlık ofisleri, emlak/inşaat firmaları ve hizmet işletmeleri.",
     whatIBuild: [
-      "Komisyonsuz WhatsApp siparişli restoran web siteleri",
-      "Doğrudan rezervasyon talebi alan otel ve apart web siteleri",
-      "Çok sayfalı işletme web siteleri",
-      "Ürün veya hizmet açılış sayfaları",
-      "Fiyatları ve menüyü kendiniz güncelleyebileceğiniz yönetim paneli",
-      "10 dile kadar çok dilli web siteleri (Türkçe, Arapça, İngilizce dahil)",
-      "Google'da bulunmanızı sağlayan SEO'ya hazır yapı",
+      "Şirketler ve markalar için modern kurumsal web siteleri",
+      "Doktor, klinik ve danışmanlık ofisleri için randevu & WhatsApp odaklı siteler",
+      "Google Ads ve reklam kampanyaları için yüksek dönüşümlü açılış sayfaları (Landing Pages)",
+      "İçerikleri ve fiyatları kolayca güncelleyebileceğiniz yönetim paneli",
+      "Komisyonsuz WhatsApp sipariş ve rezervasyon akışları",
+      "10 dile kadar çok dilli web siteleri (Türkçe, İngilizce, Arapça RTL dahil)",
+      "Google'da üst sıralara çıkmanızı sağlayan teknik SEO ve hız optimizasyonu",
     ],
     technologies: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Vercel / Nginx"],
     businessValue:
-      "Her siparişte aracı platforma komisyon ödemek yerine kendi sitenizden sipariş alırsınız; aradaki fark doğrudan kasanızda kalır. Siteniz hızlı açılır, telefonda kusursuz çalışır ve Google'da bulunacak şekilde teslim edilir — müşteriniz sizi bulur, siparişini komisyonsuz verir.",
+      "Hazır ve yavaş şablonlar yerine doğrudan işinize ve hedef müşterinize özel kodlanmış, hızlı açılan bir web sitesine sahip olursunuz. Her ziyaretçiyi WhatsApp mesajına veya telefon aramasına dönüştürecek net bir yapı ile reklam bütçenizden maksimum geri dönüş alırsınız.",
     proof:
       "Yaptığım işler yayında ve incelenebilir durumda: Kardeşler Kebap Cihangir (kardeslercihangir.com — 10 dil, 6 para biriminde fiyat, 106 ürün, komisyonsuz WhatsApp siparişi), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr — 10 dil, 970+ sayfa, günlük menü), Lucky Sushi & Chinese (luckysushichinese.com.tr — 3 şube, 5 dil, 140+ ürün, yönetim paneli) ve Genç Group (gencgroupinsaat.com.tr — inşaat ve otomotiv için iki markalı kurumsal site, 8 aşamalı canlı proje günlüğü).",
     faq: [
