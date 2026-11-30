@@ -58,9 +58,26 @@ export function BuyerCTA({
     },
   }[safeLang];
 
+  const eventProps = {
+    lang: safeLang,
+    page,
+    slug: slug || "index",
+  };
+
+  const handleTrack = (eventName: "cta_whatsapp_click" | "cta_email_click" | "cta_call_click") => {
+    try {
+      track(eventName, eventProps);
+    } catch {
+      // Analytics must never block navigation
+    }
+  };
+
   if (variant === "sticky") {
     return (
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-border bg-background/95 backdrop-blur-md px-3.5 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-2xl">
+      <div
+        className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-border bg-background/95 backdrop-blur-md px-3.5 pt-2.5 shadow-2xl"
+        style={{ paddingBottom: "max(0.625rem, env(safe-area-inset-bottom))" }}
+      >
         <div className="grid grid-cols-2 gap-2.5 max-w-lg mx-auto">
           <a
             href={whatsappHref}
@@ -92,20 +109,6 @@ export function BuyerCTA({
       </div>
     );
   }
-
-  const eventProps = {
-    lang: safeLang,
-    page,
-    slug: slug || "index",
-  };
-
-  const handleTrack = (eventName: "cta_whatsapp_click" | "cta_email_click" | "cta_call_click") => {
-    try {
-      track(eventName, eventProps);
-    } catch {
-      // Analytics must never block navigation
-    }
-  };
 
   if (variant === "sidebar") {
     return (
