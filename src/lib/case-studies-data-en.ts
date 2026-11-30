@@ -15,6 +15,23 @@ export const caseStudies: CaseStudy[] = [
       "A university needed to track attendance for thousands of students across 6 different faculties. The existing process was manual, paper registers, spreadsheets, and a lot of wasted time for instructors. The system had to handle peak load when hundreds of students scan at the same time at the start of a lecture, work on any phone without an app, give admins a dashboard to view and export records, and stay up 100% of the time during working hours.",
     solution:
       "Hamed designed and built a complete QR-based attendance system. Students scan a QR code displayed in class, it opens in their browser, records attendance instantly, and closes. Each QR code is time-limited to prevent cheating. Instructors and faculty admins log into a dashboard to see records, generate reports, and manage the system. On the backend, Hamed built a hybrid verification pipeline: fast in-memory checks for speed, database confirmation for accuracy, and automatic fallback if any part fails. Redis caching was added to dramatically reduce database load during peak scanning times.",
+    architectureDecisions: [
+      {
+        decision: "Express 5 Backend with Opossum Circuit Breaker & CI Security Scanning",
+        tradeOff: "Chose Express 5 + Opossum circuit breaker, Helmet, express-rate-limit, DAST (run-dast.js), and @nodesecure/js-x-ray static checks over minimal middleware.",
+        impact: "Prevents cascading failures during simultaneous classroom scan spikes and catches security regressions before deployment.",
+      },
+      {
+        decision: "PostgreSQL + Prisma 6 Schema with Composite Unique Constraints & Performance Indexes",
+        tradeOff: "Modeled faculties, departments, courses, and enrollments relationally with @@unique([ders_id, ogrenci_id, alinma_tipi]), dedicated indexes, soft-deletes, and versioned SQL migrations instead of a schemaless document store.",
+        impact: "Guarantees zero duplicate attendance rows and fast indexed reporting across university-scale rosters.",
+      },
+      {
+        decision: "Dedicated React 18 + Vite + TanStack Query + Ant Design Admin Panel with Full Test Pyramid",
+        tradeOff: "Separated the faculty admin panel (React 18, TanStack Query, Leaflet geofencing, jsPDF/ExcelJS exports, Vitest + Playwright) from the Express API (Jest + Supertest contract/load tests + Prometheus/Grafana/Loki).",
+        impact: "Cached, responsive admin workflows for faculty staff backed by reproducible contract, security, and load tests.",
+      },
+    ],
     technologies: [
       "Node.js + Express.js (backend API)",
       "React.js (student check-in UI)",
@@ -66,6 +83,23 @@ export const caseStudies: CaseStudy[] = [
     heroStat: { value: "100+", label: "Daily Visitors in Production" },
     problem: "Kardeşler Kebap & Cafe is a 28-year-old restaurant in Cihangir, Istanbul, one of the most touristic neighborhoods near Taksim. The restaurant was running an outdated WordPress site that was slow, not mobile-friendly, and only available in Turkish. The menu was a static PDF that tourists couldn't read, and the owner had no way to update prices without calling a developer. The site had zero structured data for Google, no multilingual support, and was invisible to international tourists searching for restaurants in the area.",
     solution: "Built a complete digital restaurant platform from scratch using Next.js 16 (App Router), React 19, Tailwind CSS v4, and Supabase. Implemented dynamic routing for 10 languages (Turkish, English, Arabic, Russian, French, Persian, German, Italian, Spanish, Chinese) with full hreflang coverage. Built a live currency converter supporting 6 currencies (TRY, USD, EUR, GBP, RUB, SAR) via real-time exchange rate API. Built WhatsApp direct ordering with localized message templates in each visitor's language. Created a non-technical owner admin panel for real-time price and availability updates via Supabase. Executed a full WordPress migration with 25+ permanent 301 redirect rules preserving all Google rankings. Implemented comprehensive Local SEO: Schema.org structured data (Restaurant, Menu, ImageGallery, BreadcrumbList, WebSite), Open Graph tags, Twitter Cards, dynamic sitemap, and canonical URLs.",
+    architectureDecisions: [
+      {
+        decision: "Route-Scoped Strict CSP + Dedicated Admin Login Rate Limiter",
+        tradeOff: "Scoped strict Content-Security-Policy strictly to /admin/:path* (Supabase + self) with /api/admin/login-rate-limit rather than a global CSP that breaks Google Ads/GTM scripts.",
+        impact: "Hardens live menu/price administration against XSS and brute-force attacks while keeping ad conversion tracking 100% functional.",
+      },
+      {
+        decision: "Zero-Commission WhatsApp Ordering + Live Prices & Exchange Rate APIs",
+        tradeOff: "Engineered /api/prices and /api/rates with localized WhatsApp order formatting instead of integrating a 25–35% commission delivery gateway.",
+        impact: "Keeps 106 menu items synced across 10 languages and 6 currencies while routing orders directly to the restaurant's WhatsApp.",
+      },
+      {
+        decision: "Permanent 301 WordPress Redirects + Immutable Asset Caching",
+        tradeOff: "Configured explicit 301 redirects in next.config for legacy WordPress paths (/wp-admin, /wp-content, /xmlrpc.php) plus 1-year immutable font caching and 30-day image caching.",
+        impact: "Preserved historical Google search equity during the migration and eliminated 404 crawl waste.",
+      },
+    ],
     technologies: ["Next.js 16 (App Router)", "React 19", "Tailwind CSS v4", "Supabase (Auth + PostgreSQL)", "Sharp (Image Optimization)", "Schema.org (Restaurant, Menu, ImageGallery)", "WhatsApp Business API", "Real-time Currency API", "Vercel Analytics"],
     results: [
       { metric: "~100 Daily Visitors", description: "Live production site serving real visitors daily, tourists, locals, and returning customers" },
@@ -203,6 +237,23 @@ export const caseStudies: CaseStudy[] = [
       "Genç Group operates two flagship commercial divisions in Istanbul. Genç Group İnşaat (architectural construction and urban renovation in Zeytinburnu) and AutoClub Merter (luxury bodywork restoration, optical color-matched painting, and PPF protection in Güngören). The company needed a unified corporate web presence that presents both divisions with luxury editorial authority, demonstrates real construction stages and automotive engineering precision interactively, supports Turkish, English, and RTL Arabic seamlessly, and captures qualified leads through validated contact workflows.",
     solution:
       "Designed and engineered a bespoke corporate holding platform with Next.js 16, React 19, Tailwind CSS v4, and Three.js + Draco 3D visualization. Built dedicated division experiences for Construction (/construction, including project transformation stages and before/after comparisons) and Automotive (/automotive, featuring a 4-stage interactive vehicle anatomy showcase and portfolio gallery). Engineered an interactive 3D & AI architectural spatial study studio (/case-study) allowing decision-makers to switch volumetric massing, facade materiality, and lighting scenarios in real time. Added full Turkish, English, and Arabic (RTL) localization, Zod-validated lead forms via React Hook Form, and Corporate Schema.org structured metadata.",
+    architectureDecisions: [
+      {
+        decision: "Unified Dual-Brand Next.js 16 App Router Architecture",
+        tradeOff: "Built both Construction (/construction) and Automotive (/automotive) divisions plus service & case-study routes in one typed codebase instead of two separate sites.",
+        impact: "Shared domain SEO authority, single CI/CD pipeline, and consistent corporate UX across both verticals.",
+      },
+      {
+        decision: "Strongly-Typed Content Modules + React Hook Form & Zod Validation",
+        tradeOff: "Modeled multilingual corporate content in typed TypeScript modules (siteData.ts, caseStudyData.ts, automotiveServicePages.ts) rather than adding a heavy CMS/database layer.",
+        impact: "Zero database latency, instant static rendering, and compile-time safety across every service route.",
+      },
+      {
+        decision: "Isolated Client 3D/Animation Boundaries with Server-Rendered SEO",
+        tradeOff: "Kept Three.js and Framer Motion strictly inside modular client sections while keeping layouts, metadata (seo.ts), sitemap.ts, and robots.ts server-rendered.",
+        impact: "Delivers interactive 3D architectural visualization without compromising search engine crawlability.",
+      },
+    ],
     technologies: [
       "Next.js 16 (App Router)",
       "React 19",

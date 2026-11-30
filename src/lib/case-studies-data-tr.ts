@@ -15,6 +15,23 @@ export const caseStudies: CaseStudy[] = [
       "Bir üniversitenin 6 farklı fakültedeki binlerce öğrencinin yoklamasını takip etmesi gerekiyordu. Mevcut süreç manueldi, kağıt yoklama listeleri, Excel tabloları ve eğitmenler için büyük bir zaman kaybı. Kurulacak sistem, bir dersin başlangıcında yüzlerce öğrencinin aynı anda kod taradığı yoğun yük (peak load) anlarını kaldırabilmeli, uygulama indirmeden herhangi bir telefonda çalışabilmeli, yöneticilere kayıtları görüntülemeleri ve dışa aktarmaları için bir kontrol paneli sunmalı ve mesai saatlerinde %100 oranında kesintisiz çalışmalıydı.",
     solution:
       "Hamed, eksiksiz bir QR tabanlı yoklama sistemi tasarladı ve geliştirdi. Öğrenciler, sınıfta görüntülenen bir QR kodunu tarar, kod tarayıcılarında açılır, yoklamayı anında kaydeder ve kapanır. Hile yapılmasını önlemek için her QR kodun kısa bir geçerlilik süresi vardır. Eğitmenler ve fakülte yöneticileri; kayıtları görmek, raporlar oluşturmak ve sistemi yönetmek için bir kontrol paneline giriş yaparlar. Arka planda (backend) Hamed hibrit bir doğrulama hattı kurdu: hız için bellek içi (in-memory) kontroller, doğruluk için veritabanı onayı ve herhangi bir parçanın arızalanması durumunda otomatik yedekleme (fallback). Yoğun tarama zamanlarında veritabanı yükünü büyük ölçüde azaltmak için Redis önbellekleme (caching) eklendi.",
+    architectureDecisions: [
+      {
+        decision: "Opossum Circuit Breaker ve CI Güvenlik Taramalı Express 5 Backend",
+        tradeOff: "Temel Express middleware yerine Opossum circuit breaker, Helmet, express-rate-limit, DAST (run-dast.js) ve @nodesecure/js-x-ray statik güvenlik kontrolleri tercih edildi.",
+        impact: "Sınıf içi eşzamanlı tarama yoğunluğunda zincirleme çökmeleri önler ve güvenlik açıklarını yayın öncesi yakalar.",
+      },
+      {
+        decision: "Bileşik Benzersiz Kısıtlamalı ve İndeksli PostgreSQL + Prisma 6 Şeması",
+        tradeOff: "Şemasız NoSQL yerine fakülte, bölüm, ders ve kayıt tabloları @@unique([ders_id, ogrenci_id, alinma_tipi]), özel indeksler, soft-delete ve sürümlü SQL migration'ları ile modellendi.",
+        impact: "Mükerrer yoklama kayıtlarını sıfırlar ve üniversite ölçeğinde hızlı sorgulama sağlar.",
+      },
+      {
+        decision: "React 18 + Vite + TanStack Query + Ant Design Admin Paneli ve Tam Test Piramidi",
+        tradeOff: "Fakülte yönetim paneli (TanStack Query, Leaflet harita, jsPDF/ExcelJS raporlama, Vitest + Playwright) ile Express API (Jest + Supertest kontrat/yük testleri + Prometheus/Grafana/Loki) ayrıştırıldı.",
+        impact: "Akademik personel için önbellekli hızlı arayüz ve her sürüm öncesi tekrarlanabilir yük ve kontrat doğrulaması sağlandı.",
+      },
+    ],
     technologies: [
       "Node.js + Express.js (backend API)",
       "React.js (öğrenci check-in arayüzü)",
@@ -66,6 +83,23 @@ export const caseStudies: CaseStudy[] = [
     heroStat: { value: "100+", label: "Canlı Üretimde Günlük Ziyaretçi" },
     problem: "Kardeşler Kebap & Cafe, İstanbul Cihangir'de (Taksim yakınlarında en turistik semtlerden biri) 28 yıldır faaliyet gösteren köklü bir restorandır. Restoran, yavaş, mobil uyumlu olmayan ve yalnızca Türkçe kullanılabilen eski bir WordPress sitesi kullanıyordu. Menü, turistlerin okuyamadığı ve arama yapamadığı statik bir PDF idi ve işletme sahibinin geliştiriciyi aramadan fiyatları güncellemesinin hiçbir yolu yoktu. Sitede Google için hiçbir yapılandırılmış veri (Structured Data) ve çoklu dil desteği bulunmuyordu; bu da bölgedeki restoranları arayan uluslararası turistlerin restoranı bulmasını imkansız kılıyordu.",
     solution: "Next.js 16 (App Router), React 19, Tailwind CSS v4 ve Supabase kullanılarak sıfırdan eksiksiz ve modern bir dijital restoran platformu inşa edildi. 10 dil için (Türkçe, İngilizce, Arapça, Rusça, Fransızca, Farsça, Almanca, İtalyanca, İspanyolca, Çince) dinamik yönlendirme ve eksiksiz hreflang etiketleri uygulandı. Gerçek zamanlı döviz kuru API'si ile 6 para birimini (TRY, USD, EUR, GBP, RUB, SAR) destekleyen canlı bir para birimi dönüştürücüsü geliştirildi. Her ziyaretçinin diline göre yerelleştirilmiş mesaj şablonlarıyla WhatsApp üzerinden doğrudan sipariş sistemi ve sepet akışı kuruldu. İşletme sahibinin teknik bilgiye ihtiyaç duymadan Supabase üzerinden fiyat ve ürün durumunu anında güncelleyebileceği bir yönetim paneli hazırlandı. Google sıralamalarını korumak için 25'ten fazla kalıcı 301 yönlendirme kuralıyla eksiksiz bir WordPress göçü gerçekleştirildi. Kapsamlı Yerel SEO uygulandı: Schema.org yapılandırılmış verileri (Restaurant, Menu, ImageGallery, BreadcrumbList, WebSite), Open Graph etiketleri, Twitter Cards, dinamik site haritası ve kanonik URL'ler.",
+    architectureDecisions: [
+      {
+        decision: "Rota Bazlı Katı CSP ve Admin Giriş Hız Sınırlandırıcısı",
+        tradeOff: "Google Ads/GTM etiketlerini bozan genel bir CSP yerine yalnızca /admin/:path* rotalarına özel sıkı CSP ve /api/admin/login-rate-limit uç noktası uygulandı.",
+        impact: "Menü ve fiyat yönetim panelini XSS ve kaba kuvvet saldırılarına karşı korurken reklam dönüşüm takibini %100 aktif tutar.",
+      },
+      {
+        decision: "Komisyonsuz WhatsApp Sipariş Akışı + Canlı Fiyat ve Döviz API'leri",
+        tradeOff: "%25–35 komisyon alan aracı teslimat entegrasyonları yerine /api/prices, /api/rates ve çok dilli WhatsApp sipariş formatlama altyapısı kuruldu.",
+        impact: "106 menü ürünü 10 dil ve 6 para biriminde güncel kalırken siparişler doğrudan işletmenin WhatsApp hattına ulaşır.",
+      },
+      {
+        decision: "Kalıcı 301 WordPress Yönlendirmeleri ve Değişmez (Immutable) Varlık Önbellekleme",
+        tradeOff: "next.config içinde eski WordPress yolları (/wp-admin, /wp-content, /xmlrpc.php) için 301 yönlendirmeleri ve font/görsel varlıkları için uzun süreli immutable önbellekleme yapılandırıldı.",
+        impact: "Geçiş sırasında mevcut Google sıralamaları korundu ve 404 tarama kayıpları ortadan kaldırıldı.",
+      },
+    ],
     technologies: ["Next.js 16 (App Router)", "React 19", "Tailwind CSS v4", "Supabase (Auth + PostgreSQL)", "Sharp (Görsel Optimizasyonu)", "Schema.org (Restaurant, Menu, ImageGallery)", "WhatsApp Business API", "Gerçek Zamanlı Döviz API", "Vercel Analytics"],
     results: [
       { metric: "~100 Günlük Ziyaretçi", description: "Turistler, yerel müşteriler ve müdavimler dahil her gün gerçek kullanıcılara hizmet veren canlı üretim sitesi" },
@@ -203,6 +237,23 @@ export const caseStudies: CaseStudy[] = [
       "İstanbul'da iki ana sektörde faaliyet gösteren Genç Group. Zeytinburnu merkezli Genç Group İnşaat (mimari yapı ve kentsel dönüşüm) ile Merter/Güngören merkezli AutoClub Merter (kaporta, boya, PDR ve PPF koruma), iki farklı uzmanlık alanını tek bir lüks ve güven veren kurumsal çatı altında sunmak, mimari dönüşüm aşamaları ile otomotiv hassasiyetini etkileşimli biçimde sergilemek ve Türkçe, İngilizce ve Arapça (RTL) müşteri adaylarına ulaşmak istiyordu.",
     solution:
       "Next.js 16, React 19, Tailwind CSS v4 ve Three.js + Draco 3D teknolojileriyle kurumsal bir holding platformu geliştirildi. İnşaat (/construction; aşamalı dönüşüm ve öncesi/sonrası karşılaştırmaları) ve Otomotiv (/automotive; 4 aşamalı etkileşimli araç anatomisi) için özel deneyimler kuruldu. Karar vericilerin kütle, malzeme ve aydınlatmayı canlı değiştirebildiği 3D/AI Mimari Stüdyo (/case-study), React Hook Form + Zod doğrulamalı iletişim formları ve Kurumsal Schema.org SEO eklendi.",
+    architectureDecisions: [
+      {
+        decision: "Birleşik Çift Markalı Next.js 16 App Router Mimarisi",
+        tradeOff: "İki ayrı site yönetmek yerine İnşaat (/construction) ve Otomotiv (/automotive) bölümleri ile hizmet ve vaka sayfaları tek tip güvenli kod tabanında birleştirildi.",
+        impact: "Ortak alan adı SEO otoritesi, tek yayın hattı ve iki sektörde tutarlı kurumsal deneyim sağlandı.",
+      },
+      {
+        decision: "Tip Güvenli İçerik Modülleri + React Hook Form & Zod Doğrulama",
+        tradeOff: "Ağır bir veritabanı/CMS katmanı yerine çok dilli kurumsal içerikler TypeScript modüllerinde (siteData.ts, caseStudyData.ts) ve Zod doğrulamasıyla kurgulandı.",
+        impact: "Sıfır veritabanı gecikmesi, anında statik üretim ve tüm rotalarda derleme zamanı tip güvenliği elde edildi.",
+      },
+      {
+        decision: "Sunucu Taraflı SEO ile İzole Edilmiş 3D ve Animasyon Sınırları",
+        tradeOff: "Three.js ve Framer Motion bileşenleri yalnızca istemci bölümlerinde izole edilirken düzenler, metadata (seo.ts), sitemap.ts ve robots.ts sunucu tarafında tutuldu.",
+        impact: "Arama motoru taranabilirliğinden ödün vermeden etkileşimli 3D mimari sunum deneyimi sağlandı.",
+      },
+    ],
     technologies: [
       "Next.js 16 (App Router)",
       "React 19",

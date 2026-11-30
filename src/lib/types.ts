@@ -24,6 +24,11 @@ export type CaseStudy = {
   heroStat: { value: string; label: string };
   problem: string;
   solution: string;
+  architectureDecisions?: {
+    decision: string;
+    tradeOff: string;
+    impact: string;
+  }[];
   technologies: string[];
   results: { metric: string; description: string }[];
   clientProof: string;

@@ -100,6 +100,9 @@ export default async function CaseStudyPage({
       visitLive: "Visit Live Website",
       theProblem: "The Problem",
       theSolution: "The Solution",
+      architectureDecisions: "Architecture & Engineering Trade-offs",
+      tradeOffLabel: "Trade-off",
+      impactLabel: "Verified Impact",
       technologiesUsed: "Technologies Used",
       results: "Results",
       visualShowcase: "Visual Showcase",
@@ -114,6 +117,9 @@ export default async function CaseStudyPage({
       visitLive: "زيارة الموقع الحي",
       theProblem: "المشكلة",
       theSolution: "الحل الهندسي",
+      architectureDecisions: "القرارات المعمارية والمفاضلات الهندسية",
+      tradeOffLabel: "المفاضلة والبديل",
+      impactLabel: "الأثر الفعلي",
       technologiesUsed: "التقنيات المستخدمة",
       results: "النتائج بالأرقام",
       visualShowcase: "معرض الشاشات الحية للمشروع",
@@ -128,6 +134,9 @@ export default async function CaseStudyPage({
       visitLive: "Canlı Siteyi Ziyaret Et",
       theProblem: "Problem",
       theSolution: "Çözüm",
+      architectureDecisions: "Mimari Kararlar ve Mühendislik Tercihleri",
+      tradeOffLabel: "Tercih & Alternatif",
+      impactLabel: "Ölçülen Etki",
       technologiesUsed: "Kullanılan Teknolojiler",
       results: "Ölçülen Sonuçlar",
       visualShowcase: "Canlı Görsel Vitrin",
@@ -237,6 +246,46 @@ export default async function CaseStudyPage({
             </div>
 
             {/* Technologies */}
+            {/* Architecture & Engineering Trade-offs */}
+            {cs.architectureDecisions && cs.architectureDecisions.length > 0 && (
+              <div>
+                <h2 className="section-label mb-6">
+                  {ui.architectureDecisions}
+                </h2>
+                <div className="space-y-4">
+                  {cs.architectureDecisions.map((item, idx) => (
+                    <div
+                      key={item.decision}
+                      className="p-5 sm:p-6 border border-border bg-surface hover:border-accent/40 transition-colors"
+                    >
+                      <div className="flex items-start gap-3 mb-3">
+                        <span className="text-xs font-mono text-accent shrink-0 mt-1">
+                          0{idx + 1}
+                        </span>
+                        <h3 className="text-base sm:text-lg font-bold text-foreground leading-snug">
+                          {item.decision}
+                        </h3>
+                      </div>
+                      <div className="space-y-2.5 ps-6 text-sm leading-relaxed">
+                        <p className="text-muted-foreground">
+                          <span className="font-mono text-xs uppercase tracking-wider text-foreground/80 me-2">
+                            {ui.tradeOffLabel}:
+                          </span>
+                          {item.tradeOff}
+                        </p>
+                        <p className="text-foreground/90">
+                          <span className="font-mono text-xs uppercase tracking-wider text-accent me-2">
+                            {ui.impactLabel}:
+                          </span>
+                          {item.impact}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div>
               <h2 className="section-label mb-6">
                 {ui.technologiesUsed}
