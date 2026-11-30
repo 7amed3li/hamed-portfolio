@@ -1,6 +1,6 @@
 ---
 title: "Yüksek Eşzamanlı QR Yoklama Mimarisi: %98 Daha Düşük Gecikme ve 653 req/s Hız"
-description: "6 fakültede 2.000+ kullanıcıya hizmet veren QR yoklama sisteminde Redis önbellekleme, Opossum Circuit Breaker ve 15 saniyelik dinamik QR token mimarisi."
+description: "6 fakültede 1.713 kullanıcıya hizmet veren QR yoklama sisteminde Redis önbellekleme, Opossum Circuit Breaker ve 15 saniyelik dinamik QR token mimarisi."
 lang: "tr"
 translationKey: "qr-attendance-system-architecture-scale"
 date: "2026-11-23"
@@ -9,7 +9,7 @@ tags: ["node", "redis", "postgresql", "architecture", "qr-system"]
 coverImage: "/static/blog/qr-attendance-architecture-cover.png"
 published: true
 featured: false
-summary: "6 fakültede 2.000'den fazla kullanıcıya (günlük ~300 yoklama) hizmet veren üniversite QR yoklama sisteminin 1.53ms yanıt süresi ve %99.9 kesintisiz çalışma mimarisi."
+summary: "6 fakültede 1.713 aktif kullanıcıya (günlük ~300 yoklama) hizmet veren üniversite QR yoklama sisteminin 1.53ms yanıt süresi ve %99.9 kesintisiz çalışma mimarisi."
 ---
 
 **Özet:** Bir QR yoklama sistemi günlük ortalama trafikten değil, saat 09:00'da 200 öğrencinin aynı 10 saniye içinde projeksiyon ekranını taramasından çöker. **15 saniyede bir yenilenen kriptografik QR token'lar + konum doğrulama**, **Redis önbellekleme** ve **Opossum Circuit Breaker** mimarisiyle API gecikmesini **%98** düşürdük (`94.91ms → 1.53ms`) ve **653 req/s** hıza ulaştık.
@@ -25,7 +25,7 @@ summary: "6 fakültede 2.000'den fazla kullanıcıya (günlük ~300 yoklama) hiz
 
 ## Canlı Üretim Ölçümleri (Üniversite Platformu)
 
-Tokat Gaziosmanpaşa Üniversitesi'nde **6 fakülte, 13 bölüm ve 42 derste** **2.000'den fazla kullanıcıya** (günlük ortalama **~300 yoklama işlemi**) hizmet veren sistemin gerçek metrikleri:
+Tokat Gaziosmanpaşa Üniversitesi'nde **6 fakülte, 13 bölüm ve 42 derste** **1.713 aktif kullanıcıya** (günlük ortalama **~300 yoklama işlemi**) hizmet veren sistemin gerçek metrikleri:
 
 | Metrik | Optimizasyon Öncesi | Hibrit Mimari Sonrası | Kazanım |
 | :--- | :--- | :--- | :--- |

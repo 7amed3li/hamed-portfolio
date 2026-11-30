@@ -6,7 +6,7 @@ Full-Stack Software Developer · Node.js & React · Application Security
 
 **SUMMARY**
 
-Egyptian Full-Stack Software Engineer and Computer Engineering graduate (GPA 3.5/4.0) based in Turkey with production experience building secure, scalable, and high-performance web systems. Developed university platforms serving 2,000+ users (300+ DAU) and production commercial platforms serving ~100 daily visitors across 10 languages. Experienced in application security, performance optimization, automated testing, WordPress-to-Next.js migrations, and Schema.org Local SEO. Open-source contributor to the NodeSecure security ecosystem with 7 merged pull requests.
+Egyptian Full-Stack Software Engineer and Computer Engineering graduate (GPA 3.5/4.0) based in Turkey with production experience building secure, scalable, and high-performance web systems. Developed university platforms serving 1,713 active users (300+ DAU) and production commercial platforms serving ~100 daily visitors across 10 languages. Experienced in application security, performance optimization, automated testing, WordPress-to-Next.js migrations, and Schema.org Local SEO. Open-source contributor to the NodeSecure security ecosystem with 7 merged pull requests.
 
 **EXPERIENCE**
 
@@ -15,7 +15,7 @@ Egyptian Full-Stack Software Engineer and Computer Engineering graduate (GPA 3.5
 _Apr 2025 – Jun 2026 (Hybrid)_
 
 - Acted as the Primary Developer within a 3-member engineering team, leading the development and delivery of a QR Attendance System using React.js, Node.js, PostgreSQL, and Prisma ORM.
-- Developed and maintained a production system serving 2,000+ users with approximately 300 daily active users across 42 courses, 13 academic departments, and 6 faculties.
+- Developed and maintained a production system serving 1,713 active users with approximately 300 daily active users across 42 courses, 13 academic departments, and 6 faculties.
 - Led backend modernization initiatives, including Prisma ORM migration, adoption of a Service-Oriented Architecture (SOA), and implementation of automated testing and CI workflows, contributing to 313 automated tests across 38 test suites.
 - Conducted security assessments across multiple university systems and remediated 18 documented security findings related to authentication, authorization, CORS, XSS, JWT security, secure file handling, and secure application configuration.
 - Developed and executed a production data migration solution that imported 25,019 academic records, including 14,100 course records, 50 faculties, and 259 academic programs.

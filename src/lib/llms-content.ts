@@ -169,7 +169,7 @@ export function generateLlmsFullTxt(): string {
     "## Verified Production Metrics & Experience",
     "",
     "### Full-Stack Engineer & Security Researcher, AI & Digital Transformation Unit, Tokat Gaziosmanpaşa University (April 2025 – Present)",
-    "- Led a 3-engineer team delivering a university QR attendance platform serving 2,000+ users across 6 faculties (~300 daily check-ins).",
+    "- Led a 3-engineer team delivering a university QR attendance platform serving 1,713 active users across 6 faculties (~300 daily check-ins).",
     "- Engineered a hybrid verification pipeline (JWT / Remote / Temporary fallback) reducing API latency by 98% (from 94.91ms to 1.53ms) and increasing throughput by +6,100% (up to 653 req/s).",
     "- Implemented Circuit Breaker resilience (Opossum) maintaining 99.9% uptime during peak lecture check-in spikes.",
     "- Built bulk academic data ingestion pipelines importing 25,019 records (14,100 courses, 50 faculties, 259 programs) in under 1.5 seconds.",

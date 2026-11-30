@@ -52,7 +52,7 @@ export const caseStudies: CaseStudy[] = [
         description: "System now handles up to 653 requests per second, able to process hundreds of students scanning at the same moment.",
       },
       {
-        metric: "2,000+ registered users",
+        metric: "1,713 active users (1,666 students + 40 academics)",
         description: "The system runs in production for students and faculty across 6 university faculties.",
       },
       {

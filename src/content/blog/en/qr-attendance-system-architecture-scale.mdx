@@ -1,6 +1,6 @@
 ---
 title: "Scaling a QR Attendance System to 653 req/s and 98% Lower API Latency"
-description: "Architecture behind a university QR attendance platform serving 2,000+ users: Redis hot-path caching, Opossum circuit breakers, and 15s rotating QR tokens."
+description: "Architecture behind a university QR attendance platform serving 1,713 active users: Redis hot-path caching, Opossum circuit breakers, and 15s rotating QR tokens."
 lang: "en"
 translationKey: "qr-attendance-system-architecture-scale"
 date: "2026-11-23"
@@ -9,7 +9,7 @@ tags: ["node", "redis", "postgresql", "architecture", "qr-system"]
 coverImage: "/static/blog/qr-attendance-architecture-cover.png"
 published: true
 featured: false
-summary: "How we engineered a university QR attendance platform serving 2,000+ users (~300 daily check-ins) across 6 faculties with 1.53ms average response time and 99.9% uptime."
+summary: "How we engineered a university QR attendance platform serving 1,713 active users (~300 daily check-ins) across 6 faculties with 1.53ms average response time and 99.9% uptime."
 ---
 
 **TL;DR:** A classroom QR attendance system does not fail from average daily traffic: it fails at 09:00 AM when 200 students scan the projector screen in the exact same 10 seconds. By pairing **15-second rotating cryptographic QR tokens + geofencing** with a **Redis hot-path cache** and **Opossum Circuit Breaker** fallback, we cut API latency by **98%** (from `94.91ms` to `1.53ms`) and scaled throughput to **653 req/s** with **99.9% uptime**.
@@ -27,7 +27,7 @@ Whether for a university, training center, or corporate office, naive QR attenda
 
 ## Measured Production Benchmarks (TOGÜ Platform)
 
-At Tokat Gaziosmanpaşa University, our platform serves **2,000+ users** (averaging **~300 daily check-ins**) across **6 faculties, 13 departments, and 42 courses**:
+At Tokat Gaziosmanpaşa University, our platform serves **1,713 active users** (averaging **~300 daily check-ins**) across **6 faculties, 13 departments, and 42 courses**:
 
 | Metric | Before Optimization | After Hybrid Architecture | Impact |
 | :--- | :--- | :--- | :--- |
