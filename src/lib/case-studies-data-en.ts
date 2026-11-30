@@ -6,11 +6,11 @@ export const caseStudies: CaseStudy[] = [
     title: "QR Attendance System",
     metaTitle: "QR Attendance System Case Study | Hamed Mohamed",
     metaDescription:
-      "How Hamed Mohamed built a QR-based attendance system for 2,000+ students across 6 faculties, achieving 98% latency reduction and 99.9% uptime.",
+      "How Hamed Mohamed built a QR-based attendance system for 1,713 users (1,666 students & 40 academics) across 6 faculties, achieving 98% latency reduction and 99.9% uptime.",
     category: "Full-Stack System · Performance Engineering",
     year: "2025–Present",
     tags: ["Node.js", "React.js", "PostgreSQL", "Redis", "Docker", "QR", "Admin Dashboard"],
-    heroStat: { value: "2,000+", label: "Users in Production" },
+    heroStat: { value: "1,713", label: "Users in Production" },
     problem:
       "A university needed to track attendance for thousands of students across 6 different faculties. The existing process was manual, paper registers, spreadsheets, and a lot of wasted time for instructors. The system had to handle peak load when hundreds of students scan at the same time at the start of a lecture, work on any phone without an app, give admins a dashboard to view and export records, and stay up 100% of the time during working hours.",
     solution:
