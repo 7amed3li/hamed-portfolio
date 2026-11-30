@@ -53,7 +53,7 @@ export function Footer({ lang }: { lang: string }) {
 
   return (
     <footer className="border-t border-border bg-surface-2 mt-auto">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 py-12 lg:py-24">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 pt-12 pb-24 md:py-16 lg:py-24">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 lg:gap-8">
           
           {/* Brand Column */}

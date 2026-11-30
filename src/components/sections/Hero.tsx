@@ -236,7 +236,7 @@ export function Hero() {
   return (
     <section
       ref={heroRef}
-      className="min-h-[100svh] flex flex-col justify-center px-5 sm:px-6 md:px-20 lg:px-28 pt-24 sm:pt-24 pb-8 sm:pb-10 relative overflow-hidden"
+      className="min-h-[100svh] flex flex-col justify-center px-5 sm:px-6 md:px-20 lg:px-28 pt-20 sm:pt-24 pb-8 sm:pb-10 relative overflow-hidden"
     >
       {/* Subtle dot grid */}
       <div
@@ -301,6 +301,11 @@ export function Hero() {
         {lang === "ar" && (
           <p className="hero-copy text-xs sm:text-sm max-w-2xl mb-5 sm:mb-7 text-muted-foreground/75 leading-relaxed relative z-20">
             حامد محمد يساعد العملاء في بناء <strong className="text-muted-foreground">المواقع الإلكترونية</strong> و<strong className="text-muted-foreground">صفحات الهبوط</strong> و<strong className="text-muted-foreground">لوحات التحكم</strong> و<strong className="text-muted-foreground">واجهات برمجة التطبيقات</strong> وأنظمة <strong className="text-muted-foreground">الحضور بـ QR</strong> وتطبيقات الويب الكاملة.
+          </p>
+        )}
+        {lang === "tr" && (
+          <p className="hero-copy text-xs sm:text-sm max-w-2xl mb-5 sm:mb-7 text-muted-foreground/75 leading-relaxed relative z-20">
+            Hamed Mohamed; şirketler, klinikler ve restoranlar için <strong className="text-muted-foreground">kurumsal web siteleri</strong>, <strong className="text-muted-foreground">açılış sayfaları</strong>, <strong className="text-muted-foreground">QR menü sistemleri</strong>, <strong className="text-muted-foreground">yönetim panelleri</strong> ve güvenli full-stack web uygulamaları geliştirir.
           </p>
         )}
 

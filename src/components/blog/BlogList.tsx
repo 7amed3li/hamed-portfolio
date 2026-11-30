@@ -42,10 +42,10 @@ export function BlogList({ posts, lang, allTags }: BlogListProps) {
           />
         </div>
 
-        <div className="flex flex-nowrap overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap gap-2 w-full sm:w-auto">
+        <div className="flex flex-nowrap overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap gap-2 w-full max-w-full sm:w-auto [-webkit-overflow-scrolling:touch]">
           <button
             onClick={() => setSelectedTag(null)}
-            className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-mono transition-colors ${
+            className={`shrink-0 px-4 py-2 rounded-full text-xs font-mono transition-colors ${
               selectedTag === null ? 'bg-accent text-background' : 'bg-surface-2 border border-border text-muted-foreground hover:border-accent'
             }`}
           >
@@ -56,7 +56,7 @@ export function BlogList({ posts, lang, allTags }: BlogListProps) {
               key={tag}
               dir="ltr"
               onClick={() => setSelectedTag(tag === selectedTag ? null : tag)}
-              className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-mono transition-colors ${
+              className={`shrink-0 px-4 py-2 rounded-full text-xs font-mono transition-colors ${
                 selectedTag === tag ? 'bg-accent text-background' : 'bg-surface-2 border border-border text-muted-foreground hover:border-accent'
               }`}
             >

@@ -318,6 +318,12 @@ export default async function HirePage({
           </div>
         </section>
       </main>
+      <BuyerCTA
+        lang={lang}
+        page="hire"
+        contextTitle={data.hireHamed}
+        variant="sticky"
+      />
     </>
   );
 }

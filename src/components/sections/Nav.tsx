@@ -69,7 +69,7 @@ export function Nav() {
   return (
     <>
       <header
-        className="fixed top-0 left-0 w-full z-50 px-6 md:px-12 h-20 flex items-center justify-between transition-all duration-300"
+        className="fixed top-0 left-0 w-full z-50 px-4 sm:px-6 lg:px-12 h-16 sm:h-20 flex items-center justify-between transition-all duration-300"
         style={{
           backgroundColor: scrolled ? "rgba(8, 8, 8, 0.95)" : "rgba(8, 8, 8, 0.75)",
           backdropFilter: "blur(16px)",
@@ -99,7 +99,7 @@ export function Nav() {
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-1">
           {links.map((l) => {
             const isHovered = hoveredLink === l.href;
             return (
@@ -124,7 +124,7 @@ export function Nav() {
         </div>
 
         {/* Right side: Resume + Lang Toggle */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           {/* Resume CTA */}
           <a
             href="/Hamed_Mohamed_FullStack_NodeJS_CV.pdf"
@@ -164,7 +164,7 @@ export function Nav() {
         </div>
 
         {/* Mobile: Lang toggle + Hamburger */}
-        <div className="flex md:hidden items-center gap-4">
+        <div className="flex lg:hidden items-center gap-3">
           <a
             href={nextPath}
             onClick={(e) => {
@@ -172,7 +172,7 @@ export function Nav() {
               toggleLang();
             }}
             aria-label={lang === "en" ? "EN - Switch language" : lang === "tr" ? "TR - Dili değiştir" : "ع - تبديل اللغة"}
-            className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-accent transition-colors"
+            className="flex items-center justify-center gap-1.5 min-h-[40px] px-2 text-xs font-mono text-muted-foreground hover:text-accent transition-colors"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
@@ -190,7 +190,7 @@ export function Nav() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
             onClick={() => setOpen(true)}
-            className="flex flex-col gap-1.5 p-2 group"
+            className="flex flex-col items-center justify-center gap-1.5 min-h-[40px] min-w-[40px] p-2 group"
             aria-label={lang === "ar" ? "فتح القائمة" : lang === "tr" ? "Menüyü Aç" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
