@@ -294,9 +294,14 @@ export function PricingTiers({
                 key={tier.id}
                 className={`relative flex flex-col justify-between p-6 sm:p-7 border transition-colors ${
                   tier.featured
-                    ? "border-accent bg-surface-2 shadow-[0_0_32px_rgba(201,253,116,0.06)]"
+                    ? "border-accent bg-surface-2 shadow-2xl"
                     : "border-border bg-surface"
                 }`}
+                style={
+                  tier.featured
+                    ? { boxShadow: "0 0 32px rgba(201, 253, 116, 0.06)" }
+                    : undefined
+                }
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
