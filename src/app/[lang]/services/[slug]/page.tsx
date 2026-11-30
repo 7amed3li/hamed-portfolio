@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 import { getServiceBySlug, servicesData } from "@/lib/services-data";
 import { BuyerCTA } from "@/components/ui/BuyerCTA";
 import { ClientTrustBar } from "@/components/ui/ClientTrustBar";
+import { FreeAuditOffer } from "@/components/ui/FreeAuditOffer";
 import { PricingTiers } from "@/components/ui/PricingTiers";
 import { ProjectProofStrip, HowItWorks } from "@/components/ui/LandingProof";
 
@@ -471,6 +472,9 @@ export default async function ServicePage({
 
         {/* Transparent Starting Prices */}
         <PricingTiers lang={lang} page="service" slug={slug} />
+
+        {/* Free Website & Speed Audit Offer */}
+        <FreeAuditOffer lang={lang} page="service" slug={slug} />
 
         {/* Bottom CTA */}
         <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-t border-border">

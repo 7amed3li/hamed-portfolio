@@ -16,6 +16,7 @@ import { servicesData } from "@/lib/services-data";
 import { hireData } from "@/lib/hire-data";
 import { BuyerCTA } from "@/components/ui/BuyerCTA";
 import { ClientTrustBar } from "@/components/ui/ClientTrustBar";
+import { FreeAuditOffer } from "@/components/ui/FreeAuditOffer";
 import { PricingTiers } from "@/components/ui/PricingTiers";
 import { TactileIconBadge } from "@/components/ui/TactilePrimitives";
 
@@ -252,6 +253,8 @@ export default async function HirePage({
 
         {/* Contact CTA */}
         <PricingTiers lang={lang} page="hire" />
+
+        <FreeAuditOffer lang={lang} page="hire" />
 
         <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-16 sm:py-24">
           <div className="max-w-3xl">
