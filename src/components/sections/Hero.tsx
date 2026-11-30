@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownRight, Briefcase, Download, Send } from "lucide-react";
+import { ArrowDownRight, Briefcase, Download, ExternalLink, MapPin, Send } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ScrambleText } from "@/components/ui/ScrambleText";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
@@ -255,6 +255,18 @@ export function Hero() {
       <TerminalAnimation />
 
       <div className="relative z-10 max-w-6xl w-full">
+        {/* Dual-Audience Positioning Badge (Recruiters + B2B Clients) */}
+        <div className="hero-copy inline-flex items-center gap-2 px-3 py-1.5 mb-4 sm:mb-5 border border-accent/35 bg-surface/80 text-[11px] sm:text-xs font-mono text-foreground/90 max-w-full">
+          <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
+          <span className="leading-snug">
+            {lang === "ar"
+              ? "مهندس برمجيات Full-Stack (Next.js · Node.js · PostgreSQL · أمان) — متاح لوظائف الدوام الكامل ومشاريع العملاء"
+              : lang === "tr"
+              ? "Full-Stack Mühendis (Next.js · Node.js · PostgreSQL · Güvenlik) — Tam Zamanlı Roller & Seçili Müşteri Projelerine Açık"
+              : "Full-Stack Engineer (Next.js · Node.js · PostgreSQL · Security) — Open to Full-Time Roles & Select Client Projects"}
+          </span>
+        </div>
+
         {lang === "ar" ? (
           <h1
             className="font-bold leading-[1.12] mb-4 sm:mb-5 text-foreground"
@@ -368,6 +380,38 @@ export function Hero() {
               </a>
             </MagneticButton>
           </div>
+        </div>
+
+        {/* One-Click Recruiter & Client Verification Links */}
+        <div className="hero-copy flex flex-wrap items-center gap-x-5 gap-y-2 mb-6 sm:mb-8 text-xs font-mono text-muted-foreground relative z-20">
+          <a
+            href="https://github.com/7amed3li"
+            target="_blank"
+            rel="me noopener noreferrer"
+            className="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
+          >
+            <span>GitHub (@7amed3li)</span>
+            <ExternalLink className="w-3 h-3 shrink-0" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/h-amedmohamed/"
+            target="_blank"
+            rel="me noopener noreferrer"
+            className="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
+          >
+            <span>LinkedIn</span>
+            <ExternalLink className="w-3 h-3 shrink-0" />
+          </a>
+          <span className="inline-flex items-center gap-1.5 text-muted-foreground/80">
+            <MapPin className="w-3 h-3 text-accent shrink-0" />
+            <span>
+              {lang === "ar"
+                ? "إسطنبول · عن بُعد (عالمي)"
+                : lang === "tr"
+                ? "İstanbul · Uzaktan (Global)"
+                : "Istanbul · Remote Worldwide"}
+            </span>
+          </span>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-8 pt-6 sm:pt-8 border-t border-border">
