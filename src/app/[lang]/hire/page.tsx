@@ -19,7 +19,6 @@ import { ClientTrustBar } from "@/components/ui/ClientTrustBar";
 import { FreeAuditOffer } from "@/components/ui/FreeAuditOffer";
 import { PricingTiers } from "@/components/ui/PricingTiers";
 import { ProjectCostCalculator } from "@/components/ui/ProjectCostCalculator";
-import { TactileIconBadge } from "@/components/ui/TactilePrimitives";
 
 const siteUrl = "https://www.hamedmohamed.dev";
 
@@ -191,18 +190,20 @@ export default async function HirePage({
                 <Link
                   key={s.slug}
                   href={`/${lang}/services/${s.slug}`}
-                  className="group p-5 sm:p-6 border border-border hover:border-accent transition-all duration-300 bg-surface rounded-[6px]"
+                  className="group p-5 sm:p-6 border border-border hover:border-secondary/70 transition-all duration-200 bg-surface rounded-[6px] flex flex-col justify-between"
                 >
-                  <div className="mb-4">
-                    <TactileIconBadge>
-                      <Icon className="w-5 h-5" />
-                    </TactileIconBadge>
+                  <div>
+                    <div className="flex items-start gap-2.5 mb-2.5">
+                      <Icon className="w-[18px] h-[18px] text-secondary shrink-0 mt-0.5" aria-hidden="true" />
+                      <h3 className="text-base font-bold text-foreground leading-snug group-hover:text-accent transition-colors">
+                        {s.title}
+                      </h3>
+                    </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {s.metaDescription || s.intro}
+                    </p>
                   </div>
-                  <h3 className="text-base font-bold text-foreground mb-2 group-hover:text-accent transition-colors">
-                    {s.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{s.intro.substring(0, 80)}...</p>
-                  <div className="mt-4 text-xs font-mono uppercase tracking-widest text-accent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+                  <div className="mt-4 pt-3 border-t border-border/50 text-xs font-mono uppercase tracking-widest text-accent">
                     {data.learnMore}
                   </div>
                 </Link>

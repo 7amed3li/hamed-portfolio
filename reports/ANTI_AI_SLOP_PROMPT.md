@@ -22,6 +22,7 @@ Follow these 7 non-negotiable rules:
 - Do NOT put every section inside identical 3-column or 4-column symmetrical rounded boxes.
 - Mix structural layouts intentionally across sections: asymmetric split grids (e.g., 5/7 or 4/8), clean editorial rows separated by hairlines (`border-b`), structured data tables, or typographic lists.
 - **DELETE** fake decorative widgets: no fake macOS terminal windows with red/yellow/green dots typing simulated boot logs, no fake charts, and no abstract glossy 3D blobs.
+- **NO Cluttered Multi-Row Trust Tables Below Hero:** Never stack a 30-label multi-row grid with horizontal and vertical divider lines directly beneath the Hero stats. A below-the-Hero client trust bar must be a **single calm horizontal line** of monochrome client names/logos (`opacity-75` → `100%` on hover) with generous whitespace and zero sub-labels or vertical borders.
 
 ### 3. Icons, Badges & Chrome (Zero Decorative Noise)
 - **DELETE** all `Sparkles` (`✨`), `Lightbulb` (`💡` / "Pro Tip:" / "Behind the Code:" italicized callout boxes), `Rocket` (`🚀`), `Flame` (`🔥`), random emojis in headings/lists, and floating pill eyebrow badges (`rounded-full uppercase tracking-widest`) sitting above every H1 and section title.
