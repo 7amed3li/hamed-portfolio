@@ -175,72 +175,59 @@ export function ClientTrustBar({ lang }: { lang: string }) {
     <section
       aria-label={copy.label}
       dir={isRTL ? "rtl" : "ltr"}
-      className="px-5 sm:px-6 md:px-20 lg:px-28 py-8 sm:py-10 border-y border-border bg-surface/60"
+      className="px-5 sm:px-6 md:px-14 lg:px-24 py-10 sm:py-12 border-y border-border/80 bg-background"
     >
-      <div className="max-w-6xl mx-auto space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[11px] font-mono uppercase tracking-widest text-secondary">
-            {copy.label}
-          </p>
-        </div>
-
-        {/* 4 Technical Proof Badges */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {copy.badges.map((b) => (
-            <div
-              key={b.title}
-              className="flex items-start gap-2.5 p-3.5 border border-border bg-surface-2/70"
-            >
-              <div className="mt-0.5">
+      <div className="max-w-6xl mx-auto">
+        {/* Top Row: Section Label + 4 Inline Technical Proof Signals (Zero Box Clutter) */}
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-border/70">
+          <p className="section-label shrink-0">{copy.label}</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-muted-foreground">
+            {copy.badges.map((b) => (
+              <span key={b.title} className="inline-flex items-center gap-1.5">
                 <BadgeIcon type={b.icon} />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs sm:text-sm font-semibold text-foreground leading-snug">
-                  {b.title}
-                </div>
-                <div className="text-[11px] text-muted-foreground leading-snug mt-0.5">
-                  {b.sub}
-                </div>
-              </div>
-            </div>
-          ))}
+                <span className="text-foreground/90 font-medium">{b.title}</span>
+              </span>
+            ))}
+          </div>
         </div>
 
-        {/* 5 Live Client Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          {CLIENTS.map((client) => {
+        {/* 5 Live Production Clients: Clean Editorial Hairline Grid (Zero Floating Boxes) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:gap-x-6 sm:gap-y-6 lg:gap-0 lg:divide-x rtl:lg:divide-x-reverse divide-border/60 pt-6">
+          {CLIENTS.map((client, idx) => {
             const pageSpeedUrl = `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(
               client.liveUrl
             )}`;
             return (
               <div
                 key={client.domain}
-                className="flex flex-col justify-between p-3.5 border border-border bg-surface hover:border-secondary/60 transition-colors"
+                className={`group flex flex-col justify-between py-4 first:pt-0 last:pb-0 sm:py-0 ${
+                  idx > 0 ? "lg:ps-5" : ""
+                } ${idx < CLIENTS.length - 1 ? "lg:pe-5" : ""}`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="text-sm font-bold text-foreground truncate">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
+                      title={copy.liveLabel}
+                    />
+                    <span className="text-sm font-semibold text-foreground leading-snug">
                       {client.name}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono text-accent shrink-0">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                      {copy.liveLabel}
-                    </span>
                   </div>
-                  <p className="text-[11px] font-mono text-muted-foreground truncate" dir="ltr">
+                  <p className="text-[11px] font-mono text-muted-foreground/80 truncate" dir="ltr">
                     {client.domain}
                   </p>
-                  <p className="text-[11px] text-muted-foreground/90 mt-1">
+                  <p className="text-xs text-muted-foreground mt-1">
                     {client.tag[safeLang]}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-border/60 text-[11px] font-mono">
+                <div className="flex items-center gap-4 mt-3.5 text-[11px] font-mono">
                   <a
                     href={client.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-foreground hover:text-accent transition-colors"
+                    className="inline-flex items-center gap-1 text-foreground/90 hover:text-accent transition-colors"
                   >
                     <span>{copy.visit}</span>
                     <ExternalLink className="w-3 h-3 shrink-0" />
@@ -249,7 +236,7 @@ export function ClientTrustBar({ lang }: { lang: string }) {
                     href={pageSpeedUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-muted-foreground hover:text-accent transition-colors"
+                    className="inline-flex items-center gap-1 text-muted-foreground hover:text-secondary transition-colors"
                     title="Verify live Google PageSpeed / Lighthouse score"
                   >
                     <Gauge className="w-3 h-3 shrink-0" />
