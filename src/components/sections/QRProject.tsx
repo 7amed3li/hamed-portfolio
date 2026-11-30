@@ -1,7 +1,6 @@
 "use client";
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
-import { Lightbulb } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 import { t } from "@/lib/translations";
 
@@ -62,11 +61,10 @@ function ProjectCard({ p, index, onInView }: { p: ProjectData, index: number, on
       </p>
 
       {p.lesson && (
-        <div className="max-w-2xl bg-surface p-4 rounded-md border border-border mb-8">
-          <p className="text-sm font-mono text-muted-foreground italic">
-            <span className="text-accent font-bold not-italic me-2 inline-flex items-center gap-1.5">
-              <Lightbulb className="w-3.5 h-3.5 shrink-0" />
-              <span>{tr.behindCode}</span>
+        <div className="max-w-2xl bg-surface ps-4 pe-4 py-3.5 border border-border border-s-2 border-s-secondary mb-8">
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            <span className="font-mono text-xs uppercase tracking-wider text-secondary font-semibold me-2">
+              {tr.behindCode}
             </span>
             {p.lesson}
           </p>

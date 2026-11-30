@@ -9,7 +9,7 @@ export const servicesData: ServicePage[] = [
       "Şirketler, klinikler, hizmet işletmeleri ve markalar için hızlı, SEO uyumlu ve müşteri kazandıran modern web siteleri geliştiriyorum. WhatsApp'tan hızlı fiyat teklifi alın.",
     h1: "İşletmeniz ve Markanız İçin Hızlı, Modern ve Müşteri Odaklı Web Siteleri",
     intro:
-      "Ben Hamed Mohamed — İstanbul'da şirketler, klinikler, hizmet işletmeleri ve markalar için yüksek dönüşümlü kurumsal web siteleri ve özel açılış sayfaları geliştiren bir full-stack yazılım geliştiricisiyim. Ajans komisyonu ve aracı olmadan doğrudan benimle çalışırsınız; projenizi 1-3 hafta içinde mobilde kusursuz ve Google SEO'ya hazır şekilde teslim ederim. WhatsApp'tan yazın, 10 dakika içinde kapsam ve ücretsiz fiyat teklifi paylaşayım.",
+      "Ben Hamed Mohamed. İstanbul'da şirketler, klinikler, hizmet işletmeleri ve markalar için yüksek dönüşümlü kurumsal web siteleri ve özel açılış sayfaları geliştiren bir full-stack yazılım geliştiricisiyim. Ajans komisyonu ve aracı olmadan doğrudan benimle çalışırsınız; projenizi 1-3 hafta içinde mobilde kusursuz ve Google SEO'ya hazır şekilde teslim ederim. WhatsApp'tan yazın, 10 dakika içinde kapsam ve ücretsiz fiyat teklifi paylaşayım.",
     forWho:
       "Kurumsal kimliğini güçlendirmek, Google'dan doğrudan müşteri ve WhatsApp/telefon talebi toplamak isteyen şirketler, klinikler, doktorlar, danışmanlık ofisleri, emlak/inşaat firmaları ve hizmet işletmeleri.",
     whatIBuild: [

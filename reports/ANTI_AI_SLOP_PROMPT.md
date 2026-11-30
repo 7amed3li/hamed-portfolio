@@ -24,13 +24,15 @@ Follow these 7 non-negotiable rules:
 - **DELETE** fake decorative widgets: no fake macOS terminal windows with red/yellow/green dots typing simulated boot logs, no fake charts, and no abstract glossy 3D blobs.
 
 ### 3. Icons, Badges & Chrome (Zero Decorative Noise)
-- **DELETE** all `Sparkles` (`✨`) icons, random emojis in headings/lists, and floating pill eyebrow badges (`rounded-full uppercase tracking-widest`) sitting above every H1 and section title.
+- **DELETE** all `Sparkles` (`✨`), `Lightbulb` (`💡` / "Pro Tip:" / "Behind the Code:" italicized callout boxes), `Rocket` (`🚀`), `Flame` (`🔥`), random emojis in headings/lists, and floating pill eyebrow badges (`rounded-full uppercase tracking-widest`) sitting above every H1 and section title.
+- Replace `💡` italicized callouts with clean left-bordered architectural notes (`border-s-2 border-secondary`) using normal non-italic text.
 - Replace pill eyebrows with clean, restrained typographic markers (e.g., `01 / SECTION` in monospace, or plain unboxed small-caps with a thin start border).
-- **DELETE** generic Lucide/outline icons sitting inside tinted rounded squares (`icon-in-a-box`) above every card unless the icon genuinely aids comprehension. Let typography and alignment carry the hierarchy.
+- **DELETE** generic Lucide/outline icons sitting inside tinted rounded squares (`icon-in-a-box`) stacked on their own empty top row above card titles (box-in-a-box noise + wasted top whitespace). Either place a crisp `18px` line icon **inline next to the title** (`items-start` lockup, no surrounding box) or use clean editorial numbering (`01 / 02 / 03`).
+- **NO** mid-word `line-clamp` ellipsis cuts (`öz...`, `va...`) of long paragraphs on summary cards: always display a dedicated concise summary that fits cleanly without clipping.
 
 ### 4. Typography & Presentation Engineering
 - Limit the entire site to **3–4 font families max** (unify Latin scripts with `latin-ext` when supporting languages like Turkish; pair RTL scripts like Arabic with a harmonizing family).
-- **NO** single-word animated gradient text or random italicized serif gimmicks inside sans-serif headlines.
+- **NO** single-word animated gradient text, random italicized serif gimmicks, or **forced `<br />` line breaks** splitting short 2-word section headings onto 2 stacked lines just to highlight the second word. Keep short headings on one clean line aligned with adjacent action links.
 - Enforce presentation standards in CSS:
   - `text-wrap: balance` and tight `line-height: 1.15` on `h1, h2, h3`.
   - `text-wrap: pretty` on paragraphs, and `max-width: 65ch` on long-form prose.

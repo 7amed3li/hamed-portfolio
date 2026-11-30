@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 import { servicesData } from "@/lib/services-data";
-import { TactileIconBadge } from "@/components/ui/TactilePrimitives";
 
 const SERVICE_ICONS = [
   Globe,
@@ -87,19 +86,17 @@ export function EngineeringPrinciples() {
               <Link
                 key={s.slug}
                 href={`/${lang}/services/${s.slug}`}
-                className="group p-5 sm:p-6 border border-border hover:border-accent/80 transition-all duration-200 bg-surface rounded-[6px] flex flex-col justify-between"
+                className="group p-5 sm:p-6 border border-border hover:border-secondary/70 transition-all duration-200 bg-surface rounded-[6px] flex flex-col justify-between"
               >
                 <div>
-                  <div className="mb-4">
-                    <TactileIconBadge>
-                      <Icon className="w-5 h-5" />
-                    </TactileIconBadge>
+                  <div className="flex items-start gap-2.5 mb-2.5">
+                    <Icon className="w-[18px] h-[18px] text-secondary shrink-0 mt-0.5" aria-hidden="true" />
+                    <h3 className="text-base font-bold text-foreground leading-snug group-hover:text-accent transition-colors">
+                      {s.title}
+                    </h3>
                   </div>
-                  <h3 className="text-base font-bold text-foreground mb-2 group-hover:text-accent transition-colors">
-                    {s.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
-                    {s.intro}
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {s.metaDescription || s.intro}
                   </p>
                 </div>
 

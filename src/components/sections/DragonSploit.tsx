@@ -27,7 +27,7 @@ export function About() {
             {tr.label}
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-6 sm:mb-8 text-foreground">
-            {tr.heading1}<br />
+            {tr.heading1}{" "}
             <span className="accent-text">
               {tr.heading2}
             </span>
