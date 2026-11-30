@@ -1,7 +1,7 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import { Check, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
+import { Check, MessageCircle, ShieldCheck } from "lucide-react";
 import { tactileButtonClasses } from "./TactilePrimitives";
 
 type Lang = "tr" | "ar" | "en";
@@ -33,7 +33,7 @@ const WHATSAPP_NUMBER = "905060453906";
 const PRICING_COPY: Record<Lang, PricingCopy> = {
   tr: {
     label: "Şeffaf Başlangıç Fiyatları",
-    heading: "Ajans Komisyonu Yok — Net Kapsam, Hızlı Teslim",
+    heading: "Ajans Komisyonu Yok. Net Kapsam, Hızlı Teslim.",
     subheading:
       "Doğrudan mühendis ile çalışarak İstanbul ajans fiyatlarının %30–40 altında, özel kodlanmış hızlı web sitelerine sahip olun.",
     footnote:
@@ -103,7 +103,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
   },
   ar: {
     label: "باقات وأسعار شفافة",
-    heading: "بدون عمولة وكالات — نطاق واضح وتسليم سريع",
+    heading: "بدون عمولة وكالات. نطاق واضح وتسليم سريع.",
     subheading:
       "تتعامل مباشرة مع مهندس Full-Stack للحصول على موقع مبرمج خصيصًا بسرعة عالية وجودة وكالات بتكلفة أوفر 30–40%.",
     footnote:
@@ -173,7 +173,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
   },
   en: {
     label: "Transparent Starting Prices",
-    heading: "No Agency Overhead — Clear Scope, Fast Delivery",
+    heading: "No Agency Overhead. Clear Scope, Fast Delivery.",
     subheading:
       "Work directly with a full-stack engineer for custom-coded, high-speed websites at 30–40% below typical agency rates.",
     footnote:
@@ -309,8 +309,7 @@ export function PricingTiers({
                       {tier.name}
                     </h3>
                     {tier.badge && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider bg-accent text-background font-bold">
-                        <Sparkles className="w-3 h-3 shrink-0" />
+                      <span className="inline-flex items-center px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider bg-accent text-background font-bold">
                         {tier.badge}
                       </span>
                     )}

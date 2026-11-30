@@ -72,7 +72,7 @@ const COPY: Record<
   tr: {
     badge: "Etkileşimli Proje Hesaplayıcı",
     heading: "Projenizin Tahmini Maliyetini 15 Saniyede Hesaplayın",
-    sub: "İhtiyaçlarınızı seçin, tahmini bütçe aralığını ve teslim süresini anında görün — tek tıkla WhatsApp'tan net teklif alın.",
+    sub: "İhtiyaçlarınızı seçin, tahmini bütçe aralığını ve teslim süresini anında görün. Tek tıkla WhatsApp'tan net teklif alın.",
     step1: "1. Proje Türü",
     step2: "2. Dil Sayısı",
     step3: "3. Ek Özellikler (İsteğe Bağlı)",
@@ -150,7 +150,7 @@ const COPY: Record<
   en: {
     badge: "Interactive Project Cost Estimator",
     heading: "Estimate Your Project Cost in 15 Seconds",
-    sub: "Select your project scope to see an instant budget range and delivery timeline — then send your exact configuration on WhatsApp.",
+    sub: "Select your project scope to see an instant budget range and delivery timeline. Send your exact configuration on WhatsApp in one click.",
     step1: "1. Project Type",
     step2: "2. Languages",
     step3: "3. Optional Add-ons",

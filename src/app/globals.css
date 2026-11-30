@@ -163,13 +163,8 @@ html.lenis body {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--secondary);
-  padding: 0.35rem 0.8rem;
-  border-radius: 9999px;
-  background: linear-gradient(180deg, #1b2232 0%, #121621 100%);
-  border: 1px solid #2b354b;
-  box-shadow:
-    0 2px 0 0 #07090e,
-    inset 0 1px 0 rgba(96, 165, 250, 0.14);
+  padding-inline-start: 0.65rem;
+  border-inline-start: 2px solid var(--secondary);
 }
 
 .section-line {

@@ -1,5 +1,4 @@
 "use client";
-import { motion } from "framer-motion";
 import gsap from "gsap";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, Briefcase, Download, ExternalLink, MapPin, Send } from "lucide-react";
@@ -94,76 +93,6 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   );
 }
 
-const bootSequence = [
-  "> Initialize system boot...",
-  "> Loading Node.js environment v20.11...",
-  "> Establishing secure PostgreSQL connection... [OK]",
-  "> Initializing Redis cache cluster... [OK]",
-  "> Mounting Circuit Breaker (Opossum)...",
-  "> Running static AST security checks...",
-  "> Scanning for SSRF vulnerabilities... 0 found.",
-  "> System fully operational. Ready for high-throughput.",
-];
-
-function TerminalAnimation() {
-  const [lines, setLines] = useState<string[]>([]);
-
-  useEffect(() => {
-    let currentLine = 0;
-    const interval = setInterval(() => {
-      if (currentLine < bootSequence.length) {
-        // Safe closure capture
-        const lineToAdd = bootSequence[currentLine];
-        setLines((prev) => [...prev, lineToAdd]);
-        currentLine++;
-      } else {
-        clearInterval(interval);
-      }
-    }, 400); // 400ms delay between lines
-
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <div className="hidden lg:block absolute right-20 rtl:right-auto rtl:left-20 top-28 w-96 bg-surface/80 backdrop-blur border border-border p-6 rounded-lg font-mono text-xs shadow-2xl opacity-80">
-      <div className="flex gap-2 mb-4 pb-4 border-b border-border/50">
-        <div className="w-3 h-3 rounded-full bg-dangerous/80" />
-        <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-        <div className="w-3 h-3 rounded-full bg-accent/80" />
-        <span className="ml-4 text-muted-foreground opacity-50">server-logs.sh</span>
-      </div>
-      <div className="space-y-2 text-muted-foreground">
-        {lines.map((line, i) => {
-          if (!line) return null;
-          return (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-            >
-              {line.includes("[OK]") || line.includes("0 found.") ? (
-                <span>{line.split("...")[0]}... <span className="text-accent">{line.split("...")[1]}</span></span>
-              ) : line.includes("high-throughput") ? (
-                <span className="text-foreground">{line}</span>
-              ) : (
-                <span>{line}</span>
-              )}
-            </motion.div>
-          );
-        })}
-        {lines.length === bootSequence.length && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: [0, 1, 0] }}
-            transition={{ repeat: Infinity, duration: 1 }}
-            className="w-2 h-4 bg-accent mt-2"
-          />
-        )}
-      </div>
-    </div>
-  );
-}
-
 export function Hero() {
   const { lang } = useLang();
   const tr = t[lang].hero;
@@ -219,15 +148,6 @@ export function Hero() {
           },
           "-=0.22"
         );
-
-      gsap.to(".hero-glow-orb", {
-        x: 24,
-        y: -18,
-        duration: 7,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
     }, heroRef);
 
     return () => ctx.revert();
@@ -238,37 +158,15 @@ export function Hero() {
       ref={heroRef}
       className="min-h-[100svh] flex flex-col justify-center px-5 sm:px-6 md:px-20 lg:px-28 pt-20 sm:pt-24 pb-8 sm:pb-10 relative overflow-hidden"
     >
-      {/* Subtle dot grid */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-50"
-        style={{
-          backgroundImage: "radial-gradient(circle, var(--border) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
-      {/* Lime glow top-left (10% accent atmosphere) */}
-      <div
-        className="hero-glow-orb absolute top-[20%] -left-20 w-[400px] h-[400px] rounded-full pointer-events-none opacity-[0.05]"
-        style={{ background: "radial-gradient(circle, var(--accent), transparent 70%)" }}
-      />
-      {/* Slate-blue glow bottom-right (30% depth layer) */}
-      <div
-        className="absolute bottom-[10%] -right-24 w-[480px] h-[480px] rounded-full pointer-events-none opacity-[0.07]"
-        style={{ background: "radial-gradient(circle, var(--secondary), transparent 70%)" }}
-      />
-
-      <TerminalAnimation />
-
       <div className="relative z-10 max-w-6xl w-full">
-        {/* Dual-Audience Positioning Badge (Recruiters + B2B Clients) */}
-        <div className="hero-copy inline-flex items-center gap-2 px-3 py-1.5 mb-4 sm:mb-5 border border-secondary/35 bg-surface/90 text-[11px] sm:text-xs font-mono text-foreground/90 max-w-full">
-          <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
+        {/* Dual-Audience Positioning Line (Recruiters + B2B Clients) */}
+        <div className="hero-copy inline-flex items-center gap-2.5 ps-3 py-0.5 mb-5 sm:mb-6 border-s-2 border-accent text-[11px] sm:text-xs font-mono text-muted-foreground max-w-full">
           <span className="leading-snug">
             {lang === "ar"
-              ? "مهندس برمجيات Full-Stack (Next.js · Node.js · PostgreSQL · أمان) — متاح لوظائف الدوام الكامل ومشاريع العملاء"
+              ? "مهندس برمجيات Full-Stack (Next.js · Node.js · PostgreSQL · أمان). متاح لوظائف الدوام الكامل ومشاريع العملاء."
               : lang === "tr"
-              ? "Full-Stack Mühendis (Next.js · Node.js · PostgreSQL · Güvenlik) — Tam Zamanlı Roller & Seçili Müşteri Projelerine Açık"
-              : "Full-Stack Engineer (Next.js · Node.js · PostgreSQL · Security) — Open to Full-Time Roles & Select Client Projects"}
+              ? "Full-Stack Mühendis (Next.js · Node.js · PostgreSQL · Güvenlik). Tam zamanlı roller ve seçili müşteri projelerine açık."
+              : "Full-Stack Engineer (Next.js · Node.js · PostgreSQL · Security). Open to full-time roles and select client projects."}
           </span>
         </div>
 

@@ -15,15 +15,15 @@ type Project = {
 
 const projects: Project[] = [
   {
-    name: "Kardeşler Kebap — Cihangir",
+    name: "Kardeşler Kebap (Cihangir)",
     domain: "kardeslercihangir.com",
     liveUrl: "https://www.kardeslercihangir.com",
     image: "/ad-images/kardesler-191.jpg",
     caseStudySlug: "kardesler-restaurant-platform",
     fact: {
-      tr: "10 dil, 6 para biriminde fiyatlar, 106 ürün — komisyonsuz WhatsApp siparişi",
-      ar: "10 لغات، أسعار بـ 6 عملات، 106 منتجات — طلب واتساب بدون عمولة",
-      en: "10 languages, prices in 6 currencies, 106 products — commission-free WhatsApp ordering",
+      tr: "10 dil, 6 para biriminde fiyatlar, 106 ürün ve komisyonsuz WhatsApp siparişi.",
+      ar: "10 لغات، أسعار بـ 6 عملات، 106 منتجات، وطلب واتساب بدون عمولة.",
+      en: "10 languages, prices in 6 currencies, 106 items, and commission-free WhatsApp ordering.",
     },
   },
   {
@@ -33,9 +33,9 @@ const projects: Project[] = [
     image: "/ad-images/cihangir-191.jpg",
     caseStudySlug: "cihangir-ev-yemekleri-platform",
     fact: {
-      tr: "10 dil (tam RTL desteği), 970+ sayfa — günlük değişen menü ve online sipariş",
-      ar: "10 لغات (دعم RTL كامل)، أكثر من 970 صفحة — قائمة يومية وطلب أونلاين",
-      en: "10 languages (full RTL), 970+ pages — daily-changing menu and online ordering",
+      tr: "10 dil (tam RTL desteği), 970+ sayfa, günlük değişen menü ve online sipariş.",
+      ar: "10 لغات (دعم RTL كامل)، أكثر من 970 صفحة، قائمة يومية وطلب أونلاين.",
+      en: "10 languages (full RTL), 970+ pages, daily-changing menu and online ordering.",
     },
   },
   {
@@ -45,9 +45,9 @@ const projects: Project[] = [
     image: "/ad-images/lucky-191.jpg",
     caseStudySlug: "lucky-sushi-multi-branch-platform",
     fact: {
-      tr: "3 İstanbul şubesi, 5 dil, 140+ ürün — şubeye özel WhatsApp siparişi ve yönetim paneli",
-      ar: "3 فروع في إسطنبول، 5 لغات، أكثر من 140 منتجاً — طلب واتساب حسب الفرع ولوحة تحكم",
-      en: "3 Istanbul branches, 5 languages, 140+ products — branch-specific WhatsApp ordering and an admin panel",
+      tr: "3 İstanbul şubesi, 5 dil, 140+ ürün, şubeye özel WhatsApp siparişi ve yönetim paneli.",
+      ar: "3 فروع في إسطنبول، 5 لغات، أكثر من 140 منتجاً، طلب واتساب حسب الفرع ولوحة تحكم.",
+      en: "3 Istanbul branches, 5 languages, 140+ items, branch-specific WhatsApp ordering and admin panel.",
     },
   },
   {
@@ -57,9 +57,9 @@ const projects: Project[] = [
     image: "/ad-images/genc-191.jpg",
     caseStudySlug: "genc-group-corporate-platform",
     fact: {
-      tr: "İnşaat ve otomotiv için iki markalı kurumsal site — 8 aşamalı canlı proje günlüğü",
-      ar: "موقع مؤسسي لعلامتين (الإنشاءات والسيارات) — سجل مشاريع حي من 8 مراحل",
-      en: "Dual-brand corporate site for construction and automotive — a live 8-stage project diary",
+      tr: "İnşaat ve otomotiv için iki markalı kurumsal site ve 8 aşamalı canlı proje günlüğü.",
+      ar: "موقع مؤسسي لعلامتين (الإنشاءات والسيارات) مع سجل مشاريع حي من 8 مراحل.",
+      en: "Dual-brand corporate site for construction and automotive with a live 8-stage project diary.",
     },
   },
   {
@@ -69,9 +69,9 @@ const projects: Project[] = [
     image: "/ad-images/healix-191.jpg",
     caseStudySlug: "healix-medical-platform",
     fact: {
-      tr: "Uluslararası hasta koordinasyon platformu — 5 dil, dil başına 12 hizmet sayfası, Türkiye'de 33 anlaşmalı sağlık kuruluşu",
-      ar: "منصة دولية لتنسيق علاج المرضى — 5 لغات، 12 صفحة خدمة لكل لغة، 33 منشأة رعاية صحية متعاقدة في تركيا",
-      en: "International patient-coordination platform — 5 languages, 12 service pages per language, 33 contracted healthcare facilities in Türkiye",
+      tr: "Uluslararası hasta koordinasyon platformu: 5 dil, dil başına 12 hizmet sayfası, Türkiye'de 33 anlaşmalı sağlık kuruluşu.",
+      ar: "منصة دولية لتنسيق علاج المرضى: 5 لغات، 12 صفحة خدمة لكل لغة، و33 منشأة صحية متعاقدة في تركيا.",
+      en: "International patient-coordination platform: 5 languages, 12 service pages per language, 33 contracted healthcare facilities in Türkiye.",
     },
   },
 ];
@@ -93,7 +93,7 @@ const copy = {
       },
       {
         title: "Kapsamı netleştirip başlarız",
-        desc: "Onayınızla tasarımı ve geliştirmeyi ben üstlenirim. Ajans yok, aracı yok — baştan sona doğrudan benimle çalışırsınız.",
+        desc: "Onayınızla tasarımı ve geliştirmeyi ben üstlenirim. Ajans yok, aracı yok; baştan sona doğrudan benimle çalışırsınız.",
       },
       {
         title: "Siteniz yayına girer",
@@ -103,7 +103,7 @@ const copy = {
   },
   ar: {
     proofLabel: "أعمالي المنشورة",
-    proofTitle: "لا تكتفِ بكلامي — عاين المواقع الحية بنفسك",
+    proofTitle: "لا تكتفِ بكلامي، عاين المواقع الحية بنفسك",
     proofDesc:
       "المواقع الخمسة التالية منشورة الآن. اضغط على الروابط وتصفحها بنفسك، واطّلع على القوائم، وجرّب مسار الطلب.",
     visitSite: "الموقع الحي",
@@ -117,7 +117,7 @@ const copy = {
       },
       {
         title: "نثبّت النطاق ونبدأ",
-        desc: "بموافقتك أتولى التصميم والتطوير بنفسي. لا وكالات ولا وسطاء — تتعامل معي مباشرة من البداية للنهاية.",
+        desc: "بموافقتك أتولى التصميم والتطوير بنفسي. لا وكالات ولا وسطاء، تتعامل معي مباشرة من البداية للنهاية.",
       },
       {
         title: "موقعك يصبح حياً",
@@ -127,7 +127,7 @@ const copy = {
   },
   en: {
     proofLabel: "My Live Work",
-    proofTitle: "Don't take my word for it — inspect the live sites",
+    proofTitle: "Don't take my word for it. Inspect the live sites.",
     proofDesc:
       "All five sites below are live right now. Click through, browse the menus, and try the ordering flow yourself.",
     visitSite: "Live Site",
@@ -141,7 +141,7 @@ const copy = {
       },
       {
         title: "We lock the scope and start",
-        desc: "With your approval, I handle the design and development myself. No agency, no middlemen — you work directly with me throughout.",
+        desc: "With your approval, I handle the design and development myself. No agency, no middlemen. You work directly with me throughout.",
       },
       {
         title: "Your site goes live",
