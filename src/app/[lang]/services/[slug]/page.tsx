@@ -7,6 +7,7 @@ import { BuyerCTA } from "@/components/ui/BuyerCTA";
 import { ClientTrustBar } from "@/components/ui/ClientTrustBar";
 import { FreeAuditOffer } from "@/components/ui/FreeAuditOffer";
 import { PricingTiers } from "@/components/ui/PricingTiers";
+import { ProjectCostCalculator } from "@/components/ui/ProjectCostCalculator";
 import { ProjectProofStrip, HowItWorks } from "@/components/ui/LandingProof";
 
 const siteUrl = "https://www.hamedmohamed.dev";
@@ -472,6 +473,9 @@ export default async function ServicePage({
 
         {/* Transparent Starting Prices */}
         <PricingTiers lang={lang} page="service" slug={slug} />
+
+        {/* Interactive Cost Calculator & Milestone Payment Guarantees */}
+        <ProjectCostCalculator lang={lang} page="service" slug={slug} />
 
         {/* Free Website & Speed Audit Offer */}
         <FreeAuditOffer lang={lang} page="service" slug={slug} />

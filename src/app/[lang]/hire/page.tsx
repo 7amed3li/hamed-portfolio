@@ -18,6 +18,7 @@ import { BuyerCTA } from "@/components/ui/BuyerCTA";
 import { ClientTrustBar } from "@/components/ui/ClientTrustBar";
 import { FreeAuditOffer } from "@/components/ui/FreeAuditOffer";
 import { PricingTiers } from "@/components/ui/PricingTiers";
+import { ProjectCostCalculator } from "@/components/ui/ProjectCostCalculator";
 import { TactileIconBadge } from "@/components/ui/TactilePrimitives";
 
 const siteUrl = "https://www.hamedmohamed.dev";
@@ -253,6 +254,8 @@ export default async function HirePage({
 
         {/* Contact CTA */}
         <PricingTiers lang={lang} page="hire" />
+
+        <ProjectCostCalculator lang={lang} page="hire" />
 
         <FreeAuditOffer lang={lang} page="hire" />
 
