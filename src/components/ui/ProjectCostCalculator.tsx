@@ -262,7 +262,7 @@ export function ProjectCostCalculator({
     >
       <div className="max-w-6xl space-y-10">
         <div>
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-accent mb-3">
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-secondary mb-3">
             <Calculator className="w-4 h-4 shrink-0" />
             <span>{copy.badge}</span>
           </div>
@@ -292,8 +292,8 @@ export function ProjectCostCalculator({
                       onClick={() => setProjectType(id)}
                       className={`p-3.5 text-start border text-xs sm:text-sm font-medium transition-colors min-h-[48px] ${
                         active
-                          ? "border-accent bg-accent/10 text-foreground"
-                          : "border-border bg-background text-muted-foreground hover:border-accent/40"
+                          ? "border-secondary bg-secondary/15 text-foreground"
+                          : "border-border bg-background text-muted-foreground hover:border-secondary/50"
                       }`}
                     >
                       {copy.types[id].label}
@@ -318,8 +318,8 @@ export function ProjectCostCalculator({
                       onClick={() => setLangTier(id)}
                       className={`p-3 text-start border text-xs sm:text-sm font-medium transition-colors min-h-[44px] ${
                         active
-                          ? "border-accent bg-accent/10 text-foreground"
-                          : "border-border bg-background text-muted-foreground hover:border-accent/40"
+                          ? "border-secondary bg-secondary/15 text-foreground"
+                          : "border-border bg-background text-muted-foreground hover:border-secondary/50"
                       }`}
                     >
                       {copy.langs[id]}
@@ -344,13 +344,13 @@ export function ProjectCostCalculator({
                       onClick={() => toggleAddon(id)}
                       className={`flex items-center gap-2 p-3 text-start border text-xs sm:text-sm font-medium transition-colors min-h-[44px] ${
                         active
-                          ? "border-accent bg-accent/10 text-foreground"
-                          : "border-border bg-background text-muted-foreground hover:border-accent/40"
+                          ? "border-secondary bg-secondary/15 text-foreground"
+                          : "border-border bg-background text-muted-foreground hover:border-secondary/50"
                       }`}
                     >
                       <span
                         className={`w-4 h-4 flex items-center justify-center border shrink-0 ${
-                          active ? "border-accent bg-accent text-background" : "border-border"
+                          active ? "border-secondary bg-secondary text-background" : "border-border"
                         }`}
                       >
                         {active && <Check className="w-3 h-3" />}
@@ -385,16 +385,16 @@ export function ProjectCostCalculator({
 
               <ul className="mt-4 space-y-2 text-xs sm:text-sm text-muted-foreground">
                 <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-accent shrink-0" />
+                  <Check className="w-3.5 h-3.5 text-secondary shrink-0" />
                   <span>{selectedType.label}</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-accent shrink-0" />
+                  <Check className="w-3.5 h-3.5 text-secondary shrink-0" />
                   <span>{selectedLangLabel}</span>
                 </li>
                 {selectedAddonLabels.map((lbl) => (
                   <li key={lbl} className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-accent shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-secondary shrink-0" />
                     <span>{lbl}</span>
                   </li>
                 ))}
@@ -419,8 +419,8 @@ export function ProjectCostCalculator({
         </div>
 
         {/* 3-Stage Milestone Payment & Risk Reversal */}
-        <div className="p-5 sm:p-7 border border-border bg-surface/60">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-accent mb-5">
+        <div className="p-5 sm:p-7 border border-border bg-surface/80">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-secondary mb-5">
             <ShieldCheck className="w-4 h-4 shrink-0" />
             <span>{copy.milestonesTitle}</span>
           </div>
@@ -429,7 +429,7 @@ export function ProjectCostCalculator({
             {copy.milestones.map((m) => (
               <div key={m.title} className="p-4 border border-border bg-background/60">
                 <div className="flex items-baseline gap-2 mb-1.5">
-                  <span dir="ltr" className="text-xl font-bold accent-text">
+                  <span dir="ltr" className="text-xl font-bold text-secondary">
                     {m.pct}
                   </span>
                   <span className="text-sm font-bold text-foreground">{m.title}</span>
@@ -444,7 +444,7 @@ export function ProjectCostCalculator({
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
             {copy.guarantees.map((g) => (
               <span key={g} className="inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-accent shrink-0" />
+                <Check className="w-3.5 h-3.5 text-secondary shrink-0" />
                 <span>{g}</span>
               </span>
             ))}

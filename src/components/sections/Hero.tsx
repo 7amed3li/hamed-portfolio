@@ -246,17 +246,22 @@ export function Hero() {
           backgroundSize: "40px 40px",
         }}
       />
-      {/* Lime glow top-left */}
+      {/* Lime glow top-left (10% accent atmosphere) */}
       <div
-        className="hero-glow-orb absolute top-[20%] -left-20 w-[400px] h-[400px] rounded-full pointer-events-none opacity-[0.06]"
+        className="hero-glow-orb absolute top-[20%] -left-20 w-[400px] h-[400px] rounded-full pointer-events-none opacity-[0.05]"
         style={{ background: "radial-gradient(circle, var(--accent), transparent 70%)" }}
+      />
+      {/* Slate-blue glow bottom-right (30% depth layer) */}
+      <div
+        className="absolute bottom-[10%] -right-24 w-[480px] h-[480px] rounded-full pointer-events-none opacity-[0.07]"
+        style={{ background: "radial-gradient(circle, var(--secondary), transparent 70%)" }}
       />
 
       <TerminalAnimation />
 
       <div className="relative z-10 max-w-6xl w-full">
         {/* Dual-Audience Positioning Badge (Recruiters + B2B Clients) */}
-        <div className="hero-copy inline-flex items-center gap-2 px-3 py-1.5 mb-4 sm:mb-5 border border-accent/35 bg-surface/80 text-[11px] sm:text-xs font-mono text-foreground/90 max-w-full">
+        <div className="hero-copy inline-flex items-center gap-2 px-3 py-1.5 mb-4 sm:mb-5 border border-secondary/35 bg-surface/90 text-[11px] sm:text-xs font-mono text-foreground/90 max-w-full">
           <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
           <span className="leading-snug">
             {lang === "ar"
@@ -403,7 +408,7 @@ export function Hero() {
             <ExternalLink className="w-3 h-3 shrink-0" />
           </a>
           <span className="inline-flex items-center gap-1.5 text-muted-foreground/80">
-            <MapPin className="w-3 h-3 text-accent shrink-0" />
+            <MapPin className="w-3 h-3 text-secondary shrink-0" />
             <span>
               {lang === "ar"
                 ? "إسطنبول · عن بُعد (عالمي)"

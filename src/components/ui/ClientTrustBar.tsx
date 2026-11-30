@@ -159,7 +159,7 @@ const COPY: Record<
 };
 
 function BadgeIcon({ type }: { type: "globe" | "activity" | "search" | "gauge" }) {
-  const cls = "w-4 h-4 text-accent shrink-0";
+  const cls = "w-4 h-4 text-secondary shrink-0";
   if (type === "globe") return <Globe className={cls} />;
   if (type === "activity") return <Activity className={cls} />;
   if (type === "search") return <SearchCheck className={cls} />;
@@ -179,7 +179,7 @@ export function ClientTrustBar({ lang }: { lang: string }) {
     >
       <div className="max-w-6xl mx-auto space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[11px] font-mono uppercase tracking-widest text-accent">
+          <p className="text-[11px] font-mono uppercase tracking-widest text-secondary">
             {copy.label}
           </p>
         </div>
@@ -215,7 +215,7 @@ export function ClientTrustBar({ lang }: { lang: string }) {
             return (
               <div
                 key={client.domain}
-                className="flex flex-col justify-between p-3.5 border border-border bg-surface hover:border-accent/50 transition-colors"
+                className="flex flex-col justify-between p-3.5 border border-border bg-surface hover:border-secondary/60 transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-1.5">

@@ -16,9 +16,9 @@ const VARIANT_CLASSES: Record<TactileVariant, string> = {
   accentOutline:
     "bg-surface text-accent font-semibold border border-accent/60 shadow-[0_3px_0_0_rgba(201,253,116,0.28),inset_0_1px_0_rgba(201,253,116,0.14)] hover:bg-accent hover:text-black hover:border-[#dfff9f] hover:-translate-y-[1px] hover:shadow-[0_4px_0_0_#7aa336]",
   outline:
-    "bg-surface text-foreground border border-[#2d2d2d] shadow-[0_3px_0_0_#141414,inset_0_1px_0_rgba(255,255,255,0.08)] hover:border-accent/70 hover:text-accent hover:bg-surface-2 hover:-translate-y-[1px] hover:shadow-[0_4px_0_0_#141414,inset_0_1px_0_rgba(255,255,255,0.12)]",
+    "bg-surface text-foreground border border-[#2b354b] shadow-[0_3px_0_0_#0d111a,inset_0_1px_0_rgba(255,255,255,0.08)] hover:border-secondary/80 hover:text-secondary hover:bg-surface-2 hover:-translate-y-[1px] hover:shadow-[0_4px_0_0_#0d111a,inset_0_1px_0_rgba(96,165,250,0.14)]",
   subtle:
-    "bg-background text-muted-foreground border border-border shadow-[0_3px_0_0_#121212,inset_0_1px_0_rgba(255,255,255,0.05)] hover:border-foreground/50 hover:text-foreground hover:bg-surface hover:-translate-y-[1px]",
+    "bg-background text-muted-foreground border border-border shadow-[0_3px_0_0_#0a0d14,inset_0_1px_0_rgba(255,255,255,0.05)] hover:border-secondary/60 hover:text-foreground hover:bg-surface hover:-translate-y-[1px]",
   live:
     "bg-emerald-500/15 text-emerald-300 font-bold border border-emerald-400/50 shadow-[0_3px_0_0_rgba(16,185,129,0.35),inset_0_1px_0_rgba(110,231,183,0.2)] hover:bg-emerald-400 hover:text-black hover:-translate-y-[1px] hover:shadow-[0_4px_0_0_rgba(16,185,129,0.5)]",
 };
@@ -41,7 +41,7 @@ export function TactileIconBadge({
 }) {
   return (
     <span
-      className={`inline-flex items-center justify-center w-11 h-11 rounded-lg bg-surface-2 border border-[#2a2a2a] text-accent shadow-[0_3px_0_0_#111111,inset_0_1px_0_rgba(255,255,255,0.08)] group-hover:border-accent/60 group-hover:-translate-y-0.5 transition-all duration-150 ${className}`}
+      className={`inline-flex items-center justify-center w-11 h-11 rounded-lg bg-surface-2 border border-[#2b354b] text-secondary shadow-[0_3px_0_0_#0d111a,inset_0_1px_0_rgba(96,165,250,0.12)] group-hover:border-secondary/70 group-hover:-translate-y-0.5 transition-all duration-150 ${className}`}
       aria-hidden="true"
     >
       {children}

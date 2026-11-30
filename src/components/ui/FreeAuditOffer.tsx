@@ -108,8 +108,8 @@ export function FreeAuditOffer({
       dir={isRTL ? "rtl" : "ltr"}
       className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 border-b border-border"
     >
-      <div className="max-w-5xl border border-accent/40 bg-surface-2 p-6 sm:p-8 md:p-10">
-        <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-accent mb-4">
+      <div className="max-w-5xl border border-secondary/40 bg-surface-2 p-6 sm:p-8 md:p-10">
+        <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-secondary mb-4">
           <SearchCheck className="w-4 h-4 shrink-0" />
           <span>{copy.badge}</span>
         </div>
@@ -149,7 +149,7 @@ export function FreeAuditOffer({
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
           {copy.points.map((point) => (
             <span key={point} className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-secondary shrink-0" />
               <span>{point}</span>
             </span>
           ))}

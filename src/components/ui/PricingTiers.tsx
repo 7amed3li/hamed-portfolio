@@ -358,7 +358,11 @@ export function PricingTiers({
                         key={feature}
                         className="flex items-start gap-2.5 text-sm text-foreground/90"
                       >
-                        <Check className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+                        <Check
+                          className={`w-4 h-4 shrink-0 mt-0.5 ${
+                            tier.featured ? "text-accent" : "text-secondary"
+                          }`}
+                        />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -385,7 +389,7 @@ export function PricingTiers({
         </div>
 
         <div className="mt-8 flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-muted-foreground">
-          <ShieldCheck className="w-4 h-4 text-accent shrink-0 mt-0.5 sm:mt-0" />
+          <ShieldCheck className="w-4 h-4 text-secondary shrink-0 mt-0.5 sm:mt-0" />
           <p>{copy.footnote}</p>
         </div>
       </div>
