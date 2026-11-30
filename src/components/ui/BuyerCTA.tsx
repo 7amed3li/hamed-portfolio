@@ -10,7 +10,7 @@ type BuyerCTAProps = {
   page: "hire" | "service" | "case-study";
   slug?: string;
   contextTitle: string;
-  variant?: "hero" | "bottom" | "sidebar";
+  variant?: "hero" | "bottom" | "sidebar" | "sticky";
   secondaryLink?: { href: string; label: string };
   showPhone?: boolean;
 };
@@ -42,21 +42,56 @@ export function BuyerCTA({
 
   const labels = {
     en: {
-      whatsapp: variant === "sidebar" ? "Message on WhatsApp" : "Chat on WhatsApp",
+      whatsapp: variant === "sidebar" ? "Message on WhatsApp" : variant === "sticky" ? "WhatsApp Quote" : "Chat on WhatsApp",
       email: "Send Email",
       call: "Call Now",
     },
     ar: {
-      whatsapp: variant === "sidebar" ? "راسلني على واتساب" : "تواصل عبر واتساب",
+      whatsapp: variant === "sidebar" ? "راسلني على واتساب" : variant === "sticky" ? "عرض سعر واتساب" : "تواصل عبر واتساب",
       email: "أرسل بريداً إلكترونياً",
       call: "اتصل الآن",
     },
     tr: {
-      whatsapp: variant === "sidebar" ? "WhatsApp ile İletişim" : "WhatsApp'tan Yaz",
+      whatsapp: variant === "sidebar" ? "WhatsApp ile İletişim" : variant === "sticky" ? "WhatsApp Teklif Al" : "WhatsApp'tan Yaz",
       email: "E-posta Gönder",
       call: "Hemen Ara",
     },
   }[safeLang];
+
+  if (variant === "sticky") {
+    return (
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-border bg-background/95 backdrop-blur-md px-3.5 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-2xl">
+        <div className="grid grid-cols-2 gap-2.5 max-w-lg mx-auto">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="whatsapp"
+            onClick={() => handleTrack("cta_whatsapp_click")}
+            className={tactileButtonClasses(
+              "primary",
+              "flex items-center justify-center gap-1.5 py-3 px-3 text-xs tracking-wide text-center"
+            )}
+          >
+            <MessageCircle className="w-4 h-4 shrink-0" />
+            <span>{labels.whatsapp}</span>
+          </a>
+          <a
+            href={`tel:${PHONE_NUMBER}`}
+            data-cta="call"
+            onClick={() => handleTrack("cta_call_click")}
+            className={tactileButtonClasses(
+              "outline",
+              "flex items-center justify-center gap-1.5 py-3 px-3 text-xs tracking-wide text-center"
+            )}
+          >
+            <Phone className="w-4 h-4 shrink-0" />
+            <span>{labels.call}</span>
+          </a>
+        </div>
+      </div>
+    );
+  }
 
   const eventProps = {
     lang: safeLang,

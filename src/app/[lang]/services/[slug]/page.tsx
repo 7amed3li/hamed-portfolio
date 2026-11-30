@@ -190,7 +190,7 @@ export default async function ServicePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <main className="min-h-screen bg-background text-foreground" dir={isRTL ? "rtl" : "ltr"}>
+      <main className="min-h-screen bg-background text-foreground pb-20 md:pb-0" dir={isRTL ? "rtl" : "ltr"}>
         {/* Breadcrumb */}
         <div className="px-5 sm:px-6 md:px-20 lg:px-28 pt-24 sm:pt-28 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
           <Link href={`/${lang}`} className="hover:text-accent transition-colors">
@@ -485,6 +485,13 @@ export default async function ServicePage({
           </div>
         </section>
       </main>
+      <BuyerCTA
+        lang={lang}
+        page="service"
+        slug={slug}
+        contextTitle={service.title}
+        variant="sticky"
+      />
     </>
   );
 }
