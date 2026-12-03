@@ -25,7 +25,7 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "Hazır ve yavaş şablonlar yerine doğrudan işinize ve hedef müşterinize özel kodlanmış, hızlı açılan bir web sitesine sahip olursunuz. Her ziyaretçiyi WhatsApp mesajına veya telefon aramasına dönüştürecek net bir yapı ile reklam bütçenizden maksimum geri dönüş alırsınız.",
     proof:
-      "Yaptığım işler yayında ve incelenebilir durumda: Kardeşler Kebap Cihangir (kardeslercihangir.com — 10 dil, 6 para biriminde fiyat, 106 ürün, komisyonsuz WhatsApp siparişi), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr — 10 dil, 970+ sayfa, günlük menü), Lucky Sushi & Chinese (luckysushichinese.com.tr — 3 şube, 5 dil, 140+ ürün, yönetim paneli) ve Genç Group (gencgroupinsaat.com.tr — inşaat ve otomotiv için iki markalı kurumsal site, 8 aşamalı canlı proje günlüğü).",
+      "Yaptığım işler yayında ve incelenebilir durumda: Kardeşler Kebap Cihangir (kardeslercihangir.com — 11 dil, 6 para biriminde fiyat, 106 ürün, komisyonsuz WhatsApp siparişi), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr — 10 dil, 970+ sayfa, günlük menü), Lucky Sushi & Chinese (luckysushichinese.com.tr — 3 şube, 5 dil, 140+ ürün, yönetim paneli) ve Genç Group (gencgroupinsaat.com.tr — inşaat ve otomotiv için iki markalı kurumsal site, 8 aşamalı canlı proje günlüğü).",
     faq: [
       {
         q: "Küçük bir işletme için web sitesi oluşturabilir misiniz?",
@@ -78,7 +78,7 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "Dijital bir menüyü güncellemek, yeni menüler yazdırmaktan daha ucuzdur, daha profesyonel görünür ve müşteriler QR kodu tarayarak anında erişebilir. Ayrıca, restoranınızın Google aramalarında görünmesine yardımcı olur.",
     proof:
-      "İstanbul'da üç canlı üretim restoran platformu geliştirdi: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 10 dilde 970+ SSG sayfası, 6 canlı döviz kuru ve PostgreSQL + Prisma 7 & Argon2 yönetici paneli), Lucky Sushi & Chinese (luckysushichinese.com.tr. Alibeyköy, Zeytinburnu ve Sarıyer şubeleri için 5 dilli ve şubeye özel WhatsApp sipariş akışı) ve Kardeşler Cihangir (kardeslercihangir.com, 10 dil, 6 para birimi ve 25+ 301 WordPress yönlendirmesi).",
+      "İstanbul'da üç canlı üretim restoran platformu geliştirdi: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 10 dilde 970+ SSG sayfası, 6 canlı döviz kuru ve PostgreSQL + Prisma 7 & Argon2 yönetici paneli), Lucky Sushi & Chinese (luckysushichinese.com.tr. Alibeyköy, Zeytinburnu ve Sarıyer şubeleri için 5 dilli ve şubeye özel WhatsApp sipariş akışı) ve Kardeşler Cihangir (kardeslercihangir.com, 11 dil, 6 para birimi ve 25+ 301 WordPress yönlendirmesi).",
     faq: [
       {
         q: "Müşterilerin menüyü görmek için bir uygulama indirmesi gerekiyor mu?",

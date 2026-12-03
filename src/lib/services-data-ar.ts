@@ -25,7 +25,7 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "بدل دفع عمولة على كل طلب لمنصة وسيطة، تستقبل الطلبات من موقعك الخاص ويبقى الفرق في خزينتك. موقعك يفتح بسرعة، يعمل على الهاتف بشكل كامل، ويُسلَّم جاهزاً للظهور في جوجل — عميلك يجدك ويطلب منك مباشرة بدون عمولة.",
     proof:
-      "أعمالي منشورة ويمكنك معاينتها بنفسك: Kardeşler Kebap في جيهانغير (kardeslercihangir.com — 10 لغات، أسعار بـ 6 عملات، 106 منتجات، طلب واتساب بدون عمولة)، وCihangir Ev Yemekleri (cihangirevyemekler.com.tr — 10 لغات، أكثر من 970 صفحة، قائمة يومية)، وLucky Sushi & Chinese (luckysushichinese.com.tr — 3 فروع، 5 لغات، أكثر من 140 منتجاً، لوحة تحكم)، وGenç Group (gencgroupinsaat.com.tr — موقع مؤسسي لعلامتين: الإنشاءات والسيارات، مع سجل مشاريع حي من 8 مراحل).",
+      "أعمالي منشورة ويمكنك معاينتها بنفسك: Kardeşler Kebap في جيهانغير (kardeslercihangir.com — 11 لغات، أسعار بـ 6 عملات، 106 منتجات، طلب واتساب بدون عمولة)، وCihangir Ev Yemekleri (cihangirevyemekler.com.tr — 10 لغات، أكثر من 970 صفحة، قائمة يومية)، وLucky Sushi & Chinese (luckysushichinese.com.tr — 3 فروع، 5 لغات، أكثر من 140 منتجاً، لوحة تحكم)، وGenç Group (gencgroupinsaat.com.tr — موقع مؤسسي لعلامتين: الإنشاءات والسيارات، مع سجل مشاريع حي من 8 مراحل).",
     faq: [
       {
         q: "هل يمكنك بناء موقع إلكتروني لشركة صغيرة؟",
@@ -78,7 +78,7 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "المنيو الرقمي أرخص في التحديث من طباعة قوائم ورقية جديدة، ويبدو أكثر احترافية، ويمكن للعملاء الوصول إليه فوراً. كما يساعد مطعمك في الظهور في نتائج بحث جوجل.",
     proof:
-      "بناء وإطلاق ثلاث منصات مطاعم حية في إسطنبول: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr، +970 صفحة ثابتة بـ 10 لغات، 6 عملات حية، وقاعدة PostgreSQL + Prisma 7 مع لوحة إدارة بـ Argon2)، و Lucky Sushi & Chinese (luckysushichinese.com.tr، 3 فروع في إسطنبول بـ 5 لغات مع توجيه الطلبات بالواتساب حسب الفرع)، و Kardeşler Cihangir (kardeslercihangir.com، 10 لغات، 6 عملات، وترحيل كامل من WordPress).",
+      "بناء وإطلاق ثلاث منصات مطاعم حية في إسطنبول: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr، +970 صفحة ثابتة بـ 10 لغات، 6 عملات حية، وقاعدة PostgreSQL + Prisma 7 مع لوحة إدارة بـ Argon2)، و Lucky Sushi & Chinese (luckysushichinese.com.tr، 3 فروع في إسطنبول بـ 5 لغات مع توجيه الطلبات بالواتساب حسب الفرع)، و Kardeşler Cihangir (kardeslercihangir.com، 11 لغات، 6 عملات، وترحيل كامل من WordPress).",
     faq: [
       {
         q: "هل يحتاج العملاء إلى تنزيل تطبيق لرؤية المنيو؟",

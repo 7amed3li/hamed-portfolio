@@ -25,7 +25,7 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "Instead of paying a platform commission on every order, you take orders from your own website and keep the difference. Your site loads fast, works perfectly on phones, and is delivered ready to be found on Google — customers find you and order from you directly, commission-free.",
     proof:
-      "My work is live and you can inspect it yourself: Kardeşler Kebap Cihangir (kardeslercihangir.com — 10 languages, prices in 6 currencies, 106 products, commission-free WhatsApp ordering), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr — 10 languages, 970+ pages, daily menu), Lucky Sushi & Chinese (luckysushichinese.com.tr — 3 branches, 5 languages, 140+ products, admin panel), and Genç Group (gencgroupinsaat.com.tr — a dual-brand corporate site for construction and automotive, with a live 8-stage project diary).",
+      "My work is live and you can inspect it yourself: Kardeşler Kebap Cihangir (kardeslercihangir.com — 11 languages, prices in 6 currencies, 106 products, commission-free WhatsApp ordering), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr — 10 languages, 970+ pages, daily menu), Lucky Sushi & Chinese (luckysushichinese.com.tr — 3 branches, 5 languages, 140+ products, admin panel), and Genç Group (gencgroupinsaat.com.tr — a dual-brand corporate site for construction and automotive, with a live 8-stage project diary).",
     faq: [
       {
         q: "Can you build a website for a small business?",
@@ -78,7 +78,7 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "A digital menu is cheaper to update than printing new menus, looks more professional, and customers can access it instantly by scanning a QR code. It also helps your restaurant appear in Google searches.",
     proof:
-      "Built and deployed three live restaurant platforms in Istanbul: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 970+ SSG pages, 10 languages, 6 live currencies, PostgreSQL + Prisma 7 & Argon2 owner portal), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 Istanbul branches, 5 languages including RTL & Chinese, branch-aware WhatsApp ordering), and Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com, 10 languages, 6 currencies, 25+ WordPress 301 redirects).",
+      "Built and deployed three live restaurant platforms in Istanbul: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 970+ SSG pages, 10 languages, 6 live currencies, PostgreSQL + Prisma 7 & Argon2 owner portal), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 Istanbul branches, 5 languages including RTL & Chinese, branch-aware WhatsApp ordering), and Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com, 11 languages, 6 currencies, 25+ WordPress 301 redirects).",
     faq: [
       {
         q: "Do customers need to download an app to see the menu?",

@@ -95,7 +95,7 @@ export const t = {
           highlights: [
             "Shipped Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr): Next.js 16 + PostgreSQL + Prisma 7 generating 970+ static pages across 10 languages (RTL), 6 live currencies, and an Argon2-secured owner portal",
             "Delivered Lucky Sushi & Chinese (luckysushichinese.com.tr): 3-branch late-night ordering platform across Alibeyköy, Zeytinburnu, and Sarıyer in 5 languages (TR/EN/AR/RU/中文) with branch-aware WhatsApp checkout",
-            "Built Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com) replacing legacy WordPress with 10 languages, 25+ 301 redirects, and Schema.org Local SEO",
+            "Built Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com) replacing legacy WordPress with 11 languages, 25+ 301 redirects, and Schema.org Local SEO",
           ],
         },
         {
@@ -253,11 +253,11 @@ export const t = {
           slug: "kardesler-restaurant-platform",
           title: "Kardeşler Cihangir: Restaurant Platform",
           category: "Full-Stack · Next.js · Production Client Website",
-          tags: ["Next.js 16", "React 19", "Supabase", "10 Languages", "Live Currency", "WhatsApp Ordering", "SEO"],
+          tags: ["Next.js 16", "React 19", "Supabase", "11 Languages", "Live Currency", "WhatsApp Ordering", "SEO"],
           year: "2026",
-          summary: "Production digital platform for a 28-year-old Turkish restaurant in Cihangir, Istanbul. Built with Next.js 16 & React 19. Supports 10 languages, live currency conversion for 6 currencies, direct WhatsApp ordering, owner admin panel, and comprehensive Local SEO with Schema.org. Migrated from legacy WordPress with full 301 redirect coverage. Serving ~100 real daily visitors.",
+          summary: "Production digital platform for a 28-year-old Turkish restaurant in Cihangir, Istanbul. Built with Next.js 16 & React 19. Supports 11 languages, live currency conversion for 6 currencies, direct WhatsApp ordering, owner admin panel, and comprehensive Local SEO with Schema.org. Migrated from legacy WordPress with full 301 redirect coverage. Serving ~100 real daily visitors.",
           lesson: "Lesson Learned: Building for a real business means real constraints, an owner who doesn't code, tourists who don't speak Turkish, and Google rankings that directly affect revenue. SEO and UX aren't optional extras; they're the actual product.",
-          metrics: ["~100 Daily Visitors", "10 Languages Live", "6 Live Currencies", "Full SEO & Schema.org"],
+          metrics: ["~100 Daily Visitors", "11 Languages Live", "6 Live Currencies", "Full SEO & Schema.org"],
           links: [
             { label: "Live Website", url: "https://www.kardeslercihangir.com" },
             { label: "Developer Credit", url: "https://www.kardeslercihangir.com/tasarim-gelistirme" }
@@ -419,7 +419,7 @@ export const t = {
           highlights: [
             "إطلاق منصة Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr): بـ Next.js 16 و PostgreSQL + Prisma 7 مع +970 صفحة ثابتة بـ 10 لغات (RTL)، 6 عملات حية، ولوحة تحكم محمية بـ Argon2",
             "بناء منصة Lucky Sushi & Chinese (luckysushichinese.com.tr) لـ 3 فروع في إسطنبول بـ 5 لغات (TR/EN/AR/RU/中文) مع توجيه الطلبات بالواتساب حسب الفرع ونطاق التوصيل",
-            "تطوير منصة كاردشلر جيهانغير (kardeslercihangir.com) وترحيلها من WordPress بـ 10 لغات و25+ قاعدة 301 Redirect وسيو محلي شامل",
+            "تطوير منصة كاردشلر جيهانغير (kardeslercihangir.com) وترحيلها من WordPress بـ 11 لغات و25+ قاعدة 301 Redirect وسيو محلي شامل",
           ],
         },
         {
@@ -577,11 +577,11 @@ export const t = {
           slug: "kardesler-restaurant-platform",
           title: "كاردشلر جيهانغير: منصة المطاعم الرقمية",
           category: "فول ستاك · Next.js · موقع عميل إنتاجي حي",
-          tags: ["Next.js 16", "React 19", "Supabase", "10 لغات", "تحويل عملات حي", "طلب واتساب", "سيو"],
+          tags: ["Next.js 16", "React 19", "Supabase", "11 لغات", "تحويل عملات حي", "طلب واتساب", "سيو"],
           year: "2026",
-          summary: "منصة رقمية إنتاجية لمطعم تركي عريق عمره 28 سنة في جيهانغير، إسطنبول. مبنية بـ Next.js 16 و React 19. تدعم 10 لغات عالمية، تحويل عملات لحظي لـ 6 عملات، طلب مباشر وسريع عبر واتساب بقوالب مخصصة، لوحة تحكم للمالك، وسيو محلي شامل مع Schema.org. تم ترحيلها بالكامل من ووردبريس القديم مع تغطية كاملة للتحويلات 301. يخدم الموقع ~100 زائر حقيقي يومياً.",
+          summary: "منصة رقمية إنتاجية لمطعم تركي عريق عمره 28 سنة في جيهانغير، إسطنبول. مبنية بـ Next.js 16 و React 19. تدعم 11 لغات عالمية، تحويل عملات لحظي لـ 6 عملات، طلب مباشر وسريع عبر واتساب بقوالب مخصصة، لوحة تحكم للمالك، وسيو محلي شامل مع Schema.org. تم ترحيلها بالكامل من ووردبريس القديم مع تغطية كاملة للتحويلات 301. يخدم الموقع ~100 زائر حقيقي يومياً.",
           lesson: "الدرس المستفاد: البناء لعمل تجاري حقيقي يعني التعامل مع قيود واقعية، مالك لا يكتب كود، سيّاح لا يتكلمون تركي، وترتيب جوجل يؤثر مباشرة على الإيرادات. السيو وتجربة المستخدم ليسا إضافات اختيارية، بل هما المنتج الفعلي.",
-          metrics: ["~100 زائر يومياً", "10 لغات حية", "6 عملات متزامنة", "سيو شامل + Schema.org"],
+          metrics: ["~100 زائر يومياً", "11 لغات حية", "6 عملات متزامنة", "سيو شامل + Schema.org"],
           links: [
             { label: "الموقع الحي", url: "https://www.kardeslercihangir.com" },
             { label: "اعتماد المطور", url: "https://www.kardeslercihangir.com/tasarim-gelistirme" }
@@ -743,7 +743,7 @@ export const t = {
           highlights: [
             "Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr): Next.js 16 + PostgreSQL + Prisma 7 ile 10 dilde 970+ statik sayfa, 6 canlı döviz ve Argon2 korumalı yönetici paneli",
             "Lucky Sushi & Chinese (luckysushichinese.com.tr): Alibeyköy, Zeytinburnu ve Sarıyer şubeleri için 5 dilde (TR/EN/AR/RU/中文) şubeye duyarlı WhatsApp sipariş platformu",
-            "Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com): WordPress'ten 25+ 301 yönlendirmesiyle taşıma, 10 dil, canlı döviz ve Schema.org Yerel SEO",
+            "Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com): WordPress'ten 25+ 301 yönlendirmesiyle taşıma, 11 dil, canlı döviz ve Schema.org Yerel SEO",
           ],
         },
         {
@@ -901,11 +901,11 @@ export const t = {
           slug: "kardesler-restaurant-platform",
           title: "Kardeşler Cihangir: Dijital Restoran Platformu",
           category: "Full-Stack · Next.js · Canlı Üretim Müşteri Sitesi",
-          tags: ["Next.js 16", "React 19", "Supabase", "10 Dil", "Canlı Döviz", "WhatsApp Sipariş", "SEO"],
+          tags: ["Next.js 16", "React 19", "Supabase", "11 Dil", "Canlı Döviz", "WhatsApp Sipariş", "SEO"],
           year: "2026",
-          summary: "Cihangir, İstanbul'daki 28 yıllık Türk restoranı için üretim dijital platformu. Next.js 16 ve React 19 ile inşa edildi. 10 dil desteği, 6 para birimi için canlı döviz çevirici, WhatsApp doğrudan sipariş akışı, sahip yönetici paneli ve Schema.org ile kapsamlı yerel SEO. Eski WordPress'ten tam 301 yönlendirme kapsamıyla taşındı. Günlük ~100 gerçek ziyaretçiye hizmet veriyor.",
+          summary: "Cihangir, İstanbul'daki 28 yıllık Türk restoranı için üretim dijital platformu. Next.js 16 ve React 19 ile inşa edildi. 11 dil desteği, 6 para birimi için canlı döviz çevirici, WhatsApp doğrudan sipariş akışı, sahip yönetici paneli ve Schema.org ile kapsamlı yerel SEO. Eski WordPress'ten tam 301 yönlendirme kapsamıyla taşındı. Günlük ~100 gerçek ziyaretçiye hizmet veriyor.",
           lesson: "Öğrenilen Ders: Gerçek bir işletme için inşa etmek gerçek kısıtlamalar demektir, kod yazmayan bir sahip, Türkçe konuşamayan turistler ve doğrudan geliri etkileyen Google sıralamaları. SEO ve UX isteğe bağlı ekstralar değil; asıl ürünün kendisidir.",
-          metrics: ["~100 Günlük Ziyaretçi", "10 Dil Canlı", "6 Canlı Para Birimi", "Tam SEO & Schema.org"],
+          metrics: ["~100 Günlük Ziyaretçi", "11 Dil Canlı", "6 Canlı Para Birimi", "Tam SEO & Schema.org"],
           links: [
             { label: "Canlı Web Sitesi", url: "https://www.kardeslercihangir.com" },
             { label: "Geliştirici Referansı", url: "https://www.kardeslercihangir.com/tasarim-gelistirme" }

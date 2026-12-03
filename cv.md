@@ -6,7 +6,7 @@ Full-Stack Software Developer · Node.js & React · Application Security
 
 **SUMMARY**
 
-Egyptian Full-Stack Software Engineer and Computer Engineering graduate (GPA 3.5/4.0) based in Turkey with production experience building secure, scalable, and high-performance web systems. Developed university platforms serving 1,713 active users (300+ DAU) and production commercial platforms serving ~100 daily visitors across 10 languages. Experienced in application security, performance optimization, automated testing, WordPress-to-Next.js migrations, and Schema.org Local SEO. Open-source contributor to the NodeSecure security ecosystem with 7 merged pull requests.
+Egyptian Full-Stack Software Engineer and Computer Engineering graduate (GPA 3.5/4.0) based in Turkey with production experience building secure, scalable, and high-performance web systems. Developed university platforms serving 1,713 active users (300+ DAU) and production commercial platforms serving ~100 daily visitors across 11 languages. Experienced in application security, performance optimization, automated testing, WordPress-to-Next.js migrations, and Schema.org Local SEO. Open-source contributor to the NodeSecure security ecosystem with 7 merged pull requests.
 
 **EXPERIENCE**
 

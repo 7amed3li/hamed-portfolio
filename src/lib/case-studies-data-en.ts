@@ -76,13 +76,13 @@ export const caseStudies: CaseStudy[] = [
     slug: "kardesler-restaurant-platform",
     title: "Kardeşler Cihangir: Production Restaurant Platform",
     metaTitle: "Kardeşler Restaurant Platform Case Study | Hamed Mohamed",
-    metaDescription: "How Hamed Mohamed built kardeslercihangir.com: 10 languages, live currency for 6 currencies, WhatsApp ordering, and Schema.org SEO for a Turkish restaurant.",
+    metaDescription: "How Hamed Mohamed built kardeslercihangir.com: 11 languages, live currency for 6 currencies, WhatsApp ordering, and Schema.org SEO for a Turkish restaurant.",
     category: "Full-Stack · Next.js · Production Client Website",
     year: "2026",
-    tags: ["Next.js 16", "React 19", "Supabase", "Tailwind CSS v4", "Schema.org SEO", "10 Languages", "Live Currency", "WhatsApp Ordering"],
+    tags: ["Next.js 16", "React 19", "Supabase", "Tailwind CSS v4", "Schema.org SEO", "11 Languages", "Live Currency", "WhatsApp Ordering"],
     heroStat: { value: "100+", label: "Daily Visitors in Production" },
     problem: "Kardeşler Kebap & Cafe is a 28-year-old restaurant in Cihangir, Istanbul, one of the most touristic neighborhoods near Taksim. The restaurant was running an outdated WordPress site that was slow, not mobile-friendly, and only available in Turkish. The menu was a static PDF that tourists couldn't read, and the owner had no way to update prices without calling a developer. The site had zero structured data for Google, no multilingual support, and was invisible to international tourists searching for restaurants in the area.",
-    solution: "Built a complete digital restaurant platform from scratch using Next.js 16 (App Router), React 19, Tailwind CSS v4, and Supabase. Implemented dynamic routing for 10 languages (Turkish, English, Arabic, Russian, French, Persian, German, Italian, Spanish, Chinese) with full hreflang coverage. Built a live currency converter supporting 6 currencies (TRY, USD, EUR, GBP, RUB, SAR) via real-time exchange rate API. Built WhatsApp direct ordering with localized message templates in each visitor's language. Created a non-technical owner admin panel for real-time price and availability updates via Supabase. Executed a full WordPress migration with 25+ permanent 301 redirect rules preserving all Google rankings. Implemented comprehensive Local SEO: Schema.org structured data (Restaurant, Menu, ImageGallery, BreadcrumbList, WebSite), Open Graph tags, Twitter Cards, dynamic sitemap, and canonical URLs.",
+    solution: "Built a complete digital restaurant platform from scratch using Next.js 16 (App Router), React 19, Tailwind CSS v4, and Supabase. Implemented dynamic routing for 11 languages (Turkish, English, Arabic, Russian, French, Persian, German, Italian, Spanish, Chinese, Korean) with full hreflang coverage. Built a live currency converter supporting 6 currencies (TRY, USD, EUR, GBP, RUB, SAR) via real-time exchange rate API. Built WhatsApp direct ordering with localized message templates in each visitor's language. Created a non-technical owner admin panel for real-time price and availability updates via Supabase. Executed a full WordPress migration with 25+ permanent 301 redirect rules preserving all Google rankings. Implemented comprehensive Local SEO: Schema.org structured data (Restaurant, Menu, ImageGallery, BreadcrumbList, WebSite), Open Graph tags, Twitter Cards, dynamic sitemap, and canonical URLs.",
     architectureDecisions: [
       {
         decision: "Route-Scoped Strict CSP + Dedicated Admin Login Rate Limiter",
@@ -92,7 +92,7 @@ export const caseStudies: CaseStudy[] = [
       {
         decision: "Zero-Commission WhatsApp Ordering + Live Prices & Exchange Rate APIs",
         tradeOff: "Engineered /api/prices and /api/rates with localized WhatsApp order formatting instead of integrating a 25–35% commission delivery gateway.",
-        impact: "Keeps 106 menu items synced across 10 languages and 6 currencies while routing orders directly to the restaurant's WhatsApp.",
+        impact: "Keeps 106 menu items synced across 11 languages and 6 currencies while routing orders directly to the restaurant's WhatsApp.",
       },
       {
         decision: "Permanent 301 WordPress Redirects + Immutable Asset Caching",
@@ -103,11 +103,11 @@ export const caseStudies: CaseStudy[] = [
     technologies: ["Next.js 16 (App Router)", "React 19", "Tailwind CSS v4", "Supabase (Auth + PostgreSQL)", "Sharp (Image Optimization)", "Schema.org (Restaurant, Menu, ImageGallery)", "WhatsApp Business API", "Real-time Currency API", "Vercel Analytics"],
     results: [
       { metric: "~100 Daily Visitors", description: "Live production site serving real visitors daily, tourists, locals, and returning customers" },
-      { metric: "10 Languages Live", description: "Full internationalization covering Turkish, English, Arabic, Russian, French, Persian, German, Italian, Spanish, and Chinese" },
+      { metric: "11 Languages Live", description: "Full internationalization covering Turkish, English, Arabic, Russian, French, Persian, German, Italian, Spanish, Chinese, and Korean" },
       { metric: "6 Live Currencies", description: "Real-time currency conversion (TRY, USD, EUR, GBP, RUB, SAR) so tourists see prices in their own currency" },
       { metric: "WordPress → Next.js Migration", description: "Full migration from legacy WordPress with 25+ redirect rules, zero loss in Google rankings" },
-      { metric: "Comprehensive Local SEO", description: "Schema.org structured data, hreflang for 10 languages, Open Graph, Twitter Cards, dynamic sitemap, and canonical URLs" },
-      { metric: "WhatsApp Order Flow", description: "Direct WhatsApp order dispatch with auto-localized order messages across all 10 languages" },
+      { metric: "Comprehensive Local SEO", description: "Schema.org structured data, hreflang for 11 languages, Open Graph, Twitter Cards, dynamic sitemap, and canonical URLs" },
+      { metric: "WhatsApp Order Flow", description: "Direct WhatsApp order dispatch with auto-localized order messages across all 11 languages" },
       { metric: "Owner Admin Panel", description: "Non-technical restaurant owner can update prices, availability, and menu items in real-time without a developer" },
     ],
     clientProof: "This is a live commercial website, not a demo or side project. It runs every day for a real 28-year-old restaurant in one of Istanbul's most touristic neighborhoods. You can visit it at kardeslercihangir.com. The developer credit page is officially documented on the live domain at kardeslercihangir.com/tasarim-gelistirme.",

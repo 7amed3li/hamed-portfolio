@@ -21,9 +21,9 @@ const projects: Project[] = [
     image: "/ad-images/kardesler-191.jpg",
     caseStudySlug: "kardesler-restaurant-platform",
     fact: {
-      tr: "10 dil, 6 para biriminde fiyatlar, 106 ürün ve komisyonsuz WhatsApp siparişi.",
-      ar: "10 لغات، أسعار بـ 6 عملات، 106 منتجات، وطلب واتساب بدون عمولة.",
-      en: "10 languages, prices in 6 currencies, 106 items, and commission-free WhatsApp ordering.",
+      tr: "11 dil, 6 para biriminde fiyatlar, 106 ürün ve komisyonsuz WhatsApp siparişi.",
+      ar: "11 لغات، أسعار بـ 6 عملات، 106 منتجات، وطلب واتساب بدون عمولة.",
+      en: "11 languages, prices in 6 currencies, 106 items, and commission-free WhatsApp ordering.",
     },
   },
   {

@@ -76,13 +76,13 @@ export const caseStudies: CaseStudy[] = [
     slug: "kardesler-restaurant-platform",
     title: "Kardeşler Cihangir: Canlı Üretim Restoran Platformu",
     metaTitle: "Kardeşler Restoran Platformu Vaka Analizi | Hamed Mohamed",
-    metaDescription: "Hamed Mohamed'in kardeslercihangir.com için geliştirdiği restoran platformu: 10 dil, 6 para biriminde canlı döviz, WhatsApp sipariş ve Schema.org Yerel SEO.",
+    metaDescription: "Hamed Mohamed'in kardeslercihangir.com için geliştirdiği restoran platformu: 11 dil, 6 para biriminde canlı döviz, WhatsApp sipariş ve Schema.org Yerel SEO.",
     category: "Full-Stack · Next.js · Canlı Müşteri Web Sitesi",
     year: "2026",
-    tags: ["Next.js 16", "React 19", "Supabase", "Tailwind CSS v4", "Schema.org SEO", "10 Dil", "Canlı Döviz", "WhatsApp Sipariş"],
+    tags: ["Next.js 16", "React 19", "Supabase", "Tailwind CSS v4", "Schema.org SEO", "11 Dil", "Canlı Döviz", "WhatsApp Sipariş"],
     heroStat: { value: "100+", label: "Canlı Üretimde Günlük Ziyaretçi" },
     problem: "Kardeşler Kebap & Cafe, İstanbul Cihangir'de (Taksim yakınlarında en turistik semtlerden biri) 28 yıldır faaliyet gösteren köklü bir restorandır. Restoran, yavaş, mobil uyumlu olmayan ve yalnızca Türkçe kullanılabilen eski bir WordPress sitesi kullanıyordu. Menü, turistlerin okuyamadığı ve arama yapamadığı statik bir PDF idi ve işletme sahibinin geliştiriciyi aramadan fiyatları güncellemesinin hiçbir yolu yoktu. Sitede Google için hiçbir yapılandırılmış veri (Structured Data) ve çoklu dil desteği bulunmuyordu; bu da bölgedeki restoranları arayan uluslararası turistlerin restoranı bulmasını imkansız kılıyordu.",
-    solution: "Next.js 16 (App Router), React 19, Tailwind CSS v4 ve Supabase kullanılarak sıfırdan eksiksiz ve modern bir dijital restoran platformu inşa edildi. 10 dil için (Türkçe, İngilizce, Arapça, Rusça, Fransızca, Farsça, Almanca, İtalyanca, İspanyolca, Çince) dinamik yönlendirme ve eksiksiz hreflang etiketleri uygulandı. Gerçek zamanlı döviz kuru API'si ile 6 para birimini (TRY, USD, EUR, GBP, RUB, SAR) destekleyen canlı bir para birimi dönüştürücüsü geliştirildi. Her ziyaretçinin diline göre yerelleştirilmiş mesaj şablonlarıyla WhatsApp üzerinden doğrudan sipariş sistemi ve sepet akışı kuruldu. İşletme sahibinin teknik bilgiye ihtiyaç duymadan Supabase üzerinden fiyat ve ürün durumunu anında güncelleyebileceği bir yönetim paneli hazırlandı. Google sıralamalarını korumak için 25'ten fazla kalıcı 301 yönlendirme kuralıyla eksiksiz bir WordPress göçü gerçekleştirildi. Kapsamlı Yerel SEO uygulandı: Schema.org yapılandırılmış verileri (Restaurant, Menu, ImageGallery, BreadcrumbList, WebSite), Open Graph etiketleri, Twitter Cards, dinamik site haritası ve kanonik URL'ler.",
+    solution: "Next.js 16 (App Router), React 19, Tailwind CSS v4 ve Supabase kullanılarak sıfırdan eksiksiz ve modern bir dijital restoran platformu inşa edildi. 11 dil için (Türkçe, İngilizce, Arapça, Rusça, Fransızca, Farsça, Almanca, İtalyanca, İspanyolca, Çince, Korece) dinamik yönlendirme ve eksiksiz hreflang etiketleri uygulandı. Gerçek zamanlı döviz kuru API'si ile 6 para birimini (TRY, USD, EUR, GBP, RUB, SAR) destekleyen canlı bir para birimi dönüştürücüsü geliştirildi. Her ziyaretçinin diline göre yerelleştirilmiş mesaj şablonlarıyla WhatsApp üzerinden doğrudan sipariş sistemi ve sepet akışı kuruldu. İşletme sahibinin teknik bilgiye ihtiyaç duymadan Supabase üzerinden fiyat ve ürün durumunu anında güncelleyebileceği bir yönetim paneli hazırlandı. Google sıralamalarını korumak için 25'ten fazla kalıcı 301 yönlendirme kuralıyla eksiksiz bir WordPress göçü gerçekleştirildi. Kapsamlı Yerel SEO uygulandı: Schema.org yapılandırılmış verileri (Restaurant, Menu, ImageGallery, BreadcrumbList, WebSite), Open Graph etiketleri, Twitter Cards, dinamik site haritası ve kanonik URL'ler.",
     architectureDecisions: [
       {
         decision: "Rota Bazlı Katı CSP ve Admin Giriş Hız Sınırlandırıcısı",
@@ -92,7 +92,7 @@ export const caseStudies: CaseStudy[] = [
       {
         decision: "Komisyonsuz WhatsApp Sipariş Akışı + Canlı Fiyat ve Döviz API'leri",
         tradeOff: "%25–35 komisyon alan aracı teslimat entegrasyonları yerine /api/prices, /api/rates ve çok dilli WhatsApp sipariş formatlama altyapısı kuruldu.",
-        impact: "106 menü ürünü 10 dil ve 6 para biriminde güncel kalırken siparişler doğrudan işletmenin WhatsApp hattına ulaşır.",
+        impact: "106 menü ürünü 11 dil ve 6 para biriminde güncel kalırken siparişler doğrudan işletmenin WhatsApp hattına ulaşır.",
       },
       {
         decision: "Kalıcı 301 WordPress Yönlendirmeleri ve Değişmez (Immutable) Varlık Önbellekleme",
@@ -103,11 +103,11 @@ export const caseStudies: CaseStudy[] = [
     technologies: ["Next.js 16 (App Router)", "React 19", "Tailwind CSS v4", "Supabase (Auth + PostgreSQL)", "Sharp (Görsel Optimizasyonu)", "Schema.org (Restaurant, Menu, ImageGallery)", "WhatsApp Business API", "Gerçek Zamanlı Döviz API", "Vercel Analytics"],
     results: [
       { metric: "~100 Günlük Ziyaretçi", description: "Turistler, yerel müşteriler ve müdavimler dahil her gün gerçek kullanıcılara hizmet veren canlı üretim sitesi" },
-      { metric: "10 Canlı Dil", description: "Bölgedeki en kapsamlı dil desteği ile uluslararası turistlere eksiksiz erişim" },
+      { metric: "11 Canlı Dil", description: "Bölgedeki en kapsamlı dil desteği ile uluslararası turistlere eksiksiz erişim" },
       { metric: "6 Canlı Para Birimi", description: "Turistlerin fiyatları kendi para birimlerinde görmesini sağlayan anlık döviz çevirisi" },
       { metric: "WordPress → Next.js Göçü", description: "25'ten fazla kalıcı 301 yönlendirme kuralı ile Google sıralamalarında sıfır kayıp" },
       { metric: "Kapsamlı Yerel SEO", description: "Schema.org yapılandırılmış verileri, hreflang, OG etiketleri ve dizine eklenen dinamik site haritası" },
-      { metric: "WhatsApp Sipariş Akışı", description: "10 dilde otomatik oluşturulan sipariş şablonlarıyla anında WhatsApp üzerinden sipariş tamamlama" },
+      { metric: "WhatsApp Sipariş Akışı", description: "11 dilde otomatik oluşturulan sipariş şablonlarıyla anında WhatsApp üzerinden sipariş tamamlama" },
       { metric: "Yönetici Paneli (Kodsuz)", description: "Restoran sahibi, fiyatları ve menü öğelerini bir geliştiriciye ihtiyaç duymadan anında güncelleyebilir" },
     ],
     clientProof: "Bu, bir demo veya yan proje değil; gerçek bir ticari web sitesidir. İstanbul'un en turistik semtlerinden birinde 28 yıldır faaliyet gösteren gerçek bir restoran için her gün kesintisiz çalışmaktadır. kardeslercihangir.com adresinden ziyaret edebilirsiniz. Geliştirici referans sayfası kardeslercihangir.com/tasarim-gelistirme adresinde resmi olarak belgelenmiştir.",
@@ -115,7 +115,7 @@ export const caseStudies: CaseStudy[] = [
     liveUrl: "https://www.kardeslercihangir.com",
     statusBadge: "Canlı Üretimde (Live in Production)",
     images: [
-      { src: "/case-studies/kardesler/hero.png", alt: "Kardeşler Cihangir Masaüstü Ana Sayfa", caption: "Anlık döviz seçici ve 10 dil desteğine sahip modern ana sayfa" },
+      { src: "/case-studies/kardesler/hero.png", alt: "Kardeşler Cihangir Masaüstü Ana Sayfa", caption: "Anlık döviz seçici ve 11 dil desteğine sahip modern ana sayfa" },
       { src: "/case-studies/kardesler/menu.png", alt: "Kardeşler Cihangir Dijital Menü ve Sipariş", caption: "6 para biriminde canlı fiyatlar ve WhatsApp siparişi içeren dijital menü" },
       { src: "/case-studies/kardesler/mobile.png", alt: "Kardeşler Cihangir Mobil Deneyimi", caption: "Turistlerin QR kod taramasıyla anında erişebildiği optimize edilmiş mobil arayüz" },
     ],
