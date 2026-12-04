@@ -1,5 +1,5 @@
 ---
-title: "1.500+ Excel Satırını Toplu İşlerken Node.js'in Çökmesini Nasıl Engelledim"
+title: "1.500 Excel Satırını Toplu İşlerken Node.js'in Çökmesini Nasıl Engelledim"
 description: "Büyük Excel yüklemelerinde dış API'leri (e-posta gibi) döngüye sokmak veritabanı bağlantılarınızı tüketir ve sunucunuzu kilitler. İşte bunu nasıl çözdüğüm."
 lang: "tr"
 translationKey: "nodejs-excel-optimization"
@@ -32,7 +32,7 @@ Ertesi gün, bir yönetici **1.500 öğrenci** içeren gerçek bir dosya yükled
 
 Sunucu tıkandı. API zaman aşımına (timeout) uğradı. Veritabanı bağlantı havuzu tamamen tükendi ve uygulamayı kullanmaya çalışan diğer tüm kullanıcılar sonsuz yükleme ekranında kaldı.
 
-İşte bu felaketi nasıl teşhis ettiğim ve uç noktayı (endpoint) binlerce satırı verimli bir şekilde işleyecek şekilde nasıl optimize ettiğim.
+İşte bu felaketi nasıl teşhis ettiğim ve uç noktayı (endpoint) dosyanın tamamını verimli bir şekilde işleyecek şekilde nasıl optimize ettiğim.
 
 ### İlk Yanlış Yaklaşım ("Ölüm Döngüsü")
 
@@ -133,7 +133,7 @@ return results;
 ## Sonuç
 Aradaki fark gece ve gündüz gibiydi.
 
-- **Veritabanı Yazma Süresi:** Veritabanı yazma işlemleri yavaş SMTP yükünden (overhead) yalıtıldıktan sonra **~1.5 saniyeye** düştü.
+- **Veritabanı Yazma Süresi:** SMTP işlem dışına alınınca, satır başına 300-500 ms e-posta beklemesi (dosya genelinde 750 saniyeye kadar) yazma aşamasından kalktı; yazma artık yalnızca veritabanı süresine bağlı.
 - **Sunucu Yanıt Süresi:** Sunucu yanıt vermeye devam etti çünkü uzun süren SMTP çağrıları artık veritabanı bağlantılarını açık tutmuyordu.
 - **Admin UX (Kullanıcı Deneyimi):** Endpoint artık genel bir `500 Internal Server Error` döndürmek yerine, tam olarak hangi satırların başarısız olduğunu gösteren temiz bir JSON dizisi döndürüyor (örneğin, `row 42: invalid email`), böylece yönetici neyi düzelteceğini biliyor.
 

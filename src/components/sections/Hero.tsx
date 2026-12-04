@@ -7,9 +7,12 @@ import { ScrambleText } from "@/components/ui/ScrambleText";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
 import { useLang } from "@/contexts/LanguageContext";
 import { t } from "@/lib/translations";
+import { cvPathForLang } from "@/lib/cv";
 
 function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
-  const [val, setVal] = useState(0);
+  // Initial state is the real value so server-rendered HTML carries the number;
+  // the count-up below is a client-side enhancement that replays from zero.
+  const [val, setVal] = useState(to);
   const ref = useRef<HTMLSpanElement>(null);
   const ran = useRef(false);
 
@@ -32,6 +35,7 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
     const startAnimation = () => {
       if (ran.current) return;
       ran.current = true;
+      setVal(0);
       const counterObj = { current: 0 };
 
       tween = gsap.to(counterObj, {
@@ -278,7 +282,7 @@ export function Hero() {
           <div className="hero-cta-item w-full lg:w-auto">
             <MagneticButton strength={40} className="w-full lg:w-auto">
               <a
-                href="/Hamed_Mohamed_FullStack_NodeJS_CV.pdf"
+                href={cvPathForLang(lang)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={tactileButtonClasses(

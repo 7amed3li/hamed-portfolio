@@ -1,6 +1,6 @@
 ---
 title: "How to Migrate WordPress to Next.js Without Losing Google Rankings"
-description: "A production migration blueprint: 25+ permanent 301 redirects, multilingual hreflang, Schema.org Local SEO, and IndexNow to protect every Google ranking."
+description: "A production migration blueprint: 25+ permanent 301 redirects, multilingual hreflang, Schema.org, and IndexNow to carry Google rankings through the move."
 lang: "en"
 translationKey: "migrate-wordpress-to-nextjs-without-losing-seo"
 date: "2026-11-23"
@@ -9,10 +9,10 @@ tags: ["nextjs", "seo", "wordpress", "migration", "redirects"]
 coverImage: "/static/blog/wordpress-to-nextjs-migration-cover.png"
 published: true
 featured: false
-summary: "A field-tested checklist for migrating legacy WordPress sites to Next.js 16 App Router using 25+ permanent 301/308 redirects, Schema.org, hreflang, and instant IndexNow verification."
+summary: "A field-tested checklist for migrating legacy WordPress sites to Next.js 16 App Router using 25+ permanent 301/308 redirects, Schema.org, hreflang, and IndexNow submission on launch day."
 ---
 
-**TL;DR:** Migrating from WordPress to Next.js only hurts SEO when old URLs return `404` or drop structured metadata. By mapping every indexed WordPress route to a permanent `301`/`308` redirect in `next.config.ts`, preserving canonical and `hreflang` tags, and re-submitting `sitemap.xml` plus IndexNow on launch day, you keep 100% of existing Google equity while slashing load times.
+**TL;DR:** Migrating from WordPress to Next.js only hurts SEO when old URLs return `404` or drop structured metadata. By mapping every indexed WordPress route to a permanent `301`/`308` redirect in `next.config.ts`, preserving canonical and `hreflang` tags, and re-submitting `sitemap.xml` plus IndexNow on launch day, you remove the usual causes of ranking loss while slashing load times. No migration can guarantee that every ranking survives; this checklist is what removes the avoidable losses.
 
 ---
 
@@ -28,9 +28,9 @@ Yet many teams break their organic traffic on launch day because they:
 
 ---
 
-## The Zero-Loss Migration Checklist (Used in Production)
+## The Migration Checklist (Used in Production)
 
-During the migration of **[Kardeşler Kebap & Cafe Cihangir](https://www.kardeslercihangir.com)** from a legacy WordPress site to **Next.js 16 (App Router) + Supabase**, we preserved all search rankings across 11 languages with **25+ permanent redirect rules** and zero `404` drops.
+During the migration of **[Kardeşler Kebap & Cafe Cihangir](https://www.kardeslercihangir.com)** from a legacy WordPress site to **Next.js 16 (App Router) + Supabase**, we carried the site across 11 languages with **25+ permanent redirect rules**, and every legacy URL we tested resolved to its new page instead of a `404`.
 
 ### 1. Export Every Indexed URL Before Touching Code
 

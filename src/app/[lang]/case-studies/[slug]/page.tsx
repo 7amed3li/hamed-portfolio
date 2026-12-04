@@ -22,7 +22,9 @@ export async function generateMetadata({
   if (!cs) return {};
   return {
     metadataBase: new URL(siteUrl),
-    title: cs.metaTitle,
+    // metaTitle already ends with the brand name; absolute keeps the layout
+    // template from appending "| Hamed Mohamed" a second time.
+    title: { absolute: cs.metaTitle },
     description: cs.metaDescription,
     alternates: {
       canonical: `${siteUrl}/${lang}/case-studies/${slug}`,
@@ -37,6 +39,15 @@ export async function generateMetadata({
       title: cs.metaTitle,
       description: cs.metaDescription,
       url: `${siteUrl}/${lang}/case-studies/${slug}`,
+      images: cs.images && cs.images.length > 0
+        ? [{ url: cs.images[0].src, alt: cs.images[0].alt }]
+        : [{ url: "/logo.png", width: 1200, height: 630, alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher", type: "image/png" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: cs.metaTitle,
+      description: cs.metaDescription,
+      images: cs.images && cs.images.length > 0 ? [cs.images[0].src] : ["/logo.png"],
     },
   };
 }

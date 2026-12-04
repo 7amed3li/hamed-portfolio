@@ -6,7 +6,7 @@ export const caseStudies: CaseStudy[] = [
     title: "QR Kodlu Yoklama Sistemi",
     metaTitle: "QR Yoklama Sistemi Örnek Olay İncelemesi | Hamed Mohamed",
     metaDescription:
-      "Hamed Mohamed'in 6 fakültede 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici) için nasıl %98 gecikme azalması ve %99.9 çalışma süresi sağlayan QR tabanlı bir yoklama sistemi kurduğunu okuyun.",
+      "6 fakültede 1.713 aktif kullanıcıya (1.666 öğrenci, 40 akademisyen, 7 yönetici) hizmet veren, %98 gecikme azalması sağlayan QR yoklama sistemi vaka analizi.",
     category: "Full-Stack Sistem · Performans Mühendisliği",
     year: "2025–Günümüz",
     tags: ["Node.js", "React.js", "PostgreSQL", "Redis", "Docker", "QR", "Yönetici Paneli"],
@@ -177,7 +177,7 @@ export const caseStudies: CaseStudy[] = [
     title: "DragonSploit: Yapay Zeka Destekli Güvenlik Tarayıcısı",
     metaTitle: "DragonSploit Yapay Zeka Zafiyet Tarayıcısı | Hamed Mohamed",
     metaDescription:
-      "Hamed Mohamed'in, niyet tabanlı (intent-based) yönlendirme ile yanlış alarmları (false positives) %70 oranında azaltan DragonSploit platformunu nasıl geliştirdiği.",
+      "Hamed Mohamed'in, niyet tabanlı yönlendirme ile yanlış alarmları %70 oranında azaltan DragonSploit platformunu nasıl geliştirdiği.",
     category: "Yapay Zeka (AI) · Güvenlik · Backend Mühendisliği",
     year: "2025",
     tags: ["Node.js", "AI Orkestrasyonu", "Güvenlik Açığı Taraması", "Yığın (Stack) Tespiti", "Güvenlik"],
@@ -468,9 +468,9 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "healix-medical-platform",
     title: "Healix Medical: 5 Dilli Uluslararası Hasta Koordinasyon Platformu",
-    metaTitle: "Healix Medical Vaka Analizi | 5 Dilli Next.js Sağlık Platformu | Hamed Mohamed",
+    metaTitle: "Healix Medical Vaka Analizi | 5 Dilli Sağlık Platformu | Hamed Mohamed",
     metaDescription:
-      "İstanbul'da 5 dilde (Arapça RTL), 337 statik sayfa, 33 anlaşmalı kurum rehberi ve Google #1 marka sıralamasına sahip hasta koordinasyon platformu.",
+      "İstanbul'da 5 dilde (Arapça RTL) hasta koordinasyon platformu: canlı site haritasında 350 sayfa ve 33 anlaşmalı sağlık tesisi rehberi.",
     category: "Kurumsal & Sağlık Platformları · Next.js 16 · Çok Dilli SEO & GEO",
     year: "2026",
     tags: [
@@ -484,20 +484,20 @@ export const caseStudies: CaseStudy[] = [
       "Gizlilik Öncelikli İletişim API",
     ],
     heroStat: {
-      value: "Google #1 · 337 SSG Sayfa",
-      label: "5 dil (doğal Arapça RTL), 12 tıbbi branş, 8 rehber ve 33 anlaşmalı sağlık kurumu",
+      value: "Marka adında Google #1 · Site haritasında 350 sayfa",
+      label: "5 dil (doğal Arapça RTL), 12 tıbbi branş, 11 rehber ve 33 anlaşmalı sağlık tesisi",
     },
     problem:
-      "İstanbul merkezli uluslararası hasta koordinasyon şirketi Healix Medical'in resmi bir web sitesi yoktu ve yurt خارجından araştırma yapan hastalar aracı pazar yerlerine yöneliyordu. Şirketin 5 dilde (Arapça RTL, İngilizce, Fransızca, Rusça ve Türkçe) 12 koordinasyon branşını, 8 rehberi ve her birine özel sayfası olan 33 anlaşmalı sağlık tesisini sunan; tıbbi vaat içermeyen ve hasta dosyası depolamayan güvenilir bir platforma ihtiyacı vardı.",
+      "İstanbul merkezli uluslararası hasta koordinasyon şirketi Healix Medical'in resmi bir web sitesi yoktu ve yurt dışından araştırma yapan hastalar aracı pazar yerlerine yöneliyordu. Şirketin 5 dilde (Arapça RTL, İngilizce, Fransızca, Rusça ve Türkçe) 12 koordinasyon branşını, 11 rehberi ve her birine özel sayfası olan 33 anlaşmalı sağlık tesisini sunan; tıbbi vaat içermeyen ve hasta dosyası depolamayan güvenilir bir platforma ihtiyacı vardı.",
     solution:
-      "Platformu Next.js 16.4 App Router, React 19 Server Components ve Tailwind CSS v4 mantıksal özellikleri ile sıfırdan tasarlayıp geliştirdim. Derleme öncesinde 5 dilin her birindeki 1.556 içerik anahtarını doğrulayan sıfır bağımlılıklı bir i18n kontrol betiği (validate-i18n.mjs) kurdum. Karşılıklı hreflang etiketlerine sahip 330 URL'lik görsel site haritası, www kanonik hizalaması, yapay zeka botlarına 200 OK SSR yanıtı veren Edge Proxy, llms.txt dosyaları ve bot korumalı gizlilik-öncelikli iletişim API'si uyguladım.",
+      "Platformu Next.js 16.4 App Router, React 19 Server Components ve Tailwind CSS v4 mantıksal özellikleri ile sıfırdan tasarlayıp geliştirdim. Derleme öncesinde 5 dilin her birindeki 1.556 içerik anahtarını doğrulayan sıfır bağımlılıklı bir i18n kontrol betiği (validate-i18n.mjs) kurdum. Karşılıklı hreflang etiketlerine sahip 350 URL'lik görsel site haritası, www kanonik hizalaması, yapay zeka botlarına 200 OK SSR yanıtı veren Edge Proxy, llms.txt dosyaları ve bot korumalı gizlilik-öncelikli iletişim API'si uyguladım.",
     technologies: [
       "Next.js 16.4 (App Router & Statik Sayfa Üretimi)",
       "React 19 Server Components",
       "TypeScript 5",
       "Tailwind CSS v4 Logical Properties (0.00 CLS Doğal Arapça RTL)",
       "Derleme Zamanı i18n Doğrulayıcı (validate-i18n.mjs · 4.395 metin)",
-      "330 URL Görsel XML Site Haritası & Karşılıklı Hreflang",
+      "350 URL Görsel XML Site Haritası & Karşılıklı Hreflang",
       "AI Bot Edge Proxy + /llms.txt & /llms-full.txt (GEO)",
       "Gizlilik Öncelikli Webhook / Resend API + Anti-Bot Koruması",
     ],
@@ -505,12 +505,12 @@ export const caseStudies: CaseStudy[] = [
       {
         metric: "Google Marka Aramalarında #1 Sıralama",
         description:
-          "Yayına alındıktan kısa süre sonra 'healix istanbul' aramasında Google'da #1 sıraya yerleşti ve 330 URL'lik site haritasının tamamı Google Search Console ve Bing Webmaster Tools'a kaydedildi.",
+          "Yayına alındıktan kısa süre sonra 'healix istanbul' aramasında Google'da #1 sıraya yerleşti ve 350 URL'lik site haritasının tamamı Google Search Console ve Bing Webmaster Tools'a kaydedildi.",
       },
       {
-        metric: "5 Dilde 337 Statik Sayfa (SSG)",
+        metric: "5 Dilde Canlı Site Haritasında 350 Sayfa",
         description:
-          "Arapça (tam RTL), İngilizce, Fransızca, Rusça ve Türkçe dillerinde 12 branş, 8 rehber ve 33 anlaşmalı sağlık tesisinin her birine özel sayfa üretildi.",
+          "Canlı site haritası Arapça (tam RTL), İngilizce, Fransızca, Rusça ve Türkçe dillerinde 350 URL listeler: 12 branş, 11 rehber ve 33 anlaşmalı sağlık tesisinin her birine özel sayfa.",
       },
       {
         metric: "33 Anlaşmalı Sağlık Kurumu Rehberi",

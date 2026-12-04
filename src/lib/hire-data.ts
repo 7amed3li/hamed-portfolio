@@ -168,7 +168,7 @@ export const hireData = {
     ],
   },
   tr: {
-    metaTitle: "Hamed Mohamed'i İşe Al | Web Siteleri ve Web Uygulamaları için Full-Stack Geliştirici",
+    metaTitle: "Hamed Mohamed'i İşe Al | Full-Stack Geliştirici: Web Siteleri ve Uygulamalar",
     metaDesc: "Hamed Mohamed: React, Next.js, Node.js ve PostgreSQL ile web siteleri, yönetim panelleri ve güvenli arka uç sistemleri geliştiren Full-Stack Mühendis.",
     backToPortfolio: "← Portföye Dön",
     availableForHire: "İşe Alıma Açık",

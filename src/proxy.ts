@@ -22,8 +22,8 @@ export function proxy(request: NextRequest) {
     "/google25a857f9c98e0560.html",
     "/BingSiteAuth.xml",
     "/8f4c2e19a7b64d309e51c8a2f7b4d6e3.txt",
-    "/Hamed_Mohamed_FullStack_NodeJS_CV.pdf",
-    "/Hamed_Mohamed_CV.pdf",
+    "/Hamed_Mohamed_CV_EN.pdf",
+    "/Hamed_Mohamed_CV_TR.pdf",
     "/icon.png",
     "/rss.xml",
   ];
@@ -47,13 +47,13 @@ export function proxy(request: NextRequest) {
 
   if (pathnameHasLocale) return;
 
-  // Redirect if there is no locale
+  // Redirect if there is no locale (permanent: the locale prefix is canonical)
   request.nextUrl.pathname = `/en${pathname}`;
-  return NextResponse.redirect(request.nextUrl);
+  return NextResponse.redirect(request.nextUrl, 308);
 }
 
 export const config = {
   matcher: [
-    "/((?!_next|static|api|apps|case-studies|ad-images|\\.well-known|icon\\.png|logo\\.png|robots\\.txt|sitemap\\.xml|rss\\.xml|llms\\.txt|llms-full\\.txt|google25a857f9c98e0560\\.html|BingSiteAuth\\.xml|8f4c2e19a7b64d309e51c8a2f7b4d6e3\\.txt|favicon\\.ico|Hamed_Mohamed_FullStack_NodeJS_CV\\.pdf|Hamed_Mohamed_CV\\.pdf).*)",
+    "/((?!_next|static|api|apps|case-studies|ad-images|\\.well-known|icon\\.png|logo\\.png|robots\\.txt|sitemap\\.xml|rss\\.xml|llms\\.txt|llms-full\\.txt|google25a857f9c98e0560\\.html|BingSiteAuth\\.xml|8f4c2e19a7b64d309e51c8a2f7b4d6e3\\.txt|favicon\\.ico|Hamed_Mohamed_CV_EN\\.pdf|Hamed_Mohamed_CV_TR\\.pdf).*)",
   ],
 };

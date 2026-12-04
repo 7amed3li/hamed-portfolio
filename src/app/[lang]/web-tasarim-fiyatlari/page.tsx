@@ -18,7 +18,9 @@ export async function generateMetadata({
     pricingGuideData.en;
   return {
     metadataBase: new URL(siteUrl),
-    title: data.metaTitle,
+    // metaTitle already ends with the brand name; absolute keeps the layout
+    // template from appending "| Hamed Mohamed" a second time.
+    title: { absolute: data.metaTitle },
     description: data.metaDesc,
     alternates: {
       canonical: `${siteUrl}/${lang}/web-tasarim-fiyatlari`,

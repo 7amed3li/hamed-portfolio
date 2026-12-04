@@ -31,7 +31,9 @@ export async function generateMetadata({
   const data = hireData[lang as keyof typeof hireData] || hireData.en;
   return {
     metadataBase: new URL(siteUrl),
-    title: data.metaTitle,
+    // metaTitle already ends with the brand name; absolute keeps the layout
+    // template from appending "| Hamed Mohamed" a second time.
+    title: { absolute: data.metaTitle },
     description: data.metaDesc,
     alternates: { 
       canonical: `${siteUrl}/${lang}/hire`,
@@ -47,6 +49,21 @@ export async function generateMetadata({
       description: data.metaDesc,
       url: `${siteUrl}/${lang}/hire`,
       type: "profile",
+      images: [
+        {
+          url: "/logo.png",
+          width: 1200,
+          height: 630,
+          alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher",
+          type: "image/png",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: data.metaTitle,
+      description: data.metaDesc,
+      images: ["/logo.png"],
     },
   };
 }

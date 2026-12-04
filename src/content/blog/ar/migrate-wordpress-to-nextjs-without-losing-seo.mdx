@@ -1,6 +1,6 @@
 ---
 title: "كيف تنقل موقعك من WordPress إلى Next.js بدون خسارة ترتيبك في جوجل؟ (دليل عملي)"
-description: "دليل عملي لنقل المواقع من ووردبريس إلى Next.js App Router عبر 25+ قاعدة 301 Redirect ووسوم hreflang وSchema.org وIndexNow مع الحفاظ الكامل على الأرشفة."
+description: "دليل عملي لنقل المواقع من ووردبريس إلى Next.js App Router عبر 25+ قاعدة 301 Redirect ووسوم hreflang وSchema.org وIndexNow لحماية الأرشفة والترتيب."
 lang: "ar"
 translationKey: "migrate-wordpress-to-nextjs-without-losing-seo"
 date: "2026-11-23"
@@ -9,10 +9,10 @@ tags: ["nextjs", "seo", "wordpress", "migration", "redirects"]
 coverImage: "/static/blog/wordpress-to-nextjs-migration-cover.png"
 published: true
 featured: false
-summary: "خطة عملية مجرّبة في الإنتاج لترحيل مواقع WordPress البطيئة إلى Next.js 16 مع الحفاظ على 100% من ترتيب Google باستخدام قواعد Redirect دائمة وSchema.org وIndexNow."
+summary: "خطة عملية مجرّبة في الإنتاج لترحيل مواقع WordPress البطيئة إلى Next.js 16 مع حماية ترتيب Google باستخدام قواعد Redirect دائمة وSchema.org وIndexNow."
 ---
 
-**الخلاصة:** الترحيل من WordPress إلى Next.js لا يضر السيو إلا عندما تعطي الروابط القديمة خطأ `404` أو تفقد بياناتها المنظمة. عند حصر كل رابط مفهرس وتحويله بتوجيه دائم (`301`/`308`) داخل `next.config.ts`، مع الحفاظ على الكانونيكال ووسوم `hreflang` وإعادة إرسال `sitemap.xml` وIndexNow يوم الإطلاق، تحفظ 100% من قوة موقعك في جوجل وتضاعف سرعته.
+**الخلاصة:** الترحيل من WordPress إلى Next.js لا يضر السيو إلا عندما تعطي الروابط القديمة خطأ `404` أو تفقد بياناتها المنظمة. عند حصر كل رابط مفهرس وتحويله بتوجيه دائم (`301`/`308`) داخل `next.config.ts`، مع الحفاظ على الكانونيكال ووسوم `hreflang` وإعادة إرسال `sitemap.xml` وIndexNow يوم الإطلاق، تزيل الأسباب المعتادة لفقدان الترتيب وتضاعف السرعة. لا يوجد ترحيل يضمن بقاء كل ترتيب كما هو؛ هذه القائمة تزيل الخسائر التي يمكن تجنبها.
 
 ---
 
@@ -26,9 +26,9 @@ summary: "خطة عملية مجرّبة في الإنتاج لترحيل موا
 
 ---
 
-## قائمة الفحص المجربة لترحيل صفري الخسارة
+## قائمة فحص الترحيل المجربة في الإنتاج
 
-عند ترحيل موقع **[Kardeşler Kebap & Cafe Cihangir](https://www.kardeslercihangir.com)** من WordPress القديم إلى **Next.js 16 وSupabase**، حافظنا على جميع المراتب في جوجل عبر **11 لغات** من خلال تطبيق **أكثر من 25 قاعدة إعادة توجيه دائمة** بدون أي سقوط في الفهرسة.
+عند ترحيل موقع **[Kardeşler Kebap & Cafe Cihangir](https://www.kardeslercihangir.com)** من WordPress القديم إلى **Next.js 16 وSupabase**، نقلنا الموقع عبر **11 لغة** بتطبيق **أكثر من 25 قاعدة إعادة توجيه دائمة**، ووصل كل رابط قديم اختبرناه إلى صفحته الجديدة بدلاً من خطأ 404.
 
 ### 1. جرد كل الروابط المفهرسة قبل كتابة سطر كود واحد
 

@@ -44,7 +44,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   en: {
     metaTitle: "HamedPrint | Order Messages Print Automatically in the Kitchen",
     metaDescription:
-      "HamedPrint is an Android app for restaurants and shops: order messages from messaging apps print automatically on the thermal printer in the kitchen. No monthly fee, no PC, messages never leave the phone.",
+      "Android app for restaurants and shops: order messages from messaging apps print automatically on the kitchen thermal printer. No monthly fee, no PC needed.",
     heroTitle: "HamedPrint",
     heroSubtitle: "Order messages print themselves in the kitchen",
     heroDescription:
@@ -145,7 +145,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   ar: {
     metaTitle: "HamedPrint | رسايل الطلبات بتتطبع لوحدها في المطبخ",
     metaDescription:
-      "HamedPrint تطبيق أندرويد للمطاعم والمحلات: رسايل الطلبات من تطبيقات المراسلة بتتطبع أوتوماتيك على الطابعة الحرارية في المطبخ. من غير اشتراك شهري، ومن غير كمبيوتر، والرسايل مش بتطلع من الموبايل.",
+      "تطبيق أندرويد للمطاعم والمحلات: رسايل الطلبات بتتطبع أوتوماتيك على الطابعة الحرارية في المطبخ. من غير اشتراك شهري ومن غير كمبيوتر.",
     heroTitle: "HamedPrint",
     heroSubtitle: "رسايل الطلبات بتتطبع لوحدها في المطبخ",
     heroDescription:
@@ -245,7 +245,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   tr: {
     metaTitle: "HamedPrint | Sipariş Mesajları Mutfakta Kendiliğinden Yazdırılır",
     metaDescription:
-      "HamedPrint, restoranlar ve dükkanlar için bir Android uygulamasıdır: mesajlaşma uygulamalarından gelen siparişler mutfaktaki termal yazıcıdan otomatik olarak çıkar. Aylık ücret yok, bilgisayar yok, mesajlar telefondan çıkmaz.",
+      "Restoran ve dükkanlar için Android uygulaması: sipariş mesajları mutfaktaki termal yazıcıdan otomatik çıkar. Aylık ücret yok, bilgisayar gerekmez.",
     heroTitle: "HamedPrint",
     heroSubtitle: "Sipariş mesajları mutfakta kendiliğinden yazdırılır",
     heroDescription:

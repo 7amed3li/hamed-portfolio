@@ -4,9 +4,9 @@ export const servicesData: ServicePage[] = [
   {
     slug: "website-and-landing-page-development",
     title: "Website & Landing Page Development",
-    metaTitle: "Websites That Take Direct Orders & Bookings — No Commission | Hamed Mohamed",
+    metaTitle: "Websites That Take Direct Orders & Bookings, No Commission | Hamed Mohamed",
     metaDescription:
-      "I build multilingual websites for restaurants, hotels, and small businesses that take orders and bookings directly — no platform commission. You work with me directly, no agency.",
+      "Multilingual websites for restaurants, hotels and small businesses that take orders and bookings directly, with no platform commission and no agency in between.",
     h1: "Take Orders and Bookings From Your Own Website — No Platform Commission",
     intro:
       "I'm Hamed Mohamed, a full-stack developer in Istanbul building websites for restaurants, hotels, and small businesses. On the sites I build, orders and bookings come straight to you instead of to middleman platforms: the customer sees your menu and orders via WhatsApp, and you pay no commission. You work directly with me, not an agency, and I reply within 24 hours.",

@@ -5,6 +5,7 @@ import { Download, Mail } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { useLang } from "@/contexts/LanguageContext";
 import { t } from "@/lib/translations";
+import { cvPathForLang } from "@/lib/cv";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
 
 export function About() {
@@ -72,7 +73,7 @@ export function About() {
               <span>{tr.cta_github}</span>
             </a>
             <a
-              href="/Hamed_Mohamed_FullStack_NodeJS_CV.pdf"
+              href={cvPathForLang(lang)}
               target="_blank"
               rel="noreferrer"
               className={tactileButtonClasses(

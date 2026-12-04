@@ -8,6 +8,7 @@ import { Briefcase, Download, MessageCircle } from "lucide-react";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
 import { useLang } from "@/contexts/LanguageContext";
 import { t } from "@/lib/translations";
+import { cvPathForLang } from "@/lib/cv";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -153,7 +154,7 @@ export function Nav() {
             </a>
           ) : (
             <a
-              href="/Hamed_Mohamed_FullStack_NodeJS_CV.pdf"
+              href={cvPathForLang(lang)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 text-xs font-mono uppercase tracking-widest border border-border text-muted-foreground hover:border-accent hover:text-accent transition-all duration-200 group"
@@ -304,7 +305,7 @@ export function Nav() {
               <div className="px-6 py-5 border-t border-border space-y-4">
                 <div className="grid grid-cols-2 gap-2.5">
                   <a
-                    href="/Hamed_Mohamed_FullStack_NodeJS_CV.pdf"
+                    href={cvPathForLang(lang)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={tactileButtonClasses(

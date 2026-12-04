@@ -6,7 +6,7 @@ export const caseStudies: CaseStudy[] = [
     title: "QR Attendance System",
     metaTitle: "QR Attendance System Case Study | Hamed Mohamed",
     metaDescription:
-      "How Hamed Mohamed built a QR-based attendance system for 1,713 users (1,666 students & 40 academics + 7 admins) across 6 faculties, achieving 98% latency reduction and 99.9% uptime.",
+      "QR attendance system built by Hamed Mohamed for 1,713 users (1,666 students, 40 academics, 7 admins) across 6 faculties: 98% latency reduction, 99.9% uptime.",
     category: "Full-Stack System · Performance Engineering",
     year: "2025–Present",
     tags: ["Node.js", "React.js", "PostgreSQL", "Redis", "Docker", "QR", "Admin Dashboard"],
@@ -125,9 +125,9 @@ export const caseStudies: CaseStudy[] = [
     title: "NodeSecure Open-Source Security Contributions",
     metaTitle: "NodeSecure Open-Source Contributions | Hamed Mohamed",
     metaDescription:
-      "Hamed Mohamed contributed 7 merged pull requests to NodeSecure, a security scanning ecosystem for Node.js, improving AST analysis, SSRF detection, and benchmarking.",
+      "Hamed Mohamed contributed 7 merged pull requests to NodeSecure, a security scanning ecosystem, improving AST analysis, SSRF detection, and benchmarking.",
     category: "Security Research · Open Source",
-    year: "Q1 2026",
+    year: "January 2026",
     tags: ["TypeScript", "AST Analysis", "SSRF Detection", "Node.js", "Security", "Open Source"],
     heroStat: { value: "7", label: "Merged Pull Requests" },
     problem:
@@ -314,7 +314,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Cihangir Ev Yemekleri & Pide: 10-Language Restaurant & Admin Platform",
     metaTitle: "Cihangir Ev Yemekleri Case Study | Hamed Mohamed",
     metaDescription:
-      "How Hamed Mohamed engineered cihangirevyemekler.com.tr: 970+ static pages across 10 languages (RTL), 6 live currencies, PostgreSQL + Prisma, and an Argon2 admin portal.",
+      "How Hamed Mohamed built cihangirevyemekler.com.tr: 970+ static pages in 10 languages (RTL), 6 live currencies, PostgreSQL + Prisma, Argon2 admin portal.",
     category: "Full-Stack · Next.js 16 · Restaurant Platform & Admin Portal",
     year: "2026",
     tags: [
@@ -392,7 +392,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Lucky Sushi & Chinese: 3-Branch Asian Delivery Platform",
     metaTitle: "Lucky Sushi & Chinese Case Study | Hamed Mohamed",
     metaDescription:
-      "How Hamed Mohamed built luckysushichinese.com.tr: a 3-branch Istanbul late-night Asian food ordering platform in 5 languages using Next.js 16, next-intl, and Supabase.",
+      "How Hamed Mohamed built luckysushichinese.com.tr: a 3-branch Istanbul late-night Asian food ordering platform in 5 languages with Next.js 16 and Supabase.",
     category: "Full-Stack · Next.js · Multi-Branch Restaurant Platform",
     year: "2026",
     tags: [
@@ -468,9 +468,9 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "healix-medical-platform",
     title: "Healix Medical: 5-Language International Patient Coordination Platform",
-    metaTitle: "Healix Medical Case Study | 5-Language Next.js Healthcare Platform | Hamed Mohamed",
+    metaTitle: "Healix Medical Case Study | 5-Language Healthcare Platform | Hamed Mohamed",
     metaDescription:
-      "Case study: 5-language international patient coordination platform in Istanbul with 337 static pages, Arabic RTL, 33 facilities, and #1 Google brand rank.",
+      "Case study: 5-language patient coordination platform in Istanbul. 350 pages in the live sitemap, Arabic RTL, 33 contracted healthcare facilities.",
     category: "Corporate & Healthcare Platforms · Next.js 16 · Multilingual SEO & GEO",
     year: "2026",
     tags: [
@@ -484,20 +484,20 @@ export const caseStudies: CaseStudy[] = [
       "Privacy-First Enquiry API",
     ],
     heroStat: {
-      value: "#1 on Google · 337 SSG Pages",
-      label: "5 languages (native Arabic RTL), 12 medical specialties, 8 guides & 33 contracted facilities",
+      value: "#1 on Google for the brand name · 350 sitemap pages",
+      label: "5 languages (native Arabic RTL), 12 medical specialties, 11 guides & 33 contracted facilities",
     },
     problem:
-      "Healix Medical, an Istanbul-based international patient coordination company, had no official website, causing prospective international patients to land on third-party marketplaces instead. They needed an authoritative, privacy-first platform across 5 languages (Arabic RTL, English, French, Russian, and Turkish) covering 12 medical coordination specialties, 8 guides, and a directory of 33 contracted healthcare facilities — each with its own page — without collecting sensitive medical files on-site or making clinical promises.",
+      "Healix Medical, an Istanbul-based international patient coordination company, had no official website, causing prospective international patients to land on third-party marketplaces instead. They needed an authoritative, privacy-first platform across 5 languages (Arabic RTL, English, French, Russian, and Turkish) covering 12 medical coordination specialties, 11 guides, and a directory of 33 contracted healthcare facilities, each with its own page, without collecting sensitive medical files on-site or making clinical promises.",
     solution:
-      "I designed and engineered the platform end-to-end using Next.js 16.4 App Router, React 19 Server Components, and Tailwind CSS v4 logical properties. I built a zero-dependency prebuild i18n verification gate (validate-i18n.mjs) enforcing 100% key parity across 1,556 content keys in each of the 5 locales before compilation. For search and AI discovery, I implemented a 330-URL multilingual XML image sitemap with reciprocal hreflang tags, resolved www vs non-www canonical alignment, added an AI-crawler-aware Edge Proxy serving instant 200 OK SSR responses, and shipped a privacy-first enquiry API with honeypot and fill-duration anti-bot guards.",
+      "I designed and engineered the platform end-to-end using Next.js 16.4 App Router, React 19 Server Components, and Tailwind CSS v4 logical properties. I built a zero-dependency prebuild i18n verification gate (validate-i18n.mjs) enforcing 100% key parity across 1,556 content keys in each of the 5 locales before compilation. For search and AI discovery, I implemented a 350-URL multilingual XML image sitemap with reciprocal hreflang tags, resolved www vs non-www canonical alignment, added an AI-crawler-aware Edge Proxy serving instant 200 OK SSR responses, and shipped a privacy-first enquiry API with honeypot and fill-duration anti-bot guards.",
     technologies: [
       "Next.js 16.4 (App Router & Static Site Generation)",
       "React 19 Server Components",
       "TypeScript 5",
       "Tailwind CSS v4 Logical Properties (0.00 CLS Native Arabic RTL)",
       "Build-Time i18n Schema Verifier (validate-i18n.mjs · 1,556 keys per locale)",
-      "330-URL Multilingual XML Image Sitemap & Reciprocal Hreflang",
+      "350-URL Multilingual XML Image Sitemap & Reciprocal Hreflang",
       "AI-Crawler Edge Proxy + /llms.txt & /llms-full.txt (GEO)",
       "Privacy-First Webhook / Resend Enquiry API + Anti-Bot Guards",
     ],
@@ -505,12 +505,12 @@ export const caseStudies: CaseStudy[] = [
       {
         metric: "#1 Google Ranking for Brand Queries",
         description:
-          "Ranked #1 on Google for 'healix istanbul' shortly after launch, with the full 330-URL sitemap registered in Google Search Console and Bing Webmaster Tools.",
+          "Ranked #1 on Google for 'healix istanbul' shortly after launch, with the full 350-URL sitemap registered in Google Search Console and Bing Webmaster Tools.",
       },
       {
-        metric: "337 Static Pages Across 5 Languages",
+        metric: "350 Pages in the Live Sitemap Across 5 Languages",
         description:
-          "Pre-rendered across Arabic (100% native RTL), English, French, Russian, and Turkish covering 12 specialties, 8 guides, and a dedicated page for each of the 33 contracted healthcare facilities.",
+          "The live sitemap lists 350 URLs across Arabic (native RTL), English, French, Russian, and Turkish, covering 12 specialties, 11 guides, and a dedicated page for each of the 33 contracted healthcare facilities.",
       },
       {
         metric: "33-Facility Interactive Healthcare Directory",

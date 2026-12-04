@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       ? "مطور برمجيات متكامل (Node.js & React) وباحث أمني. طوّرت منصة حضور جامعية بالـ QR وخفّضت زمن الاستجابة بنسبة 98%."
       : lang === "tr"
       ? "Node.js, React ve Uygulama Güvenliği alanında uzmanlaşmış Full-Stack Mühendisi."
-      : "Full-Stack Engineer specializing in Node.js, React, and App Security. Built a university QR attendance platform with 98% latency reduction. NodeSecure contributor.",
+      : "Full-Stack Engineer in Node.js, React, and application security. Built a university QR attendance platform with 98% latency reduction. NodeSecure contributor.",
 
     authors: [
       {

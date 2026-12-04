@@ -5,18 +5,22 @@ const siteUrl = "https://www.hamedmohamed.dev";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: 'en' | 'ar' | 'tr' }> }) {
   const { lang } = await params;
+  // The strings already carry the brand name; the document title uses
+  // `absolute` so the layout template does not append it a second time.
+  const pageTitle = lang === 'ar'
+    ? 'المدونة التقنية | حامد محمد'
+    : lang === 'tr'
+    ? 'Teknik Blog | Hamed Mohamed'
+    : 'Engineering Blog | Hamed Mohamed';
+  const pageDescription = lang === 'ar'
+    ? 'دراسات حالة تقنية وملاحظات هندسية متعمقة بقلم حامد محمد.'
+    : lang === 'tr'
+    ? 'Hamed Mohamed tarafından teknik vaka analizleri ve mühendislik notları.'
+    : 'Technical case studies and engineering notes by Hamed Mohamed.';
   return {
     metadataBase: new URL(siteUrl),
-    title: lang === 'ar' 
-      ? 'المدونة التقنية | حامد محمد' 
-      : lang === 'tr' 
-      ? 'Teknik Blog | Hamed Mohamed' 
-      : 'Engineering Blog | Hamed Mohamed',
-    description: lang === 'ar'
-      ? 'دراسات حالة تقنية وملاحظات هندسية متعمقة بقلم حامد محمد.'
-      : lang === 'tr'
-      ? 'Hamed Mohamed tarafından teknik vaka analizleri ve mühendislik notları.'
-      : 'Technical case studies and engineering notes by Hamed Mohamed.',
+    title: { absolute: pageTitle },
+    description: pageDescription,
     alternates: {
       canonical: `${siteUrl}/${lang}/blog`,
       languages: {
@@ -27,31 +31,25 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: 'en
       },
     },
     openGraph: {
-      title: lang === 'ar' 
-        ? 'المدونة التقنية | حامد محمد' 
-        : lang === 'tr' 
-        ? 'Teknik Blog | Hamed Mohamed' 
-        : 'Engineering Blog | Hamed Mohamed',
-      description: lang === 'ar'
-        ? 'دراسات حالة تقنية وملاحظات هندسية متعمقة بقلم حامد محمد.'
-        : lang === 'tr'
-        ? 'Hamed Mohamed tarafından teknik vaka analizleri ve mühendislik notları.'
-        : 'Technical case studies and engineering notes by Hamed Mohamed.',
+      title: pageTitle,
+      description: pageDescription,
       url: `${siteUrl}/${lang}/blog`,
       type: 'website',
+      images: [
+        {
+          url: "/logo.png",
+          width: 1200,
+          height: 630,
+          alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher",
+          type: "image/png",
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: lang === 'ar' 
-        ? 'المدونة التقنية | حامد محمد' 
-        : lang === 'tr' 
-        ? 'Teknik Blog | Hamed Mohamed' 
-        : 'Engineering Blog | Hamed Mohamed',
-      description: lang === 'ar'
-        ? 'دراسات حالة تقنية وملاحظات هندسية متعمقة بقلم حامد محمد.'
-        : lang === 'tr'
-        ? 'Hamed Mohamed tarafından teknik vaka analizleri ve mühendislik notları.'
-        : 'Technical case studies and engineering notes by Hamed Mohamed.',
+      title: pageTitle,
+      description: pageDescription,
+      images: ["/logo.png"],
     },
   }
 }

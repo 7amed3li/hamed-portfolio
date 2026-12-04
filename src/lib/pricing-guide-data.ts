@@ -44,7 +44,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     metaTitle:
       "Web Tasarım Fiyatları 2026 | Türkiye'de Web Sitesi Ne Kadar? | Hamed Mohamed",
     metaDesc:
-      "2026'da Türkiye'de web sitesi fiyatları: tek sayfa, kurumsal site, e-ticaret ve özel yazılım aralıkları, fiyatı değiştiren 5 unsur ve Hamed Mohamed'in ₺9.500'den başlayan net fiyatları. 10 dakikada WhatsApp'tan kesin teklif.",
+      "2026'da Türkiye'de web sitesi fiyatları: proje türüne göre aralıklar, fiyatı değiştiren 5 unsur ve ₺9.500'den başlayan net fiyatlarım. WhatsApp'tan hızlı teklif.",
     backToPortfolio: "← Portföye Dön",
     eyebrow: "Fiyat Rehberi · 2026",
     h1: "Web tasarım fiyatları 2026: Türkiye'de bir web sitesi ne kadar?",
@@ -199,7 +199,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     metaTitle:
       "Web Design Prices in Turkey 2026 | What Does a Website Cost? | Hamed Mohamed",
     metaDesc:
-      "Website prices in Turkey in 2026: one-page, corporate, e-commerce and custom software price bands, the 5 factors that change the price, and Hamed Mohamed's starting prices from $350. Exact quote on WhatsApp in 10 minutes.",
+      "Website prices in Turkey in 2026: price bands by project type, the 5 factors that change the price, and my starting prices from $350. Fast quote on WhatsApp.",
     backToPortfolio: "← Back to Portfolio",
     eyebrow: "Pricing Guide · 2026",
     h1: "Web design prices in 2026: what does a website cost in Turkey?",
@@ -354,7 +354,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     metaTitle:
       "أسعار تصميم المواقع في تركيا 2026 | كم تكلفة موقع إلكتروني؟ | حامد محمد",
     metaDesc:
-      "أسعار المواقع في تركيا 2026: صفحة واحدة، موقع شركات، متجر إلكتروني وبرمجيات مخصصة، العوامل الخمسة التي تغيّر السعر، وأسعار حامد محمد التي تبدأ من 350 دولاراً. عرض سعر دقيق على واتساب خلال 10 دقائق.",
+      "أسعار المواقع في تركيا 2026: نطاقات الأسعار حسب نوع المشروع، العوامل الخمسة التي تغيّر السعر، وأسعاري التي تبدأ من 350 دولاراً. عرض سعر سريع على واتساب.",
     backToPortfolio: "← العودة إلى الأعمال",
     eyebrow: "دليل الأسعار · 2026",
     h1: "أسعار تصميم المواقع 2026: كم تكلفة موقع إلكتروني في تركيا؟",

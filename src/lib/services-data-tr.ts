@@ -6,7 +6,7 @@ export const servicesData: ServicePage[] = [
     title: "Web Sitesi ve Açılış Sayfası Geliştirme",
     metaTitle: "Kurumsal Web Sitesi ve Özel Web Yazılım Geliştirme | Hamed Mohamed",
     metaDescription:
-      "Şirketler, klinikler, hizmet işletmeleri ve markalar için hızlı, SEO uyumlu ve müşteri kazandıran modern web siteleri geliştiriyorum. WhatsApp'tan hızlı fiyat teklifi alın.",
+      "Şirketler, klinikler ve hizmet işletmeleri için hızlı, SEO uyumlu, müşteri kazandıran modern web siteleri geliştiriyorum. WhatsApp'tan hızlı teklif alın.",
     h1: "İşletmeniz ve Markanız İçin Hızlı, Modern ve Müşteri Odaklı Web Siteleri",
     intro:
       "Ben Hamed Mohamed. İstanbul'da şirketler, klinikler, hizmet işletmeleri ve markalar için yüksek dönüşümlü kurumsal web siteleri ve özel açılış sayfaları geliştiren bir full-stack yazılım geliştiricisiyim. Ajans komisyonu ve aracı olmadan doğrudan benimle çalışırsınız; projenizi 1-3 hafta içinde mobilde kusursuz ve Google SEO'ya hazır şekilde teslim ederim. WhatsApp'tan yazın, 10 dakika içinde kapsam ve ücretsiz fiyat teklifi paylaşayım.",
@@ -147,7 +147,7 @@ export const servicesData: ServicePage[] = [
     title: "Node.js Backend Geliştirme",
     metaTitle: "Node.js Backend Geliştiricisi | Hamed Mohamed",
     metaDescription:
-      "Bir Node.js backend geliştiricisine mi ihtiyacınız var? Hamed Mohamed, Node.js, Express.js ve PostgreSQL kullanarak hızlı, güvenilir backend sistemleri oluşturur.",
+      "Bir Node.js backend geliştiricisine mi ihtiyacınız var? Hamed Mohamed, Node.js ve PostgreSQL ile hızlı, güvenilir backend sistemleri ve API'ler oluşturur.",
     h1: "API'ler, Veritabanları ve Sunucu Mantığı için Node.js Backend Geliştiricisi",
     intro:
       "Projenizin sağlam bir arka yüze (backend), istekleri işleyen, veri depolayan, kullanıcıları yöneten ve ön yüzünüze bağlanan bir sunucuya, ihtiyacı varsa, Hamed Mohamed güvenilir ve çökmeden ölçeklenen hızlı Node.js arka yüzleri oluşturma konusunda uzmandır.",

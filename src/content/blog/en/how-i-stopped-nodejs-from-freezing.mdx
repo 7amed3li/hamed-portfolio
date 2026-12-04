@@ -1,5 +1,5 @@
 ---
-title: "How I Stopped Node.js from Freezing While Bulk-Processing 1,500+ Excel Rows"
+title: "How I Stopped Node.js from Freezing While Bulk-Processing 1,500 Excel Rows"
 description: "Looping through large Excel uploads to hit external APIs (like emails) will drain your DB connections and block your server. Here is how I fixed it."
 lang: "en"
 translationKey: "nodejs-excel-optimization"
@@ -32,7 +32,7 @@ The next day, an admin uploaded a real-world file containing **1,500 students**.
 
 The server choked. The API timed out. The database connection pool was entirely exhausted, and every other user trying to use the app got an endless loading spinner.
 
-Here is exactly how I diagnosed the disaster and optimized the endpoint to handle thousands of rows efficiently.
+Here is exactly how I diagnosed the disaster and optimized the endpoint to handle the full file efficiently.
 
 ### First wrong approach (The "Death Loop")
 
@@ -133,7 +133,7 @@ return results;
 ## Result
 The difference was night and day. 
 
-- **Database Write Time:** Database write operations dropped to around **~1.5 seconds** after isolating them from the slow SMTP overhead.
+- **Database Write Time:** Taking SMTP out of the transaction removed the per-row email wait (300-500 ms per send, up to 750 seconds across the file) from the database phase, so writes finish on database time alone.
 - **Server Responsiveness:** The server remained responsive because long-running SMTP calls were no longer holding database connections open.
 - **Admin UX:** The endpoint now returns a clean JSON array of exactly which rows failed (e.g., `row 42: invalid email`), so the admin knows what to fix instead of getting a generic `500 Internal Server Error`.
 

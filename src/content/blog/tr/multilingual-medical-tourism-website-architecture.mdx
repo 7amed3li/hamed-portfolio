@@ -1,6 +1,6 @@
 ---
 title: "5 Dilli Sağlık Turizmi Web Platformu Mimarisi: Doğal Arapça RTL ve Gizlilik"
-description: "Next.js 16 ile 5 dilde (doğal Arapça RTL), 142 statik sayfa, 33 anlaşmalı hastane rehberi ve gizlilik öncelikli hasta koordinasyon platformu nasıl kurulur."
+description: "Next.js 16 ile 5 dilde (doğal Arapça RTL), 350 URL'lik site haritası, 33 anlaşmalı sağlık tesisi rehberi ve gizlilik öncelikli hasta koordinasyon platformu nasıl kurulur."
 lang: "tr"
 translationKey: "multilingual-medical-tourism-website-architecture"
 date: "2026-11-23"
@@ -40,7 +40,7 @@ Yurt خارجındaki bir hasta Türkiye'deki organ nakli mevzuatını, onkoloji 
 
 ## Derleme Zamanı Çok Dilli Doğrulama Kapısı (`validate-i18n.mjs`)
 
-5 dil, 12 branş ve 3 hukuki rehberi kapsayan (`142 statik sayfa`) bir sağlık platformunda tek bir eksik çeviri anahtarı bile kurumsal güveni sarsar. Bu yüzden `prebuild` aşamasında tüm dillerin anahtar eşleşmesini zorunlu kılıyoruz:
+5 dil, 12 branş ve 11 rehberi kapsayan (`canlı site haritasında 350 URL`) bir sağlık platformunda tek bir eksik çeviri anahtarı bile kurumsal güveni sarsar. Bu yüzden `prebuild` aşamasında tüm dillerin anahtar eşleşmesini zorunlu kılıyoruz:
 
 ```ts
 // scripts/validate-i18n.mjs: Derleme öncesi 5 dilde %100 anahtar eşleşme kontrolü
@@ -77,10 +77,10 @@ export function assertLocaleParity(
 
 Bu mimariyi İstanbul merkezli uluslararası hasta koordinasyon şirketi **[Healix Medical](https://www.healixistanbul.com.tr)** için sıfırdan tasarlayıp geliştirdim:
 
-- **5 dilde** (`AR` doğal RTL, `EN`, `FR`, `RU`, `TR`) önceden üretilmiş **142 statik sayfa (SSG)**.
-- Her dilde **12 tıbbi koordinasyon branşı** + **3 Türkiye organ nakli mevzuatı ve Etik Komisyon rehberi**.
+- **5 dilde** (`AR` doğal RTL, `EN`, `FR`, `RU`, `TR`) **canlı site haritasında 350 URL**.
+- Her dilde **12 tıbbi koordinasyon branşı** + Türkiye organ nakli mevzuatı ve Etik Komisyon rehberleri dahil **11 rehber**.
 - 13 şehirdeki **33 anlaşmalı sağlık kurumunu** (Medical Park, Liv Hospital, İstinye ve Aydın Üniversitesi merkezleri) filtreleyen etkileşimli rehber.
-- Marka aramasında **Google #1 sıralaması** ve Search Console'da keşfedilen 110+ çok dilli URL.
+- Marka aramasında **Google #1 sıralaması** ve Search Console'a kayıtlı 350 URL'lik eksiksiz site haritası.
 - Tüm teknik detayları **[Healix Medical Vaka Analizi](/tr/case-studies/healix-medical-platform)** sayfasında veya doğrudan müşteri alan adındaki **[Canlı Geliştirici Referansı](https://www.healixistanbul.com.tr/en/tasarim-gelistirme)** sayfasında inceleyebilirsiniz.
 
 <CTA />
