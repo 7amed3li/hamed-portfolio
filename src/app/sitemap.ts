@@ -104,6 +104,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     });
 
+    entries.push({
+      url: `${baseUrl}/${locale}/apps/hamedprint`,
+      lastModified: new Date(CONTENT_LAST_MODIFIED.hamedprint),
+      images: [`${baseUrl}/logo.png`],
+      alternates: {
+        languages: {
+          "x-default": `${baseUrl}/en/apps/hamedprint`,
+          ...Object.fromEntries(locales.map((l) => [l, `${baseUrl}/${l}/apps/hamedprint`])),
+        },
+      },
+    });
+
     // Blog Post Pages & latest post date for blog index
     const localePosts = posts.filter((post) => post.published && post.lang === locale);
     const latestPostDate = localePosts.reduce((latest, p) => {

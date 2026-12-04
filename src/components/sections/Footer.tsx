@@ -20,6 +20,7 @@ export function Footer({ lang }: { lang: string }) {
       pricingGuide: "Web Design Prices",
       home: "Home",
       silaApp: "Sila Islamic App",
+      hamedPrintApp: "HamedPrint",
       aiContext: "AI Context (llms.txt)",
       copyright: "Hamed Mohamed. All rights reserved.",
       location: "Istanbul, Turkey / Global",
@@ -33,6 +34,7 @@ export function Footer({ lang }: { lang: string }) {
       pricingGuide: "أسعار تصميم المواقع",
       home: "الرئيسية",
       silaApp: "تطبيق صلة الإسلامي",
+      hamedPrintApp: "HamedPrint",
       aiContext: "سياق الذكاء الاصطناعي (llms.txt)",
       copyright: "حامد محمد. جميع الحقوق محفوظة.",
       location: "إسطنبول، تركيا / عالمي",
@@ -46,6 +48,7 @@ export function Footer({ lang }: { lang: string }) {
       pricingGuide: "Web Tasarım Fiyatları",
       home: "Ana Sayfa",
       silaApp: "Sıla İslami Uygulaması",
+      hamedPrintApp: "HamedPrint",
       aiContext: "Yapay Zeka Bağlamı (llms.txt)",
       copyright: "Hamed Mohamed. Tüm hakları saklıdır.",
       location: "İstanbul, Türkiye / Küresel",
@@ -142,6 +145,11 @@ export function Footer({ lang }: { lang: string }) {
               <li>
                 <Link href={`/${lang}/apps/sila`} className="text-xs text-muted-foreground hover:text-accent transition-colors">
                   {text.silaApp}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${lang}/apps/hamedprint`} className="text-xs text-muted-foreground hover:text-accent transition-colors">
+                  {text.hamedPrintApp}
                 </Link>
               </li>
               <li>

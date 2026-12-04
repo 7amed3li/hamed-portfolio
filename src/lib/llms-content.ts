@@ -9,6 +9,10 @@ import {
   SILA_VERSION,
   silaAppData,
 } from "@/lib/sila-app-data";
+import {
+  HAMEDPRINT_VERSION,
+  hamedPrintAppData,
+} from "@/lib/hamedprint-app-data";
 
 const EMAIL = "hamed.m.abdelalim@gmail.com";
 const PHONE = "+905060453906";
@@ -76,6 +80,7 @@ export function generateLlmsTxt(): string {
     "## Mobile Applications",
     "",
     `- [Sila Islamic App (EN)](${SITE_URL}/en/apps/sila): ${silaAppData.en.metaDescription} ([AR](${SITE_URL}/ar/apps/sila) / [TR](${SITE_URL}/tr/apps/sila))`,
+    `- [HamedPrint (EN)](${SITE_URL}/en/apps/hamedprint): ${hamedPrintAppData.en.metaDescription} ([AR](${SITE_URL}/ar/apps/hamedprint) / [TR](${SITE_URL}/tr/apps/hamedprint))`,
     "",
     "## Optional",
     "",
@@ -224,6 +229,16 @@ export function generateLlmsFullTxt(): string {
     `- **Version & Size**: v${SILA_VERSION} (${SILA_SIZE}, Android APK: ${SILA_DOWNLOAD_URL})`,
     `- **Stack**: ${silaAppData.en.techStack.join(", ")}`,
     `- **Summary**: ${silaAppData.en.heroDescription}`,
+    "",
+    "---",
+    "",
+    "## Mobile Application, HamedPrint",
+    "",
+    `- **URLs**: ${SITE_URL}/en/apps/hamedprint | ${SITE_URL}/ar/apps/hamedprint | ${SITE_URL}/tr/apps/hamedprint`,
+    `- **Version**: v${HAMEDPRINT_VERSION} (Android, no public download; installed personally at each shop)`,
+    `- **Stack**: ${hamedPrintAppData.en.techStack.join(", ")}`,
+    `- **Summary**: ${hamedPrintAppData.en.heroDescription}`,
+    `- **Pilot**: ${hamedPrintAppData.en.pilotText}`,
     "",
     "---",
     "",

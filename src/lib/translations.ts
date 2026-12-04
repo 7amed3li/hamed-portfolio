@@ -13,16 +13,41 @@ export const t = {
     hero: {
       badge: "Graduate & Available Now · Open to Relocation",
       tagline: "Full-Stack Engineer.",
-      taglineSub: "Node.js & React. Focusing on Application Security and Performance.",
+      taglineSub: "Websites and systems for restaurants, clinics and small businesses that take orders and bookings directly, no platform commission.",
       cta_work: "View Work",
       cta_contact: "Get in Touch",
       cta_resume: "Resume",
       stats: [
         { label: "Latency Reduction", to: 98, suffix: "%" },
         { label: "Throughput Boost", to: 6100, suffix: "%" },
-        { label: "Active Students", to: 1713, suffix: "" },
+        { label: "Users on a system I built", to: 1713, suffix: "" },
         { label: "OSS PRs Merged", to: 7, suffix: "" },
       ],
+    },
+    howIWork: {
+      eyebrow: "How I work",
+      heading: "From first message to launch, in four steps",
+      subtitle:
+        "No surprises. You know what happens next, what it costs, and what I need from you.",
+      steps: [
+        {
+          title: "Tell me what you need",
+          text: "Message me on WhatsApp in plain words. No technical talk needed. I ask questions until I understand your business and what the site must do.",
+        },
+        {
+          title: "Written quote",
+          text: "You get the scope, the fixed price and the delivery time in writing. Payment in three stages: 30% to start, 40% at the live preview, 30% at launch. The source code is 100% yours.",
+        },
+        {
+          title: "Build and preview",
+          text: "I build the site and show it to you at a live preview address. You click through it, test the forms, and approve it before anything goes live. I need your logo, texts, photos and contact details to keep the date.",
+        },
+        {
+          title: "Launch and support",
+          text: "The site goes live after speed, mobile and basic SEO checks. Then 30 days of free technical support for anything that does not work as agreed.",
+        },
+      ],
+      note: "Delivery times in your quote assume your content is ready. If content arrives late, the launch date moves by the same amount.",
     },
     about: {
       label: "About Me",
@@ -337,16 +362,41 @@ export const t = {
     hero: {
       badge: "خريج ومتاح للعمل الفوري · جاهز للانتقال لأي مكان",
       tagline: "مهندس برمجيات (Full-Stack).",
-      taglineSub: "مطور Node.js و React. تركيزي الأساسي على أمان التطبيقات والأداء العالي.",
+      taglineSub: "أبني مواقع وأنظمة للمطاعم والعيادات والشركات الصغيرة تستقبل الطلبات والحجوزات مباشرة بدون عمولة.",
       cta_work: "تصفح المشاريع",
       cta_contact: "تواصل معي",
       cta_resume: "السيرة الذاتية",
       stats: [
         { label: "تقليل وقت الاستجابة", to: 98, suffix: "%" },
         { label: "زيادة قدرة تحمل الطلبات", to: 6100, suffix: "%" },
-        { label: "طالب مسجل بالمنصة", to: 1713, suffix: "" },
+        { label: "مستخدم نشط على نظام بنيته", to: 1713, suffix: "" },
         { label: "مساهمات مفتوحة المصدر", to: 7, suffix: "" },
       ],
+    },
+    howIWork: {
+      eyebrow: "بشتغل إزاي",
+      heading: "من أول رسالة لحد الإطلاق، في أربع خطوات",
+      subtitle:
+        "من غير مفاجآت. بتعرف إيه اللي هيحصل بعد كده، وهيكلف كام، ومحتاج منك إيه.",
+      steps: [
+        {
+          title: "قولي محتاج إيه",
+          text: "ابعتلي على واتساب بكلام عادي. مش محتاج أي كلام تقني. هسألك لحد ما أفهم شغلك والموقع لازم يعمل إيه.",
+        },
+        {
+          title: "عرض سعر مكتوب",
+          text: "بتاخد النطاق والسعر الثابت ومدة التسليم مكتوبين. الدفع على 3 مراحل: 30% في البداية، 40% عند المعاينة المباشرة، 30% عند الإطلاق. الكود المصدري 100% بتاعك.",
+        },
+        {
+          title: "التنفيذ والمعاينة",
+          text: "بنفذ الموقع وأوريهولك على رابط معاينة مباشر. بتجربه وتدوس على كل حاجة وتوافق عليه قبل ما يتنشر. ومحتاج منك اللوجو والنصوص والصور وبيانات التواصل عشان نلتزم بالميعاد.",
+        },
+        {
+          title: "الإطلاق والدعم",
+          text: "الموقع بيتنشر بعد فحص السرعة والموبايل وأساسيات السيو. وبعدها 30 يوم دعم فني مجاني لأي حاجة مش شغالة زي ما اتفقنا.",
+        },
+      ],
+      note: "مدد التسليم في عرض السعر بتفترض إن المحتوى بتاعك جاهز. لو المحتوى اتأخر، ميعاد الإطلاق بيتأخر بنفس المدة.",
     },
     about: {
       label: "نبذة عني",
@@ -661,16 +711,41 @@ export const t = {
     hero: {
       badge: "Mezun ve hemen işe başlamaya hazır · Yer değiştirmeye açık",
       tagline: "Full-Stack Mühendisi.",
-      taglineSub: "Node.js & React. Uygulama güvenliği ve performansa odaklanıyorum.",
+      taglineSub: "Restoranlar, klinikler ve küçük işletmeler için doğrudan sipariş ve rezervasyon alan web siteleri ve sistemler kuruyorum.",
       cta_work: "Çalışmalarım",
       cta_contact: "İletişime Geç",
       cta_resume: "Özgeçmiş",
       stats: [
         { label: "Gecikme Azalması", to: 98, suffix: "%" },
         { label: "Verim Artışı", to: 6100, suffix: "%" },
-        { label: "Aktif Öğrenci", to: 1713, suffix: "" },
+        { label: "Kurduğum sistemdeki aktif kullanıcı", to: 1713, suffix: "" },
         { label: "Birleşen OSS PR'ları", to: 7, suffix: "" },
       ],
+    },
+    howIWork: {
+      eyebrow: "Nasıl çalışıyorum",
+      heading: "İlk mesajdan yayına, dört adımda",
+      subtitle:
+        "Sürpriz yok. Sırada ne olduğunu, ne kadara mal olacağını ve sizden neye ihtiyacım olduğunu bilirsiniz.",
+      steps: [
+        {
+          title: "İhtiyacınızı anlatın",
+          text: "WhatsApp'tan sade bir dille yazın. Teknik konuşmaya gerek yok. İşinizi ve sitenin ne yapması gerektiğini anlayana kadar sorular sorarım.",
+        },
+        {
+          title: "Yazılı teklif",
+          text: "Kapsamı, sabit fiyatı ve teslim süresini yazılı olarak alırsınız. Ödeme üç aşamada: başlangıçta %30, canlı önizlemede %40, yayında %30. Kaynak kodun %100'ü sizindir.",
+        },
+        {
+          title: "Yapım ve önizleme",
+          text: "Siteyi yapar ve size canlı bir önizleme adresinde gösteririm. Yayınlanmadan önce tıklayarak gezer, formları dener ve onaylarsınız. Tarihi tutturmak için logonuza, yazılarınıza, fotoğraflarınıza ve iletişim bilgilerinize ihtiyacım var.",
+        },
+        {
+          title: "Yayın ve destek",
+          text: "Site hız, mobil ve temel SEO kontrolleri yapılarak yayına girer. Sonrasında anlaştığımız gibi çalışmayan her şey için 30 gün ücretsiz teknik destek.",
+        },
+      ],
+      note: "Teklifinizdeki teslim süreleri, içeriğinizin hazır olduğunu varsayar. İçerik geç gelirse yayın tarihi aynı süre kadar kayar.",
     },
     about: {
       label: "Hakkımda",
