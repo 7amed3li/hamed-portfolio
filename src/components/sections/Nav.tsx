@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Briefcase, Download } from "lucide-react";
+import { Briefcase, Download, MessageCircle } from "lucide-react";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
 import { useLang } from "@/contexts/LanguageContext";
 import { t } from "@/lib/translations";
@@ -31,6 +31,21 @@ export function Nav() {
   }
 
   const hireLabel = lang === "ar" ? "وظّفني" : lang === "tr" ? "İşe Al" : "Hire Me";
+
+  // Ad landing pages (/hire, /services/*) get a WhatsApp CTA in the header
+  // instead of the CV download: ad visitors are buyers, not recruiters.
+  const isAdLandingPage = pathname
+    ? pathname.includes(`/${lang}/hire`) || pathname.includes(`/${lang}/services/`)
+    : false;
+  const whatsappLabel =
+    lang === "ar" ? "تواصل عبر واتساب" : lang === "tr" ? "WhatsApp'tan Yaz" : "Chat on WhatsApp";
+  const whatsappMessage =
+    lang === "ar"
+      ? "مرحباً حامد، أود مناقشة تفاصيل مشروعي."
+      : lang === "tr"
+        ? "Merhaba Hamed, projem hakkında görüşmek istiyorum."
+        : "Hi Hamed, I'd like to discuss my project.";
+  const whatsappHref = `https://wa.me/905060453906?text=${encodeURIComponent(whatsappMessage)}`;
 
   const links = [
     { label: tr.about, href: `/${lang}#about` },
@@ -125,20 +140,32 @@ export function Nav() {
 
         {/* Right side: Resume + Lang Toggle */}
         <div className="hidden lg:flex items-center gap-3">
-          {/* Resume CTA */}
-          <a
-            href="/Hamed_Mohamed_FullStack_NodeJS_CV.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 text-xs font-mono uppercase tracking-widest border border-border text-muted-foreground hover:border-accent hover:text-accent transition-all duration-200 group"
-          >
-            {tr.resume}
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-40 group-hover:opacity-100 group-hover:translate-y-0.5 transition-all">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-          </a>
+          {/* Resume CTA (WhatsApp on ad landing pages) */}
+          {isAdLandingPage ? (
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2 text-xs font-mono uppercase tracking-widest border border-border text-muted-foreground hover:border-accent hover:text-accent transition-all duration-200 group"
+            >
+              {whatsappLabel}
+              <MessageCircle className="w-3.5 h-3.5 opacity-40 group-hover:opacity-100 transition-all" />
+            </a>
+          ) : (
+            <a
+              href="/Hamed_Mohamed_FullStack_NodeJS_CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2 text-xs font-mono uppercase tracking-widest border border-border text-muted-foreground hover:border-accent hover:text-accent transition-all duration-200 group"
+            >
+              {tr.resume}
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-40 group-hover:opacity-100 group-hover:translate-y-0.5 transition-all">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </a>
+          )}
 
           {/* Language Toggle (SEO Friendly) */}
           <a

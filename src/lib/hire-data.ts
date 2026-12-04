@@ -139,7 +139,7 @@ export const hireData = {
     contactDesc: "اشرح ما تحتاجه: حتى بلغة بسيطة وغير تقنية. سيرد عليك حامد، ويطرح الأسئلة المناسبة، ويخبرك بصدق ما إذا كان بإمكانه المساعدة والمدة التي سيستغرقها العمل.",
     sendMessage: "أرسل رسالة",
     stats: [
-      { value: "1,713", label: "طالب مسجل على نظام بنيته" },
+      { value: "1,713", label: "مستخدم نشط على نظام بنيته" },
       { value: "98%", label: "تقليل في زمن الاستجابة" },
       { value: "7", label: "مساهمات أمنية مفتوحة المصدر" },
       { value: "3", label: "لغات: العربية، الإنجليزية، التركية" },
@@ -183,7 +183,7 @@ export const hireData = {
     whoIsH2: "Gerçek üretim (production) ortamında çalışan ürünler geliştiren bir Full-Stack Mühendisi.",
     p1: "Hamed Mohamed, Türkiye'de yaşayan Mısırlı bir Full-Stack Mühendisidir ve web sistemleri oluşturma ile güvenliğini sağlama konusunda bir yılı aşkın üretim (production) tecrübesine sahiptir. Sadece demo projeler değil, gerçek insanlar tarafından kullanılan eksiksiz uygulamalar geliştirmiştir.",
     p2_1: "En son projesi, her gün ",
-    p2_bold1: "7 üniversite fakültesinden 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)nin",
+    p2_bold1: "6 üniversite fakültesinden 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)nin",
     p2_2: " kullandığı QR tabanlı bir yoklama sistemidir. API yanıt süresini 94ms'den 1.5ms'ye indirmiş (",
     p2_bold2: "%98'lik bir iyileşme",
     p2_3: ") ve ağır yük altında sistemi %99.9 çalışma süresinde (uptime) tutmuştur.",
@@ -223,7 +223,7 @@ export const hireData = {
     contactDesc: "Neye ihtiyacınız olduğunu sade, teknik olmayan bir dille anlatın. Hamed size yanıt verecek, doğru soruları soracak ve size dürüstçe yardımcı olup olamayacağını ve ne kadar süreceğini söyleyecektir.",
     sendMessage: "Mesaj Gönder",
     stats: [
-      { value: "1.713", label: "Kurduğum sistemdeki kayıtlı öğrenci" },
+      { value: "1.713", label: "Kurduğum sistemdeki aktif kullanıcı" },
       { value: "%98", label: "Üretimde elde edilen gecikme azalması" },
       { value: "7", label: "Birleştirilen açık kaynak güvenlik PR'ları" },
       { value: "3", label: "Diller: Arapça, İngilizce, Türkçe" },
