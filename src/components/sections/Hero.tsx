@@ -187,7 +187,7 @@ export function Hero() {
               <span className="hero-title-line block">حامد</span>
             </span>
             <span className="block overflow-hidden py-0.5">
-              <span className="hero-title-line block accent-text">محمد</span>
+              <span className="hero-title-line block">محمد</span>
             </span>
           </h1>
         ) : (
@@ -202,7 +202,7 @@ export function Hero() {
             </span>
             <span className="block overflow-hidden pb-1">
               <span className="hero-title-line block">
-                <span className="accent-text"><ScrambleText text="Mohamed" /></span>
+                <span><ScrambleText text="Mohamed" /></span>
                 <span className="text-foreground">.</span>
               </span>
             </span>

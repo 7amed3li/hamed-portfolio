@@ -28,7 +28,7 @@ export function About() {
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-6 sm:mb-8 text-foreground">
             {tr.heading1}{" "}
-            <span className="accent-text">
+            <span>
               {tr.heading2}
             </span>
           </h2>
@@ -38,7 +38,7 @@ export function About() {
               {tr.bio2part1}{" "}
               <strong className="text-foreground">{tr.bio2strong1}</strong>
               {tr.bio2part2}{" "}
-              <strong className="accent-text">{tr.bio2strong2}</strong>
+              <strong className="text-foreground">{tr.bio2strong2}</strong>
               {tr.bio2part3}
             </p>
             <div className="p-4 sm:p-5 border-s-2 border-accent bg-accent/5 rounded-e-lg my-6">

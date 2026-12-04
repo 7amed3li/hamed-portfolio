@@ -118,7 +118,7 @@ export default async function HirePage({
             </p>
             <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-6 sm:mb-8 text-foreground">
               {data.hireHamed}
-              <span className="accent-text">.</span>
+              <span>.</span>
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mb-8 sm:mb-10">
               {data.introText}{" "}
@@ -264,7 +264,7 @@ export default async function HirePage({
           <div className="max-w-3xl">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-5 sm:mb-6 text-foreground">
               {data.readyToStart}
-              <span className="accent-text">{data.letsTalk}</span>
+              <span>{data.letsTalk}</span>
             </h2>
             <p className="text-base text-muted-foreground mb-8 sm:mb-10 leading-relaxed">
               {data.contactDesc}

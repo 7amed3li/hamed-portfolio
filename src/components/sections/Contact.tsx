@@ -70,7 +70,7 @@ export function Contact() {
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight uppercase leading-tight text-foreground">
             {tr.heading1}{" "}
-            <span className="accent-text">{tr.heading2}</span>
+            <span>{tr.heading2}</span>
           </h2>
         </motion.div>
 
