@@ -1,0 +1,507 @@
+// Web tasarım fiyatları rehberi: 2026 Türkiye piyasa aralıkları + Hamed'in başlangıç fiyatları.
+// Market bands come from the 2026 price guides named in sourcesLine (Larigo.ai,
+// Agend.co, Medyografya, Alis Dijital, Atalay.ai, Premium Dijital). Hamed's own
+// starting prices are copied exactly from the /hire pricing tiers. No invented
+// figures: where a guide disagrees, the page shows the full band, not one number.
+
+export type PricingGuideLang = {
+  metaTitle: string;
+  metaDesc: string;
+  backToPortfolio: string;
+  eyebrow: string;
+  h1: string;
+  intro: string;
+  marketTitle: string;
+  marketIntro: string;
+  marketRows: { type: string; band: string; note: string }[];
+  sourcesLine: string;
+  myPricesTitle: string;
+  myPricesIntro: string;
+  tiers: {
+    name: string;
+    price: string;
+    priceNote: string;
+    turnaround: string;
+    desc: string;
+    features: string[];
+    ctaLabel: string;
+    whatsappText: string;
+  }[];
+  factorsTitle: string;
+  factorsIntro: string;
+  factors: { title: string; desc: string }[];
+  faqTitle: string;
+  faqs: { q: string; a: string }[];
+  ctaTitle: string;
+  ctaDesc: string;
+  ctaWhatsapp: string;
+  ctaCalculator: string;
+  whatsappGeneric: string;
+};
+
+export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
+  tr: {
+    metaTitle:
+      "Web Tasarım Fiyatları 2026 | Türkiye'de Web Sitesi Ne Kadar? | Hamed Mohamed",
+    metaDesc:
+      "2026'da Türkiye'de web sitesi fiyatları: tek sayfa, kurumsal site, e-ticaret ve özel yazılım aralıkları, fiyatı değiştiren 5 unsur ve Hamed Mohamed'in ₺9.500'den başlayan net fiyatları. 10 dakikada WhatsApp'tan kesin teklif.",
+    backToPortfolio: "← Portföye Dön",
+    eyebrow: "Fiyat Rehberi · 2026",
+    h1: "Web tasarım fiyatları 2026: Türkiye'de bir web sitesi ne kadar?",
+    intro:
+      "Bir web sitesi yaptırmadan önce herkes aynı soruyu soruyor: ne kadar tutar? Cevap tek bir rakam değil, çünkü fiyat kapsamla değişiyor. Bu sayfada önce 2026'da Türkiye'de yayınlanan fiyat rehberlerinin gösterdiği aralıkları, sonra da benim kendi başlangıç fiyatlarımı bulacaksınız. İkisi de açık yazıyor, gizli maliyet yok.",
+    marketTitle: "2026'da Türkiye'de web sitesi fiyatları",
+    marketIntro:
+      "Aşağıdaki aralıklar 2026'da yayınlanan bağımsız fiyat rehberlerinin ortaklaştığı bantlardır. Aynı iş için ajans, freelancer ve hazır şablon arasında büyük fark var, çünkü fiyatın çoğu emek ve kapsam, yazılımın kendisi değil.",
+    marketRows: [
+      {
+        type: "Tek sayfa / tanıtım sitesi",
+        band: "5.000 – 50.000 TL",
+        note: "Açılış sayfası veya tek sayfalık tanıtım. Freelancer tarafı 5.000 TL'den başlar.",
+      },
+      {
+        type: "Şablon tabanlı kurumsal site",
+        band: "15.000 – 45.000 TL",
+        note: "5-10 sayfalık hazır altyapılı şirket sitesi. En çok tercih edilen aralık.",
+      },
+      {
+        type: "Özel tasarımlı kurumsal site",
+        band: "50.000 – 150.000 TL",
+        note: "Sıfırdan tasarım ve özel kod. Çoğu ajans bu bantta fiyat verir.",
+      },
+      {
+        type: "E-ticaret sitesi",
+        band: "60.000 – 250.000 TL",
+        note: "Ödeme altyapısı, ürün yönetimi ve kargo entegrasyonu fiyata eklenir.",
+      },
+      {
+        type: "Özel yazılım / portal",
+        band: "250.000 TL ve üzeri",
+        note: "Yönetim paneli, çok şube, üyelik ve veritabanı odaklı sistemler.",
+      },
+    ],
+    sourcesLine:
+      "Kaynaklar: Larigo.ai (Mart 2026), Agend.co (2026), Medyografya (Ağustos 2026), Alis Dijital (2026), Atalay.ai (Temmuz 2026), Premium Dijital (Kasım 2026). Aralıklar rehberlerin ortaklaştığı bantlardır, tek bir kaynağın rakamı değil.",
+    myPricesTitle: "Benim başlangıç fiyatlarım",
+    myPricesIntro:
+      "Ben tek kişi çalışıyorum, ajans değilim. Bu yüzden fiyatlarım ajans bandının altında kalıyor ama iş ajans işi: aynı Next.js altyapısı, aynı hız ve güvenlik standardı, canlıda çalışan gerçek siteler. Aşağıdaki fiyatlar başlangıç fiyatlarıdır, kesin fiyat kapsam netleşince WhatsApp'tan 10 dakika içinde yazılır.",
+    tiers: [
+      {
+        name: "Başlangıç Paketi",
+        price: "₺9.500",
+        priceNote: "'den başlayan",
+        turnaround: "5–7 İş Günü Teslim",
+        desc: "Tek sayfa açılış sayfası, restoran QR menü veya hızlı WhatsApp sipariş sitesi için ideal.",
+        features: [
+          "Özel mobil uyumlu modern tasarım",
+          "Komisyonsuz WhatsApp sipariş / teklif butonu",
+          "Temel Google SEO ve hız optimizasyonu",
+          "Google Haritalar ve telefon bağlantısı",
+          "1–2 dil desteği",
+        ],
+        ctaLabel: "Bu Paket İçin Teklif Al",
+        whatsappText:
+          "Merhaba Hamed Bey, Başlangıç Paketi (₺9.500'den başlayan) hakkında bilgi ve fiyat teklifi almak istiyorum.",
+      },
+      {
+        name: "Kurumsal & Çok Dilli",
+        price: "₺19.500",
+        priceNote: "'den başlayan",
+        turnaround: "1–3 Hafta Teslim",
+        desc: "Şirketler, klinikler, doktorlar ve büyüyen markalar için Google'dan düzenli müşteri getiren kurumsal web sitesi.",
+        features: [
+          "5–15 sayfa özel Next.js kurumsal mimari",
+          "10 dile kadar çoklu dil (TR / EN / AR RTL dahil)",
+          "Fiyat ve içerik güncelleyebileceğiniz yönetim paneli",
+          "Teknik SEO, Schema.org ve 95+ hız skoru",
+          "Google Ads dönüşüm takibi kurulumu",
+          "Yayın sonrası 30 gün ücretsiz teknik destek",
+        ],
+        ctaLabel: "Kurumsal Teklif Al",
+        whatsappText:
+          "Merhaba Hamed Bey, Kurumsal & Çok Dilli Paketi (₺19.500'den başlayan) hakkında bilgi ve teklif almak istiyorum.",
+      },
+      {
+        name: "Özel Yazılım & E-Ticaret",
+        price: "₺35.000+",
+        priceNote: "Proje Bazlı",
+        turnaround: "Kapsama Göre Planlanır",
+        desc: "Özel iş sistemleri, çok şubeli platformlar, veritabanı odaklı paneller ve yüksek güvenlikli e-ticaret projeleri.",
+        features: [
+          "Next.js + Node.js + PostgreSQL özel mimari",
+          "Gelişmiş admin paneli, roller ve raporlama",
+          "Ödeme / API / CRM / WhatsApp entegrasyonları",
+          "Güvenlik sertleştirme ve ölçeklenebilir altyapı",
+          "Öncelikli bakım ve geliştirme desteği",
+        ],
+        ctaLabel: "Projeni WhatsApp'ta Konuş",
+        whatsappText:
+          "Merhaba Hamed Bey, Özel Yazılım / E-Ticaret Paketi (₺35.000+) için projemi görüşmek istiyorum.",
+      },
+    ],
+    factorsTitle: "Fiyatı değiştiren 5 unsur",
+    factorsIntro:
+      "Aynı 'web sitesi' kelimesi beş farklı işi anlatabiliyor. Teklif alırken bu beş unsuru netleştirin, fiyat da netleşir.",
+    factors: [
+      {
+        title: "Sayfa sayısı",
+        desc: "Tek sayfa ile 15 sayfalık kurumsal site aynı iş değil. Her sayfa tasarım, içerik ve test demek.",
+      },
+      {
+        title: "Dil sayısı",
+        desc: "Her ek dil çeviri, sağdan sola düzen (Arapça) ve dil bazlı SEO demek. 10 dile kadar çıkabiliyorum.",
+      },
+      {
+        title: "Yönetim paneli",
+        desc: "Fiyat ve içerik güncellemesini kendiniz yapmak istiyorsanız bir panel gerekir. Panel, sitenin arkasında ikinci bir ürün demek.",
+      },
+      {
+        title: "Entegrasyonlar",
+        desc: "Ödeme altyapısı, WhatsApp sipariş, rezervasyon veya CRM bağlantısı her biri ayrı bir iş kalemi.",
+      },
+      {
+        title: "Teslim süresi",
+        desc: "Aynı kapsam daha kısa sürede istenirse daha yoğun çalışma gerekir. Standart teslim sürelerim yukarıda yazıyor.",
+      },
+    ],
+    faqTitle: "Sık sorulan sorular",
+    faqs: [
+      {
+        q: "Türkiye'de bir web sitesi ne kadar?",
+        a: "2026 rehberlerine göre tek sayfa 5.000 TL'den, şablon tabanlı kurumsal site 15.000 TL'den, özel tasarımlı kurumsal site 50.000 TL'den başlıyor. Benim başlangıç fiyatlarım: tek sayfa ve restoran sitesi ₺9.500'den, kurumsal ve çok dilli site ₺19.500'den, özel yazılım ₺35.000+'dan başlıyor.",
+      },
+      {
+        q: "Fiyat neden bu kadar değişiyor?",
+        a: "Fiyatı sayfa sayısı, dil sayısı, yönetim paneli, entegrasyonlar ve teslim süresi belirliyor. İki sitenin görünüşü aynı olabilir ama arkadaki iş çok farklı olabilir. Bu yüzden net fiyat için kapsamın netleşmesi gerekiyor.",
+      },
+      {
+        q: "Fiyata neler dahil?",
+        a: "Her paketin kapsamı yukarıda maddeler halinde yazıyor: tasarım, mobil uyumluluk, temel SEO, hız optimizasyonu ve kurumsal pakette 30 gün ücretsiz teknik destek dahil. Kesin kapsam teklifte yazılı olarak netleşir, sonradan ek ücret çıkmaz.",
+      },
+      {
+        q: "Web sitesi ne kadar sürede hazır olur?",
+        a: "Başlangıç paketi 5-7 iş günü, kurumsal ve çok dilli site 1-3 hafta sürer. Özel yazılım projelerinde süre kapsama göre planlanır ve başlamadan önce yazılı olarak verilir.",
+      },
+      {
+        q: "Kesin fiyatı nasıl öğrenirim?",
+        a: "WhatsApp'tan yazın, ne istediğinizi sade bir dille anlatın. 10 dakika içinde kesin fiyatı ve kapsamı netleştiriyorum. Ücretsiz, bağlayıcı değil. İsterseniz önce işe alım sayfasındaki hesaplayıcı ile tahmini aralığı da görebilirsiniz.",
+      },
+    ],
+    ctaTitle: "Kesin fiyat 10 dakikada WhatsApp'ta",
+    ctaDesc:
+      "Ne istediğinizi sade bir dille anlatın, kapsamı ve kesin fiyatı 10 dakika içinde netleştireyim. Ücretsiz ve bağlayıcı değil.",
+    ctaWhatsapp: "WhatsApp'tan Kesin Fiyat Al",
+    ctaCalculator: "Hesaplayıcı ile Tahmini Aralığı Gör",
+    whatsappGeneric:
+      "Merhaba Hamed Bey, web sitem için fiyat teklifi almak istiyorum.",
+  },
+  en: {
+    metaTitle:
+      "Web Design Prices in Turkey 2026 | What Does a Website Cost? | Hamed Mohamed",
+    metaDesc:
+      "Website prices in Turkey in 2026: one-page, corporate, e-commerce and custom software price bands, the 5 factors that change the price, and Hamed Mohamed's starting prices from $350. Exact quote on WhatsApp in 10 minutes.",
+    backToPortfolio: "← Back to Portfolio",
+    eyebrow: "Pricing Guide · 2026",
+    h1: "Web design prices in 2026: what does a website cost in Turkey?",
+    intro:
+      "Everyone asks the same question before ordering a website: how much will it cost? There is no single number, because the price follows the scope. On this page you will find first the price bands the 2026 Turkish price guides agree on, then my own starting prices. Both are written openly, with no hidden costs.",
+    marketTitle: "Website prices in Turkey in 2026",
+    marketIntro:
+      "The bands below are where the independent 2026 price guides agree. The same job can cost very different amounts from an agency, a freelancer, or a ready template, because most of the price is labour and scope, not the software itself.",
+    marketRows: [
+      {
+        type: "One-page / brochure site",
+        band: "5,000 – 50,000 TL",
+        note: "Landing page or one-page brochure. The freelancer side starts at 5,000 TL.",
+      },
+      {
+        type: "Template-based corporate site",
+        band: "15,000 – 45,000 TL",
+        note: "5-10 page company site on ready infrastructure. The most common band.",
+      },
+      {
+        type: "Custom-designed corporate site",
+        band: "50,000 – 150,000 TL",
+        note: "Design from scratch and custom code. Most agencies quote in this band.",
+      },
+      {
+        type: "E-commerce site",
+        band: "60,000 – 250,000 TL",
+        note: "Payment infrastructure, product management and shipping integration add to the price.",
+      },
+      {
+        type: "Custom software / portal",
+        band: "250,000 TL and above",
+        note: "Admin panel, multi-branch, membership and database-driven systems.",
+      },
+    ],
+    sourcesLine:
+      "Sources: Larigo.ai (Mar 2026), Agend.co (2026), Medyografya (Aug 2026), Alis Dijital (2026), Atalay.ai (Jul 2026), Premium Dijital (Nov 2026). The bands are where the guides agree, not one source's figure.",
+    myPricesTitle: "My starting prices",
+    myPricesIntro:
+      "I work alone, I am not an agency. That is why my prices sit below the agency band, while the work is agency work: the same Next.js stack, the same speed and security standard, real sites running live. The prices below are starting prices; the exact price is fixed on WhatsApp in 10 minutes once the scope is clear.",
+    tiers: [
+      {
+        name: "Starter Package",
+        price: "$350",
+        priceNote: "starting at",
+        turnaround: "5–7 Business Days Delivery",
+        desc: "Ideal for a one-page landing page, a restaurant QR menu, or a fast WhatsApp ordering site.",
+        features: [
+          "Custom mobile-friendly modern design",
+          "Commission-free WhatsApp order / quote button",
+          "Basic Google SEO and speed optimisation",
+          "Google Maps and phone link",
+          "1–2 languages",
+        ],
+        ctaLabel: "Get a Quote for This Package",
+        whatsappText:
+          "Hi Hamed, I'm interested in the Starter Package (starting at $350). I'd like details and a quote.",
+      },
+      {
+        name: "Corporate & Multi-Language",
+        price: "$750",
+        priceNote: "starting at",
+        turnaround: "1–3 Weeks Delivery",
+        desc: "A corporate website that brings regular customers from Google, for companies, clinics, doctors and growing brands.",
+        features: [
+          "5–15 page custom Next.js corporate architecture",
+          "Up to 10 languages (TR / EN / AR RTL included)",
+          "Admin panel to update prices and content",
+          "Technical SEO, Schema.org and 95+ speed score",
+          "Google Ads conversion tracking setup",
+          "30 days free technical support after launch",
+        ],
+        ctaLabel: "Get a Corporate Quote",
+        whatsappText:
+          "Hi Hamed, I'm interested in the Corporate & Multi-Language Package (starting at $750). Let's discuss scope.",
+      },
+      {
+        name: "Custom Software & E-Commerce",
+        price: "$1,400+",
+        priceNote: "Custom Scope",
+        turnaround: "Scoped by Project",
+        desc: "Custom business systems, multi-branch platforms, database-driven panels and high-security e-commerce projects.",
+        features: [
+          "Next.js + Node.js + PostgreSQL custom architecture",
+          "Advanced admin panel, roles and reporting",
+          "Payment / API / CRM / WhatsApp integrations",
+          "Security hardening and scalable infrastructure",
+          "Priority maintenance and feature support",
+        ],
+        ctaLabel: "Discuss Your Project on WhatsApp",
+        whatsappText:
+          "Hi Hamed, I'm interested in the Custom Systems & E-Commerce package ($1,400+). I'd like to share my requirements.",
+      },
+    ],
+    factorsTitle: "The 5 factors that change the price",
+    factorsIntro:
+      "The same words 'a website' can mean five different jobs. Make these five factors clear when you ask for a quote, and the price becomes clear too.",
+    factors: [
+      {
+        title: "Page count",
+        desc: "One page and a 15-page corporate site are not the same job. Every page means design, content and testing.",
+      },
+      {
+        title: "Language count",
+        desc: "Every extra language means translation, right-to-left layout (Arabic) and per-language SEO. I build up to 10 languages.",
+      },
+      {
+        title: "Admin panel",
+        desc: "If you want to update prices and content yourself, you need a panel. A panel is a second product behind the site.",
+      },
+      {
+        title: "Integrations",
+        desc: "Payment infrastructure, WhatsApp ordering, booking or a CRM connection are each a separate line of work.",
+      },
+      {
+        title: "Delivery time",
+        desc: "The same scope in a shorter time needs more intensive work. My standard delivery times are written above.",
+      },
+    ],
+    faqTitle: "Frequently asked questions",
+    faqs: [
+      {
+        q: "How much does a website cost in Turkey?",
+        a: "According to the 2026 guides, a one-page site starts at 5,000 TL, a template-based corporate site at 15,000 TL, and a custom-designed corporate site at 50,000 TL. My starting prices: one-page and restaurant sites from $350, corporate and multi-language sites from $750, custom software from $1,400+.",
+      },
+      {
+        q: "Why do prices vary so much?",
+        a: "Page count, language count, admin panel, integrations and delivery time set the price. Two sites can look the same while the work behind them is very different. That is why the exact price needs a clear scope first.",
+      },
+      {
+        q: "What is included in the price?",
+        a: "Every package lists its scope above in bullet points: design, mobile compatibility, basic SEO, speed optimisation, and 30 days free technical support in the corporate package. The exact scope is fixed in writing in the quote, with no extra charges later.",
+      },
+      {
+        q: "How long does a website take?",
+        a: "The starter package takes 5-7 business days, a corporate and multi-language site 1-3 weeks. For custom software, the timeline is planned by scope and given in writing before we start.",
+      },
+      {
+        q: "How do I get an exact quote?",
+        a: "Message me on WhatsApp and describe what you need in plain language. I fix the exact price and scope within 10 minutes. It is free and not binding. You can also see an estimated range first with the calculator on the hire page.",
+      },
+    ],
+    ctaTitle: "Exact price on WhatsApp in 10 minutes",
+    ctaDesc:
+      "Describe what you need in plain language, and I will fix the scope and the exact price within 10 minutes. Free and not binding.",
+    ctaWhatsapp: "Get an Exact Price on WhatsApp",
+    ctaCalculator: "See an Estimated Range with the Calculator",
+    whatsappGeneric:
+      "Hi Hamed, I'd like a price quote for my website.",
+  },
+  ar: {
+    metaTitle:
+      "أسعار تصميم المواقع في تركيا 2026 | كم تكلفة موقع إلكتروني؟ | حامد محمد",
+    metaDesc:
+      "أسعار المواقع في تركيا 2026: صفحة واحدة، موقع شركات، متجر إلكتروني وبرمجيات مخصصة، العوامل الخمسة التي تغيّر السعر، وأسعار حامد محمد التي تبدأ من 350 دولاراً. عرض سعر دقيق على واتساب خلال 10 دقائق.",
+    backToPortfolio: "← العودة إلى الأعمال",
+    eyebrow: "دليل الأسعار · 2026",
+    h1: "أسعار تصميم المواقع 2026: كم تكلفة موقع إلكتروني في تركيا؟",
+    intro:
+      "الجميع يسأل نفس السؤال قبل طلب موقع: كم سيكلف؟ لا يوجد رقم واحد، لأن السعر يتبع نطاق العمل. في هذه الصفحة ستجد أولاً النطاقات السعرية التي اتفقت عليها أدلة الأسعار التركية لعام 2026، ثم أسعاري الخاصة. الاثنان مكتوبان بوضوح، وبدون تكاليف خفية.",
+    marketTitle: "أسعار المواقع في تركيا 2026",
+    marketIntro:
+      "النطاقات أدناه هي ما اتفقت عليه أدلة الأسعار المستقلة لعام 2026. نفس العمل قد يكلف مبالغ مختلفة جداً بين الوكالة والمستقل والقالب الجاهز، لأن معظم السعر هو الجهد والنطاق، وليس البرنامج نفسه.",
+    marketRows: [
+      {
+        type: "صفحة واحدة / موقع تعريفي",
+        band: "5,000 – 50,000 ليرة",
+        note: "صفحة هبوط أو موقع تعريفي من صفحة واحدة. جانب المستقلين يبدأ من 5,000 ليرة.",
+      },
+      {
+        type: "موقع شركات مبني على قالب",
+        band: "15,000 – 45,000 ليرة",
+        note: "موقع شركة من 5 إلى 10 صفحات على بنية جاهزة. النطاق الأكثر شيوعاً.",
+      },
+      {
+        type: "موقع شركات بتصميم مخصص",
+        band: "50,000 – 150,000 ليرة",
+        note: "تصميم من الصفر وبرمجة مخصصة. معظم الوكالات تسعّر في هذا النطاق.",
+      },
+      {
+        type: "متجر إلكتروني",
+        band: "60,000 – 250,000 ليرة",
+        note: "البنية التحتية للدفع وإدارة المنتجات والشحن تضاف إلى السعر.",
+      },
+      {
+        type: "برمجيات مخصصة / بوابة",
+        band: "250,000 ليرة وأكثر",
+        note: "لوحة تحكم وفروع متعددة وعضوية وأنظمة تعتمد على قواعد بيانات.",
+      },
+    ],
+    sourcesLine:
+      "المصادر: Larigo.ai (مارس 2026)، Agend.co (2026)، Medyografya (أغسطس 2026)، Alis Dijital (2026)، Atalay.ai (يوليو 2026)، Premium Dijital (نوفمبر 2026). النطاقات هي ما اتفقت عليه الأدلة، وليست رقم مصدر واحد.",
+    myPricesTitle: "أسعاري الخاصة",
+    myPricesIntro:
+      "أعمل وحدي، ولست وكالة. لذلك تبقى أسعاري تحت نطاق الوكالات، بينما العمل هو عمل وكالة: نفس بنية Next.js، ونفس معيار السرعة والأمان، ومواقع حقيقية تعمل على الإنترنت. الأسعار أدناه هي أسعار بداية، والسعر الدقيق يُحدَّد على واتساب خلال 10 دقائق بعد وضوح النطاق.",
+    tiers: [
+      {
+        name: "باقة البداية",
+        price: "$350",
+        priceNote: "تبدأ من",
+        turnaround: "التسليم خلال 5–7 أيام عمل",
+        desc: "مثالية لصفحة هبوط من صفحة واحدة، أو قائمة طعام QR لمطعم، أو موقع طلبات سريع عبر واتساب.",
+        features: [
+          "تصميم حديث مخصص ومتوافق مع الجوال",
+          "زر طلب أو عرض سعر عبر واتساب بدون عمولة",
+          "تحسين أساسي لمحركات البحث والسرعة",
+          "ربط خرائط جوجل والهاتف",
+          "دعم لغة أو لغتين",
+        ],
+        ctaLabel: "اطلب عرض سعر لهذه الباقة",
+        whatsappText:
+          "مرحباً حامد، مهتم بباقة البداية (تبدأ من $350) وأود معرفة التفاصيل وعرض السعر.",
+      },
+      {
+        name: "الشركات والعيادات",
+        price: "$750",
+        priceNote: "تبدأ من",
+        turnaround: "التسليم خلال 1–3 أسابيع",
+        desc: "موقع شركات يجلب عملاء منتظمين من جوجل، للشركات والعيادات والأطباء والعلامات النامية.",
+        features: [
+          "بنية شركات مخصصة من 5 إلى 15 صفحة بـ Next.js",
+          "حتى 10 لغات (تشمل التركية والإنجليزية والعربية RTL)",
+          "لوحة تحكم لتحديث الأسعار والمحتوى",
+          "تحسين تقني لمحركات البحث وSchema.org وسرعة 95+",
+          "إعداد تتبع التحويلات في إعلانات جوجل",
+          "30 يوماً من الدعم الفني المجاني بعد الإطلاق",
+        ],
+        ctaLabel: "اطلب عرض سعر للشركات",
+        whatsappText:
+          "مرحباً حامد، مهتم بباقة الشركات والعيادات (تبدأ من $750) وأود مناقشة نطاق العمل.",
+      },
+      {
+        name: "برمجيات مخصصة وتجارة إلكترونية",
+        price: "$1,400+",
+        priceNote: "حسب النطاق",
+        turnaround: "يُحدَّد حسب المشروع",
+        desc: "أنظمة أعمال مخصصة ومنصات متعددة الفروع ولوحات تعتمد على قواعد بيانات ومشاريع تجارة إلكترونية عالية الأمان.",
+        features: [
+          "بنية مخصصة بـ Next.js + Node.js + PostgreSQL",
+          "لوحة تحكم متقدمة وصلاحيات وتقارير",
+          "تكامل الدفع وAPI وCRM وواتساب",
+          "تعزيز الأمان وبنية قابلة للتوسع",
+          "صيانة ودعم تطوير ذو أولوية",
+        ],
+        ctaLabel: "ناقش مشروعك على واتساب",
+        whatsappText:
+          "مرحباً حامد، مهتم بباقة البرمجيات المخصصة والتجارة الإلكترونية ($1,400+) وأود مشاركة متطلباتي.",
+      },
+    ],
+    factorsTitle: "العوامل الخمسة التي تغيّر السعر",
+    factorsIntro:
+      "عبارة «موقع إلكتروني» نفسها قد تعني خمسة أعمال مختلفة. وضّح هذه العوامل الخمسة عند طلب عرض السعر، فيتضح السعر أيضاً.",
+    factors: [
+      {
+        title: "عدد الصفحات",
+        desc: "صفحة واحدة وموقع شركات من 15 صفحة ليسا نفس العمل. كل صفحة تعني تصميماً ومحتوى واختباراً.",
+      },
+      {
+        title: "عدد اللغات",
+        desc: "كل لغة إضافية تعني ترجمة وتنسيقاً من اليمين لليسار (للعربية) وتحسيناً لمحركات البحث لكل لغة. أبني حتى 10 لغات.",
+      },
+      {
+        title: "لوحة التحكم",
+        desc: "إن أردت تحديث الأسعار والمحتوى بنفسك فأنت بحاجة إلى لوحة. اللوحة منتج ثانٍ خلف الموقع.",
+      },
+      {
+        title: "التكاملات",
+        desc: "البنية التحتية للدفع أو طلبات واتساب أو الحجز أو ربط CRM، كل منها بند عمل مستقل.",
+      },
+      {
+        title: "مدة التسليم",
+        desc: "نفس النطاق في وقت أقصر يحتاج عملاً أكثر كثافة. مدد التسليم القياسية مكتوبة أعلاه.",
+      },
+    ],
+    faqTitle: "أسئلة شائعة",
+    faqs: [
+      {
+        q: "كم تكلفة موقع إلكتروني في تركيا؟",
+        a: "وفق أدلة 2026، تبدأ الصفحة الواحدة من 5,000 ليرة، وموقع الشركات المبني على قالب من 15,000 ليرة، وموقع الشركات بتصميم مخصص من 50,000 ليرة. أسعاري: الصفحة الواحدة ومواقع المطاعم من 350 دولاراً، ومواقع الشركات متعددة اللغات من 750 دولاراً، والبرمجيات المخصصة من 1,400 دولار فأكثر.",
+      },
+      {
+        q: "لماذا تختلف الأسعار كثيراً؟",
+        a: "عدد الصفحات وعدد اللغات ولوحة التحكم والتكاملات ومدة التسليم هي ما يحدد السعر. قد يبدو موقعان متشابهين بينما العمل خلفهما مختلف جداً. لذلك يحتاج السعر الدقيق إلى نطاق واضح أولاً.",
+      },
+      {
+        q: "ماذا يشمل السعر؟",
+        a: "كل باقة تسرد نطاقها أعلاه في نقاط: التصميم والتوافق مع الجوال والتحسين الأساسي لمحركات البحث والسرعة، و30 يوماً من الدعم الفني المجاني في باقة الشركات. النطاق الدقيق يُثبَّت كتابةً في عرض السعر، وبدون رسوم إضافية لاحقاً.",
+      },
+      {
+        q: "كم يستغرق إنجاز الموقع؟",
+        a: "باقة البداية من 5 إلى 7 أيام عمل، وموقع الشركات متعدد اللغات من أسبوع إلى 3 أسابيع. أما البرمجيات المخصصة فتُخطَّط مدتها حسب النطاق وتُعطى كتابةً قبل البدء.",
+      },
+      {
+        q: "كيف أحصل على عرض سعر دقيق؟",
+        a: "راسلني على واتساب واشرح ما تحتاجه بلغة بسيطة. أحدد السعر الدقيق والنطاق خلال 10 دقائق. مجاناً وبدون التزام. ويمكنك أيضاً رؤية نطاق تقديري أولاً من خلال الحاسبة في صفحة التوظيف.",
+      },
+    ],
+    ctaTitle: "السعر الدقيق على واتساب خلال 10 دقائق",
+    ctaDesc:
+      "اشرح ما تحتاجه بلغة بسيطة، وسأحدد النطاق والسعر الدقيق خلال 10 دقائق. مجاناً وبدون التزام.",
+    ctaWhatsapp: "احصل على سعر دقيق عبر واتساب",
+    ctaCalculator: "شاهد نطاقاً تقديرياً من خلال الحاسبة",
+    whatsappGeneric: "مرحباً حامد، أود عرض سعر لموقعي.",
+  },
+};

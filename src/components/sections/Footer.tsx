@@ -17,6 +17,7 @@ export function Footer({ lang }: { lang: string }) {
       quickLinks: "Quick Links",
       hire: "Hire Me",
       faq: "FAQ",
+      pricingGuide: "Web Design Prices",
       home: "Home",
       silaApp: "Sila Islamic App",
       aiContext: "AI Context (llms.txt)",
@@ -29,6 +30,7 @@ export function Footer({ lang }: { lang: string }) {
       quickLinks: "روابط سريعة",
       hire: "وظّفني",
       faq: "الأسئلة الشائعة",
+      pricingGuide: "أسعار تصميم المواقع",
       home: "الرئيسية",
       silaApp: "تطبيق صلة الإسلامي",
       aiContext: "سياق الذكاء الاصطناعي (llms.txt)",
@@ -41,6 +43,7 @@ export function Footer({ lang }: { lang: string }) {
       quickLinks: "Hızlı Bağlantılar",
       hire: "Beni İşe Al",
       faq: "SSS",
+      pricingGuide: "Web Tasarım Fiyatları",
       home: "Ana Sayfa",
       silaApp: "Sıla İslami Uygulaması",
       aiContext: "Yapay Zeka Bağlamı (llms.txt)",
@@ -129,6 +132,11 @@ export function Footer({ lang }: { lang: string }) {
               <li>
                 <Link href={`/${lang}/faq`} className="text-xs text-muted-foreground hover:text-accent transition-colors">
                   {text.faq}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${lang}/web-tasarim-fiyatlari`} className="text-xs text-muted-foreground hover:text-accent transition-colors">
+                  {text.pricingGuide}
                 </Link>
               </li>
               <li>

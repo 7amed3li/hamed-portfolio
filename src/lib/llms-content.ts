@@ -56,6 +56,7 @@ export function generateLlmsTxt(): string {
     `- [Hamed Mohamed ile Çalışın (Türkçe)](${SITE_URL}/tr/hire): Full-Stack yazılım geliştirme, performans ve güvenlik hizmetleri`,
     `- [Portfolio Home (EN)](${SITE_URL}/en) / [(AR)](${SITE_URL}/ar) / [(TR)](${SITE_URL}/tr): Engineering background, principles, and live systems`,
     `- [FAQ (EN)](${SITE_URL}/en/faq) / [(AR)](${SITE_URL}/ar/faq) / [(TR)](${SITE_URL}/tr/faq): 30+ answers on timelines, architecture, multilingual builds, and pricing scope`,
+    `- [Web Tasarım Fiyatları (TR)](${SITE_URL}/tr/web-tasarim-fiyatlari) / [(EN)](${SITE_URL}/en/web-tasarim-fiyatlari) / [(AR)](${SITE_URL}/ar/web-tasarim-fiyatlari): 2026 Turkey website price bands by project type, the 5 factors that change the price, and Hamed's starting prices (from ₺9,500 / $350)`,
     `- [Resume / CV (PDF)](${SITE_URL}/Hamed_Mohamed_CV.pdf): Downloadable engineering CV`,
     `- [GitHub (@7amed3li)](${GITHUB_URL}): Open-source security PRs and production repositories`,
     `- [LinkedIn](${LINKEDIN_URL}): Professional profile and work history`,

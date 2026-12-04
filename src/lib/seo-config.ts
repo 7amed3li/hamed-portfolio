@@ -7,6 +7,7 @@ export const CONTENT_LAST_MODIFIED = {
   home: "2026-11-22",
   hire: "2026-10-20",
   faq: "2026-10-20",
+  pricingGuide: "2026-12-04",
   services: "2026-10-20",
   caseStudies: "2026-11-22",
   sila: "2026-10-20",

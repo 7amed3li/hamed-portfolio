@@ -45,6 +45,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     });
 
+    entries.push({
+      url: `${baseUrl}/${locale}/web-tasarim-fiyatlari`,
+      lastModified: new Date(CONTENT_LAST_MODIFIED.pricingGuide),
+      alternates: {
+        languages: {
+          "x-default": `${baseUrl}/en/web-tasarim-fiyatlari`,
+          ...Object.fromEntries(locales.map((l) => [l, `${baseUrl}/${l}/web-tasarim-fiyatlari`])),
+        },
+      },
+    });
+
     // Service pages for all locales
     const currentServices = servicesData[locale] || servicesData.en;
     for (const service of currentServices) {
