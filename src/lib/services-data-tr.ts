@@ -376,12 +376,12 @@ export const servicesData: ServicePage[] = [
   {
     slug: "qr-attendance-systems",
     title: "QR Kodlu Yoklama Sistemi Geliştirme",
-    metaTitle: "QR Yoklama Sistemi Geliştiricisi | Hamed Mohamed",
+    metaTitle: "Üniversiteler için QR Yoklama Sistemi ve Yazılımı | Hamed Mohamed",
     metaDescription:
-      "Bir QR yoklama sistemine mi ihtiyacınız var? Hamed Mohamed, Node.js ve React kullanarak okullar ve şirketler için özel sistemler geliştirir.",
-    h1: "Okullar, Şirketler ve Etkinlikler için QR Yoklama Sistemi Geliştiricisi",
+      "Üniversiteler ve okullar için QR kodlu yoklama yazılımı geliştiriyorum: öğrenci devam takibi, fakülte panelleri ve otomatik raporlar. Üretimdeki sistemim 1.713 aktif kullanıcıya hizmet veriyor.",
+    h1: "Üniversiteler için QR Kodlu Yoklama Sistemi Geliştirme",
     intro:
-      "Öğrencilerin, çalışanların veya etkinlik katılımcılarının telefonlarını kullanarak giriş yapmaları (yoklama) için bir yola ihtiyacınız varsa, Hamed Mohamed eksiksiz bir QR yoklama sistemi kurabilir. Kağıt yok. Manuel kayıt defterleri yok. Katılımcılar bir QR kodunu tarar ve yoklamaları anında kaydedilir.",
+      "Üniversiteler ve okullar için özel QR yoklama sistemleri geliştiriyorum. Kağıt yok, manuel yoklama defteri yok. Öğrenciler telefonlarıyla QR kodu tarar, yoklamaları anında kaydedilir; öğretim üyeleri ve yöneticiler her şeyi panelden takip eder. Geliştirdiğim sistem Türkiye'de bir üniversitede 1.713 aktif kullanıcı için üretimde çalışıyor: 1.666 öğrenci, 40 akademisyen ve 7 yönetici.",
     forWho:
       "Okullar ve üniversiteler, şirket içi İK ekipleri, konferans ve etkinlik organizatörleri, eğitim programları ve kimin katıldığını takip etmesi gereken her türlü organizasyon.",
     whatIBuild: [
@@ -414,6 +414,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Aynı anda yüzlerce öğrencinin tarama yapmasını kaldırabilir mi?",
         a: "Evet. Oluşturduğum sistem yüksek eşzamanlılığı (concurrency) işleyecek şekilde tasarlandı. Saniyede 653 istek ile test edildi, bu nedenle yüzlerce öğrenci aynı anda çökme olmadan tarama yapabilir.",
+      },
+      {
+        q: "Üniversitemize özel bir yoklama yazılımı geliştirir misiniz?",
+        a: "Evet. Sistemi fakültelerinize, bölümlerinize ve ders yapınıza göre kuruyorum; çok fakülteli destek ve ders ya da bölüm bazında raporlar dahil. Teslim ettiğim üretim sistemi 42 ders, 13 bölüm ve 6 fakülteyi kapsıyor; aynı mimariyi sizin üniversitenize uyarlarım.",
+      },
+      {
+        q: "Kuruma özel QR yoklama yazılımının fiyatı nasıl belirlenir?",
+        a: "Fiyat; fakülte sayısı, mevcut öğrenci veritabanınızla entegrasyon ve raporlama ihtiyaçlarına göre belirlenir. Bu tür sistemler özel yazılım bandıma girer; yapınızı bana yazın, size yazılı kapsam ve fiyat teklifiyle döneyim. Genel fiyat aralıklarımı fiyat rehberi sayfamda da bulabilirsiniz.",
       },
     ],
   },

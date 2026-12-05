@@ -380,12 +380,12 @@ export const servicesData: ServicePage[] = [
   {
     slug: "qr-attendance-systems",
     title: "QR Attendance System Development",
-    metaTitle: "QR Attendance System Developer | Hamed Mohamed",
+    metaTitle: "QR Attendance Software for Universities in Turkey | Hamed Mohamed",
     metaDescription:
-      "Need a QR attendance system? Hamed Mohamed builds custom QR-based attendance systems for schools, universities, companies, and events using Node.js and React.",
-    h1: "QR Attendance System Developer for Schools, Companies, and Events",
+      "I build custom QR attendance software for universities and schools in Turkey: student check-in by QR code, faculty dashboards and automatic reports. My production system serves 1,713 active users.",
+    h1: "QR Attendance System Development for Universities and Schools",
     intro:
-      "If you need a way for students, employees, or event attendees to check in using their phones, Hamed Mohamed can build a complete QR attendance system. No paper. No manual registers. Participants scan a QR code and their attendance is recorded instantly.",
+      "I build custom QR attendance systems for universities and schools. No paper. No manual registers. Students scan a QR code with their phones and their attendance is recorded instantly, while lecturers and admins follow everything from a dashboard. The system I built runs in production at a university in Turkey for 1,713 active users: 1,666 students, 40 academics and 7 admins.",
     forWho:
       "Schools and universities, corporate HR teams, conference and event organizers, training programs, and any organization that needs to track who showed up.",
     whatIBuild: [
@@ -418,6 +418,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Can it handle hundreds of students scanning at the same time?",
         a: "Yes. The system Hamed built handles high concurrency, tested at 653 requests per second, so hundreds of students can scan at the same time without issues.",
+      },
+      {
+        q: "Do you build custom attendance management software for universities?",
+        a: "Yes. I build the system around your faculties, departments and course structure, with multi-faculty support and reports per course or department. The production system I delivered covers 42 courses, 13 departments and 6 faculties, and it is the same architecture I would adapt to your university.",
+      },
+      {
+        q: "What does a custom QR attendance system cost for an institution?",
+        a: "It depends on the number of faculties, integrations with your existing student database and reporting needs. Custom systems fall in my custom software tier; message me with your structure and I will reply with a written quote and scope.",
       },
     ],
   },
