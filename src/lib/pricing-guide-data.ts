@@ -163,6 +163,10 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
         title: "Teslim süresi",
         desc: "Aynı kapsam daha kısa sürede istenirse daha yoğun çalışma gerekir. Standart teslim sürelerim yukarıda yazıyor.",
       },
+      {
+        title: "Node.js ve API geliştirme",
+        desc: "Backend işi sayfa sayısıyla değil, kapsamla fiyatlanır: API uç noktalarının sayısı, veritabanı tasarımı, entegrasyonlar ve beklenen trafik fiyatı belirler. İstanbul Node.js API geliştirme projeleri özel yazılım bandıma girer ve ₺35.000'den başlar; kesin fiyat, uç noktaları birlikte netleştirdikten sonra yazılı teklifle sabitlenir.",
+      },
     ],
     faqTitle: "Sık sorulan sorular",
     faqs: [
@@ -185,6 +189,14 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       {
         q: "Kesin fiyatı nasıl öğrenirim?",
         a: "WhatsApp'tan yazın, ne istediğinizi sade bir dille anlatın. 10 dakika içinde kesin fiyatı ve kapsamı netleştiriyorum. Ücretsiz, bağlayıcı değil. İsterseniz önce işe alım sayfasındaki hesaplayıcı ile tahmini aralığı da görebilirsiniz.",
+      },
+      {
+        q: "İstanbul'da kurumsal web sitesi fiyatı ne kadar?",
+        a: "2026 rehberlerinde şablon tabanlı kurumsal site 15.000 TL'den, özel tasarımlı kurumsal site 50.000 TL'den başlıyor. Benim Kurumsal & Çok Dilli paketim ₺19.500'den başlıyor; 5-15 sayfa, yönetim paneli ve 10 dile kadar destek içeriyor. Kesin fiyat için WhatsApp'tan yazın ya da işe alım sayfasındaki hesaplayıcı ile önce tahmini aralığı görün.",
+      },
+      {
+        q: "Türkiye genelinde web sitesi fiyatları İstanbul'dan farklı mı?",
+        a: "Rehberlerdeki bantlar Türkiye geneli için yayınlanıyor; İstanbul'daki ajans fiyatları genelde bandın üst tarafında kalıyor. Ben İstanbul merkezli çalışıyorum ve başlangıç fiyatlarım şehre göre değişmiyor: tek sayfa ₺9.500'den, kurumsal site ₺19.500'den, özel yazılım ₺35.000'den başlıyor.",
       },
     ],
     ctaTitle: "Kesin fiyat 10 dakikada WhatsApp'ta",
@@ -318,6 +330,10 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
         title: "Delivery time",
         desc: "The same scope in a shorter time needs more intensive work. My standard delivery times are written above.",
       },
+      {
+        title: "Node.js and API development",
+        desc: "Backend work is priced by scope, not by page count: the number of API endpoints, the database design, integrations and expected traffic set the price. Node.js and API development projects fall in my custom software tier, from $1,400+, and the exact figure is fixed in a written quote once we map the endpoints together.",
+      },
     ],
     faqTitle: "Frequently asked questions",
     faqs: [
@@ -340,6 +356,14 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       {
         q: "How do I get an exact quote?",
         a: "Message me on WhatsApp and describe what you need in plain language. I fix the exact price and scope within 10 minutes. It is free and not binding. You can also see an estimated range first with the calculator on the hire page.",
+      },
+      {
+        q: "How much does a corporate website cost in Turkey?",
+        a: "The 2026 guides put template-based corporate sites from 15,000 TL and custom-designed corporate sites from 50,000 TL. My Corporate & Multi-Language package starts at $750 for 5 to 15 pages with an admin panel and up to 10 languages. Message me on WhatsApp for an exact quote, or use the calculator on the hire page to see an estimated range first.",
+      },
+      {
+        q: "How much does a website cost in Istanbul?",
+        a: "Istanbul agency quotes usually sit at the top of the Turkey bands above. My starting prices do not change by city: one-page and restaurant sites from $350, corporate and multi-language sites from $750, and custom software from $1,400+. I am based in Istanbul.",
       },
     ],
     ctaTitle: "Exact price on WhatsApp in 10 minutes",
@@ -473,6 +497,10 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
         title: "مدة التسليم",
         desc: "نفس النطاق في وقت أقصر يحتاج عملاً أكثر كثافة. مدد التسليم القياسية مكتوبة أعلاه.",
       },
+      {
+        title: "تطوير Node.js وواجهات API",
+        desc: "أعمال الباك إند تُسعَّر حسب النطاق لا عدد الصفحات: عدد نقاط API وتصميم قاعدة البيانات والتكاملات وحجم الحركة المتوقع هي ما يحدد السعر. مشاريع تطوير واجهات API بـ Node.js تدخل ضمن باقة البرمجيات المخصصة، من 1,400 دولار فأكثر، ويُثبَّت السعر الدقيق في عرض مكتوب بعد تحديد النقاط معاً.",
+      },
     ],
     faqTitle: "أسئلة شائعة",
     faqs: [
@@ -495,6 +523,14 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       {
         q: "كيف أحصل على عرض سعر دقيق؟",
         a: "راسلني على واتساب واشرح ما تحتاجه بلغة بسيطة. أحدد السعر الدقيق والنطاق خلال 10 دقائق. مجاناً وبدون التزام. ويمكنك أيضاً رؤية نطاق تقديري أولاً من خلال الحاسبة في صفحة التوظيف.",
+      },
+      {
+        q: "كم تكلفة موقع شركة في تركيا؟",
+        a: "في أدلة 2026 تبدأ مواقع الشركات المبنية على قوالب من 15,000 ليرة، ومواقع الشركات بتصميم مخصص من 50,000 ليرة. باقة الشركات والعيادات عندي تبدأ من 750 دولاراً وتشمل 5 إلى 15 صفحة ولوحة تحكم وحتى 10 لغات. راسلني على واتساب لعرض سعر دقيق، أو جرّب الحاسبة في صفحة التوظيف لترى نطاقاً تقديرياً أولاً.",
+      },
+      {
+        q: "ما أسعار تصميم المواقع في إسطنبول؟",
+        a: "عروض وكالات إسطنبول تكون عادة في الطرف الأعلى من النطاقات التركية أعلاه. أسعاري لا تتغير بحسب المدينة: الصفحة الواحدة ومواقع المطاعم من 350 دولاراً، ومواقع الشركات متعددة اللغات من 750 دولاراً، والبرمجيات المخصصة من 1,400 دولار فأكثر. أقيم في إسطنبول وأبني للعملاء هنا وعن بُعد.",
       },
     ],
     ctaTitle: "السعر الدقيق على واتساب خلال 10 دقائق",

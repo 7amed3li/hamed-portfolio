@@ -92,6 +92,30 @@ export default async function PricingGuidePage({
           <p className="text-base text-muted-foreground max-w-2xl leading-relaxed">
             {data.intro}
           </p>
+          <div className="flex flex-col sm:flex-row gap-3 mt-8">
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={tactileButtonClasses(
+                "primary",
+                "inline-flex items-center justify-center gap-2 px-6 py-4 text-xs sm:text-sm tracking-widest"
+              )}
+            >
+              <MessageCircle className="w-4 h-4 shrink-0" />
+              <span>{data.ctaWhatsapp}</span>
+            </a>
+            <Link
+              href={`/${safeLang}/hire`}
+              className={tactileButtonClasses(
+                "outline",
+                "inline-flex items-center justify-center gap-2 px-6 py-4 text-xs sm:text-sm tracking-widest"
+              )}
+            >
+              <Calculator className="w-4 h-4 shrink-0" />
+              <span>{data.ctaCalculator}</span>
+            </Link>
+          </div>
         </section>
 
         {/* Market bands */}
