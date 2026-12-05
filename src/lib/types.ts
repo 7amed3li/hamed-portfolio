@@ -10,6 +10,7 @@ export type ServicePage = {
   technologies: string[];
   businessValue: string;
   proof: string;
+  relatedReading?: { label: string; href: string }[];
   faq: { q: string; a: string }[];
 };
 

@@ -139,6 +139,7 @@ export default async function ServicePage({
       whatHamedCanBuild: "What Hamed Can Build",
       businessValue: "Business Value",
       realWorldProof: "Real-World Experience",
+      relatedReading: "Related Reading",
       commonQuestions: "Common Questions",
       technologiesUsed: "Technologies Used",
       getInTouch: "Get in Touch",
@@ -163,6 +164,7 @@ export default async function ServicePage({
       whatHamedCanBuild: "ما الذي سأبنيه لك",
       businessValue: "القيمة التجارية",
       realWorldProof: "خبرة حقيقية ومشاريع حية",
+      relatedReading: "قراءات ذات صلة",
       commonQuestions: "أسئلة شائعة",
       technologiesUsed: "التقنيات المستخدمة",
       getInTouch: "تواصل مباشر",
@@ -187,6 +189,7 @@ export default async function ServicePage({
       whatHamedCanBuild: "Neler Geliştirebilirim?",
       businessValue: "İş Değeri",
       realWorldProof: "Gerçek Dünya Deneyimi",
+      relatedReading: "İlgili Yazılar",
       commonQuestions: "Sıkça Sorulan Sorular",
       technologiesUsed: "Kullanılan Teknolojiler",
       getInTouch: "İletişime Geçin",
@@ -444,6 +447,27 @@ export default async function ServicePage({
                   </div>
                 )}
               </div>
+
+              {/* Related Reading */}
+              {service.relatedReading && service.relatedReading.length > 0 && (
+                <div>
+                  <h2 className="section-label mb-5">
+                    {ui.relatedReading}
+                  </h2>
+                  <ul className="space-y-3">
+                    {service.relatedReading.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={`/${lang}${link.href}`}
+                          className="text-sm font-bold text-accent hover:underline"
+                        >
+                          {lang === "ar" ? `← ${link.label}` : `${link.label} →`}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {/* FAQ */}
               <div>

@@ -85,6 +85,10 @@ export const servicesData: ServicePage[] = [
       "Dijital bir menüyü güncellemek, yeni menüler yazdırmaktan daha ucuzdur, daha profesyonel görünür ve müşteriler QR kodu tarayarak anında erişebilir. Ayrıca, restoranınızın Google aramalarında görünmesine yardımcı olur. Siparişler bir pazar yeri uygulaması yerine kendi sitenizden aktığında, kendi sitenizden gelen doğrudan siparişlerde platform komisyonu ödemezsiniz.",
     proof:
       "İstanbul'da üç canlı üretim restoran platformu geliştirdi: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 10 dilde 970+ SSG sayfası, 6 canlı döviz kuru ve PostgreSQL + Prisma 7 & Argon2 yönetici paneli), Lucky Sushi & Chinese (luckysushichinese.com.tr. Alibeyköy, Zeytinburnu ve Sarıyer şubeleri için 5 dilli ve şubeye özel WhatsApp sipariş akışı) ve Kardeşler Cihangir (kardeslercihangir.com, 11 dil, 6 para birimi ve 25+ 301 WordPress yönlendirmesi).",
+    relatedReading: [
+      { label: "Çok Şubeli Restoran Sipariş Mimarisi: Şube Yönlendirme ve 970+ SSG Sayfası", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
+      { label: "Komisyonsuz QR Restoran Menüsü: 11 Dil, Canlı Kur ve WhatsApp Sipariş Mimarisi", href: "/blog/qr-restaurant-menu-without-commissions" },
+    ],
     faq: [
       {
         q: "Müşterilerin menüyü görmek için bir uygulama indirmesi gerekiyor mu?",
@@ -445,6 +449,9 @@ export const servicesData: ServicePage[] = [
       "Manuel yoklama takibi zaman kaybettirir ve hile yapılması kolaydır. Bir QR sistemi size haftada saatlerce zaman kazandırır, doğru kayıtlar sunar ve otomatik olarak raporlar üretir. Ben 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)nin canlı (production) olarak kullandığı böyle bir sistem inşa ettim.",
     proof:
       "Tokat Gaziosmanpaşa Üniversitesi'nde 6 fakültedeki 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)ye hizmet veren tam bir QR yoklama sistemi geliştirdi ve devreye aldı. Sistem, %98 gecikme azalması ve kesintilere karşı %99.9 çalışma süresi elde etti.",
+    relatedReading: [
+      { label: "Yüksek Eşzamanlı QR Yoklama Mimarisi: %98 Daha Düşük Gecikme ve 653 req/s Hız", href: "/blog/qr-attendance-system-architecture-scale" },
+    ],
     faq: [
       {
         q: "QR yoklama sistemi nasıl çalışır?",
@@ -545,6 +552,9 @@ export const servicesData: ServicePage[] = [
       "WordPress siteleri eklentiler biriktikçe yavaşlar ve her yeniden tasarım, müşterilerinizi getiren sıralamaları riske atar. Planlı bir geçiş trafiği korur, eklenti bakım yükünü kaldırır ve size daha hızlı, işletmesi ucuz ve genişletmesi kolay bir site verir.",
     proof:
       "Kardeşler restoran platformunu WordPress'ten Next.js'e, 25'ten fazla kalıcı yönlendirmeyle taşıdım ve indekslenmiş sayfalarının 11 dilde çalışmaya devam etmesini sağladım. Kendi portföyüm ve teslim ettiğim müşteri platformları üretimde Next.js 16 ile çalışıyor; blogumdaki geçiş makalesi, izlediğim kontrol listesini aynen belgeler.",
+    relatedReading: [
+      { label: "WordPress'ten Next.js'e Sıralama Kaybetmeden Geçiş Rehberi", href: "/blog/migrate-wordpress-to-nextjs-without-losing-seo" },
+    ],
     faq: [
       {
         q: "WordPress'ten Next.js'e geçerken Google sıralamamı kaybeder miyim?",
@@ -589,6 +599,9 @@ export const servicesData: ServicePage[] = [
       "Yurt dışı hastalar, İstanbul'a gelmeden çok önce klinikleri telefonlarından, Arapça veya Rusça karşılaştırır. Net branş sayfaları ve kolay bir ilk temas içeren hızlı, çok dilli bir site bu araştırmayı başvuruya çevirir; hastayı yavaş bir rakibe kaptırmaz.",
     proof:
       "Beş dilde canlı bir medikal turizm platformu olan Healix Medical'i geliştirdim: dil başına 12 branş koordinasyon sayfası ve 11 hasta rehberi, Türkiye'de 33 anlaşmalı sağlık kurumunu içeren aranabilir bir rehber ve gizlilik öncelikli bir iletişim formu. Healix vaka analizi ve blogumdaki çok dilli mimari makalesi bu yapıyı belgeler.",
+    relatedReading: [
+      { label: "5 Dilli Sağlık Turizmi Platformu Mimarisi: Arapça RTL ve Gizlilik", href: "/blog/multilingual-medical-tourism-website-architecture" },
+    ],
     faq: [
       {
         q: "Yurt dışından hasta kabul eden klinikler için site yapıyor musunuz?",
@@ -633,6 +646,9 @@ export const servicesData: ServicePage[] = [
       "İnşaat alıcıları aylarca araştırır ve projelerini gerçekten görebildikleri şirketleri kısa listeye alır. Teslim ettiğiniz projeleri düzgün gösteren, şantiye ziyaretinde telefonda hızlı açılan ve ilk aramayı kolaylaştıran bir site, broşür sitenin kaybettiği işleri kazandırır.",
     proof:
       "Genç Group kurumsal platformunu geliştirdim: ziyaretçilerin bina kütlesini, cephe malzemelerini ve aydınlatmayı gerçek zamanlı değiştirdiği etkileşimli bir 3D mimari tasarım laboratuvarı ve etkileşimli bir otomotiv mühendisliği sunumu içeren çift markalı bir inşaat sitesi. Vaka analizi ve blogumdaki 3D platform makalesi bu işi belgeler.",
+    relatedReading: [
+      { label: "Kurumsal İnşaat ve Otomotiv Web Platformları: Next.js 16 ve Etkileşimli 3D", href: "/blog/corporate-construction-3d-web-platform-nextjs" },
+    ],
     faq: [
       {
         q: "Türkiye'deki inşaat şirketleri için web sitesi yapıyor musunuz?",
@@ -676,6 +692,10 @@ export const servicesData: ServicePage[] = [
       "Bir yapılandırıcı, ziyaretçinin gerçek sorusunu, benimki nasıl görünür sorusunu, saniyeler içinde yanıtlar. İşletmeler etkileşimli 3D'yi maketten satış öncesi projeler için, mühendisliği görsel anlatmak için ve ziyaretçiyi başvuru gönderecek kadar sayfada tutmak için kullanır.",
     proof:
       "Genç Group platformu, kütle, cephe malzemesi ve aydınlatmanın gerçek zamanlı değiştiği etkileşimli 3D mimari tasarım laboratuvarımı ve 4 aşamalı etkileşimli bir otomotiv anatomisini taşır. Blogumdaki 3D platform makalesi mimariyi açıklar; Three.js eğitimim bir sahnenin adım adım nasıl kurulduğunu gösterir.",
+    relatedReading: [
+      { label: "Kurumsal İnşaat ve Otomotiv Web Platformları: Next.js 16 ve Etkileşimli 3D", href: "/blog/corporate-construction-3d-web-platform-nextjs" },
+      { label: "Three.js ile Etkileşimli 3D Web Sitesi Nasıl Yapılır: Adım Adım", href: "/blog/how-to-build-interactive-3d-website-three-js" },
+    ],
     faq: [
       {
         q: "Etkileşimli 3D siteler telefonlarda çalışır mı?",

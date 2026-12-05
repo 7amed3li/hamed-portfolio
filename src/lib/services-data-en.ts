@@ -81,6 +81,10 @@ export const servicesData: ServicePage[] = [
       "A digital menu is cheaper to update than printing new menus, looks more professional, and customers can access it instantly by scanning a QR code. It also helps your restaurant appear in Google searches. And when orders run through your own website instead of a marketplace app, you pay no platform commission on direct orders through your own site.",
     proof:
       "Built and deployed three live restaurant platforms in Istanbul: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 970+ SSG pages, 10 languages, 6 live currencies, PostgreSQL + Prisma 7 & Argon2 owner portal), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 Istanbul branches, 5 languages including RTL & Chinese, branch-aware WhatsApp ordering), and Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com, 11 languages, 6 currencies, 25+ WordPress 301 redirects).",
+    relatedReading: [
+      { label: "Multi-Branch Restaurant Ordering Architecture: Branch Routing & 970+ SSG Pages", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
+      { label: "Commission-Free QR Restaurant Menus: 11 Languages & WhatsApp Orders", href: "/blog/qr-restaurant-menu-without-commissions" },
+    ],
     faq: [
       {
         q: "Do customers need to download an app to see the menu?",
@@ -445,6 +449,9 @@ export const servicesData: ServicePage[] = [
       "Manual attendance tracking wastes time and is easy to cheat. A QR system saves hours per week, gives you accurate records, and generates reports automatically. Hamed built one that runs in production for 1,713 active users (1,666 students & 40 academics + 7 admins) daily.",
     proof:
       "Built a complete QR attendance system deployed at Tokat Gaziosmanpaşa University serving 1,713 active users (1,666 students & 40 academics + 7 admins) across 42 courses, 13 departments & 6 faculties (Apr 2025 – Jun 2026). The system achieved 98% latency reduction (94.91ms → 1.53ms) and remediated 18 security findings.",
+    relatedReading: [
+      { label: "Scaling a QR Attendance System to 653 req/s and 98% Lower API Latency", href: "/blog/qr-attendance-system-architecture-scale" },
+    ],
     faq: [
       {
         q: "How does a QR attendance system work?",
@@ -545,6 +552,9 @@ export const servicesData: ServicePage[] = [
       "WordPress sites slow down as plugins pile up, and every redesign risks the rankings that bring your customers. A planned migration keeps the traffic, removes the plugin maintenance burden, and gives you a faster site that is cheaper to run and easier to extend.",
     proof:
       "I migrated the Kardeşler restaurant platform from WordPress to Next.js with more than 25 permanent redirects, keeping its indexed pages working across 11 languages. My own portfolio and the client platforms I ship run on Next.js 16 in production; the migration article on my blog documents the exact checklist I follow.",
+    relatedReading: [
+      { label: "How to Migrate WordPress to Next.js Without Losing Rankings", href: "/blog/migrate-wordpress-to-nextjs-without-losing-seo" },
+    ],
     faq: [
       {
         q: "Will I lose my Google rankings when I move from WordPress to Next.js?",
@@ -589,6 +599,9 @@ export const servicesData: ServicePage[] = [
       "International patients compare clinics on their phones, in Arabic or Russian, long before they land in Istanbul. A fast multilingual site with clear specialty pages and an easy first contact turns that research into inquiries, instead of losing the patient to a slower competitor.",
     proof:
       "I built Healix Medical, a live medical tourism platform in 5 languages with 12 specialty coordination pages and 11 patient guides per language, a searchable directory of 33 contracted healthcare facilities in Türkiye, and a privacy-first contact form. The Healix case study and the multilingual architecture article on my blog document the build.",
+    relatedReading: [
+      { label: "5-Language Medical Tourism Website Architecture: Arabic RTL & Privacy", href: "/blog/multilingual-medical-tourism-website-architecture" },
+    ],
     faq: [
       {
         q: "Do you build websites for clinics that receive patients from abroad?",
@@ -633,6 +646,9 @@ export const servicesData: ServicePage[] = [
       "Construction buyers research for months and shortlist the companies whose projects they can actually see. A website that shows your delivered projects properly, loads fast on a phone during a site visit, and makes the first call easy wins work that a brochure site loses.",
     proof:
       "I built the Genç Group corporate platform: a dual-brand construction site with an interactive 3D architectural design lab where visitors switch building massing, facade materials and lighting in real time, plus an interactive automotive engineering showcase. The case study and the 3D platform article on my blog document the work.",
+    relatedReading: [
+      { label: "Corporate Construction & Automotive Web Platforms: Next.js 16 & Interactive 3D", href: "/blog/corporate-construction-3d-web-platform-nextjs" },
+    ],
     faq: [
       {
         q: "Do you build websites for construction companies in Turkey?",
@@ -676,6 +692,10 @@ export const servicesData: ServicePage[] = [
       "A configurator answers the visitor's real question, what would mine look like, in seconds. Businesses use interactive 3D to pre-sell off-plan projects, explain engineering visually, and keep visitors on the page long enough to send an inquiry.",
     proof:
       "The Genç Group platform carries my interactive 3D architectural design lab, where massing, facade materials and lighting switch in real time, and a 4-stage interactive automotive anatomy. The 3D platform article on my blog explains the architecture, and my Three.js tutorial walks through building a scene step by step.",
+    relatedReading: [
+      { label: "Corporate Construction & Automotive Web Platforms: Next.js 16 & Interactive 3D", href: "/blog/corporate-construction-3d-web-platform-nextjs" },
+      { label: "How to Build an Interactive 3D Website with Three.js, Step by Step", href: "/blog/how-to-build-interactive-3d-website-three-js" },
+    ],
     faq: [
       {
         q: "Do interactive 3D websites work on phones?",
