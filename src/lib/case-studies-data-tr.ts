@@ -484,7 +484,7 @@ export const caseStudies: CaseStudy[] = [
       "Gizlilik Öncelikli İletişim API",
     ],
     heroStat: {
-      value: "Marka adında Google #1 · Site haritasında 350 sayfa",
+      value: "Search Console'a kayıtlı 350 sayfalık site haritası",
       label: "5 dil (doğal Arapça RTL), 12 tıbbi branş, 11 rehber ve 33 anlaşmalı sağlık tesisi",
     },
     problem:
@@ -503,9 +503,9 @@ export const caseStudies: CaseStudy[] = [
     ],
     results: [
       {
-        metric: "Google Marka Aramalarında #1 Sıralama",
+        metric: "Site Haritası Search Console ve Bing Webmaster Tools'a Kayıtlı",
         description:
-          "Yayına alındıktan kısa süre sonra 'healix istanbul' aramasında Google'da #1 sıraya yerleşti ve 350 URL'lik site haritasının tamamı Google Search Console ve Bing Webmaster Tools'a kaydedildi.",
+          "350 URL'lik site haritasının tamamı Google Search Console ve Bing Webmaster Tools'a kaydedildi ve 5 dilin tamamını kapsıyor.",
       },
       {
         metric: "5 Dilde Canlı Site Haritasında 350 Sayfa",

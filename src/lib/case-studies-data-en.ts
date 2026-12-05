@@ -484,7 +484,7 @@ export const caseStudies: CaseStudy[] = [
       "Privacy-First Enquiry API",
     ],
     heroStat: {
-      value: "#1 on Google for the brand name · 350 sitemap pages",
+      value: "350 sitemap pages registered in Search Console",
       label: "5 languages (native Arabic RTL), 12 medical specialties, 11 guides & 33 contracted facilities",
     },
     problem:
@@ -503,9 +503,9 @@ export const caseStudies: CaseStudy[] = [
     ],
     results: [
       {
-        metric: "#1 Google Ranking for Brand Queries",
+        metric: "Sitemap Registered in Search Console and Bing Webmaster Tools",
         description:
-          "Ranked #1 on Google for 'healix istanbul' shortly after launch, with the full 350-URL sitemap registered in Google Search Console and Bing Webmaster Tools.",
+          "The full 350-URL sitemap is registered in Google Search Console and Bing Webmaster Tools, so all 5 language versions are submitted for indexing.",
       },
       {
         metric: "350 Pages in the Live Sitemap Across 5 Languages",

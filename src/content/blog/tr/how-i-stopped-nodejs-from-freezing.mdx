@@ -130,6 +130,8 @@ return results;
 > **Şifreler Üzerine Güvenlik Notu:**
 > Yukarıdaki kodda, eski sistem (legacy) oluşturulan geçici şifrenin e-posta ile gönderilmesini gerektiriyordu. **Modern bir üretim (production) sisteminde, şifreleri düz metin (plain text) olarak e-postalamak bir anti-pattern'dir (kötü uygulama).** Çok daha güvenli bir yaklaşım, kullanıcıyı şifresiz kaydetmek ve kuyruğa bir `activationToken` ekleyerek, kendi şifrelerini belirlemeleri için onlara güvenli bir *sihirli bağlantı (magic link)* e-postası göndermektir.
 
+Örnekteki bir basitleştirmeye dikkat: bu koddaki bellek içi `pendingEmails` dizisi yalnızca fikri anlatan bir illüstrasyondur, gerçek bir üretim kuyruğu değildir. Yalnızca süreç belleğinde tutulan veriler, transaction onaylandıktan sonra ancak e-postalar gönderilmeden önce süreç durursa kaybolur. Üretimde güvenli desen, kalıcı bir kuyruk ya da transactional outbox kullanmaktır: gönderim işi aynı transaction içinde veritabanına yazılır ve ayrı bir worker tarafından gönderilir.
+
 ## Sonuç
 Aradaki fark gece ve gündüz gibiydi.
 

@@ -130,6 +130,8 @@ return results;
 > **Security Note on Passwords:**
 > In the code above, the legacy system required emailing the generated temporary password. **In a modern production system, emailing plain passwords is an anti-pattern.** A much safer approach is saving the user without a password and pushing an `activationToken` to the queue, emailing them a secure *magic link* to set their own password.
 
+One simplification to flag: the in-memory `pendingEmails` array in this code is an illustration, not a production queue. Anything held only in process memory disappears if the process stops after the transaction commits and before the emails go out. In production, the safer pattern is a durable queue or a transactional outbox, where the email job is written to the database inside the same transaction and dispatched by a separate worker.
+
 ## Result
 The difference was night and day. 
 

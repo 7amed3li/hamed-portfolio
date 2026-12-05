@@ -484,7 +484,7 @@ export const caseStudies: CaseStudy[] = [
       "نموذج تواصل يحترم الخصوصية",
     ],
     heroStat: {
-      value: "#1 في جوجل لاسم العلامة · 350 صفحة في خريطة الموقع",
+      value: "350 صفحة في خريطة موقع مسجلة في Search Console",
       label: "5 لغات (عربي RTL أصلي)، 12 تخصصاً طبياً، 11 دليلاً ودليل تفاعلي لـ 33 منشأة صحية متعاقدة",
     },
     problem:
@@ -503,9 +503,9 @@ export const caseStudies: CaseStudy[] = [
     ],
     results: [
       {
-        metric: "المركز #1 في بحث جوجل لاسم العلامة",
+        metric: "تسجيل خريطة الموقع في Search Console وBing Webmaster Tools",
         description:
-          "تصدّر الموقع النتيجة الأولى في جوجل عند البحث عن 'healix istanbul' مع تسجيل خريطة الموقع كاملة (350 رابطاً) في Google Search Console وBing Webmaster Tools.",
+          "سُجلت خريطة الموقع كاملة (350 رابطاً) في Google Search Console وBing Webmaster Tools، وتغطي اللغات الخمس جميعاً.",
       },
       {
         metric: "350 صفحة في خريطة الموقع الحية عبر 5 لغات",
