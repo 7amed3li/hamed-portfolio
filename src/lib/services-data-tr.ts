@@ -56,12 +56,12 @@ export const servicesData: ServicePage[] = [
   {
     slug: "restaurant-menu-websites",
     title: "Restoran Menü Web Sitesi Geliştirme",
-    metaTitle: "Restoran Menü Web Sitesi Geliştiricisi | Hamed Mohamed",
+    metaTitle: "İstanbul Restoran QR Menü Sistemi ve Web Sitesi Tasarımı | Hamed Mohamed",
     metaDescription:
-      "Dijital bir menüye veya restoran web sitesine mi ihtiyacınız var? Hamed Mohamed, uygulama indirmeden telefonda çalışan hızlı restoran menü siteleri geliştirir.",
-    h1: "Restoran ve Kafe Menü Web Sitesi Geliştiricisi",
+      "İstanbul ve Türkiye genelinde restoranlar için QR menü sistemleri ve web siteleri geliştiriyorum: Türkçe, İngilizce ve Arapça çok dilli menüler, kendi sitenizden komisyonsuz doğrudan sipariş ve WhatsApp sipariş sistemi.",
+    h1: "İstanbul Restoranları için QR Menü Sistemi ve Web Sitesi Tasarımı",
     intro:
-      "Bir restoran, kafe veya gıda işletmesi yönetiyorsanız ve müşterilerin telefonlarıyla tarayabileceği temiz bir dijital menü istiyorsanız, Hamed Mohamed bunu yapabilir. Uygulama indirmeye gerek yok. Müşteriler bir QR kodunu tarar ve tüm menünüz anında ekranlarında belirir.",
+      "İstanbul'da ve Türkiye genelinde restoranlar için QR menü sistemleri ve eksiksiz restoran web siteleri geliştiriyorum. Uygulama indirmeye gerek yok: müşterileriniz QR kodu tarar, menünüz kendi dillerinde anında ekranlarına gelir. Geliştirdiğim restoran sitelerinde siparişler kendi web sitenizden veya WhatsApp üzerinden doğrudan size ulaşır, siparişlerinizden platform komisyonu kesilmez.",
     forWho:
       "Restoranlar, kafeler, yemek arabaları, fırınlar, meyve suyu barları ve profesyonel bir dijital menü isteyen her türlü gıda işletmesi.",
     whatIBuild: [
@@ -72,11 +72,13 @@ export const servicesData: ServicePage[] = [
       "Her telefonda hızlı yüklenen menü sayfaları",
       "Yönetici tarafından güncellenebilir menüler (fiyatları kodsuz kendiniz güncelleyebilirsiniz)",
       "Canlı döviz çevirici ve WhatsApp doğrudan sipariş",
+      "Kendi sitenizden komisyonsuz doğrudan online sipariş",
+      "Tek ve çok şubeli restoranlar için WhatsApp sipariş sistemi",
       "Kapsamlı Yerel SEO ve Google için Schema.org yapılandırılmış verileri",
     ],
     technologies: ["React 19", "Next.js 16", "Supabase", "Node.js", "Tailwind CSS", "Schema.org Local SEO", "WhatsApp API", "Gerçek Zamanlı Döviz API"],
     businessValue:
-      "Dijital bir menüyü güncellemek, yeni menüler yazdırmaktan daha ucuzdur, daha profesyonel görünür ve müşteriler QR kodu tarayarak anında erişebilir. Ayrıca, restoranınızın Google aramalarında görünmesine yardımcı olur.",
+      "Dijital bir menüyü güncellemek, yeni menüler yazdırmaktan daha ucuzdur, daha profesyonel görünür ve müşteriler QR kodu tarayarak anında erişebilir. Ayrıca, restoranınızın Google aramalarında görünmesine yardımcı olur. Siparişler bir pazar yeri uygulaması yerine kendi sitenizden aktığında, kendi sitenizden gelen doğrudan siparişlerde platform komisyonu ödemezsiniz.",
     proof:
       "İstanbul'da üç canlı üretim restoran platformu geliştirdi: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 10 dilde 970+ SSG sayfası, 6 canlı döviz kuru ve PostgreSQL + Prisma 7 & Argon2 yönetici paneli), Lucky Sushi & Chinese (luckysushichinese.com.tr. Alibeyköy, Zeytinburnu ve Sarıyer şubeleri için 5 dilli ve şubeye özel WhatsApp sipariş akışı) ve Kardeşler Cihangir (kardeslercihangir.com, 11 dil, 6 para birimi ve 25+ 301 WordPress yönlendirmesi).",
     faq: [
@@ -95,6 +97,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Bir restoran menü web sitesinin maliyeti nedir?",
         a: "İhtiyaçlarınızı görüşmek ve bir fiyat teklifi almak için hamed.m.abdelalim@gmail.com adresinden doğrudan benimle iletişime geçin.",
+      },
+      {
+        q: "Restoranım için komisyonsuz online sipariş sistemi kurar mısınız?",
+        a: "Evet. Kendi web sitenizden ve WhatsApp üzerinden doğrudan sipariş altyapısı kuruyorum; siparişler bir pazar yeri platformunun komisyonu kesilmeden size ulaşır. Çok şubeli restoranlarda sipariş doğru şubeye gider; İstanbul'da 3 şubeli Lucky Sushi & Chinese platformu buna canlı bir örnektir.",
+      },
+      {
+        q: "Menüyü Türkçe, İngilizce ve Arapça yapabilir misiniz?",
+        a: "Evet. Türkçe, İngilizce ve Arapça çok dilli menü ve restoran siteleri, Arapça için tam sağdan sola düzen ile standart işimdir. Canlıda çalıştırdığım platformlar bugün 11 dile kadar hizmet veriyor.",
       },
     ],
   },

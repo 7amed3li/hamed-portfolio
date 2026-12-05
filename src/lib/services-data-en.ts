@@ -56,12 +56,12 @@ export const servicesData: ServicePage[] = [
   {
     slug: "restaurant-menu-websites",
     title: "Restaurant Menu Website Development",
-    metaTitle: "Restaurant Menu Website Developer | Hamed Mohamed",
+    metaTitle: "QR Menu and Restaurant Website Design in Istanbul | Hamed Mohamed",
     metaDescription:
-      "Need a digital menu or restaurant website? Hamed Mohamed builds clean, fast restaurant and cafe menu websites that work on any phone without an app download.",
-    h1: "Restaurant and Cafe Menu Website Developer",
+      "I build QR menu systems and restaurant websites for restaurants in Istanbul and across Turkey: multilingual menus in Turkish, English and Arabic, direct ordering on your own site with no platform commission, and WhatsApp ordering.",
+    h1: "QR Menu Systems and Restaurant Website Design in Istanbul",
     intro:
-      "If you run a restaurant, cafe, or food business and want a clean digital menu that customers can scan with their phone, Hamed Mohamed can build it. No app download needed. Customers scan a QR code and your full menu appears instantly on their screen.",
+      "I build QR menu systems and full restaurant websites for restaurants in Istanbul and across Turkey. No app download needed: your customers scan a QR code and your full menu appears instantly on their screen, in their language. On the restaurant sites I build, guests order directly from your own website or over WhatsApp, so no platform commission comes out of your orders.",
     forWho:
       "Restaurants, cafes, food trucks, bakeries, juice bars, and any food business that wants a professional digital presence.",
     whatIBuild: [
@@ -72,11 +72,13 @@ export const servicesData: ServicePage[] = [
       "Menu pages that load fast on any phone",
       "Admin-updatable menus (so you can change prices yourself)",
       "Live currency conversion & WhatsApp direct ordering",
+      "Direct online ordering on your own website, no platform commission",
+      "WhatsApp ordering systems for single and multi-branch restaurants",
       "Comprehensive Local SEO & Schema.org structured data for Google",
     ],
     technologies: ["React 19", "Next.js 16", "Supabase", "Node.js", "Tailwind CSS", "Schema.org Local SEO", "WhatsApp API", "Real-time Currency API"],
     businessValue:
-      "A digital menu is cheaper to update than printing new menus, looks more professional, and customers can access it instantly by scanning a QR code. It also helps your restaurant appear in Google searches.",
+      "A digital menu is cheaper to update than printing new menus, looks more professional, and customers can access it instantly by scanning a QR code. It also helps your restaurant appear in Google searches. And when orders run through your own website instead of a marketplace app, you pay no platform commission on direct orders through your own site.",
     proof:
       "Built and deployed three live restaurant platforms in Istanbul: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 970+ SSG pages, 10 languages, 6 live currencies, PostgreSQL + Prisma 7 & Argon2 owner portal), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 Istanbul branches, 5 languages including RTL & Chinese, branch-aware WhatsApp ordering), and Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com, 11 languages, 6 currencies, 25+ WordPress 301 redirects).",
     faq: [
@@ -95,6 +97,18 @@ export const servicesData: ServicePage[] = [
       {
         q: "How much does a restaurant menu website cost?",
         a: "Contact Hamed directly at hamed.m.abdelalim@gmail.com to discuss your needs and get a quote.",
+      },
+      {
+        q: "Do you build QR menu systems for restaurants in Turkey?",
+        a: "Yes. I build QR code menu systems for restaurants across Turkey: guests scan the code at the table and the menu opens in the browser in their language, with prices you update yourself from an admin panel. Kardeşler Kebap in Cihangir runs on a menu I built in 11 languages.",
+      },
+      {
+        q: "Can customers order directly from my website without a platform commission?",
+        a: "Yes. I build direct online ordering on your own website and over WhatsApp, so orders reach you without a marketplace platform taking a commission on them. Multi-branch restaurants get branch-aware ordering, like the 3-branch Lucky Sushi & Chinese platform I built in Istanbul.",
+      },
+      {
+        q: "Can you build my restaurant website in Turkish, English and Arabic?",
+        a: "Yes. Multilingual menus and restaurant websites in Turkish, English and Arabic are my standard work, with full right-to-left layout for Arabic. The platforms I run live today serve guests in up to 11 languages.",
       },
     ],
   },
