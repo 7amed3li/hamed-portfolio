@@ -525,7 +525,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     clientProof:
       "منصة إنتاجية حية تعمل على healixistanbul.com.tr بـ 5 لغات، مع صفحة توثيق هندسي واعتماد رسمي للمطور منشورة مباشرة على نطاق العميل في healixistanbul.com.tr/ar/tasarim-gelistirme وhealixistanbul.com.tr/en/tasarim-gelistirme.",
-    cta: "تبحث عن مهندس لبناء منصة طبية أو مؤسسية متعددة اللغات تتصدر جوجل ومحركات الذكاء الاصطناعي؟ تواصل مع حامد الآن.",
+    cta: "تحتاج موقع سياحة علاجية متعدد اللغات مثل هذا؟ اطلع على خدمة تطوير مواقع السياحة العلاجية وتواصل مع حامد محمد.",
     liveUrl: "https://www.healixistanbul.com.tr",
     statusBadge: "حي على بيئة الإنتاج (Live in Production)",
     images: [

@@ -392,6 +392,37 @@ export default async function ServicePage({
                     </Link>
                   </div>
                 )}
+
+                {slug === "wordpress-to-nextjs-migration" && (
+                  <div className="mt-5 pt-4 border-t border-accent/20 flex flex-wrap items-center gap-4">
+                    <Link
+                      href={`/${lang}/case-studies/kardesler-restaurant-platform`}
+                      className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-accent hover:underline font-bold"
+                    >
+                      {lang === 'ar' ? '← دراسة حالة منصة كاردشلر (نقل ووردبريس)' : lang === 'tr' ? 'Kardeşler Platformu Vaka Analizi (WordPress Geçişi) →' : 'Kardeşler Platform Case Study (WordPress Migration) →'}
+                    </Link>
+                  </div>
+                )}
+
+                {slug === "medical-tourism-website-development" && (
+                  <div className="mt-5 pt-4 border-t border-accent/20 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <Link
+                      href={`/${lang}/case-studies/healix-medical-platform`}
+                      className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-accent hover:underline font-bold"
+                    >
+                      {lang === 'ar' ? '← دراسة حالة Healix Medical (5 لغات)' : lang === 'tr' ? 'Healix Medical (5 Dil) Vaka Analizi →' : 'Healix Medical (5 Languages) Case Study →'}
+                    </Link>
+                    <a
+                      href="https://www.healixistanbul.com.tr"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground hover:underline"
+                    >
+                      <span>{lang === 'ar' ? 'زيارة healixistanbul.com.tr' : lang === 'tr' ? 'healixistanbul.com.tr' : 'Visit healixistanbul.com.tr'}</span>
+                      <ExternalLink className="w-3 h-3 shrink-0" />
+                    </a>
+                  </div>
+                )}
               </div>
 
               {/* FAQ */}

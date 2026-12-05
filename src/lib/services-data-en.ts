@@ -564,4 +564,48 @@ export const servicesData: ServicePage[] = [
       },
     ],
   },
+  {
+    slug: "medical-tourism-website-development",
+    title: "Medical Tourism Website Development",
+    metaTitle: "Medical Tourism Website Development for Clinics | Hamed Mohamed",
+    metaDescription:
+      "I build multilingual medical tourism websites for clinics and coordinators in Turkey: native Arabic RTL, privacy-first inquiry forms, and specialty pages patients actually find.",
+    h1: "Medical Tourism Website Development for Clinics and Coordinators",
+    intro:
+      "I build websites for medical tourism clinics and patient coordination companies in Turkey. Your patients research you from abroad, in their own language, before they ever message you. I build the platform that earns that first message: specialty pages in up to five languages, native Arabic with real RTL, and contact forms designed privacy-first, collecting inquiries without storing patient medical files.",
+    forWho:
+      "Clinics in Turkey that receive international patients, medical tourism coordinators and agencies, and hospitals that need specialty pages in Arabic, English, French, Russian and Turkish.",
+    whatIBuild: [
+      "Multilingual specialty and treatment coordination pages",
+      "Native Arabic RTL alongside English, French, Russian and Turkish",
+      "Privacy-first inquiry forms (no patient medical files stored)",
+      "A searchable directory of contracted facilities and doctors",
+      "Patient guides with sources and verification dates shown on the page",
+      "WhatsApp and direct contact flows in the patient's language",
+      "Search Console setup and indexing checks for every language",
+    ],
+    technologies: ["Next.js", "React.js", "Node.js", "TypeScript", "Tailwind CSS"],
+    businessValue:
+      "International patients compare clinics on their phones, in Arabic or Russian, long before they land in Istanbul. A fast multilingual site with clear specialty pages and an easy first contact turns that research into inquiries, instead of losing the patient to a slower competitor.",
+    proof:
+      "I built Healix Medical, a live medical tourism platform in 5 languages with 12 specialty coordination pages and 11 patient guides per language, a searchable directory of 33 contracted healthcare facilities in Türkiye, and a privacy-first contact form. The Healix case study and the multilingual architecture article on my blog document the build.",
+    faq: [
+      {
+        q: "Do you build websites for clinics that receive patients from abroad?",
+        a: "Yes, that is exactly what this service is: multilingual websites for clinics and coordinators whose patients come from the Gulf, Europe and beyond, with specialty pages written for how patients search.",
+      },
+      {
+        q: "Can the site work in Arabic with proper right-to-left layout?",
+        a: "Yes. Arabic is my native language, and I build Arabic as a first-class version with native RTL layout and typography, not a mirrored translation. The Healix platform runs Arabic alongside English, French, Russian and Turkish.",
+      },
+      {
+        q: "How do patient inquiries reach us?",
+        a: "Through a privacy-first contact form and WhatsApp in the patient's own language. The form collects the inquiry only; it does not store patient medical files on the website, which keeps your compliance burden smaller.",
+      },
+      {
+        q: "Which languages can the website have?",
+        a: "Arabic, English, French, Russian and Turkish are the set I shipped on Healix. Every language gets its own URLs, sitemap entries and indexing checks, with content parity enforced at build time.",
+      },
+    ],
+  },
 ];

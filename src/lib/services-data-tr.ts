@@ -564,4 +564,48 @@ export const servicesData: ServicePage[] = [
       },
     ],
   },
+  {
+    slug: "medical-tourism-website-development",
+    title: "Medikal Turizm Web Sitesi Geliştirme",
+    metaTitle: "Klinikler için Medikal Turizm Web Sitesi Geliştirme | Hamed Mohamed",
+    metaDescription:
+      "Türkiye'deki klinikler ve koordinatörler için çok dilli medikal turizm siteleri geliştiriyorum: anadil Arapça RTL, gizlilik öncelikli başvuru formları ve hastaların bulduğu branş sayfaları.",
+    h1: "Klinikler ve Koordinatörler için Medikal Turizm Web Sitesi Geliştirme",
+    intro:
+      "Türkiye'de medikal turizm klinikleri ve hasta koordinasyon şirketleri için web siteleri geliştiriyorum. Hastalarınız size mesaj atmadan çok önce, yurt dışından ve kendi dillerinde sizi araştırır. Ben o ilk mesajı kazandıran platformu kurarım: beş dile kadar branş sayfaları, gerçek RTL ile anadil düzeyinde Arapça ve hasta tıbbi dosyası saklamadan başvuru toplayan, gizlilik öncelikli iletişim formları.",
+    forWho:
+      "Yurt dışından hasta kabul eden Türkiye klinikleri, medikal turizm koordinatörleri ve şirketleri; Arapça, İngilizce, Fransızca, Rusça ve Türkçe branş sayfalarına ihtiyaç duyan hastaneler.",
+    whatIBuild: [
+      "Çok dilli branş ve tedavi koordinasyon sayfaları",
+      "İngilizce, Fransızca, Rusça ve Türkçe yanında anadil Arapça RTL",
+      "Gizlilik öncelikli başvuru formları (hasta tıbbi dosyası saklanmaz)",
+      "Anlaşmalı kurumlar için aranabilir rehber",
+      "Kaynakları ve doğrulama tarihi sayfada görünen hasta rehberleri",
+      "Hastanın dilinde WhatsApp ve doğrudan iletişim akışları",
+      "Her dil için Search Console kurulumu ve indeksleme kontrolleri",
+    ],
+    technologies: ["Next.js", "React.js", "Node.js", "TypeScript", "Tailwind CSS"],
+    businessValue:
+      "Yurt dışı hastalar, İstanbul'a gelmeden çok önce klinikleri telefonlarından, Arapça veya Rusça karşılaştırır. Net branş sayfaları ve kolay bir ilk temas içeren hızlı, çok dilli bir site bu araştırmayı başvuruya çevirir; hastayı yavaş bir rakibe kaptırmaz.",
+    proof:
+      "Beş dilde canlı bir medikal turizm platformu olan Healix Medical'i geliştirdim: dil başına 12 branş koordinasyon sayfası ve 11 hasta rehberi, Türkiye'de 33 anlaşmalı sağlık kurumunu içeren aranabilir bir rehber ve gizlilik öncelikli bir iletişim formu. Healix vaka analizi ve blogumdaki çok dilli mimari makalesi bu yapıyı belgeler.",
+    faq: [
+      {
+        q: "Yurt dışından hasta kabul eden klinikler için site yapıyor musunuz?",
+        a: "Evet, bu hizmet tam olarak bu: hastaları Körfez'den, Avrupa'dan ve ötesinden gelen klinikler ve koordinatörler için, branş sayfaları hastaların arama şekline göre yazılmış çok dilli siteler.",
+      },
+      {
+        q: "Site Arapça ve düzgün sağdan sola (RTL) çalışabilir mi?",
+        a: "Evet. Arapça anadilim; Arapçayı yansıtılmış bir çeviri olarak değil, anadil RTL düzeni ve tipografisiyle birinci sınıf bir sürüm olarak kurarım. Healix platformu Arapçayı İngilizce, Fransızca, Rusça ve Türkçe yanında çalıştırır.",
+      },
+      {
+        q: "Hasta başvuruları bize nasıl ulaşır?",
+        a: "Gizlilik öncelikli bir iletişim formu ve hastanın kendi dilinde WhatsApp üzerinden. Form yalnızca başvuruyu toplar; hasta tıbbi dosyalarını sitede saklamaz, bu da uyum yükünüzü küçültür.",
+      },
+      {
+        q: "Web sitesi hangi dillerde olabilir?",
+        a: "Healix'te yayına aldığım set Arapça, İngilizce, Fransızca, Rusça ve Türkçedir. Her dil kendi URL'lerini, site haritası kayıtlarını ve indeksleme kontrollerini alır; içerik denkliği derleme anında zorunlu tutulur.",
+      },
+    ],
+  },
 ];

@@ -525,7 +525,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     clientProof:
       "This is a live production platform operating at healixistanbul.com.tr across 5 languages. The dedicated developer attribution and bilingual architecture breakdown are published directly on the client's domain at healixistanbul.com.tr/en/tasarim-gelistirme and healixistanbul.com.tr/ar/tasarim-gelistirme.",
-    cta: "Need a multilingual healthcare, corporate, or international client coordination platform that ranks on Google and AI search? Contact Hamed Mohamed.",
+    cta: "Need a multilingual medical tourism website like this one? See the medical tourism website development service and contact Hamed Mohamed.",
     liveUrl: "https://www.healixistanbul.com.tr",
     statusBadge: "Live in Production",
     images: [

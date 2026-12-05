@@ -525,7 +525,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     clientProof:
       "Platform healixistanbul.com.tr adresinde 5 dilde canlı olarak hizmet vermektedir. Geliştirici referansı ve mimari vaka analizi doğrudan müşteri alan adında healixistanbul.com.tr/en/tasarim-gelistirme ve healixistanbul.com.tr/ar/tasarim-gelistirme adreslerinde yayındadır.",
-    cta: "Google ve yapay zeka aramalarında öne çıkan çok dilli bir kurumsal veya sağlık platformuna mı ihtiyacınız var? Hamed ile iletişime geçin.",
+    cta: "Bunun gibi çok dilli bir medikal turizm web sitesine mi ihtiyacınız var? Medikal turizm web sitesi geliştirme hizmetine bakın ve Hamed ile iletişime geçin.",
     liveUrl: "https://www.healixistanbul.com.tr",
     statusBadge: "Canlı Üretimde (Live in Production)",
     images: [
