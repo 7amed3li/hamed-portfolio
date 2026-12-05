@@ -9,6 +9,7 @@ import { FreeAuditOffer } from "@/components/ui/FreeAuditOffer";
 import { PricingTiers } from "@/components/ui/PricingTiers";
 import { ProjectCostCalculator } from "@/components/ui/ProjectCostCalculator";
 import { ProjectProofStrip, HowItWorks } from "@/components/ui/LandingProof";
+import QrArchitectureDiagram from "@/components/QrArchitectureDiagram";
 
 const siteUrl = "https://www.hamedmohamed.dev";
 
@@ -447,6 +448,11 @@ export default async function ServicePage({
                   </div>
                 )}
               </div>
+
+              {/* QR architecture flow diagram */}
+              {slug === "qr-attendance-systems" && (
+                <QrArchitectureDiagram lang={lang} />
+              )}
 
               {/* Related Reading */}
               {service.relatedReading && service.relatedReading.length > 0 && (
