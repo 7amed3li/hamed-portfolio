@@ -347,10 +347,10 @@ export const servicesData: ServicePage[] = [
   {
     slug: "application-security-review",
     title: "Uygulama Güvenlik İncelemesi",
-    metaTitle: "Web Uygulamaları için Güvenlik İncelemesi | Hamed Mohamed",
+    metaTitle: "Güvenli Kod İncelemesi: Node.js ve React | Hamed Mohamed",
     metaDescription:
       "Hamed Mohamed, Node.js ve React web uygulamalarınızdaki güvenlik açıklarını canlıya geçmeden önce tespit edip çözen kapsamlı güvenlik incelemeleri sunar.",
-    h1: "Web Uygulamaları ve API'ler için Güvenlik İncelemesi",
+    h1: "Node.js ve React için Güvenli Kod İncelemesi",
     intro:
       "Bir bilgisayar korsanı (hacker) bulmadan önce web uygulamanızın güvenlik açıkları olup olmadığını bilmek istiyorsanız, Hamed Mohamed kodunuzu ve altyapınızı inceleyebilir. Riskleri tespit eder, bunları size açık bir dille anlatır ve düzeltmenize yardımcı olur.",
     forWho:
@@ -363,12 +363,14 @@ export const servicesData: ServicePage[] = [
       "SSRF ve enjeksiyon zafiyeti tespiti",
       "Güvenlik düzeltmeleri ve güçlendirme (hardening) önerileri",
       "CI/CD güvenlik ardışık düzeni kurulumu (SAST/DAST)",
+      "Node.js güvenlik incelemesi (OWASP riskleri, kimlik doğrulama, oturumlar)",
+      "React ön yüz güvenlik kontrolleri (XSS, token saklama)",
     ],
     technologies: ["Node.js", "SAST/DAST Araçları", "AST Analysis", "Docker", "GitHub Actions", "Opossum Circuit Breaker"],
     businessValue:
       "Bir güvenlik ihlali (hacklenmek), bir güvenlik incelemesinden (para, itibar ve kullanıcı güveni açısından) çok daha maliyetlidir. Lansmandan önce açıkları bulup kapatmak, daha sonra bir veri sızıntısıyla uğraşmaktan her zaman daha ucuzdur.",
     proof:
-      "7 birleştirilmiş (merged) pull request ile NodeSecure açık kaynak güvenlik ekosistemine aktif bir şekilde katkıda bulunmaktadır. Güvensiz kod desenlerini tespit eden özel güvenlik probları geliştirdi. Gerçek bir üniversite sisteminde canlıya çıkmadan önce 15'ten fazla güvenlik açığını yakalayıp düzeltti.",
+      "7 birleştirilmiş (merged) pull request ile NodeSecure açık kaynak güvenlik ekosistemine aktif bir şekilde katkıda bulunmaktadır. Güvensiz kod desenlerini tespit eden özel güvenlik probları geliştirdi. Gerçek bir üniversite sisteminde canlıya çıkmadan önce 18 güvenlik bulgusunu yakalayıp düzeltti.",
     faq: [
       {
         q: "Güvenlik incelemesi neleri kapsar?",
@@ -385,6 +387,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Sorunları basit terimlerle açıklayacak mısınız?",
         a: "Evet. Güvenlik sorunlarını teknik olmayan, açık bir dille açıklarım. Böylece riski, ne kadar ciddi olduğunu ve düzeltmek için ne yapılması gerektiğini anlarsınız.",
+      },
+      {
+        q: "İncelemenin kapsamı tam olarak nedir, neleri içermez?",
+        a: "Kapsamı açıkça yazıyorum: kaynak kodunuzu, API tasarımınızı, bağımlılıklarınızı ve yapılandırmanızı inceler, önem derecesi ve düzeltmeleriyle yazılı bir bulgu raporu teslim ederim. Bu hizmet yalnızca kod incelemesidir; sızma testi (penetration testing), otomatik tarayıcı aboneliği veya canlı bir sisteme saldırı içermez.",
+      },
+      {
+        q: "Node.js backend yanında React uygulamalarını da inceler misiniz?",
+        a: "Evet. React tarafında XSS riskini, token saklamayı, güvensiz render işlemlerini ve sızmış anahtarları; Node.js tarafında kimlik doğrulama, yetkilendirme, enjeksiyon noktaları ve bağımlılık risklerini kontrol ederim. NodeSecure vaka analizim bu işin araç tarafını gösterir.",
       },
     ],
   },

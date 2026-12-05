@@ -351,10 +351,10 @@ export const servicesData: ServicePage[] = [
   {
     slug: "application-security-review",
     title: "Application Security Review",
-    metaTitle: "Application Security Review for Web Apps | Hamed Mohamed",
+    metaTitle: "Secure Code Review for Node.js and React Apps | Hamed Mohamed",
     metaDescription:
       "Professional security reviews for Node.js and React web apps. Hamed Mohamed finds and fixes vulnerabilities before they become problems in production.",
-    h1: "Application Security Review for Web Apps and APIs",
+    h1: "Secure Code Review for Node.js, React and API Applications",
     intro:
       "If you want to know whether your web application has security vulnerabilities before a hacker finds them, Hamed Mohamed can review your code and infrastructure. He identifies risks, explains them in plain language, and helps you fix them.",
     forWho:
@@ -367,12 +367,14 @@ export const servicesData: ServicePage[] = [
       "SSRF and injection vulnerability detection",
       "Security fixes and hardening recommendations",
       "CI/CD security pipeline setup (SAST/DAST)",
+      "Node.js security review (OWASP risks, authentication, sessions)",
+      "React frontend security checks (XSS, token storage)",
     ],
     technologies: ["Node.js", "SAST/DAST tools", "AST Analysis", "Docker", "GitHub Actions", "Opossum Circuit Breaker"],
     businessValue:
       "A security breach can cost far more than a security review, in money, reputation, and user trust. Reviewing and fixing vulnerabilities before launch is always cheaper than dealing with a data breach after.",
     proof:
-      "Active contributor to the NodeSecure open-source security ecosystem with 7 merged pull requests. Built custom security probes that detect unsafe code patterns. Caught and fixed 15+ vulnerabilities before production in a live university system.",
+      "Active contributor to the NodeSecure open-source security ecosystem with 7 merged pull requests. Built custom security probes that detect unsafe code patterns. Caught and fixed 18 security findings before production in a live university system.",
     faq: [
       {
         q: "What does a security review include?",
@@ -389,6 +391,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Will you explain the issues in simple terms?",
         a: "Yes. Hamed explains security issues in plain language so you understand the risk, how serious it is, and what needs to be fixed.",
+      },
+      {
+        q: "What exactly is the scope of the review, and what does it not include?",
+        a: "Scope, stated plainly: I review your source code, API design, dependencies and configuration, and deliver a written findings report with severity and fixes. This is a code review service only. It does not include penetration testing, automated scanner subscriptions, or any attack against a live system.",
+      },
+      {
+        q: "Do you review React applications as well as Node.js backends?",
+        a: "Yes. On the React side I check XSS exposure, token storage, unsafe rendering and leaked keys; on the Node.js side I check authentication, authorization, injection points and dependency risks. My NodeSecure case study shows the tooling side of this work.",
       },
     ],
   },
