@@ -13,7 +13,7 @@ export const t = {
     hero: {
       badge: "Graduate & Available Now · Open to Relocation",
       tagline: "Full-Stack Engineer.",
-      taglineSub: "Websites and systems for restaurants, clinics and small businesses that take orders and bookings directly, no platform commission.",
+      taglineSub: "Websites and systems for restaurants, clinics and small businesses that take orders and bookings directly, no platform commission. I am a freelance web developer in Istanbul, and the case studies below are live platforms I built.",
       cta_work: "View Work",
       cta_contact: "Get in Touch",
       cta_resume: "Resume",
@@ -362,7 +362,7 @@ export const t = {
     hero: {
       badge: "خريج ومتاح للعمل الفوري · جاهز للانتقال لأي مكان",
       tagline: "مهندس برمجيات (Full-Stack).",
-      taglineSub: "أبني مواقع وأنظمة للمطاعم والعيادات والشركات الصغيرة تستقبل الطلبات والحجوزات مباشرة بدون عمولة.",
+      taglineSub: "أبني مواقع وأنظمة للمطاعم والعيادات والشركات الصغيرة تستقبل الطلبات والحجوزات مباشرة بدون عمولة. أنا مطور ويب مستقل في إسطنبول، ودراسات الحالة بالأسفل منصات حية بنيتها وتعمل الآن.",
       cta_work: "تصفح المشاريع",
       cta_contact: "تواصل معي",
       cta_resume: "السيرة الذاتية",
@@ -711,7 +711,7 @@ export const t = {
     hero: {
       badge: "Mezun ve hemen işe başlamaya hazır · Yer değiştirmeye açık",
       tagline: "Full-Stack Mühendisi.",
-      taglineSub: "Restoranlar, klinikler ve küçük işletmeler için doğrudan sipariş ve rezervasyon alan web siteleri ve sistemler kuruyorum.",
+      taglineSub: "Restoranlar, klinikler ve küçük işletmeler için doğrudan sipariş ve rezervasyon alan web siteleri ve sistemler kuruyorum. İstanbul'da freelance web geliştiricisiyim; aşağıdaki vaka analizleri, kurduğum ve canlıda çalıştırdığım platformlardır.",
       cta_work: "Çalışmalarım",
       cta_contact: "İletişime Geç",
       cta_resume: "Özgeçmiş",

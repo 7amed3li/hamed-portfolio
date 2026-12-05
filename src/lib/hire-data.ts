@@ -1,6 +1,6 @@
 export const hireData = {
   en: {
-    metaTitle: "Hire Hamed Mohamed | Full-Stack Developer for Websites, Dashboards & Web Apps",
+    metaTitle: "Hire a Full-Stack Developer in Istanbul | Hamed Mohamed",
     metaDesc: "Hire Hamed Mohamed: Full-Stack Engineer building websites, dashboards, Node.js backends, and QR systems with React, Next.js, and PostgreSQL. Available for hire.",
     backToPortfolio: "← Back to Portfolio",
     availableForHire: "Available for Hire",
@@ -13,7 +13,7 @@ export const hireData = {
     viewProjects: "View Projects",
     whoIs: "Who is Hamed Mohamed?",
     whoIsH2: "A Full-Stack Engineer who builds things that actually work in production.",
-    p1: "Hamed Mohamed is an Egyptian Full-Stack Engineer based in Turkey with over a year of production experience building and securing web systems. He has built complete applications used by real people, not just demo projects.",
+    p1: "Hamed Mohamed is an Egyptian Full-Stack Engineer and freelance web app developer based in Istanbul, Turkey, with over a year of production experience building and securing web systems. He has built complete applications used by real people, not just demo projects.",
     p2_1: "His most recent project is a QR-based attendance system running daily for ",
     p2_bold1: "1,713 users (1,666 students & 40 academics + 7 admins) across 6 university faculties",
     p2_2: ". He took the API response time from 94ms down to 1.5ms, a ",
@@ -54,6 +54,7 @@ export const hireData = {
     letsTalk: " Let's talk.",
     contactDesc: "Describe what you need, even in plain, non-technical language. Hamed will respond, ask the right questions, and tell you honestly whether he can help and how long it will take.",
     sendMessage: "Send a Message",
+    cvDownload: "Download my CV (PDF)",
     stats: [
       { value: "1,713", label: "Users on a system I built" },
       { value: "98%", label: "Latency reduction achieved in production" },
@@ -78,13 +79,17 @@ export const hireData = {
         a: "Yes. Hamed is a recent graduate and is available immediately for full-time positions and freelance work. He is open to relocation globally.",
       },
       {
+        q: "Can I hire you as a freelance full-stack developer in Turkey?",
+        a: "Yes. I work as a freelance full-stack developer based in Istanbul and take projects across Turkey and remotely beyond it. You can hire me for a complete website or system, or for a defined piece of work like a backend API, a dashboard, or a security review.",
+      },
+      {
         q: "What information do I need to start?",
         a: "Just describe what you want to build or fix. You don't need a technical spec, a plain-language description of the problem or goal is enough to start the conversation.",
       },
     ],
   },
   ar: {
-    metaTitle: "وظف حامد محمد | مطور مواقع وتطبيقات ويب متكاملة (Full-Stack)",
+    metaTitle: "استئجار مطور Full Stack في إسطنبول | وظّف حامد محمد",
     metaDesc: "توظيف حامد محمد: مهندس برمجيات يبني مواقع، لوحات تحكم، أنظمة حضور QR، وتطبيقات ويب متكاملة باستخدام React و Node.js و PostgreSQL. متاح للعمل الحر والدوام.",
     backToPortfolio: "← العودة لمعرض الأعمال",
     availableForHire: "متاح للتوظيف",
@@ -97,7 +102,7 @@ export const hireData = {
     viewProjects: "تصفح المشاريع",
     whoIs: "من هو حامد محمد؟",
     whoIsH2: "مهندس برمجيات (Full-Stack) يبني مشاريع حقيقية تعمل بكفاءة في بيئة الإنتاج.",
-    p1: "حامد محمد هو مهندس برمجيات مصري مقيم في تركيا، يمتلك خبرة عملية في بناء وتأمين أنظمة الويب. قام بتطوير تطبيقات متكاملة تُستخدم فعلياً من قِبل آلاف المستخدمين، وليست مجرد مشاريع تجريبية.",
+    p1: "حامد محمد مهندس برمجيات مصري ومبرمج مواقع في تركيا، مقيم في إسطنبول ويعمل مطور full stack مستقلاً، بخبرة عملية في بناء وتأمين أنظمة الويب. طوّر تطبيقات متكاملة يستخدمها أناس حقيقيون كل يوم، وليست مجرد مشاريع تجريبية.",
     p2_1: "أحدث مشاريعه كان بناء نظام لتسجيل الحضور عبر الـ QR، ويُستخدم من قِبل ",
     p2_bold1: "1,713 مستخدم (1,666 طالب و40 أكاديمي و7 مسؤولين) في 6 كليات جامعية",
     p2_2: ". نجح في تقليل زمن استجابة النظام من 94ms إلى 1.5ms، ",
@@ -138,6 +143,7 @@ export const hireData = {
     letsTalk: " لنتحدث.",
     contactDesc: "اشرح ما تحتاجه: حتى بلغة بسيطة وغير تقنية. سيرد عليك حامد، ويطرح الأسئلة المناسبة، ويخبرك بصدق ما إذا كان بإمكانه المساعدة والمدة التي سيستغرقها العمل.",
     sendMessage: "أرسل رسالة",
+    cvDownload: "حمّل سيرتي الذاتية (PDF)",
     stats: [
       { value: "1,713", label: "مستخدم نشط على نظام بنيته" },
       { value: "98%", label: "تقليل في زمن الاستجابة" },
@@ -162,13 +168,17 @@ export const hireData = {
         a: "نعم. حامد خريج حديث ومتاح للعمل الفوري في وظائف بدوام كامل أو كعمل حر. وهو مستعد تماماً للانتقال لأي فرصة مناسبة.",
       },
       {
+        q: "هل تعمل كمطور full stack مستقل في تركيا؟",
+        a: "نعم. أعمل مطور full stack مستقلاً مقيماً في إسطنبول، وآخذ مشاريع في كل تركيا وعن بُعد خارجها. يمكنك توظيفي لموقع أو نظام كامل، أو لعمل محدد مثل واجهة API خلفية أو لوحة تحكم أو مراجعة أمنية.",
+      },
+      {
         q: "ما المعلومات اللازمة للبدء؟",
         a: "فقط اشرح ما تريد بناءه أو إصلاحه. لا تحتاج لمواصفات تقنية، وصف بسيط بلغتك للمشكلة أو الهدف يكفي لبدء المحادثة.",
       },
     ],
   },
   tr: {
-    metaTitle: "Hamed Mohamed'i İşe Al | Full-Stack Geliştirici: Web Siteleri ve Uygulamalar",
+    metaTitle: "İstanbul Freelance Full Stack Developer | Hamed Mohamed'i İşe Al",
     metaDesc: "Hamed Mohamed: React, Next.js, Node.js ve PostgreSQL ile web siteleri, yönetim panelleri ve güvenli arka uç sistemleri geliştiren Full-Stack Mühendis.",
     backToPortfolio: "← Portföye Dön",
     availableForHire: "İşe Alıma Açık",
@@ -222,6 +232,7 @@ export const hireData = {
     letsTalk: " Konuşalım.",
     contactDesc: "Neye ihtiyacınız olduğunu sade, teknik olmayan bir dille anlatın. Hamed size yanıt verecek, doğru soruları soracak ve size dürüstçe yardımcı olup olamayacağını ve ne kadar süreceğini söyleyecektir.",
     sendMessage: "Mesaj Gönder",
+    cvDownload: "Özgeçmişimi İndir (PDF)",
     stats: [
       { value: "1.713", label: "Kurduğum sistemdeki aktif kullanıcı" },
       { value: "%98", label: "Üretimde elde edilen gecikme azalması" },
@@ -244,6 +255,10 @@ export const hireData = {
       {
         q: "Freelance projeler için müsait misiniz?",
         a: "Evet. Hamed yeni mezun oldu ve tam zamanlı pozisyonlar ile freelance işler için hemen çalışmaya hazırdır. Küresel olarak yer değiştirmeye açıktır.",
+      },
+      {
+        q: "İstanbul'da freelance full stack developer olarak çalışıyor musunuz?",
+        a: "Evet. İstanbul merkezli freelance full stack developer olarak çalışıyorum; Türkiye genelinde ve uzaktan yurt dışına da proje alıyorum. Beni eksiksiz bir web sitesi veya sistem için, ya da backend API, yönetim paneli veya güvenlik incelemesi gibi tanımlı bir iş için işe alabilirsiniz.",
       },
       {
         q: "Başlamak için hangi bilgilere ihtiyacım var?",

@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   Bug,
   Building2,
+  FileText,
   Gauge,
   Globe,
   Layers,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 import { servicesData } from "@/lib/services-data";
 import { hireData } from "@/lib/hire-data";
+import { cvPathForLang } from "@/lib/cv";
 import { BuyerCTA } from "@/components/ui/BuyerCTA";
 import { ClientTrustBar } from "@/components/ui/ClientTrustBar";
 import { FreeAuditOffer } from "@/components/ui/FreeAuditOffer";
@@ -149,6 +151,17 @@ export default async function HirePage({
               variant="hero"
               secondaryLink={{ href: `/${lang}#projects`, label: data.viewProjects }}
             />
+            <p className="mt-6">
+              <a
+                href={cvPathForLang(lang)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-mono text-accent hover:underline"
+              >
+                <FileText className="w-4 h-4 shrink-0" />
+                <span>{data.cvDownload}</span>
+              </a>
+            </p>
           </div>
         </section>
 
