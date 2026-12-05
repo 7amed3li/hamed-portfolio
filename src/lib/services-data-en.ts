@@ -173,6 +173,8 @@ export const servicesData: ServicePage[] = [
       "Database design with PostgreSQL, MongoDB, or MySQL",
       "Payment integration backends",
       "File upload and storage systems",
+      "Database design and optimization with PostgreSQL and Prisma ORM",
+      "Express.js API development (REST APIs, middleware, validation)",
       "Real-time features with WebSockets",
       "Background job processing and scheduled tasks",
       "Backend for mobile apps (iOS / Android)",
@@ -198,6 +200,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Do you work with databases?",
         a: "Yes. Hamed works with PostgreSQL, MongoDB, MySQL, and Redis. He can design your database schema and write optimized queries.",
+      },
+      {
+        q: "Do you build backends with PostgreSQL and Prisma?",
+        a: "Yes, that is my main stack. I design the PostgreSQL schema, model it with Prisma ORM, write migrations, and optimize the queries that turn out slow in production. The attendance system I built migrated 25,019 records into this setup.",
+      },
+      {
+        q: "Do you build Express.js APIs?",
+        a: "Yes. I build REST APIs with Express.js: routing, middleware, input validation, authentication and error handling, documented so your frontend or mobile team can integrate quickly.",
       },
     ],
   },

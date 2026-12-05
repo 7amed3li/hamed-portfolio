@@ -169,6 +169,8 @@ export const servicesData: ServicePage[] = [
       "PostgreSQL, MongoDB veya MySQL ile veritabanı tasarımı",
       "Ödeme entegrasyonu backend sistemleri",
       "Dosya yükleme ve depolama sistemleri",
+      "PostgreSQL ve Prisma ORM ile veritabanı tasarımı ve optimizasyonu",
+      "Express.js ile API geliştirme (REST, middleware, doğrulama)",
       "WebSockets ile gerçek zamanlı (real-time) özellikler",
       "Arka plan görevleri ve zamanlanmış işlemler",
       "Mobil uygulamalar için (iOS / Android) backend",
@@ -194,6 +196,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Veritabanları ile çalışıyor musunuz?",
         a: "Evet. PostgreSQL, MongoDB, MySQL ve Redis ile çalışıyorum. Veritabanı şemanızı tasarlayabilir ve optimize edilmiş sorgular yazabilirim.",
+      },
+      {
+        q: "PostgreSQL ve Prisma ile backend geliştirir misiniz?",
+        a: "Evet, ana yığınım bu. PostgreSQL şemasını tasarlar, Prisma ORM ile modeller, migration'ları yazar ve üretimde yavaş çıkan sorguları optimize ederim. Geliştirdiğim yoklama sisteminde 25.019 kayıt bu yapıya taşındı.",
+      },
+      {
+        q: "Express.js ile API geliştirir misiniz?",
+        a: "Evet. Express.js ile REST API'ler kurarım: yönlendirme, middleware, girdi doğrulama, kimlik doğrulama ve hata yönetimi; ön yüz veya mobil ekibinizin hızlı entegre edebilmesi için dokümante ederim.",
       },
     ],
   },
