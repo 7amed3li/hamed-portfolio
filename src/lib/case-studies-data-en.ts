@@ -288,7 +288,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     clientProof:
       "This is a live commercial company website deployed for Genç Group in Istanbul (Genç Group İnşaat in Zeytinburnu & AutoClub Merter in Platform Merter Suites). Live at gencgroupinsaat.com.tr, with the developer interactive architectural studio credited at gencgroupinsaat.com.tr/case-study.",
-    cta: "Need a high-authority corporate website or interactive product platform for your company? Contact Hamed directly.",
+    cta: "Need a construction company website or an interactive 3D platform like this one? See the construction and 3D service pages and contact Hamed directly.",
     liveUrl: "https://www.gencgroupinsaat.com.tr",
     statusBadge: "Live in Production",
     images: [

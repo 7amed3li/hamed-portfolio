@@ -288,7 +288,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     clientProof:
       "موقع شركات تجاري حي يعمل يومياً لمجموعة Genç Group في إسطنبول (زيتون بورنو ومركز مرتر). متاح على gencgroupinsaat.com.tr، مع توثيق استوديو المطور المعماري التفاعلي على gencgroupinsaat.com.tr/case-study.",
-    cta: "تبحث عن موقع احترافي لشركتك أو مؤسستك يعكس قيمتها الحقيقية؟ تواصل مع حامد الآن.",
+    cta: "تحتاج موقع شركة إنشاءات أو منصة 3D تفاعلية مثل هذه؟ اطلع على صفحتي خدمتي الإنشاءات والثلاثي الأبعاد وتواصل مع حامد محمد.",
     liveUrl: "https://www.gencgroupinsaat.com.tr",
     statusBadge: "حي على بيئة الإنتاج (Live in Production)",
     images: [

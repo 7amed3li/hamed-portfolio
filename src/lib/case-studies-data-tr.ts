@@ -288,7 +288,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     clientProof:
       "İstanbul'da (Zeytinburnu ve Platform Merter Suites) Genç Group için yayına alınan gerçek bir kurumsal şirket web sitesidir. gencgroupinsaat.com.tr adresinde yayındadır ve etkileşimli 3D stüdyosu gencgroupinsaat.com.tr/case-study sayfasında belgelenmiştir.",
-    cta: "Şirketiniz için yüksek otoriteye sahip kurumsal bir web sitesi veya etkileşimli ürün platformu mu gerekiyor? Hamed ile iletişime geçin.",
+    cta: "Bunun gibi bir inşaat şirketi sitesi veya etkileşimli 3D platform mu gerekiyor? İnşaat ve 3D hizmet sayfalarına bakın ve Hamed ile iletişime geçin.",
     liveUrl: "https://www.gencgroupinsaat.com.tr",
     statusBadge: "Canlı Üretimde (Live in Production)",
     images: [

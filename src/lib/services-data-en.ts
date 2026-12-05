@@ -608,4 +608,91 @@ export const servicesData: ServicePage[] = [
       },
     ],
   },
+  {
+    slug: "construction-company-websites",
+    title: "Construction Company Website Development",
+    metaTitle: "Construction Company Website Development in Turkey | Hamed Mohamed",
+    metaDescription:
+      "I build websites for construction companies in Turkey: project galleries, interactive 3D project showcases, and direct quote request flows in Turkish, English and Arabic.",
+    h1: "Website Development for Construction Companies",
+    intro:
+      "I build websites for construction and contracting companies that sell trust before they sell square meters. Your projects carry the argument: I present them with fast galleries, interactive 3D showcases where buyers explore massing, materials and light, and a direct quote request flow, in Turkish, English and Arabic.",
+    forWho:
+      "Construction and contracting companies in Turkey, urban transformation developers, and corporate groups that also need automotive or industrial showcase pages under the same roof.",
+    whatIBuild: [
+      "Project galleries filtered by status and city",
+      "Interactive 3D project showcases (Three.js) buyers can explore",
+      "Quote and consultation request flows with no platform in between",
+      "Corporate pages for groups with several brands",
+      "Automotive showcase sections for dealer and service brands",
+      "Industrial and manufacturing company pages with product catalogs",
+      "Trilingual Turkish, English and Arabic versions",
+    ],
+    technologies: ["Next.js", "React.js", "Three.js", "Node.js", "TypeScript"],
+    businessValue:
+      "Construction buyers research for months and shortlist the companies whose projects they can actually see. A website that shows your delivered projects properly, loads fast on a phone during a site visit, and makes the first call easy wins work that a brochure site loses.",
+    proof:
+      "I built the Genç Group corporate platform: a dual-brand construction site with an interactive 3D architectural design lab where visitors switch building massing, facade materials and lighting in real time, plus an interactive automotive engineering showcase. The case study and the 3D platform article on my blog document the work.",
+    faq: [
+      {
+        q: "Do you build websites for construction companies in Turkey?",
+        a: "Yes. I am based in Istanbul and build for construction and contracting companies across Turkey, with project galleries, 3D showcases and quote flows in Turkish, English and Arabic.",
+      },
+      {
+        q: "Can buyers explore our projects in 3D?",
+        a: "Yes. On the Genç Group platform I built a 3D design lab where visitors change massing, facade materials and lighting in the browser. The same approach works for off-plan projects that exist only as models today.",
+      },
+      {
+        q: "We also run automotive and industrial brands. Can one platform cover them?",
+        a: "Yes. I built an interactive automotive engineering showcase inside the same corporate platform, and I structure industrial company pages with product catalogs under the same roof, each brand with its own section and identity.",
+      },
+      {
+        q: "Can the site collect quote requests directly?",
+        a: "Yes. Request forms and WhatsApp flows come straight to you, with no platform commission and no middleman holding your leads.",
+      },
+    ],
+  },
+  {
+    slug: "interactive-3d-websites",
+    title: "Interactive 3D Website Development",
+    metaTitle: "Interactive 3D Website Development with Three.js | Hamed Mohamed",
+    metaDescription:
+      "I build interactive 3D websites with Three.js and Next.js: product configurators, architectural showcases and explorable scenes that stay smooth in the browser.",
+    h1: "Interactive 3D Website Development with Three.js",
+    intro:
+      "I build interactive 3D websites that run in the browser with Three.js: visitors rotate, configure and explore your product or project instead of scrolling past photos. I pair the 3D scene with a fast Next.js site around it, so the experience loads quickly and still ranks on Google.",
+    forWho:
+      "Construction and architecture companies showing projects before they exist, automotive and product brands that need configurators, and any business whose product is better explored than photographed.",
+    whatIBuild: [
+      "Three.js scenes integrated into Next.js websites",
+      "Product and project configurators (materials, colors, options)",
+      "Architectural massing and lighting explorers",
+      "Performance budgets so 3D stays smooth on phones",
+      "Fallback images and content for devices that cannot run WebGL",
+      "An SEO-safe structure: the page still reads as text to search engines",
+    ],
+    technologies: ["Three.js", "React Three Fiber", "Next.js", "React.js", "TypeScript"],
+    businessValue:
+      "A configurator answers the visitor's real question, what would mine look like, in seconds. Businesses use interactive 3D to pre-sell off-plan projects, explain engineering visually, and keep visitors on the page long enough to send an inquiry.",
+    proof:
+      "The Genç Group platform carries my interactive 3D architectural design lab, where massing, facade materials and lighting switch in real time, and a 4-stage interactive automotive anatomy. The 3D platform article on my blog explains the architecture, and my Three.js tutorial walks through building a scene step by step.",
+    faq: [
+      {
+        q: "Do interactive 3D websites work on phones?",
+        a: "Yes, if they are built with a performance budget. I keep scene weight low, lazy-load the 3D code, and test on mid-range phones; visitors on weak devices get a fast image fallback instead of a broken page.",
+      },
+      {
+        q: "Will a 3D page hurt my SEO?",
+        a: "No. The 3D scene is an enhancement on top of a normal text-based page: headings, copy and links stay readable to search engines, and the 3D code loads after the content.",
+      },
+      {
+        q: "What can visitors configure in the 3D scene?",
+        a: "Whatever defines your product: building massing and facade materials for architecture, colors and options for products, or staged exploded views for engineering. We define the interactions from your sales conversation.",
+      },
+      {
+        q: "Do you write the 3D code yourself?",
+        a: "Yes. I build the scenes with Three.js and React Three Fiber inside the same Next.js codebase as the rest of your site, so there is one project, one deployment and no plugin dependency.",
+      },
+    ],
+  },
 ];

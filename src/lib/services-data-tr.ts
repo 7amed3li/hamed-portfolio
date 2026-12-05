@@ -608,4 +608,91 @@ export const servicesData: ServicePage[] = [
       },
     ],
   },
+  {
+    slug: "construction-company-websites",
+    title: "İnşaat Şirketi Web Sitesi Geliştirme",
+    metaTitle: "Türkiye'de İnşaat Şirketleri için Web Sitesi Geliştirme | Hamed Mohamed",
+    metaDescription:
+      "Türkiye'deki inşaat şirketleri için web siteleri geliştiriyorum: proje galerileri, etkileşimli 3D proje sunumları ve Türkçe, İngilizce, Arapça doğrudan teklif talep akışları.",
+    h1: "İnşaat Şirketleri için Web Sitesi Geliştirme",
+    intro:
+      "Metrekareden önce güven satan inşaat ve taahhüt şirketleri için web siteleri geliştiriyorum. Argümanı projeleriniz taşır: onları hızlı galerilerle, alıcıların kütleyi, malzemeyi ve ışığı keşfettiği etkileşimli 3D sunumlarla ve doğrudan teklif talep akışıyla, Türkçe, İngilizce ve Arapça sunarım.",
+    forWho:
+      "Türkiye'deki inşaat ve taahhüt şirketleri, kentsel dönüşüm geliştiricileri ve aynı çatı altında otomotiv veya endüstriyel sunum sayfalarına da ihtiyaç duyan kurumsal gruplar.",
+    whatIBuild: [
+      "Durum ve şehre göre filtrelenen proje galerileri",
+      "Alıcıların keşfedebildiği etkileşimli 3D proje sunumları (Three.js)",
+      "Arada platform olmadan teklif ve danışma talep akışları",
+      "Birden çok markası olan gruplar için kurumsal sayfalar",
+      "Bayi ve servis markaları için otomotiv sunum bölümleri",
+      "Ürün kataloglu endüstriyel ve üretim şirketi sayfaları",
+      "Türkçe, İngilizce ve Arapça üç dilli sürümler",
+    ],
+    technologies: ["Next.js", "React.js", "Three.js", "Node.js", "TypeScript"],
+    businessValue:
+      "İnşaat alıcıları aylarca araştırır ve projelerini gerçekten görebildikleri şirketleri kısa listeye alır. Teslim ettiğiniz projeleri düzgün gösteren, şantiye ziyaretinde telefonda hızlı açılan ve ilk aramayı kolaylaştıran bir site, broşür sitenin kaybettiği işleri kazandırır.",
+    proof:
+      "Genç Group kurumsal platformunu geliştirdim: ziyaretçilerin bina kütlesini, cephe malzemelerini ve aydınlatmayı gerçek zamanlı değiştirdiği etkileşimli bir 3D mimari tasarım laboratuvarı ve etkileşimli bir otomotiv mühendisliği sunumu içeren çift markalı bir inşaat sitesi. Vaka analizi ve blogumdaki 3D platform makalesi bu işi belgeler.",
+    faq: [
+      {
+        q: "Türkiye'deki inşaat şirketleri için web sitesi yapıyor musunuz?",
+        a: "Evet. İstanbul merkezliyim ve Türkiye genelindeki inşaat ve taahhüt şirketleri için proje galerileri, 3D sunumlar ve teklif akışlarıyla, Türkçe, İngilizce ve Arapça siteler geliştiriyorum.",
+      },
+      {
+        q: "Alıcılar projelerimizi 3D olarak keşfedebilir mi?",
+        a: "Evet. Genç Group platformunda, ziyaretçilerin tarayıcıda kütleyi, cephe malzemelerini ve aydınlatmayı değiştirdiği bir 3D tasarım laboratuvarı kurdum. Aynı yaklaşım, bugün yalnızca model olarak var olan maketten satış projelerinde de çalışır.",
+      },
+      {
+        q: "Otomotiv ve endüstriyel markalarımız da var. Tek platform hepsini kapsar mı?",
+        a: "Evet. Aynı kurumsal platformun içine etkileşimli bir otomotiv mühendisliği sunumu kurdum; endüstriyel şirket sayfalarını da ürün kataloglarıyla aynı çatı altında, her markaya kendi bölümü ve kimliğiyle yapılandırırım.",
+      },
+      {
+        q: "Site teklif taleplerini doğrudan toplayabilir mi?",
+        a: "Evet. Talep formları ve WhatsApp akışları doğrudan size gelir; platform komisyonu yok, taleplerinizi tutan bir aracı yok.",
+      },
+    ],
+  },
+  {
+    slug: "interactive-3d-websites",
+    title: "Etkileşimli 3D Web Sitesi Geliştirme",
+    metaTitle: "Three.js ile Etkileşimli 3D Web Sitesi Geliştirme | Hamed Mohamed",
+    metaDescription:
+      "Three.js ve Next.js ile etkileşimli 3D web siteleri geliştiriyorum: ürün yapılandırıcılar, mimari sunumlar ve tarayıcıda akıcı çalışan keşfedilebilir sahneler.",
+    h1: "Three.js ile Etkileşimli 3D Web Sitesi Geliştirme",
+    intro:
+      "Tarayıcıda Three.js ile çalışan etkileşimli 3D web siteleri geliştiriyorum: ziyaretçiler fotoğrafları kaydırmak yerine ürününüzü veya projenizi döndürür, yapılandırır ve keşfeder. 3D sahneyi, etrafında hızlı bir Next.js sitesiyle eşleştiririm; böylece deneyim hızlı yüklenir ve Google'da sıralanmaya devam eder.",
+    forWho:
+      "Projelerini var olmadan önce gösteren inşaat ve mimarlık şirketleri, yapılandırıcıya ihtiyaç duyan otomotiv ve ürün markaları ve ürünü fotoğraflanmaktan çok keşfedilmeye uygun her işletme.",
+    whatIBuild: [
+      "Next.js sitelerine entegre Three.js sahneleri",
+      "Ürün ve proje yapılandırıcılar (malzeme, renk, seçenekler)",
+      "Mimari kütle ve aydınlatma keşif araçları",
+      "3D'nin telefonlarda akıcı kalması için performans bütçeleri",
+      "WebGL çalıştıramayan cihazlar için yedek görseller ve içerik",
+      "SEO güvenli yapı: sayfa arama motorlarına yine metin olarak okunur",
+    ],
+    technologies: ["Three.js", "React Three Fiber", "Next.js", "React.js", "TypeScript"],
+    businessValue:
+      "Bir yapılandırıcı, ziyaretçinin gerçek sorusunu, benimki nasıl görünür sorusunu, saniyeler içinde yanıtlar. İşletmeler etkileşimli 3D'yi maketten satış öncesi projeler için, mühendisliği görsel anlatmak için ve ziyaretçiyi başvuru gönderecek kadar sayfada tutmak için kullanır.",
+    proof:
+      "Genç Group platformu, kütle, cephe malzemesi ve aydınlatmanın gerçek zamanlı değiştiği etkileşimli 3D mimari tasarım laboratuvarımı ve 4 aşamalı etkileşimli bir otomotiv anatomisini taşır. Blogumdaki 3D platform makalesi mimariyi açıklar; Three.js eğitimim bir sahnenin adım adım nasıl kurulduğunu gösterir.",
+    faq: [
+      {
+        q: "Etkileşimli 3D siteler telefonlarda çalışır mı?",
+        a: "Evet, performans bütçesiyle kurulurlarsa. Sahne ağırlığını düşük tutar, 3D kodunu tembel yükler ve orta segment telefonlarda test ederim; zayıf cihazlardaki ziyaretçiler bozuk bir sayfa yerine hızlı bir görsel yedeği görür.",
+      },
+      {
+        q: "3D sayfa SEO'ma zarar verir mi?",
+        a: "Hayır. 3D sahne, normal metin tabanlı bir sayfanın üzerindeki bir geliştirmedir: başlıklar, metin ve bağlantılar arama motorlarına okunabilir kalır ve 3D kodu içerikten sonra yüklenir.",
+      },
+      {
+        q: "Ziyaretçiler 3D sahnede neleri yapılandırabilir?",
+        a: "Ürününüzü tanımlayan her şeyi: mimaride bina kütlesi ve cephe malzemeleri, ürünlerde renk ve seçenekler, mühendislikte aşamalı patlatılmış görünümler. Etkileşimleri satış görüşmenizden tanımlarız.",
+      },
+      {
+        q: "3D kodunu kendiniz mi yazıyorsunuz?",
+        a: "Evet. Sahneleri Three.js ve React Three Fiber ile, sitenizin geri kalanıyla aynı Next.js kod tabanında kurarım; tek proje, tek yayın ve eklenti bağımlılığı yok.",
+      },
+    ],
+  },
 ];

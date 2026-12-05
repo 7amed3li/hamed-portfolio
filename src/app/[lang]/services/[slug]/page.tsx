@@ -423,6 +423,26 @@ export default async function ServicePage({
                     </a>
                   </div>
                 )}
+
+                {(slug === "construction-company-websites" || slug === "interactive-3d-websites") && (
+                  <div className="mt-5 pt-4 border-t border-accent/20 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <Link
+                      href={`/${lang}/case-studies/genc-group-corporate-platform`}
+                      className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-accent hover:underline font-bold"
+                    >
+                      {lang === 'ar' ? '← دراسة حالة شركة Genç Group' : lang === 'tr' ? 'Genç Group Kurumsal Vaka Analizi →' : 'Genç Group Corporate Case Study →'}
+                    </Link>
+                    <a
+                      href="https://www.gencgroupinsaat.com.tr"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground hover:underline"
+                    >
+                      <span>{lang === 'ar' ? 'زيارة gencgroupinsaat.com.tr' : lang === 'tr' ? 'gencgroupinsaat.com.tr' : 'Visit gencgroupinsaat.com.tr'}</span>
+                      <ExternalLink className="w-3 h-3 shrink-0" />
+                    </a>
+                  </div>
+                )}
               </div>
 
               {/* FAQ */}
