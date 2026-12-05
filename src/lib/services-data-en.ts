@@ -115,7 +115,7 @@ export const servicesData: ServicePage[] = [
   {
     slug: "full-stack-web-development",
     title: "Full-Stack Web Development",
-    metaTitle: "Full-Stack Web Developer | Hamed Mohamed",
+    metaTitle: "Full-Stack Developer in Istanbul | Hamed Mohamed",
     metaDescription:
       "Need a full-stack web developer? Hamed Mohamed builds complete web applications (frontend, backend, database, and deployment) using React, Next.js, and Node.js.",
     h1: "Full-Stack Web Developer for Custom Web Applications",
@@ -475,7 +475,7 @@ export const servicesData: ServicePage[] = [
   {
     slug: "custom-business-systems",
     title: "Custom Business System Development",
-    metaTitle: "Custom Business System Developer | Hamed Mohamed",
+    metaTitle: "Custom Business Systems for Companies in Turkey | Hamed Mohamed",
     metaDescription:
       "Need a custom system built for your business? Hamed Mohamed builds custom web-based business systems, inventory, booking, management, and more.",
     h1: "Custom Business System Developer for Companies and Organizations",
@@ -513,6 +513,10 @@ export const servicesData: ServicePage[] = [
       {
         q: "How long does it take to build a custom system?",
         a: "It depends on the complexity. A basic system can be built in 2–4 weeks. More complex systems with many features may take 6–12 weeks. Hamed will give you a realistic timeline after discussing your requirements.",
+      },
+      {
+        q: "Do you build custom business systems for companies in Turkey?",
+        a: "Yes. I am based in Istanbul and build custom business systems for companies across Turkey: internal management systems, booking and inventory systems, and workflow tools shaped around how your company actually works, not around a generic template.",
       },
     ],
   },

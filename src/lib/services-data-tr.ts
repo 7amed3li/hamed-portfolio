@@ -49,7 +49,11 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Fiyat nasıl belirleniyor?",
-        a: "Fiyat; sayfa sayısı, dil sayısı ve sipariş/rezervasyon gibi özelliklere göre, kapsama göre netleşir. Bana WhatsApp'tan işletmenizi kısaca anlatın; size net bir kapsam ve fiyat teklifiyle döneyim — karar vermek zorunda değilsiniz.",
+        a: "Fiyat; sayfa sayısı, dil sayısı ve sipariş/rezervasyon gibi özelliklere göre, kapsama göre netleşir. Bana WhatsApp'tan işletmenizi kısaca anlatın; size net bir kapsam ve fiyat teklifiyle döneyim; karar vermek zorunda değilsiniz.",
+      },
+      {
+        q: "Web sitesi yaptırmak istiyorum, süreç nasıl başlıyor?",
+        a: "WhatsApp'tan işletmenizi kısaca anlatmanız yeterli. İhtiyacınızı dinler, size yazılı kapsam ve fiyat teklifi gönderirim. Onaylarsanız tasarımı ve içeriği birlikte netleştirir, siteyi kurar ve yayına alırım; ajans yok, doğrudan benimle çalışırsınız.",
       },
     ],
   },
@@ -111,7 +115,7 @@ export const servicesData: ServicePage[] = [
   {
     slug: "full-stack-web-development",
     title: "Full-Stack Web Geliştirme",
-    metaTitle: "Full-Stack Web Geliştiricisi | Hamed Mohamed",
+    metaTitle: "İstanbul Full-Stack Web Geliştirici | Hamed Mohamed",
     metaDescription:
       "Bir Full-Stack web geliştiricisine mi ihtiyacınız var? Hamed Mohamed; ön yüz, arka yüz ve veritabanından oluşan eksiksiz web uygulamaları oluşturur.",
     h1: "Özel Web Uygulamaları için Full-Stack Geliştirici",
@@ -471,7 +475,7 @@ export const servicesData: ServicePage[] = [
   {
     slug: "custom-business-systems",
     title: "Özel İş Sistemleri Geliştirme",
-    metaTitle: "Özel İşletme Sistemi Geliştiricisi | Hamed Mohamed",
+    metaTitle: "Türkiye'deki Şirketler için Özel İş Sistemleri | Hamed Mohamed",
     metaDescription:
       "İşletmeniz için özel bir sisteme mi ihtiyacınız var? Hamed Mohamed, envanter, rezervasyon ve yönetim için web tabanlı özel işletme sistemleri oluşturur.",
     h1: "Şirketler ve Organizasyonlar için Özel İş Sistemi Geliştiricisi",
@@ -509,6 +513,10 @@ export const servicesData: ServicePage[] = [
       {
         q: "Özel bir sistem oluşturmak ne kadar sürer?",
         a: "Karmaşıklığa bağlıdır. Temel bir sistem 2-4 hafta içinde kurulabilir. Birçok özelliğe sahip daha karmaşık sistemler 6-12 hafta sürebilir. İhtiyaçlarınızı ayrıntılı olarak tartıştıktan sonra size gerçekçi bir zaman çizelgesi sunacağım.",
+      },
+      {
+        q: "Türkiye'deki şirketler için özel iş sistemi geliştiriyor musunuz?",
+        a: "Evet. İstanbul merkezliyim ve Türkiye genelindeki şirketler için özel iş sistemleri geliştiriyorum: iç yönetim sistemleri, rezervasyon ve envanter sistemleri ve hazır şablonlara değil, şirketinizin gerçek işleyişine göre şekillenen akış araçları.",
       },
     ],
   },
