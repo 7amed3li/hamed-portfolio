@@ -520,4 +520,48 @@ export const servicesData: ServicePage[] = [
       },
     ],
   },
+  {
+    slug: "wordpress-to-nextjs-migration",
+    title: "WordPress'ten Next.js'e Geçiş",
+    metaTitle: "WordPress'ten Next.js'e Geçiş Hizmeti | Hamed Mohamed",
+    metaDescription:
+      "WordPress sitenizi Google sıralamanızı kaybetmeden Next.js'e taşıyorum: eksiksiz içerik aktarımı, her eski URL için 301 yönlendirme haritası ve geçiş öncesi ve sonrası SEO denetimi.",
+    h1: "WordPress'ten Next.js'e Geçiş Hizmeti",
+    intro:
+      "WordPress sitelerini, kazandığınız Google sıralamasını kaybetmeden Next.js'e taşıyorum. Her sayfa, görsel ve URL hesaba katılır: içerik taşınır, eski URL'ler kalıcı 301 yönlendirmeleriyle yeni adreslerine bağlanır; başlıklarınızı, meta açıklamalarınızı ve yapısal verinizi geçişten önce ve sonra denetlerim. Next.js 16 üzerinde her gün üretimde çalışan siteler kuruyorum, müşteri platformları ve kendi portföyüm dahil; yani geçiş, ilk denemem olmayan, üretimde tanıdığım bir yığına yapılır.",
+    forWho:
+      "WordPress sitesi yavaşlamış, kırılganlaşmış veya bakımı pahalılaşmış işletmeler; yeniden tasarım planlayıp arama trafiğini kaybetmek istemeyen site sahipleri; daha hızlı bir platforma ihtiyaç duyan çok dilli siteler.",
+    whatIBuild: [
+      "Sayfaların, yazıların, görsellerin ve medyanın eksiksiz aktarımı",
+      "Her eski URL'yi kapsayan 301 yönlendirme haritası",
+      "Geçiş öncesi ve sonrası SEO denetimi (başlıklar, meta, canonical, yapısal veri)",
+      "Formların, sipariş ve entegrasyonların Next.js üzerinde yeniden kurulması",
+      "Vercel üzerinde barındırma ve yayın kurulumu",
+      "Geçişin parçası olarak hız ve Core Web Vitals iyileştirmesi",
+      "Yayın sonrası indeksleme ve yönlendirme kapsamı kontrolleri",
+    ],
+    technologies: ["Next.js", "React.js", "Node.js", "Vercel", "WordPress", "301 Yönlendirmeleri"],
+    businessValue:
+      "WordPress siteleri eklentiler biriktikçe yavaşlar ve her yeniden tasarım, müşterilerinizi getiren sıralamaları riske atar. Planlı bir geçiş trafiği korur, eklenti bakım yükünü kaldırır ve size daha hızlı, işletmesi ucuz ve genişletmesi kolay bir site verir.",
+    proof:
+      "Kardeşler restoran platformunu WordPress'ten Next.js'e, 25'ten fazla kalıcı yönlendirmeyle taşıdım ve indekslenmiş sayfalarının 11 dilde çalışmaya devam etmesini sağladım. Kendi portföyüm ve teslim ettiğim müşteri platformları üretimde Next.js 16 ile çalışıyor; blogumdaki geçiş makalesi, izlediğim kontrol listesini aynen belgeler.",
+    faq: [
+      {
+        q: "WordPress'ten Next.js'e geçerken Google sıralamamı kaybeder miyim?",
+        a: "Geçiş planlıysa hayır. İndekslenmiş her URL'yi kalıcı 301 yönlendirmesiyle yeni adresine eşler, başlık ve içerik denkliğini korur, yayın sonrası indekslemeyi doğrularım. Her geçişte sıralamalar birkaç gün dalgalanabilir; geçişi güvenli yapan yönlendirme haritasıdır.",
+      },
+      {
+        q: "Geçiş hizmeti neleri kapsar?",
+        a: "İçerik ve medya aktarımı, 301 yönlendirme haritası, öncesi ve sonrası SEO denetimi, formların ve entegrasyonların yeniden kurulması, yayın kurulumu ve yayın sonrası indeksleme kontrolleri. Taşınmaması gereken bir sayfa varsa, buna hiçbir şey değişmeden birlikte karar veririz.",
+      },
+      {
+        q: "Çok dilli bir WordPress sitesini taşıyabilir misiniz?",
+        a: "Evet. 11 dilli bir restoran platformunu taşıdım ve dil URL'leri ile hreflang yapısını korudum. Çok dilli geçişler, dil bazında URL desenlerine ekstra özen ister; bu, ilk günden planın parçasıdır.",
+      },
+      {
+        q: "WordPress'ten Next.js'e geçiş ne kadar sürer?",
+        a: "Küçük bir site genelde bir ila iki hafta sürer; büyük veya çok dilli siteler daha uzun sürer. Mevcut URL'lerinizi denetledikten sonra, iş başlamadan yazılı bir zaman çizelgesi veririm.",
+      },
+    ],
+  },
 ];

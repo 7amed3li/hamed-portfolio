@@ -520,4 +520,48 @@ export const servicesData: ServicePage[] = [
       },
     ],
   },
+  {
+    slug: "wordpress-to-nextjs-migration",
+    title: "WordPress to Next.js Migration",
+    metaTitle: "WordPress to Next.js Migration Service | Hamed Mohamed",
+    metaDescription:
+      "I migrate WordPress sites to Next.js without losing Google rankings: full content move, a 301 redirect map for every old URL, and an SEO audit before and after launch.",
+    h1: "WordPress to Next.js Migration Service",
+    intro:
+      "I move WordPress websites to Next.js without losing the Google rankings you already earned. Every page, image and URL is accounted for: content moves across, old URLs get permanent 301 redirects to their new homes, and I audit your titles, meta descriptions and structured data before and after launch. I build production sites on Next.js 16 every day, client platforms and my own portfolio included, so the migration lands on a stack I know in production, not a first experiment.",
+    forWho:
+      "Businesses whose WordPress site has become slow, fragile or expensive to maintain, site owners planning a redesign who refuse to lose their search traffic, and multilingual sites that need a faster platform.",
+    whatIBuild: [
+      "Full migration of pages, posts, images and media",
+      "A 301 redirect map covering every old URL",
+      "SEO audit before and after migration (titles, meta, canonicals, structured data)",
+      "Rebuilt forms, ordering and integrations on Next.js",
+      "Hosting and deployment setup on Vercel",
+      "Speed and Core Web Vitals improvement as part of the move",
+      "Post-launch checks on indexing and redirect coverage",
+    ],
+    technologies: ["Next.js", "React.js", "Node.js", "Vercel", "WordPress", "301 Redirects"],
+    businessValue:
+      "WordPress sites slow down as plugins pile up, and every redesign risks the rankings that bring your customers. A planned migration keeps the traffic, removes the plugin maintenance burden, and gives you a faster site that is cheaper to run and easier to extend.",
+    proof:
+      "I migrated the Kardeşler restaurant platform from WordPress to Next.js with more than 25 permanent redirects, keeping its indexed pages working across 11 languages. My own portfolio and the client platforms I ship run on Next.js 16 in production; the migration article on my blog documents the exact checklist I follow.",
+    faq: [
+      {
+        q: "Will I lose my Google rankings when I move from WordPress to Next.js?",
+        a: "Not if the move is planned. I map every indexed URL to its new address with a permanent 301 redirect, keep titles and content equivalent, and verify indexing after launch. Rankings can wobble for a few days during any migration; the redirect map is what makes the move safe.",
+      },
+      {
+        q: "What does the migration include?",
+        a: "Content and media transfer, the 301 redirect map, an SEO audit before and after, rebuilt forms and integrations, deployment setup, and post-launch indexing checks. If a page should not move, we decide that together before anything changes.",
+      },
+      {
+        q: "Can you migrate a multilingual WordPress site?",
+        a: "Yes. I migrated an 11-language restaurant platform and kept its language URLs and hreflang structure intact. Multilingual moves need extra care with URL patterns per language, and that is part of the plan from day one.",
+      },
+      {
+        q: "How long does a WordPress to Next.js migration take?",
+        a: "A small site usually takes one to two weeks; larger or multilingual sites take longer. I give you a written timeline after auditing your current URLs, before any work starts.",
+      },
+    ],
+  },
 ];
