@@ -44,7 +44,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     metaTitle:
       "İstanbul Web Tasarım Fiyatları 2026 | Web Sitesi Ne Kadar? | Hamed Mohamed",
     metaDesc:
-      "2026'da Türkiye'de web sitesi fiyatları: proje türüne göre aralıklar, fiyatı değiştiren 5 unsur ve ₺9.500'den başlayan net fiyatlarım. WhatsApp'tan hızlı teklif.",
+      "2026'da Türkiye'de web sitesi fiyatları: proje türüne göre aralıklar, fiyatı değiştiren 6 unsur ve ₺9.500'den başlayan net fiyatlarım. WhatsApp'tan hızlı teklif.",
     backToPortfolio: "← Portföye Dön",
     eyebrow: "Fiyat Rehberi · 2026",
     h1: "İstanbul web tasarım fiyatları 2026: Türkiye'de bir web sitesi ne kadar?",
@@ -139,9 +139,9 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
           "Merhaba Hamed Bey, Özel Yazılım / E-Ticaret Paketi (₺35.000+) için projemi görüşmek istiyorum.",
       },
     ],
-    factorsTitle: "Fiyatı değiştiren 5 unsur",
+    factorsTitle: "Fiyatı değiştiren 6 unsur",
     factorsIntro:
-      "Aynı 'web sitesi' kelimesi beş farklı işi anlatabiliyor. Teklif alırken bu beş unsuru netleştirin, fiyat da netleşir.",
+      "Aynı 'web sitesi' kelimesi altı farklı işi anlatabiliyor. Teklif alırken bu altı unsuru netleştirin, fiyat da netleşir.",
     factors: [
       {
         title: "Sayfa sayısı",
@@ -211,7 +211,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     metaTitle:
       "Web Design Prices in Turkey 2026 | What Does a Website Cost? | Hamed Mohamed",
     metaDesc:
-      "Website prices in Turkey in 2026: price bands by project type, the 5 factors that change the price, and my starting prices from $350. Fast quote on WhatsApp.",
+      "Website prices in Turkey in 2026: price bands by project type, the 6 factors that change the price, and my starting prices from $350. Fast quote on WhatsApp.",
     backToPortfolio: "← Back to Portfolio",
     eyebrow: "Pricing Guide · 2026",
     h1: "Web design prices in 2026: what does a website cost in Turkey?",
@@ -306,9 +306,9 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
           "Hi Hamed, I'm interested in the Custom Systems & E-Commerce package ($1,400+). I'd like to share my requirements.",
       },
     ],
-    factorsTitle: "The 5 factors that change the price",
+    factorsTitle: "The 6 factors that change the price",
     factorsIntro:
-      "The same words 'a website' can mean five different jobs. Make these five factors clear when you ask for a quote, and the price becomes clear too.",
+      "The same words 'a website' can mean six different jobs. Make these six factors clear when you ask for a quote, and the price becomes clear too.",
     factors: [
       {
         title: "Page count",
@@ -378,7 +378,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     metaTitle:
       "أسعار تصميم المواقع في تركيا 2026 | كم تكلفة موقع إلكتروني؟ | حامد محمد",
     metaDesc:
-      "أسعار المواقع في تركيا 2026: نطاقات الأسعار حسب نوع المشروع، العوامل الخمسة التي تغيّر السعر، وأسعاري التي تبدأ من 350 دولاراً. عرض سعر سريع على واتساب.",
+      "أسعار المواقع في تركيا 2026: نطاقات الأسعار حسب نوع المشروع، العوامل الستة التي تغيّر السعر، وأسعاري التي تبدأ من 350 دولاراً. عرض سعر سريع على واتساب.",
     backToPortfolio: "← العودة إلى الأعمال",
     eyebrow: "دليل الأسعار · 2026",
     h1: "أسعار تصميم المواقع 2026: كم تكلفة موقع إلكتروني في تركيا؟",
@@ -473,9 +473,9 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
           "مرحباً حامد، مهتم بباقة البرمجيات المخصصة والتجارة الإلكترونية ($1,400+) وأود مشاركة متطلباتي.",
       },
     ],
-    factorsTitle: "العوامل الخمسة التي تغيّر السعر",
+    factorsTitle: "العوامل الستة التي تغيّر السعر",
     factorsIntro:
-      "عبارة «موقع إلكتروني» نفسها قد تعني خمسة أعمال مختلفة. وضّح هذه العوامل الخمسة عند طلب عرض السعر، فيتضح السعر أيضاً.",
+      "عبارة «موقع إلكتروني» نفسها قد تعني ستة أعمال مختلفة. وضّح هذه العوامل الستة عند طلب عرض السعر، فيتضح السعر أيضاً.",
     factors: [
       {
         title: "عدد الصفحات",
