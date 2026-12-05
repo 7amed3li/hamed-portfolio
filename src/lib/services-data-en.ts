@@ -308,6 +308,9 @@ export const servicesData: ServicePage[] = [
       "Server-side rendering and static generation",
       "Code splitting and lazy loading",
       "CDN and asset delivery optimization",
+      "Core Web Vitals improvement (LCP, INP, CLS)",
+      "WordPress site speed-up (caching, image and database cleanup)",
+      "API performance audit with a written bottleneck report",
     ],
     technologies: ["Node.js", "Redis", "PostgreSQL", "Next.js", "React.js", "Nginx", "Docker"],
     businessValue:
@@ -330,6 +333,18 @@ export const servicesData: ServicePage[] = [
       {
         q: "Can you handle high traffic without the server crashing?",
         a: "Yes. Hamed has experience implementing caching, connection pooling, Circuit Breaker patterns, and load balancing to keep systems stable under high traffic.",
+      },
+      {
+        q: "Do you improve Core Web Vitals scores?",
+        a: "Yes. I measure LCP, INP and CLS on your real pages, fix what drags them down (oversized images, blocking scripts, layout shifts) and re-measure. Passing Core Web Vitals helps both your visitors and your Google rankings.",
+      },
+      {
+        q: "Can you speed up my WordPress site?",
+        a: "Yes. WordPress speed work usually means page and object caching, image compression, database cleanup and removing heavy plugins. If your site has outgrown WordPress entirely, my WordPress to Next.js migration service is the longer-term fix, and the migration article on my blog explains how I protect your rankings during the move.",
+      },
+      {
+        q: "What does an API performance audit include?",
+        a: "I profile your endpoints, list the slowest database queries, check caching and connection settings, and hand you a written report with the bottlenecks ranked by impact. My Node.js production article shows the same diagnostic approach on a real incident.",
       },
     ],
   },

@@ -304,6 +304,9 @@ export const servicesData: ServicePage[] = [
       "Sunucu tarafı oluşturma (SSR) ve statik üretim (SSG)",
       "Kod bölme (Code splitting) ve tembel yükleme (Lazy loading)",
       "CDN ve varlık (asset) dağıtım optimizasyonu",
+      "Core Web Vitals iyileştirme (LCP, INP, CLS)",
+      "WordPress site hızlandırma (önbellek, görsel ve veritabanı temizliği)",
+      "Yazılı darboğaz raporu ile API performans denetimi",
     ],
     technologies: ["Node.js", "Redis", "PostgreSQL", "Next.js", "React.js", "Nginx", "Docker"],
     businessValue:
@@ -326,6 +329,18 @@ export const servicesData: ServicePage[] = [
       {
         q: "Sunucu çökmeden yüksek trafiği yönetebilir misiniz?",
         a: "Evet. Yüksek trafik altında sistemleri istikrarlı tutmak için önbellekleme (caching), bağlantı havuzlama (connection pooling), Devre Kesici (Circuit Breaker) modelleri ve yük dengeleme (load balancing) uygulama konularında tecrübem var.",
+      },
+      {
+        q: "Web sitemi nasıl hızlandırırsınız, süreç nasıl işler?",
+        a: "Önce ölçerim: sayfa ağırlığı, sunucu yanıt süresi ve Core Web Vitals değerleri. Sonra darboğazı düzeltirim; görsel sıkıştırma, kod bölme, Redis önbelleği ve sorgu optimizasyonu en sık çıkan işlerdir. Her iş, öncesi ve sonrası ölçümle teslim edilir.",
+      },
+      {
+        q: "WordPress sitemi hızlandırır mısınız?",
+        a: "Evet. WordPress hızlandırma genelde sayfa ve nesne önbelleği, görsel sıkıştırma, veritabanı temizliği ve ağır eklentilerin elenmesi demektir. Siteniz WordPress'i tamamen aştıysa uzun vadeli çözüm WordPress'ten Next.js'e geçiş hizmetimdir; blogumdaki geçiş makalesi, sıralamanızı koruyarak nasıl taşıdığımı anlatır.",
+      },
+      {
+        q: "Core Web Vitals değerlerimi iyileştirir misiniz?",
+        a: "Evet. LCP, INP ve CLS değerlerinizi gerçek sayfalarınızda ölçer, düşüren sebepleri (büyük görseller, engelleyici scriptler, kayan düzen) düzeltir ve yeniden ölçerim.",
       },
     ],
   },
