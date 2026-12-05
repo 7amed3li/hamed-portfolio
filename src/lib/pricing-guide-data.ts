@@ -42,12 +42,12 @@ export type PricingGuideLang = {
 export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
   tr: {
     metaTitle:
-      "Web Tasarım Fiyatları 2026 | Türkiye'de Web Sitesi Ne Kadar? | Hamed Mohamed",
+      "İstanbul Web Tasarım Fiyatları 2026 | Web Sitesi Ne Kadar? | Hamed Mohamed",
     metaDesc:
       "2026'da Türkiye'de web sitesi fiyatları: proje türüne göre aralıklar, fiyatı değiştiren 5 unsur ve ₺9.500'den başlayan net fiyatlarım. WhatsApp'tan hızlı teklif.",
     backToPortfolio: "← Portföye Dön",
     eyebrow: "Fiyat Rehberi · 2026",
-    h1: "Web tasarım fiyatları 2026: Türkiye'de bir web sitesi ne kadar?",
+    h1: "İstanbul web tasarım fiyatları 2026: Türkiye'de bir web sitesi ne kadar?",
     intro:
       "Bir web sitesi yaptırmadan önce herkes aynı soruyu soruyor: ne kadar tutar? Cevap tek bir rakam değil, çünkü fiyat kapsamla değişiyor. Bu sayfada önce 2026'da Türkiye'de yayınlanan fiyat rehberlerinin gösterdiği aralıkları, sonra da benim kendi başlangıç fiyatlarımı bulacaksınız. İkisi de açık yazıyor, gizli maliyet yok.",
     marketTitle: "2026'da Türkiye'de web sitesi fiyatları",
