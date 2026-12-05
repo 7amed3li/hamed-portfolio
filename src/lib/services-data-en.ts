@@ -204,10 +204,10 @@ export const servicesData: ServicePage[] = [
   {
     slug: "dashboard-and-admin-panel-development",
     title: "Dashboard & Admin Panel Development",
-    metaTitle: "Dashboard and Admin Panel Developer | Hamed Mohamed",
+    metaTitle: "Custom Admin Panel Development Services | Hamed Mohamed",
     metaDescription:
       "Need a dashboard or admin panel? Hamed Mohamed builds custom dashboards and admin panels for businesses using React, Next.js, and Node.js.",
-    h1: "Dashboard and Admin Panel Developer for Businesses",
+    h1: "Custom Admin Panel and Dashboard Development for Businesses",
     intro:
       "If you need a place to manage your data, users, orders, or system settings, Hamed Mohamed builds custom dashboards and admin panels that give you full control over your business without needing a developer for every change.",
     forWho:
@@ -242,6 +242,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Can I use it on my phone?",
         a: "Yes. Dashboards Hamed builds are responsive and work on both desktop and mobile browsers.",
+      },
+      {
+        q: "Can you add an admin panel to my existing website?",
+        a: "Yes. I can build a custom admin panel on top of your current system so you manage content, orders or users yourself, with logins and roles for your team, instead of asking a developer for every change.",
+      },
+      {
+        q: "Which admin panels have you already built?",
+        a: "Two live examples: the role-based admin panel of a three-branch restaurant platform, where developer, owner and admin roles manage the menu with different permissions, and the university attendance dashboard used across 6 faculties. The restaurant case study on my site walks through the panel in detail.",
       },
     ],
   },

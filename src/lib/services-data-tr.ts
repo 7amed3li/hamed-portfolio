@@ -200,10 +200,10 @@ export const servicesData: ServicePage[] = [
   {
     slug: "dashboard-and-admin-panel-development",
     title: "Kontrol Paneli (Dashboard) ve Yönetim Paneli Geliştirme",
-    metaTitle: "Kontrol Paneli ve Yönetici Paneli Geliştiricisi | Hamed Mohamed",
+    metaTitle: "Özel Yönetim Paneli Geliştirme Hizmeti | Hamed Mohamed",
     metaDescription:
       "Bir yönetici paneline mi ihtiyacınız var? Hamed Mohamed, işletmeler için React ve Node.js kullanarak özel kontrol panelleri geliştirir.",
-    h1: "İşletmeler için Kontrol Paneli ve Yönetim Paneli Geliştiricisi",
+    h1: "İşletmeler için Özel Yönetim Paneli ve Dashboard Geliştirme",
     intro:
       "Verilerinizi, kullanıcılarınızı, siparişlerinizi veya sistem ayarlarınızı yönetmek için bir alana ihtiyacınız varsa, Hamed Mohamed, her değişiklik için bir geliştiriciye ihtiyaç duymadan işiniz üzerinde tam kontrol sahibi olmanızı sağlayan özel kontrol panelleri ve yönetici panelleri oluşturur.",
     forWho:
@@ -238,6 +238,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Paneli telefonumda kullanabilir miyim?",
         a: "Evet. Oluşturduğum tüm paneller duyarlıdır (responsive) ve hem masaüstü hem de mobil tarayıcılarda sorunsuz çalışır.",
+      },
+      {
+        q: "Mevcut siteme yönetim paneli ekleyebilir misiniz?",
+        a: "Evet. Mevcut sisteminizin üzerine, içeriği, siparişleri veya kullanıcıları ekibinizin giriş ve rollerle kendisinin yöneteceği özel bir yönetim paneli kurabilirim; böylece her değişiklik için geliştirici beklemezsiniz.",
+      },
+      {
+        q: "Daha önce hangi yönetim panellerini geliştirdiniz?",
+        a: "Canlı iki örnek: üç şubeli bir restoran platformunun rol tabanlı yönetim paneli (geliştirici, sahip ve yönetici rolleri menüyü farklı yetkilerle yönetir) ve 6 fakültede kullanılan üniversite yoklama paneli. Restoran vaka analizi, paneli sitemde ayrıntılı anlatır.",
       },
     ],
   },
