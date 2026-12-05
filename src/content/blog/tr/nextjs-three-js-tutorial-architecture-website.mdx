@@ -1,0 +1,106 @@
+---
+title: "Next.js ve Three.js Eğitimi: Etkileşimli 3D ile Mimari Web Sitesi"
+description: "Mimari stüdyo desenini Next.js ve Three.js ile kurmak: kütle hazır ayarları, cephe malzemesi değişimi ve sunucuda render edilen sayfada güneş senaryoları."
+lang: "tr"
+translationKey: "nextjs-three-js-tutorial-architecture-website"
+date: "2026-12-05"
+author: "Hamed Mohamed"
+tags: ["threejs", "nextjs", "architecture", "tutorial"]
+coverImage: "/case-studies/genc-group/case-study.png"
+published: true
+featured: false
+summary: "Three.js eğitiminin mimari hali: kütle, cephe ve ışığı veri olarak modelleyip ziyaretçinin üçünü de hızlı bir Next.js sayfasında değiştirmesini sağlamak."
+---
+
+**Özet:** Bir mimari web sitesi, ziyaretçi mimarların gerçekten tartıştığı üç şeyi değiştirebildiğinde 3D'sini hak eder: binanın kütlesi, cephe malzemesi ve ışığı. Bunları veri olarak modelleyin, canvas'ı tek bir müşteri bileşeninin içinde tutun, Next.js sayfasının geri kalanını arama motorlarının okuyabildiği sunucu metni olarak bırakın. Genç Group'un inşaat bölümü için kurduğum tasarım laboratuvarının arkasındaki desen bu.
+
+---
+
+## Mimari, Web 3D İçin Neden En İyi Durum
+
+Bir binanın fotoğrafı bir iddiadır. Ziyaretçinin döndürebildiği, kaplamasını ve ışığını değiştirebildiği bir model ise kanıttır. İnşaat ve gayrimenkul alıcıları fiyat sormadan çok önce kütle seçeneklerini, cephe sistemlerini ve projenin ışığında nasıl durduğunu karşılaştırır. Statik renderlar bunların hiçbirine etkileşimli cevap vermez, video ise sadece editörün seçtiği sırayla cevap verir.
+
+Zorluk şu: mimari sayfalar aynı zamanda ağır SEO ve güven içeriği taşır; proje listeleri, konumlar, şirket geçmişi. 3D o sayfaya katılmalı, onun yerine geçmemeli.
+
+---
+
+## Sayfa Mimarisi: Sunucu İçeriği, Tek Müşteri Stüdyosu
+
+Sayfayı görsel bölümlere göre değil, render modeline göre ayırın:
+
+- **Sunucuda render edilen:** başlıklar, proje metinleri, teknik detaylar, SSS, yapılandırılmış veri. Google'ın indekslediği ve GPU'su sorunlu bir ziyaretçinin yine de aldığı kısım bu.
+- **Tek müşteri bileşeni:** Three.js stüdyosu. Proje verisini prop olarak alır; canvas, yükleyiciler ve render döngüsü ona ait.
+- **Sayfa düzeyinde durum:** seçili kütle, cephe ve ışık senaryosu canvas'ın üstünde React durumunda yaşar, böylece stüdyonun yanındaki metin mevcut seçimi anlatabilir. Bu anlatım, canvas'ın tek başına asla veremeyeceği indekslenebilir içeriktir.
+
+Next.js'te bu, stüdyo bileşeninin `"use client"` sınırını taşıması ve dinamik import ile yüklenmesi, etrafındaki her şeyin sunucuda render edilmesi demek. Entegrasyon mekaniği [Three.js'i Next.js içinde kullanmak](/tr/blog/three-js-nextjs) yazısında; bu yazı onun üstündeki mimari katman hakkında.
+
+---
+
+## Binayı Sahne Olarak Değil, Veri Olarak Modelleyin
+
+Hata, seçenek başına bir sahne kurmaktır: üç kütle çarpı dört cephe çarpı üç ışık senaryosu 36 dışa aktarım olur. Çalışan yaklaşım, adlandırılmış parçaları olan tek model ve küçük bir hazır ayar tablosu:
+
+```ts
+export interface ArchitecturePreset {
+  massing: "tower" | "podium" | "courtyard";
+  facade: "travertine" | "brushed-aluminum" | "low-e-glass";
+  sun: "morning" | "noon" | "evening";
+}
+
+const SUN_POSITIONS: Record<ArchitecturePreset["sun"], [number, number, number]> = {
+  morning: [22, 10, 6],
+  noon: [6, 30, 4],
+  evening: [-20, 8, -8],
+};
+```
+
+Kütle geçişleri, önceden modellenmiş hacim gruplarının görünürlüğünü açıp kapatır. Cephe geçişleri, cephe mesh'lerinde malzemeyi değiştirir. Güneş senaryoları tek bir yönlü ışığı taşır ve sıcaklığını ayarlar. Tek model, tek indirme, her kombinasyon hazır. Genç Group tasarım laboratuvarı tam olarak böyle çalışıyor: karar vericiler hacimsel kütleyi, cephe malzemesini ve ışık senaryolarını düz sayfa kontrollerinden gerçek zamanlı değiştiriyor.
+
+---
+
+## Çalışma Anında Cephe Değiştirmek
+
+Cephe mesh'lerini modelde adlandırın (`facade` userData işareti ya da isim öneki), böylece değişim kırılgan düğüm yollarına bağlı kalmaz:
+
+```ts
+import * as THREE from "three";
+
+export function applyFacade(root: THREE.Object3D, material: THREE.Material) {
+  root.traverse((obj) => {
+    if (obj instanceof THREE.Mesh && obj.userData.part === "facade") {
+      obj.material = material;
+    }
+  });
+}
+```
+
+Başlangıçta bir kez kurulan küçük bir malzeme kütüphanesi tutun (doğru roughness ve metalness değerleriyle taş, metal, cam) ve bir malzemeyi her geçişte değil, sadece stüdyo tamamen kapanırken serbest bırakın.
+
+---
+
+## Işık Senaryoları Demo Değil, Satış Aracı
+
+Sabah, öğle ve akşam hazır ayarları iki iş yapar. Cepheyi dürüst gösterir, çünkü traverten ve low-e cam gibi malzemeler gün içinde tamamen farklı okunur. Ve dış mekanları, podyum bahçelerini, terasları, havuz alanlarını, alıcının gerçekten kullanacağı ışıkta gösterir. Işığın konumunu hazır ayar tablosundan ayarlayın, akşam için renk sıcaklığını ısıtın, ortam ışığını kısın ki değişim net okunsun. Tek yönlü ışık artı ortam ışığı yeterli; tam gökyüzü simülasyonu bu ölçekte görünür fayda olmadan maliyettir.
+
+---
+
+## Öncesi/Sonrası ve İnşaat Aşamaları
+
+Mimari sayfaların aynı projeden çalınmaya değer ikinci bir deseni var: dönüşüm aşamaları. Genç Group'un inşaat sayfaları proje aşamalarını ve öncesi/sonrası karşılaştırmalarını gösteriyor; bu, 3D dilinde kütle geçişlerindeki görünürlük açma kapama işinin aynısı: aşamaları grup olarak modelleyin, bir seferde birini gösterin, bir kaydırıcı ya da adım adım ilerleticiyle ziyaretçiyi içinden geçirin. Kontrol basit; yarattığı güven basit değil, çünkü kanıtı ziyaretçinin kendisi işletiyor.
+
+---
+
+## Canvas'ın Etrafında SEO
+
+- H1 ve proje açıklaması WebGL kapalıyken de anlamlı olmalı. Onları izleyici için değil, bina için yazın.
+- Stüdyonun yanındaki metin mevcut seçenekleri kelimelerle adlandırmalı: cephe malzemeleri, kütle tipleri, semt. Sıralama getiren kelimeler bunlar; canvas dönüştüren şey.
+- Stüdyoya yavaş bağlantılar ve yedek yolu için gerçek alt metinli bir poster görseli verin.
+
+Bu kurulumun genel adım adım hali [Three.js ile etkileşimli 3D web sitesi nasıl yapılır](/tr/blog/how-to-build-interactive-3d-website-three-js) yazısında. Canlı örnek [Genç Group vaka analizi](/tr/case-studies/genc-group-corporate-platform), hizmet hali ise [etkileşimli 3D web sitesi geliştirme](/tr/services/interactive-3d-websites).
+
+<CTA
+  topic="Mimari 3D Web Siteleri"
+  serviceSlug="interactive-3d-websites"
+  title="Alıcılarınızın gerçekten gezebildiği bir proje sayfası mı kuruyorsunuz?"
+  description="Projeyi WhatsApp'tan gönderin. Alıcılarınızın hangi kütle, cephe ve ışık seçeneklerini değiştirmesi gerektiğini ve kurulumun ne gerektirdiğini çıkarayım."
+/>

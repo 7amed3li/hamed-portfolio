@@ -1,0 +1,155 @@
+---
+title: "كيف تبني موقعاً تفاعلياً ثلاثي الأبعاد باستخدام Three.js خطوة بخطوة"
+description: "من صفحة فارغة إلى مشهد Three.js تفاعلي: تجهيز النماذج بضغط Draco، والتقاط الأشعة، وعناصر تحكم الواجهة، وقواعد الأداء التي تحافظ على سرعة الصفحة على الجوال."
+lang: "ar"
+translationKey: "how-to-build-interactive-3d-website-three-js"
+date: "2026-12-05"
+author: "Hamed Mohamed"
+tags: ["threejs", "nextjs", "tutorial", "webgl"]
+coverImage: "/case-studies/genc-group/hero.png"
+published: true
+featured: false
+summary: "بناء قسم ثلاثي الأبعاد تفاعلي في موقع ويب باستخدام Three.js خطوة بخطوة: نموذج مضغوط بـDraco، وتفاعل بالأشعة وأزرار الواجهة، وقواعد تبقي بقية الصفحة سريعة."
+---
+
+**الخلاصة:** الموقع التفاعلي ثلاثي الأبعاد هو صفحة ويب عادية بداخلها لوحة WebGL واحدة حسنة السلوك. ابنِ المشهد معزولاً، اضغط النموذج بـDraco، اجعل أزرار HTML العادية تقود حالة المشهد، وحمّل كل ذلك عند الحاجة فقط لتبقى بقية الصفحة سريعة وقابلة للفهرسة. الخطوات التالية هي نفسها التي يقف عليها مختبر التصميم ثلاثي الأبعاد الذي أطلقته لمجموعة Genç Group في إسطنبول.
+
+---
+
+## الخطوة صفر: حدد ما الذي يجب أن يثبته البعد الثلاثي
+
+لا تبدأ بالنموذج. ابدأ بالقرار الذي على الزائر اتخاذه. في منصة Genç Group وُجدت استوديوهات البعد الثلاثي لكي يقيّم المستثمر أو العميل كتلة المبنى ومادة واجهته وإضاءته قبل أي حديث عن البيع. كل عنصر تحكم في ذلك المشهد يجيب عن سؤال حقيقي. فإن لم يستطع مشهدك الإجابة عن سؤال لا تجيب عنه صورة منتج، فالصورة هي الأداة الأرخص.
+
+اكتب ثلاثة أشياء قبل أي كود:
+
+- الشيء الواحد الذي سيفحصه الزائر (مبنى، آلة، منتج).
+- الحالتان أو الثلاث التي سيبدل بينها (مواد، إعدادات، نهار وليل).
+- الإجراء بعد الاستكشاف (نموذج عرض سعر، حجز، مكالمة).
+
+---
+
+## الخطوة 1: جهّز النموذج (glTF مع Draco)
+
+صدّر النموذج بصيغة glTF (`.glb`) واضغط هندسته بـDraco. مخرجات برامج التصميم غير المضغوطة أثقل بكثير مما تحتمله صفحة ويب، ووقت التحميل هو المكان الذي تخسر فيه أغلب مواقع البعد الثلاثي زوارها.
+
+```bash
+# أداة gltfpack أو glTF Transform CLI تنتج ملفات جاهزة لـDraco
+npx @gltf-transform/cli copy model.glb model-web.glb
+npx @gltf-transform/cli draco model-web.glb model-draco.glb
+```
+
+قاعدتان في التجهيز أهم من أي إعداد:
+
+1. **ادمج ما لا يتحرك.** الأجزاء التي لن يفصلها الزائر أبداً يجب أن تكون شبكة واحدة، لا مئات من أوامر الرسم.
+2. **اخبز ما لا يتغير.** الظلال الثابتة والإطباق المحيطي مكانهما الخرائط، لا منظومة إضاءة لحظية.
+
+---
+
+## الخطوة 2: أصغر مشهد يعمل فعلاً
+
+يحتاج مشهد Three.js إلى أربعة أشياء: مشهد، وكاميرا، ومحرّك عرض، وإضاءة صادقة بما يكفي لقراءة الشيء. وهذه أصغر نسخة مفيدة فعلاً:
+
+```ts
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+
+export function createScene(canvas: HTMLCanvasElement) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+  camera.position.set(14, 9, 16);
+
+  const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+  sun.position.set(18, 24, 10);
+  scene.add(sun, new THREE.AmbientLight(0xffffff, 0.5));
+
+  const draco = new DRACOLoader();
+  draco.setDecoderPath("/draco/");
+  const loader = new GLTFLoader();
+  loader.setDRACOLoader(draco);
+  loader.load("/models/project.glb", (gltf) => scene.add(gltf.scene));
+
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  return { renderer, scene, camera, controls };
+}
+```
+
+تحديد نسبة البكسل عند 2 مقصود. الهواتف ذات النسبة 3 أو 4 تعالج أربعة أضعاف البكسلات مقابل فرق لا يلاحظه أغلب الزوار، ووحدة الرسوميات تدفع الثمن في كل إطار.
+
+---
+
+## الخطوة 3: اجعله تفاعلياً (الأشعة وواجهة حقيقية)
+
+للتفاعل نصفان. داخل اللوحة، يحوّل بثّ الأشعة (raycasting) مواضع المؤشر إلى اختيارات للأشياء:
+
+```ts
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+
+canvas.addEventListener("pointermove", (event) => {
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hit = raycaster.intersectObjects(pickableMeshes)[0];
+  canvas.style.cursor = hit ? "pointer" : "grab";
+});
+```
+
+وخارج اللوحة، أبقِ عناصر التحكم HTML عادية. الأزرار والتبويبات والمنزلقات التي تبدل المواد أو الإضاءة أسهل في البناء والترجمة، وأيسر وصولاً لمحركات البحث وقارئات الشاشة من أي شيء يُرسم داخل WebGL. في استوديو Genç، مفاتيح الكتلة والواجهة والإضاءة واجهة صفحة عادية؛ اللوحة تعرض النتيجة فقط. الحالة تعيش في الصفحة، والمشهد يتبعها.
+
+---
+
+## الخطوة 4: ضع اللوحة في الصفحة دون أن تؤذي الصفحة
+
+- **ركّب المشهد عند الحاجة.** حمّل Three.js فقط حين يقترب القسم من مجال الرؤية (يكفي `IntersectionObserver`). وبقية الصفحة يجب أن تكون HTML مُصيَّراً على الخادم يعمل في غياب اللوحة تماماً.
+- **اعرض ملصقاً أولاً.** صورة ثابتة للنموذج مع حالة «حمّل العرض ثلاثي الأبعاد» تثبّت التخطيط وتمنح الاتصالات البطيئة شيئاً حقيقياً تنظر إليه.
+- **احجز الصندوق.** امنح حاوية اللوحة نسبة أبعاد ثابتة فلا تقفز الصفحة عند بدء WebGL.
+- **أوقف العمل خارج الشاشة.** أوقف حلقة العرض حين يغادر القسم مجال الرؤية؛ حلقة رسوم متحركة خفية مشكلة بطارية ومراوح، لا ميزة.
+
+---
+
+## الخطوة 5: نظّف وكأنك تعنيها
+
+كل هندسة ومادة وخريطة تخصصها تبقى في ذاكرة الرسوميات حتى تحررها. عند إزالة المكوّن أو تبديل النموذج:
+
+```ts
+export function disposeScene(scene: THREE.Scene, renderer: THREE.WebGLRenderer) {
+  scene.traverse((obj) => {
+    if (obj instanceof THREE.Mesh) {
+      obj.geometry.dispose();
+      const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
+      materials.forEach((m) => m.dispose());
+    }
+  });
+  renderer.dispose();
+}
+```
+
+تخطَّ هذا، وسيتسرّب موقع من صفحة واحدة يبدل النماذج ذاكرته حتى تتباطأ علامة التبويب. هذا هو الخلل الذي أراه أكثر من غيره في أكواد البعد الثلاثي التي أرثها.
+
+---
+
+## أخطاء تجعل مواقع البعد الثلاثي تبدو مكسورة
+
+1. **الصفحة كلها تنتظر النموذج.** إن لم تُحمَّل العناوين والنصوص إلا بعد وصول ملف من 20 ميغابايت، فالبعد الثلاثي ضريبة زينة لا ميزة.
+2. **عناصر التحكم تصارع التمرير.** لوحة تحتجز كل حركة لمس تجعل الصفحة غير قابلة للاستخدام على الهواتف. حدّد حركات الدوران داخل اللوحة، ودع تمرير الصفحة العمودي ينتصر عند الحواف.
+3. **لا بديل.** قد يتعذر WebGL (أجهزة قديمة، متصفحات مقيدة). التقط الفشل واترك صورة الملصق والنص؛ يجب أن تبيع الصفحة دون إطار واحد مُصيَّر.
+
+---
+
+## أين يعمل هذا النمط في الإنتاج
+
+هذا الهيكل نفسه، Three.js معزول في جهة العميل ونماذج Draco وحالة تقودها الصفحة، هو ما بنيته في **[منصة Genç Group المؤسسية](/ar/case-studies/genc-group-corporate-platform)**: استوديو معماري يبدل الكتل ومواد الواجهات والإضاءة لحظياً، وتشريح سيارات تفاعلي من أربع مراحل. النسخة الخاصة بالعمارة من هذا الشرح في [Next.js وThree.js لمواقع العمارة](/ar/blog/nextjs-three-js-tutorial-architecture-website)، وتفاصيل الدمج مع الإطار في [استخدام Three.js داخل Next.js](/ar/blog/three-js-nextjs). وإن أردته مبنياً لك بدلاً من بنائه بنفسك، انظر [تطوير المواقع التفاعلية ثلاثية الأبعاد](/ar/services/interactive-3d-websites).
+
+<CTA
+  topic="المواقع التفاعلية ثلاثية الأبعاد"
+  serviceSlug="interactive-3d-websites"
+  title="تريد قسماً تفاعلياً ثلاثي الأبعاد لا يبطئ موقعك؟"
+  description="أرسل لي منتجك أو مشروعك على واتساب، وسأقول لك بصراحة إن كان البعد الثلاثي سيساعده على البيع، وما الذي يتطلبه بناؤه."
+/>

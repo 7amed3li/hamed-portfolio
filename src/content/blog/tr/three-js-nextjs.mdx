@@ -1,0 +1,165 @@
+---
+title: "Three.js'i Next.js İçinde Sunucu Render'ını Bozmadan Kullanmak"
+description: "Three.js'i sunucu paketinizin dışında tutan entegrasyon deseni: müşteri sınırı, dinamik import, sıkı bir effect yaşam döngüsü ve tam GPU temizliği."
+lang: "tr"
+translationKey: "three-js-nextjs"
+date: "2026-12-05"
+author: "Hamed Mohamed"
+tags: ["threejs", "nextjs", "tutorial", "ssr"]
+coverImage: "/case-studies/genc-group/mobile.png"
+published: true
+featured: false
+summary: "Three.js bir tarayıcı varsayar; Next.js önce sunucuda render eder. Bu rehber, ikisinin üretimde bir arada çalışmasını sağlayan sınırı, yüklemeyi ve temizliği gösteriyor."
+---
+
+**Özet:** Three.js, Next.js içinde tek bir tahmin edilebilir sebeple çöker: import ve kurulum anında `window`'a ve WebGL'e dokunur, Next.js ise bileşen kodunuzu önce sunucuda çalıştırır. Çözüm bir hile değil, yapısal: canvas'ı bir `"use client"` bileşeninin arkasına koyun, sunucu render'ını atlayan dinamik import ile yükleyin, başlatmayı `useEffect` içinde yapın ve kapanışta her şeyi serbest bırakın. Genç Group platformunun 3D bölümlerinde çalışan desen bu.
+
+---
+
+## Saf Import Neden Çalışmaz
+
+Herkesin ilk yazdığı kod bu, ve iki yoldan biriyle patlar:
+
+```tsx
+// Sunucuda render edilen bir sayfada bunu yapmayın
+import * as THREE from "three";
+
+export default function Page() {
+  const scene = new THREE.Scene(); // sunucuda da çalışır
+  return <canvas />;
+}
+```
+
+Ya build ya da ilk sunucu render'ı `window is not defined` hatasına çarpar (Three.js'in içinden ya da eklentilerinden), ya da sayfa sunucuyla müşterinin anlaşamadığı bir canvas gönderir. Three.js bir tarayıcı kütüphanesidir. Ona öyle davranın.
+
+---
+
+## Sınır: Tek Müşteri Bileşeni, Dinamik Import
+
+Sayfanın kendisini sunucu bileşeni olarak tutun. Stüdyoyu müşteri bileşeni yapın ve sunucuda hiç çalışmayacak şekilde import edin:
+
+```tsx
+// app/[lang]/project/page.tsx (sunucu bileşeni)
+import dynamic from "next/dynamic";
+
+const ThreeStudio = dynamic(() => import("@/components/ThreeStudio"), {
+  ssr: false,
+  loading: () => <StudioPoster />, // aynı en-boy oranında sabit bir görsel
+});
+
+export default function Page() {
+  return (
+    <main>
+      <ProjectText />
+      <ThreeStudio modelUrl="/models/project.glb" />
+    </main>
+  );
+}
+```
+
+```tsx
+// components/ThreeStudio.tsx
+"use client";
+// Three.js importları burada, sadece burada yaşar
+```
+
+Uygulamada bunu çalıştıran üç kural:
+
+1. **Hiçbir Three.js importu sınırı geçmez.** Sunucu bileşenleri, metadata dosyaları ve ortak yardımcılar, çalışma zamanını içeri çekecek şekilde `three` import etmemeli; sadece tip için bile. Sahne verisinin tiplerini düz arayüzler olarak tutun.
+2. **Poster, bileşen sözleşmesinin parçası.** `loading` gerçek bir görsel render eder; böylece yerleşim, LCP ve JS'siz deneyim, WebGL var olmadan önce tanımlıdır.
+3. **Proplar serileştirilebilir kalır.** Müşteri bileşenine URL'ler ve düz seçenek nesneleri geçirin; sunucuda üretilmiş sınıf örnekleri ya da fonksiyonlar değil.
+
+---
+
+## Stüdyo İçinde Effect Yaşam Döngüsü
+
+Bir kez, bir effect içinde, ref'li bir canvas'a karşı başlatın. Yeniden boyutlandırmayı pencereyle değil kapsayıcıyla yapın ve render döngüsünü duraklatılabilir tutun:
+
+```tsx
+"use client";
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+
+export default function ThreeStudio({ modelUrl }: { modelUrl: string }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+
+    const resize = () => {
+      const { clientWidth: w, clientHeight: h } = canvas.parentElement!;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas.parentElement!);
+
+    let raf = 0;
+    const loop = () => {
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(loop);
+    };
+    loop();
+
+    return () => {
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+      renderer.dispose();
+    };
+  }, [modelUrl]);
+
+  return <canvas ref={canvasRef} className="h-full w-full" />;
+}
+```
+
+React strict mode, geliştirmede effect'leri iki kez çalıştırır. Başlatmanız tekrarlanabilir değilse ve temizliğiniz tam değilse çift canvas, katlanmış dinleyiciler ya da siyah bir kare görürsünüz ve bu bir Three.js hatası gibi görünür. Oysa yaşam döngüsü hatasıdır; yukarıdaki temizlik fonksiyonu çözümü.
+
+---
+
+## Model Yüklemek: Draco ile GLTFLoader
+
+```ts
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+
+const draco = new DRACOLoader();
+draco.setDecoderPath("/draco/"); // çözücü dosyaları public/ altından sunulur
+const loader = new GLTFLoader();
+loader.setDRACOLoader(draco);
+loader.load(modelUrl, (gltf) => scene.add(gltf.scene));
+```
+
+Draco çözücü dosyalarını CDN yerine kendi `public/` klasörünüzde barındırın. Üçüncü taraf bir çözücü kesintisi, ürün sayfanızı asla karartamamalı.
+
+---
+
+## Devraldığım Next.js + Three.js Kodlarında Gördüğüm Hatalar
+
+| Belirti | Gerçek sebep |
+| :--- | :--- |
+| `window is not defined` | Three.js bir sunucu bileşeni ya da ortak yardımcı tarafından import edilmiş |
+| Siyah canvas, hata yok | Canvas'ın yüksekliği sıfır, ya da render döngüsü hiç başlamamış |
+| Her sayfa değişiminde bellek tırmanıyor | Kapanışta geometri ve malzemeler hiç serbest bırakılmamış |
+| Geliştirmede sahne çift görünüyor | Effect iki kez çalışmış, temizlik eksik (strict mode) |
+| Mobil Safari sekmeyi çökertiyor | Sınırsız piksel oranı ve sıkıştırılmamış model |
+
+---
+
+## Canlıda Nasıl Görünüyor
+
+[Genç Group platformunda](/tr/case-studies/genc-group-corporate-platform) her 3D yüzey, mimari tasarım laboratuvarı ve otomotiv anatomisi, bu sınırın arkasında: SEO'yu sunucuda render edilen yerleşimler ve metadata taşıyor, Three.js sadece kendi müşteri bölümlerinin içinde yükleniyor. Sahne kurulumunun adım adım hali [Three.js ile etkileşimli 3D web sitesi nasıl yapılır](/tr/blog/how-to-build-interactive-3d-website-three-js) yazısında, mimari katman ise [mimari web sitesi eğitiminde](/tr/blog/nextjs-three-js-tutorial-architecture-website). Kendi Next.js sitenize kurdurmak için [etkileşimli 3D web sitesi geliştirme](/tr/services/interactive-3d-websites) sayfasına bakın.
+
+<CTA
+  topic="Next.js İçinde Three.js"
+  serviceSlug="interactive-3d-websites"
+  title="Three.js, Next.js kurulumunuzla kavga mı ediyor?"
+  description="Hatayı ya da repo durumunu WhatsApp'tan gönderin. Sınır ya da yaşam döngüsü sorununu işaret edip düzeltmenin ne gerektirdiğini söyleyeyim."
+/>

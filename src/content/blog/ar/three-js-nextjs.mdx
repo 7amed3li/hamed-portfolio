@@ -1,0 +1,165 @@
+---
+title: "كيف تستخدم Three.js داخل Next.js بأمان مع العرض على الخادم"
+description: "نمط الدمج الذي يُبقي Three.js خارج حزمة الخادم: حد عميل، واستيراد ديناميكي، ودورة حياة تأثير صارمة، وتنظيف كامل لوحدة الرسوميات."
+lang: "ar"
+translationKey: "three-js-nextjs"
+date: "2026-12-05"
+author: "Hamed Mohamed"
+tags: ["threejs", "nextjs", "tutorial", "ssr"]
+coverImage: "/case-studies/genc-group/mobile.png"
+published: true
+featured: false
+summary: "يفترض Three.js متصفحاً، بينما يصيّر Next.js على خادم أولاً. هذا الدليل يعرض الحد والتحميل والتنظيف الذي يجعل الاثنين يتعايشان في الإنتاج."
+---
+
+**الخلاصة:** يتعطل Three.js داخل Next.js لسبب واحد متوقع: إنه يلمس `window` وWebGL وقت الاستيراد والإعداد، بينما ينفّذ Next.js كود مكوّناتك على الخادم أولاً. الحل بنيوي لا التفافي: ضع اللوحة خلف مكوّن `"use client"`، حمّله باستيراد ديناميكي يتجاوز تصيير الخادم، ابدأ التهيئة داخل `useEffect`، وحرّر كل شيء عند الإزالة. هذا هو النمط العامل في أقسام البعد الثلاثي بمنصة Genç Group.
+
+---
+
+## لماذا يفشل الاستيراد الساذج
+
+هذا هو الكود الذي يكتبه الجميع أولاً، ويفشل بإحدى طريقتين:
+
+```tsx
+// لا تفعل هذا في صفحة تُصيَّر على الخادم
+import * as THREE from "three";
+
+export default function Page() {
+  const scene = new THREE.Scene(); // يعمل على الخادم أيضاً
+  return <canvas />;
+}
+```
+
+إما أن يصطدم البناء أو أول تصيير على الخادم بخطأ `window is not defined` (من داخل Three.js أو إضافاته)، أو ترسل الصفحة لوحة يختلف عليها الخادم والعميل. Three.js مكتبة متصفح. عامله على هذا الأساس.
+
+---
+
+## الحد: مكوّن عميل واحد يُستورد ديناميكياً
+
+أبقِ الصفحة نفسها مكوّن خادم. اصنع الاستوديو مكوّن عميل واستورده بحيث لا يعمل على الخادم أبداً:
+
+```tsx
+// app/[lang]/project/page.tsx (مكوّن خادم)
+import dynamic from "next/dynamic";
+
+const ThreeStudio = dynamic(() => import("@/components/ThreeStudio"), {
+  ssr: false,
+  loading: () => <StudioPoster />, // صورة ثابتة بنفس نسبة الأبعاد
+});
+
+export default function Page() {
+  return (
+    <main>
+      <ProjectText />
+      <ThreeStudio modelUrl="/models/project.glb" />
+    </main>
+  );
+}
+```
+
+```tsx
+// components/ThreeStudio.tsx
+"use client";
+// استيرادات Three.js تعيش هنا، وهنا فقط
+```
+
+ثلاث قواعد تجعل هذا يعمل عملياً:
+
+1. **لا استيراد لـThree.js يعبر الحد.** مكوّنات الخادم وملفات البيانات الوصفية والأدوات المشتركة يجب ألا تستورد `three` أبداً، ولا حتى للأنواع وحدها بطريقة تسحب مكتبة التشغيل. أبقِ أنواع بيانات المشهد واجهات عادية.
+2. **الملصق جزء من عقد المكوّن.** خاصية `loading` تعرض صورة حقيقية، فيتحدد التخطيط وأكبر عنصر مرئي وتجربة غياب الجافاسكربت قبل أن يوجد WebGL.
+3. **الخصائص قابلة للتسلسل.** مرّر عناوين وكائنات خيارات عادية إلى مكوّن العميل، لا نماذج أصناف ولا دوال منشأة على الخادم.
+
+---
+
+## دورة حياة التأثير داخل الاستوديو
+
+هيّئ مرة واحدة، داخل تأثير، مقابل لوحة مرجعية. عالج تغيير الحجم بالحاوية لا بالنافذة، وأبقِ حلقة العرض قابلة للإيقاف:
+
+```tsx
+"use client";
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+
+export default function ThreeStudio({ modelUrl }: { modelUrl: string }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+
+    const resize = () => {
+      const { clientWidth: w, clientHeight: h } = canvas.parentElement!;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas.parentElement!);
+
+    let raf = 0;
+    const loop = () => {
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(loop);
+    };
+    loop();
+
+    return () => {
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+      renderer.dispose();
+    };
+  }, [modelUrl]);
+
+  return <canvas ref={canvasRef} className="h-full w-full" />;
+}
+```
+
+وضع React الصارم يركّب التأثيرات مرتين في التطوير. إن لم تكن تهيئتك قابلة للتكرار وتنظيفك كاملاً، سترى لوحتين أو مستمعين مضاعفين أو إطاراً أسود، وسيبدو الأمر كخلل في Three.js. إنه خلل دورة حياة؛ دالة التنظيف أعلاه هي الحل.
+
+---
+
+## تحميل النماذج: GLTFLoader مع Draco
+
+```ts
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+
+const draco = new DRACOLoader();
+draco.setDecoderPath("/draco/"); // ملفات فك التشفير تُقدَّم من public/
+const loader = new GLTFLoader();
+loader.setDRACOLoader(draco);
+loader.load(modelUrl, (gltf) => scene.add(gltf.scene));
+```
+
+استضف ملفات فك تشفير Draco في مجلد `public/` الخاص بك بدلاً من شبكة توصيل خارجية. انقطاع فك تشفير طرف ثالث يجب ألا يستطيع إطفاء صفحة منتجك أبداً.
+
+---
+
+## أخطاء أراها في أكواد Next.js مع Three.js التي أرثها
+
+| العرض | السبب الفعلي |
+| :--- | :--- |
+| `window is not defined` | استيراد Three.js من مكوّن خادم أو أداة مشتركة |
+| لوحة سوداء بلا خطأ | ارتفاع اللوحة صفر، أو حلقة العرض لم تبدأ أبداً |
+| الذاكرة تصعد مع كل تغيير صفحة | الهندسات والمواد لا تُحرَّر عند الإزالة أبداً |
+| المشهد مزدوج في التطوير | التأثير عمل مرتين والتنظيف ناقص (الوضع الصارم) |
+| سفاري الجوال يعلّق علامة التبويب | نسبة بكسل غير محدودة مع نموذج غير مضغوط |
+
+---
+
+## كيف يبدو هذا مُطلقاً
+
+في [منصة Genç Group](/ar/case-studies/genc-group-corporate-platform)، كل سطح ثلاثي الأبعاد، مختبر التصميم المعماري وتشريح السيارات، يجلس خلف هذا الحد: التخطيطات والبيانات الوصفية المُصيَّرة على الخادم تحمل تحسين البحث، وThree.js يُحمَّل فقط داخل أقسامه العميلة. البناء خطوة بخطوة للمشهد في [كيف تبني موقعاً تفاعلياً ثلاثي الأبعاد](/ar/blog/how-to-build-interactive-3d-website-three-js)، وطبقة العمارة في [شرح موقع العمارة](/ar/blog/nextjs-three-js-tutorial-architecture-website). ولبنائه داخل موقع Next.js الخاص بك، انظر [تطوير المواقع التفاعلية ثلاثية الأبعاد](/ar/services/interactive-3d-websites).
+
+<CTA
+  topic="Three.js داخل Next.js"
+  serviceSlug="interactive-3d-websites"
+  title="Three.js يتصارع مع بناء Next.js عندك؟"
+  description="أرسل لي الخطأ أو وضع المستودع على واتساب. سأشير إلى مشكلة الحد أو دورة الحياة وأقول لك ما الذي يتطلبه إصلاحها."
+/>

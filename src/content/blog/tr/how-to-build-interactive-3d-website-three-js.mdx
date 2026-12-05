@@ -1,0 +1,155 @@
+---
+title: "Three.js ile Etkileşimli 3D Web Sitesi Nasıl Yapılır: Adım Adım"
+description: "Boş bir sayfadan etkileşimli bir Three.js sahnesine: Draco ile model hazırlığı, raycasting, arayüz kontrolleri ve mobilde hızı koruyan performans kuralları."
+lang: "tr"
+translationKey: "how-to-build-interactive-3d-website-three-js"
+date: "2026-12-05"
+author: "Hamed Mohamed"
+tags: ["threejs", "nextjs", "tutorial", "webgl"]
+coverImage: "/case-studies/genc-group/hero.png"
+published: true
+featured: false
+summary: "Three.js ile etkileşimli bir 3D site bölümünün adım adım kurulumu: Draco ile sıkıştırılmış model, raycasting ve arayüz kontrolleri, sayfanın geri kalanını hızlı tutan kurallar."
+---
+
+**Özet:** Etkileşimli 3D web sitesi, içinde düzgün davranan tek bir WebGL canvas barındıran normal bir web sayfasıdır. Sahneyi izole kurun, modeli Draco ile sıkıştırın, sahne durumunu sıradan HTML butonlarıyla yönetin ve tamamını tembel yükleyin ki sayfanın geri kalanı hızlı ve indekslenebilir kalsın. Aşağıdaki adımlar, Genç Group için canlıya aldığım 3D tasarım laboratuvarının arkasındaki adımların aynısı.
+
+---
+
+## Adım 0: 3D'nin Ne İşe Yarayacağına Karar Verin
+
+Modelle başlamayın. Ziyaretçinin vermesi gereken kararla başlayın. Genç Group platformunda 3D stüdyo, bir yatırımcının ya da müşterinin binanın kütlesini, cephe malzemesini ve ışığını satış görüşmesinden önce değerlendirebilmesi için var. O sahnedeki her kontrol gerçek bir soruya cevap veriyor. Sahneniz, bir ürün fotoğrafının cevap veremediği bir soruya cevap veremiyorsa fotoğraf daha ucuz bir araçtır.
+
+Koddan önce şu üç şeyi yazın:
+
+- Ziyaretçinin inceleyeceği tek nesne (bir bina, bir makine, bir ürün).
+- Arasında geçiş yapacağı iki ya da üç durum (malzemeler, konfigürasyonlar, gündüz ve gece).
+- Keşiften sonraki aksiyon (teklif formu, rezervasyon, arama).
+
+---
+
+## Adım 1: Modeli Hazırlayın (glTF + Draco)
+
+Modeli glTF (`.glb`) olarak dışa aktarın ve geometrisini Draco ile sıkıştırın. Sıkıştırılmamış CAD ya da çizim programı çıktıları web sayfası için genelde fazlasıyla ağırdır ve 3D sitelerin ziyaretçi kaybettiği yer indirme süresidir.
+
+```bash
+# gltfpack ya da glTF Transform CLI, Draco'ya uygun dosya üretir
+npx @gltf-transform/cli copy model.glb model-web.glb
+npx @gltf-transform/cli draco model-web.glb model-draco.glb
+```
+
+Her ayardan daha önemli iki hazırlık kuralı var:
+
+1. **Hareket etmeyeni birleştirin.** Ziyaretçinin hiç ayırmayacağı parçalar yüzlerce draw call değil, tek mesh olmalı.
+2. **Değişmeyeni pişirin.** Statik gölgeler ve ambient occlusion dokulara ait, gerçek zamanlı ışık kurulumuna değil.
+
+---
+
+## Adım 2: En Küçük Çalışan Sahne
+
+Bir Three.js sahnesinin dört şeye ihtiyacı var: sahne, kamera, renderer ve nesneyi okumaya yetecek dürüstlükte bir ışık kurulumu. Gerçekten işe yarayan en küçük hali:
+
+```ts
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+
+export function createScene(canvas: HTMLCanvasElement) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+  camera.position.set(14, 9, 16);
+
+  const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+  sun.position.set(18, 24, 10);
+  scene.add(sun, new THREE.AmbientLight(0xffffff, 0.5));
+
+  const draco = new DRACOLoader();
+  draco.setDecoderPath("/draco/");
+  const loader = new GLTFLoader();
+  loader.setDRACOLoader(draco);
+  loader.load("/models/project.glb", (gltf) => scene.add(gltf.scene));
+
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  return { renderer, scene, camera, controls };
+}
+```
+
+Piksel oranının 2 ile sınırlanması bilinçli. Oranı 3 ya da 4 olan telefonlar, çoğu ziyaretçinin fark edemeyeceği bir fark için dört kat piksel işler ve GPU bunun bedelini her karede öder.
+
+---
+
+## Adım 3: Etkileşim (Raycasting + Gerçek Arayüz)
+
+Etkileşimin iki yarısı var. Canvas içinde raycasting, işaretçi konumlarını nesne seçimlerine çevirir:
+
+```ts
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+
+canvas.addEventListener("pointermove", (event) => {
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hit = raycaster.intersectObjects(pickableMeshes)[0];
+  canvas.style.cursor = hit ? "pointer" : "grab";
+});
+```
+
+Canvas dışında kontrolleri sıradan HTML olarak tutun. Malzeme ya da ışık değiştiren butonlar, sekmeler ve kaydırıcılar; WebGL içine çizilen her şeyden daha kolay kurulur, daha kolay çevrilir, arama motorları ve ekran okuyucular için daha erişilebilirdir. Genç stüdyosunda kütle, cephe ve ışık geçişleri düz sayfa arayüzü; canvas sadece sonucu render ediyor. Durum sayfada yaşıyor, sahne ona uyum sağlıyor.
+
+---
+
+## Adım 4: Canvas'ı Sayfaya, Sayfaya Zarar Vermeden Koyun
+
+- **Sahneyi tembel kurun.** Three.js'i yalnızca bölüm görünüme yaklaşırken yükleyin (bir `IntersectionObserver` yeterli). Sayfanın geri kalanı, canvas hiç yokken de çalışan, sunucuda render edilmiş HTML olmalı.
+- **Önce posteri gösterin.** Modelin sabit bir render'ı ve "3D'yi yükle" durumu, yerleşimi sabit tutar ve yavaş bağlantılara bakacak gerçek bir şey verir.
+- **Kutuyu ayırın.** Canvas kapsayıcısına sabit bir en-boy oranı verin ki WebGL başladığında sayfa sıçramasın.
+- **Ekran dışındayken durdurun.** Bölüm görünümden çıktığında render döngüsünü durdurun; gizli bir animasyon döngüsü özellik değil, pil ve fan sorunudur.
+
+---
+
+## Adım 5: Temizliği Ciddiye Alın
+
+Ayırdığınız her geometri, malzeme ve doku, siz serbest bırakana kadar GPU belleğinde durur. Kapanışta ya da model değişiminde:
+
+```ts
+export function disposeScene(scene: THREE.Scene, renderer: THREE.WebGLRenderer) {
+  scene.traverse((obj) => {
+    if (obj instanceof THREE.Mesh) {
+      obj.geometry.dispose();
+      const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
+      materials.forEach((m) => m.dispose());
+    }
+  });
+  renderer.dispose();
+}
+```
+
+Bunu atlarsanız model değiştiren tek sayfalık bir site, sekme yavaşlayana kadar bellek sızdırır. Devraldığım 3D kodlarda en sık gördüğüm hata bu.
+
+---
+
+## 3D Siteleri Bozuk Hissettiren Hatalar
+
+1. **Tüm sayfa modeli bekliyor.** Başlık ve metin 20 MB'lık dosya gelmeden yüklenmiyorsa 3D, özellik değil süs vergisidir.
+2. **Kontroller kaydırmayla kavga ediyor.** Her dokunma hareketini kapan bir canvas, sayfayı telefonda kullanılmaz yapar. Orbit hareketlerini canvas ile sınırlayın, kenarlarda dikey sayfa kaydırması kazansın.
+3. **Yedek yok.** WebGL kullanılamayabilir (eski cihazlar, kilitli tarayıcılar). Başarısızlığı yakalayın, poster görselini ve metni bırakın; sayfa tek kare render olmadan da satabilmeli.
+
+---
+
+## Bu Desenin Canlıda Çalıştığı Yer
+
+Müşteri tarafında izole edilmiş Three.js, Draco modelleri ve sayfadan yönetilen durumdan oluşan bu yapı, **[Genç Group kurumsal platformu](/tr/case-studies/genc-group-corporate-platform)** için kurduğum yapının aynısı: kütle, cephe malzemesi ve ışığı gerçek zamanlı değiştiren bir mimari stüdyo ve 4 aşamalı etkileşimli otomotiv anatomisi. Bu eğitimin mimariye özel hali [Next.js ve Three.js ile mimari web sitesi](/tr/blog/nextjs-three-js-tutorial-architecture-website) yazısında, çerçeveye entegrasyon detayları ise [Three.js'i Next.js içinde kullanmak](/tr/blog/three-js-nextjs) yazısında. Kendiniz uğraşmak yerine yaptırmak isterseniz [etkileşimli 3D web sitesi geliştirme](/tr/services/interactive-3d-websites) sayfasına bakın.
+
+<CTA
+  topic="Etkileşimli 3D Web Siteleri"
+  serviceSlug="interactive-3d-websites"
+  title="Sitenizi yavaşlatmayan bir etkileşimli 3D bölümü mü istiyorsunuz?"
+  description="Ürününüzü ya da projenizi WhatsApp'tan gönderin; 3D'nin satışa gerçekten yarayıp yaramayacağını ve kurulumunun ne gerektirdiğini dürüstçe söyleyeyim."
+/>

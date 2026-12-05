@@ -1,0 +1,100 @@
+---
+title: "Three.js ile Web Sitesi Nasıl Yapılır: İlk Sahneden Gerçek Sayfaya"
+description: "Three.js'li siteler için pratik bir başlangıç rehberi: 3D ne zaman değerli, üç temel yapı taşı, ilk çalışan sahneniz ve gerçek sayfaların kuralları."
+lang: "tr"
+translationKey: "three-js-ile-web-sitesi"
+date: "2026-12-05"
+author: "Hamed Mohamed"
+tags: ["threejs", "tutorial", "webgl", "nextjs"]
+coverImage: "/case-studies/genc-group/hero.png"
+published: true
+featured: false
+summary: "Three.js ile bir web sitesinin gerçekte nasıl yapıldığını soranlar için: dürüst kullanım durumları, en küçük sahne ve demo gerçek bir sayfaya dönüşürken değişenler."
+---
+
+**Özet:** Three.js'li bir web sitesi, sıradan bir web sitesi artı yerini hak eden tek bir WebGL canvas'ıdır. Başlamak için tam üç yapı taşı gerekir: sahne, kamera ve renderer. Geri kalan her şey, modeller, kontroller, malzemeler, katman katman eklenir. Zor kısım ilk sahne değil; sayfayı onun etrafında hızlı, okunabilir ve kullanışlı tutmaktır.
+
+---
+
+## Önce Dürüst Bir Filtre: Bu Sitenin 3D'ye İhtiyacı Var mı?
+
+Three.js, ziyaretçinin mekansal bir şeyi incelemesi gerektiğinde maliyetine değer: bir binanın kütlesi, bir makinenin iç yapısı, bir ürünün konfigürasyonu. Süsleme için değmez. Dönen bir logo ziyaretçiye hiçbir şey öğretmez ve sayfayı açan her telefona vergi keser.
+
+Müşterilerde kullandığım test şu: 3D'nin ziyaretçiye verdirdiği kararı adlandırın. Genç Group sitesinde 3D laboratuvarı, bir yatırımcının binanın formunu, cephesini ve ışığını değerlendirmesine yardım ediyor. Otomotiv bölümü, bir müşterinin 4 aşamalı bir mühendislik sürecini anlamasına yardım ediyor. İkisi de testi geçiyor. Dönen bir hero nesnesi geçemezdi.
+
+---
+
+## Üç Temel Yapı Taşı
+
+Bir demondan üretim platformuna kadar her Three.js sayfası bu üçlüdür:
+
+1. **Sahne:** kapsayıcı. Render ettiğiniz her şey, mesh'ler, ışıklar, gruplar, onun içinde yaşar.
+2. **Kamera:** ziyaretçinin gözü. 40 ile 50 derece arası görüş açısına sahip bir perspektif kamera, binalar ve ürünler için doğal okunur.
+3. **Renderer:** sahneyi kameradan canvas'a, saniyede yaklaşık 60 kez çizen WebGL motoru.
+
+```ts
+import * as THREE from "three";
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 500);
+camera.position.set(12, 8, 14);
+camera.lookAt(0, 0, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+const light = new THREE.DirectionalLight(0xffffff, 2.4);
+light.position.set(15, 20, 8);
+scene.add(light, new THREE.AmbientLight(0xffffff, 0.5));
+
+const building = new THREE.Mesh(
+  new THREE.BoxGeometry(8, 12, 8),
+  new THREE.MeshStandardMaterial({ color: 0xd8cfc0 })
+);
+building.position.y = 6;
+scene.add(building);
+
+renderer.setAnimationLoop(() => renderer.render(scene, camera));
+```
+
+Bu, bir web sayfasında ışıklı, render edilmiş bir nesne. Uzun eğitimlerdeki her şey bu iskeletin inceltilmiş hali: kutular yerine gerçek modeller, sabit kamera yerine kontroller, sabitler yerine durum.
+
+---
+
+## Kutudan Gerçek Modele
+
+Gerçek projeler geometriyi kodda kurmak yerine model yükler. Çalışan format glTF (`.glb`); dosya telefon bağlantısına yetecek kadar küçük kalsın diye ideal olarak Draco sıkıştırmasıyla. Onu yüklersiniz, sahneye eklersiniz, kutu örneğinin ışığı ve kamerası aynen çalışmaya devam eder. Burada hazırlık koddan daha önemli: birleştirilmiş statik parçalar, pişirilmiş ambient occlusion ve önce mobile göre ayarlanmış bir poligon bütçesi. Tam hali [adım adım etkileşimli 3D web sitesi](/tr/blog/how-to-build-interactive-3d-website-three-js) yazısında.
+
+---
+
+## Canvas'ı Gerçek Bir Sayfanın İçine Koymak
+
+Demo ekranı doldurur. Bir web sitesi bölümü doldurmaz. Önemli farklar:
+
+- **Canvas bir kutu alır, ekranın tamamını değil.** Tanımlı en-boy oranlı bir kapsayıcı, yerleşimin içinde; böylece metin, navigasyon ve aksiyon çağrısı yerini korur.
+- **Sayfa onsuz da çalışır.** Başlıklar, açıklamalar ve iletişim yolları normal HTML. Canvas sayfaya sonradan yüklenen bir iyileştirme; başlayana kadar yerinde bir poster görseli durur.
+- **Dokunma ziyaretçiye ait.** Orbit kontrolleri canvas içinde cevap verir; sayfa yine kayar. Kaydırma hareketiyle kavga etmek, bir 3D siteyi telefonda bozuk hissettirmenin en hızlı yolu.
+- **Çerçevelerin sınıra ihtiyacı var.** Next.js'te canvas dinamik yüklenen bir müşteri bileşeninde yaşar, çünkü Three.js tarayıcı varsayar ve çerçeve önce sunucuda render eder. Bu entegrasyonun kendi rehberi var: [Next.js içinde Three.js](/tr/blog/three-js-nextjs).
+
+---
+
+## Demoları Web Sitelerinden Ayıran Temel Kurallar
+
+1. **Bütçe mobildir.** Orta seviye bir telefonda akıcı çalışmıyorsa canlıya çıkmaz. Piksel oranını sınırlayın, modeli sıkıştırın, iş istasyonunda değil telefonda test edin.
+2. **Tek sahne, az ışık.** Bir yönlü ışık artı ortam ışığı, çoğu ürün ve mimari işini görür. Her ek gerçek zamanlı ışık, kare başına maliyettir.
+3. **Ayırdığınızı serbest bırakın.** Bir 3D bölümünden ayrılmak GPU belleğini boşaltmalı, yoksa ziyaret uzadıkça sekme yavaşlar.
+4. **Metin satar, canvas kanıtlar.** Arama motorları ve çoğu ziyaretçi önce kelimelerle tanışır. Sayfayı tek kare render olmadan ikna edecek şekilde yazın, sonra 3D'nin tartışmayı kapatmasına izin verin.
+
+---
+
+## Sırada Ne Var
+
+Konunuz bir bina ya da gayrimenkul projesi ise bu rehberin özelleşmiş hali [mimari web sitesi eğitimi](/tr/blog/nextjs-three-js-tutorial-architecture-website). Tamamlanmış canlı bir örnek için [Genç Group vaka analizi](/tr/case-studies/genc-group-corporate-platform), bu yaklaşımın üç dilli bir kurumsal platform olarak çalışışını gösteriyor. 3D'yi egzersiz olarak değil kendi sitenize kurdurmak isterseniz, bu tam olarak [etkileşimli 3D web sitesi geliştirme](/tr/services/interactive-3d-websites) hizmeti.
+
+<CTA
+  topic="Three.js Web Siteleri"
+  serviceSlug="interactive-3d-websites"
+  title="Kendi web siteniz için bir 3D bölümü mü düşünüyorsunuz?"
+  description="Ziyaretçilerinizin neyi incelemesi gerektiğini WhatsApp'tan anlatın; bir bina, bir ürün, bir süreç. Three.js'in doğru araç olup olmadığını ve ne gerektirdiğini söyleyeyim."
+/>
