@@ -317,6 +317,33 @@ export function Hero() {
             <span>LinkedIn</span>
             <ExternalLink className="w-3 h-3 shrink-0" />
           </a>
+          <a
+            href="https://dev.to/7amed3li"
+            target="_blank"
+            rel="me noopener noreferrer"
+            className="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
+          >
+            <span>DEV (@7amed3li)</span>
+            <ExternalLink className="w-3 h-3 shrink-0" />
+          </a>
+          <a
+            href="https://medium.com/@hly804541"
+            target="_blank"
+            rel="me noopener noreferrer"
+            className="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
+          >
+            <span>Medium</span>
+            <ExternalLink className="w-3 h-3 shrink-0" />
+          </a>
+          <a
+            href="https://hamed-mohamed.hashnode.dev"
+            target="_blank"
+            rel="me noopener noreferrer"
+            className="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
+          >
+            <span>Hashnode</span>
+            <ExternalLink className="w-3 h-3 shrink-0" />
+          </a>
           <span className="inline-flex items-center gap-1.5 text-muted-foreground/80">
             <MapPin className="w-3 h-3 text-secondary shrink-0" />
             <span>

@@ -2,7 +2,8 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Check, Copy, Send } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaDev, FaMedium } from "react-icons/fa";
+import { SiHashnode } from "react-icons/si";
 import { useLang } from "@/contexts/LanguageContext";
 import { t } from "@/lib/translations";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
@@ -132,7 +133,7 @@ export function Contact() {
             </div>
 
             {/* Social links */}
-            <div className="grid grid-cols-2 gap-3 sm:flex sm:gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
               <a
                 href="https://github.com/7amed3li"
                 target="_blank"
@@ -156,6 +157,42 @@ export function Contact() {
               >
                 <FaLinkedin className="w-3.5 h-3.5 shrink-0" />
                 <span>LinkedIn</span>
+              </a>
+              <a
+                href="https://dev.to/7amed3li"
+                target="_blank"
+                rel="noreferrer"
+                className={tactileButtonClasses(
+                  "outline",
+                  "flex items-center justify-center gap-2 px-5 py-3 text-xs tracking-widest"
+                )}
+              >
+                <FaDev className="w-3.5 h-3.5 shrink-0" />
+                <span>DEV.to</span>
+              </a>
+              <a
+                href="https://medium.com/@hly804541"
+                target="_blank"
+                rel="noreferrer"
+                className={tactileButtonClasses(
+                  "outline",
+                  "flex items-center justify-center gap-2 px-5 py-3 text-xs tracking-widest"
+                )}
+              >
+                <FaMedium className="w-3.5 h-3.5 shrink-0" />
+                <span>Medium</span>
+              </a>
+              <a
+                href="https://hamed-mohamed.hashnode.dev"
+                target="_blank"
+                rel="noreferrer"
+                className={tactileButtonClasses(
+                  "outline",
+                  "flex items-center justify-center gap-2 px-5 py-3 text-xs tracking-widest"
+                )}
+              >
+                <SiHashnode className="w-3.5 h-3.5 shrink-0" />
+                <span>Hashnode</span>
               </a>
             </div>
           </motion.div>

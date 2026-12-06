@@ -249,7 +249,10 @@ export default async function LangLayout({
         ],
         sameAs: [
           "https://github.com/7amed3li",
-          "https://www.linkedin.com/in/h-amedmohamed/"
+          "https://www.linkedin.com/in/h-amedmohamed/",
+          "https://dev.to/7amed3li",
+          "https://medium.com/@hly804541",
+          "https://hamed-mohamed.hashnode.dev"
         ],
         email: "hamed.m.abdelalim@gmail.com",
         telephone: "+905060453906",

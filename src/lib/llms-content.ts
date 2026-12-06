@@ -19,6 +19,9 @@ const PHONE = "+905060453906";
 const WHATSAPP_URL = "https://wa.me/905060453906";
 const GITHUB_URL = "https://github.com/7amed3li";
 const LINKEDIN_URL = "https://www.linkedin.com/in/h-amedmohamed/";
+const DEV_URL = "https://dev.to/7amed3li";
+const MEDIUM_URL = "https://medium.com/@hly804541";
+const HASHNODE_URL = "https://hamed-mohamed.hashnode.dev";
 
 function getPublishedPosts() {
   return sortPosts(posts.filter((p) => p.published));
@@ -64,6 +67,9 @@ export function generateLlmsTxt(): string {
     `- [Resume / CV (PDF)](${SITE_URL}/Hamed_Mohamed_CV_EN.pdf): Downloadable engineering CV (English edition; Turkish edition at ${SITE_URL}/Hamed_Mohamed_CV_TR.pdf)`,
     `- [GitHub (@7amed3li)](${GITHUB_URL}): Open-source security PRs and production repositories`,
     `- [LinkedIn](${LINKEDIN_URL}): Professional profile and work history`,
+    `- [DEV (@7amed3li)](${DEV_URL}): Technical articles and engineering write-ups`,
+    `- [Medium](${MEDIUM_URL}): Articles and essays`,
+    `- [Hashnode](${HASHNODE_URL}): Technical blog`,
     "",
     "## Services",
     "",
@@ -168,6 +174,9 @@ export function generateLlmsFullTxt(): string {
     `- **Canonical Website**: ${SITE_URL}`,
     `- **GitHub**: ${GITHUB_URL}`,
     `- **LinkedIn**: ${LINKEDIN_URL}`,
+    `- **DEV**: ${DEV_URL}`,
+    `- **Medium**: ${MEDIUM_URL}`,
+    `- **Hashnode**: ${HASHNODE_URL}`,
     `- **CV (PDF)**: ${SITE_URL}/Hamed_Mohamed_CV_EN.pdf (EN) · ${SITE_URL}/Hamed_Mohamed_CV_TR.pdf (TR)`,
     "",
     "---",
