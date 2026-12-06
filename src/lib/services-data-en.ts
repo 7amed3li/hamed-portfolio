@@ -7,7 +7,7 @@ export const servicesData: ServicePage[] = [
     metaTitle: "Websites That Take Direct Orders & Bookings, No Commission | Hamed Mohamed",
     metaDescription:
       "Multilingual websites for restaurants, hotels and small businesses that take orders and bookings directly, with no platform commission and no agency in between.",
-    h1: "Take Orders and Bookings From Your Own Website — No Platform Commission",
+    h1: "Take Orders and Bookings From Your Own Website, With No Platform Commission",
     intro:
       "I'm Hamed Mohamed, a full-stack developer in Istanbul building websites for restaurants, hotels, and small businesses. On the sites I build, orders and bookings come straight to you instead of to middleman platforms: the customer sees your menu and orders via WhatsApp, and you pay no commission. You work directly with me, not an agency, and I reply within 24 hours.",
     forWho:
@@ -23,9 +23,9 @@ export const servicesData: ServicePage[] = [
     ],
     technologies: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Vercel / Nginx"],
     businessValue:
-      "Instead of paying a platform commission on every order, you take orders from your own website and keep the difference. Your site loads fast, works perfectly on phones, and is delivered ready to be found on Google — customers find you and order from you directly, commission-free.",
+      "Instead of paying a platform commission on every order, you take orders from your own website and keep the difference. Your site loads fast, works perfectly on phones, and is delivered ready to be found on Google, so customers find you and order from you directly, commission-free.",
     proof:
-      "My work is live and you can inspect it yourself: Kardeşler Kebap Cihangir (kardeslercihangir.com — 11 languages, prices in 6 currencies, 106 products, commission-free WhatsApp ordering), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr — 10 languages, 970+ pages, daily menu), Lucky Sushi & Chinese (luckysushichinese.com.tr — 3 branches, 5 languages, 140+ products, admin panel), and Genç Group (gencgroupinsaat.com.tr — a dual-brand corporate site for construction and automotive, with a live 8-stage project diary).",
+      "My work is live and you can inspect it yourself: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 languages, prices in 6 currencies, 106 products, commission-free WhatsApp ordering), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 languages, 970+ pages, daily menu), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 branches, 5 languages, 140+ products, admin panel), and Genç Group (gencgroupinsaat.com.tr, a dual-brand corporate site for construction and automotive, with a live 8-stage project diary).",
     faq: [
       {
         q: "Can you build a website for a small business?",
@@ -49,7 +49,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "How is the price determined?",
-        a: "The price depends on scope: the number of pages, languages, and features like ordering or booking. Message me on WhatsApp with a few lines about your business and I'll reply with a clear scope and a fixed quote — with no obligation.",
+        a: "The price depends on scope: the number of pages, languages, and features like ordering or booking. Message me on WhatsApp with a few lines about your business and I'll reply with a clear scope and a fixed quote, with no obligation.",
       },
     ],
   },

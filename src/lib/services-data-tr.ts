@@ -25,7 +25,7 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "Hazır ve yavaş şablonlar yerine doğrudan işinize ve hedef müşterinize özel kodlanmış, hızlı açılan bir web sitesine sahip olursunuz. Her ziyaretçiyi WhatsApp mesajına veya telefon aramasına dönüştürecek net bir yapı ile reklam bütçenizden maksimum geri dönüş alırsınız.",
     proof:
-      "Yaptığım işler yayında ve incelenebilir durumda: Kardeşler Kebap Cihangir (kardeslercihangir.com — 11 dil, 6 para biriminde fiyat, 106 ürün, komisyonsuz WhatsApp siparişi), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr — 10 dil, 970+ sayfa, günlük menü), Lucky Sushi & Chinese (luckysushichinese.com.tr — 3 şube, 5 dil, 140+ ürün, yönetim paneli) ve Genç Group (gencgroupinsaat.com.tr — inşaat ve otomotiv için iki markalı kurumsal site, 8 aşamalı canlı proje günlüğü).",
+      "Yaptığım işler yayında ve incelenebilir durumda: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 dil, 6 para biriminde fiyat, 106 ürün, komisyonsuz WhatsApp siparişi), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 dil, 970+ sayfa, günlük menü), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 şube, 5 dil, 140+ ürün, yönetim paneli) ve Genç Group (gencgroupinsaat.com.tr, inşaat ve otomotiv için iki markalı kurumsal site, 8 aşamalı canlı proje günlüğü).",
     faq: [
       {
         q: "Küçük bir işletme için web sitesi oluşturabilir misiniz?",
