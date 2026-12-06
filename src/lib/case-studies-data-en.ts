@@ -32,6 +32,10 @@ export const caseStudies: CaseStudy[] = [
         impact: "Cached, responsive admin workflows for faculty staff backed by reproducible contract, security, and load tests.",
       },
     ],
+    architectureArticle: {
+      label: "Scaling a QR Attendance System to 653 req/s and 98% Lower API Latency",
+      slug: "qr-attendance-system-architecture-scale",
+    },
     technologies: [
       "Node.js + Express.js (backend API)",
       "React.js (student check-in UI)",

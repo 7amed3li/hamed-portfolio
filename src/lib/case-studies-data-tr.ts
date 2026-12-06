@@ -32,6 +32,10 @@ export const caseStudies: CaseStudy[] = [
         impact: "Akademik personel için önbellekli hızlı arayüz ve her sürüm öncesi tekrarlanabilir yük ve kontrat doğrulaması sağlandı.",
       },
     ],
+    architectureArticle: {
+      label: "Yüksek Eşzamanlı QR Yoklama Mimarisi: %98 Daha Düşük Gecikme ve 653 req/s Hız",
+      slug: "qr-attendance-system-architecture-scale",
+    },
     technologies: [
       "Node.js + Express.js (backend API)",
       "React.js (öğrenci check-in arayüzü)",

@@ -32,6 +32,10 @@ export const caseStudies: CaseStudy[] = [
         impact: "تجربة سريعة ومخزنة مؤقتًا لأعضاء هيئة التدريس مع تحقق قابل لإعادة التشغيل قبل كل إصدار.",
       },
     ],
+    architectureArticle: {
+      label: "معمارية نظام حضور QR يتحمل مئات المسحات بالثانية: 98% سرعة أعلى واستقرار 99.9%",
+      slug: "qr-attendance-system-architecture-scale",
+    },
     technologies: [
       "Node.js + Express.js (واجهة الـ API الخلفية)",
       "React.js (واجهة المستخدم للطلاب)",

@@ -112,6 +112,7 @@ export default async function CaseStudyPage({
       theProblem: "The Problem",
       theSolution: "The Solution",
       architectureDecisions: "Architecture & Engineering Trade-offs",
+      architectureArticle: "Related Reading",
       tradeOffLabel: "Trade-off",
       impactLabel: "Verified Impact",
       technologiesUsed: "Technologies Used",
@@ -129,6 +130,7 @@ export default async function CaseStudyPage({
       theProblem: "المشكلة",
       theSolution: "الحل الهندسي",
       architectureDecisions: "القرارات المعمارية والمفاضلات الهندسية",
+      architectureArticle: "قراءات ذات صلة",
       tradeOffLabel: "المفاضلة والبديل",
       impactLabel: "الأثر الفعلي",
       technologiesUsed: "التقنيات المستخدمة",
@@ -146,6 +148,7 @@ export default async function CaseStudyPage({
       theProblem: "Problem",
       theSolution: "Çözüm",
       architectureDecisions: "Mimari Kararlar ve Mühendislik Tercihleri",
+      architectureArticle: "İlgili Yazılar",
       tradeOffLabel: "Tercih & Alternatif",
       impactLabel: "Ölçülen Etki",
       technologiesUsed: "Kullanılan Teknolojiler",
@@ -294,6 +297,21 @@ export default async function CaseStudyPage({
                     </div>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {/* Deep-dive article */}
+            {cs.architectureArticle && (
+              <div>
+                <h2 className="section-label mb-5">
+                  {ui.architectureArticle}
+                </h2>
+                <Link
+                  href={`/${lang}/blog/${cs.architectureArticle.slug}`}
+                  className="text-sm font-bold text-accent hover:underline"
+                >
+                  {isRTL ? `← ${cs.architectureArticle.label}` : `${cs.architectureArticle.label} →`}
+                </Link>
               </div>
             )}
 

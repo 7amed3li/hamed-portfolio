@@ -30,6 +30,7 @@ export type CaseStudy = {
     tradeOff: string;
     impact: string;
   }[];
+  architectureArticle?: { label: string; slug: string };
   technologies: string[];
   results: { metric: string; description: string }[];
   clientProof: string;
