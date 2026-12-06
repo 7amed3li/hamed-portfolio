@@ -4,8 +4,9 @@ import type { NextConfig } from "next";
 // the animation stack sets inline styles, so script/style keep
 // 'unsafe-inline'. Everything else is locked to the site's own origin plus
 // the external endpoints the site actually uses: Web3Forms (contact form),
-// Vercel telemetry (Analytics / Speed Insights), and Google Ads gtag
-// (script, beacons and conversion pixels).
+// Vercel telemetry (Analytics / Speed Insights), Google Ads gtag
+// (script, beacons and conversion pixels), and YouTube video embeds
+// (frame-src, Sila app page).
 const contentSecurityPolicy = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://www.googletagmanager.com",
@@ -14,6 +15,7 @@ const contentSecurityPolicy = [
   "font-src 'self' data:",
   "connect-src 'self' https://api.web3forms.com https://vitals.vercel-insights.com https://va.vercel-scripts.com https://www.google-analytics.com https://analytics.google.com https://www.google.com https://googleads.g.doubleclick.net",
   "media-src 'self'",
+  "frame-src https://www.youtube.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' https://api.web3forms.com",
