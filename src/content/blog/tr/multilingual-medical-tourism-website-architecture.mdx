@@ -1,6 +1,6 @@
 ---
 title: "5 Dilli Sağlık Turizmi Platformu Mimarisi: Arapça RTL ve Gizlilik"
-description: "Next.js 16 ile 5 dilde (doğal Arapça RTL), 350 URL'lik site haritası, 33 anlaşmalı sağlık tesisi rehberi ve gizlilik öncelikli hasta koordinasyon platformu nasıl kurulur."
+description: "Next.js 16 ile 5 dilde (doğal Arapça RTL), 355 URL'lik site haritası, 33 anlaşmalı sağlık tesisi rehberi ve gizlilik öncelikli hasta koordinasyon platformu nasıl kurulur."
 lang: "tr"
 translationKey: "multilingual-medical-tourism-website-architecture"
 date: "2026-11-23"
@@ -34,13 +34,13 @@ Yurt خارجındaki bir hasta Türkiye'deki organ nakli mevzuatını, onkoloji 
 | **Arapça RTL Kalitesi** | Standart şablon | Yazı tipi ve hizalama kayması | **0.00 CLS sunucu taraflı mantıksal RTL** |
 | **Çeviri Bütünlüğü** | Manuel kopyجalama | Çalışma anında eksik metinler | **Derleme zamanı kontrol (4.395 metin)** |
 | **Hasta Gizliliği** | Paylaşılan veri tabanı | Eklenti güvenlik riskleri | **Sıfır tıbbi dosya kaydı, güvenli API** |
-| **Google & AI Arama (GEO)** | Aracı siteyi yükseltir | Ağır HTML çıktısı | **135 URL XML site haritası + `llms.txt`** |
+| **Google & AI Arama (GEO)** | Aracı siteyi yükseltir | Ağır HTML çıktısı | **355 URL XML site haritası + `llms.txt`** |
 
 ---
 
 ## Derleme Zamanı Çok Dilli Doğrulama Kapısı (`validate-i18n.mjs`)
 
-5 dil, 12 branş ve 11 rehberi kapsayan (`canlı site haritasında 350 URL`) bir sağlık platformunda tek bir eksik çeviri anahtarı bile kurumsal güveni sarsar. Bu yüzden `prebuild` aşamasında tüm dillerin anahtar eşleşmesini zorunlu kılıyoruz:
+5 dil, 12 branş ve 11 rehberi kapsayan (`canlı site haritasında 355 URL`) bir sağlık platformunda tek bir eksik çeviri anahtarı bile kurumsal güveni sarsar. Bu yüzden `prebuild` aşamasında tüm dillerin anahtar eşleşmesini zorunlu kılıyoruz:
 
 ```ts
 // scripts/validate-i18n.mjs: Derleme öncesi 5 dilde %100 anahtar eşleşme kontrolü
@@ -77,10 +77,10 @@ export function assertLocaleParity(
 
 Bu mimariyi İstanbul merkezli uluslararası hasta koordinasyon şirketi **[Healix Medical](https://www.healixistanbul.com.tr)** için sıfırdan tasarlayıp geliştirdim:
 
-- **5 dilde** (`AR` doğal RTL, `EN`, `FR`, `RU`, `TR`) **canlı site haritasında 350 URL**.
+- **5 dilde** (`AR` doğal RTL, `EN`, `FR`, `RU`, `TR`) **canlı site haritasında 355 URL**.
 - Her dilde **12 tıbbi koordinasyon branşı** + Türkiye organ nakli mevzuatı ve Etik Komisyon rehberleri dahil **11 rehber**.
 - 13 şehirdeki **33 anlaşmalı sağlık kurumunu** (Medical Park, Liv Hospital, İstinye ve Aydın Üniversitesi merkezleri) filtreleyen etkileşimli rehber.
-- Search Console'a kayıtlı 350 URL'lik eksiksiz site haritası, 5 dilin tamamını kapsar.
+- Search Console'a kayıtlı 355 URL'lik eksiksiz site haritası, 5 dilin tamamını kapsar.
 - Tüm teknik detayları **[Healix Medical Vaka Analizi](/tr/case-studies/healix-medical-platform)** sayfasında, bir klinik veya koordinasyon şirketi yönetiyorsanız **[Medikal Turizm Web Sitesi Geliştirme hizmeti](/tr/services/medical-tourism-website-development)** sayfasında veya doğrudan müşteri alan adındaki **[Canlı Geliştirici Referansı](https://www.healixistanbul.com.tr/en/tasarim-gelistirme)** sayfasında inceleyebilirsiniz.
 
 <CTA />

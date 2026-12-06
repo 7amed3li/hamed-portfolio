@@ -106,7 +106,7 @@ export const t = {
           period: "2026",
           type: "Corporate · Contract",
           highlights: [
-            "Engineered Healix Medical (healixistanbul.com.tr): 5-language international patient coordination platform (AR native RTL, EN, FR, RU, TR) with 350 pages in its live sitemap, 12 specialties, a directory of 33 contracted facilities, with the full sitemap registered in Google Search Console",
+            "Engineered Healix Medical (healixistanbul.com.tr): 5-language international patient coordination platform (AR native RTL, EN, FR, RU, TR) with 355 pages in its live sitemap, 12 specialties, a directory of 33 contracted facilities, with the full sitemap registered in Google Search Console",
             "Engineered the unified trilingual corporate platform (TR/EN/AR RTL) uniting Genç Group İnşaat and AutoClub Merter at gencgroupinsaat.com.tr",
             "Built an interactive 3D/AI architectural spatial lab (/case-study) with Three.js & Draco plus a 4-stage automotive engineering showcase and privacy-first enquiry APIs",
           ],
@@ -230,11 +230,11 @@ export const t = {
           slug: "healix-medical-platform",
           title: "Healix Medical: Patient Coordination Platform",
           category: "Corporate & Healthcare · Next.js 16 · 5 Languages",
-          tags: ["Next.js 16.4", "React 19", "5 Languages (AR RTL)", "350 Sitemap Pages", "SEO & GEO"],
+          tags: ["Next.js 16.4", "React 19", "5 Languages (AR RTL)", "355 Sitemap Pages", "SEO & GEO"],
           year: "2026",
-          summary: "5-language international patient coordination platform in Istanbul (Arabic native RTL, English, French, Russian, Turkish) with 350 pages in its live sitemap across 12 medical specialties, 11 guides, and an interactive directory of 33 contracted healthcare facilities across 13 cities, each facility with its own page.",
+          summary: "5-language international patient coordination platform in Istanbul (Arabic native RTL, English, French, Russian, Turkish) with 355 pages in its live sitemap across 12 medical specialties, 11 guides, and an interactive directory of 33 contracted healthcare facilities across 13 cities, each facility with its own page.",
           lesson: "Lesson Learned: International healthcare coordination demands strict clinical boundaries and build-time i18n verification (4,395 validated strings) so families get accurate legal and hospital guidance in their native language.",
-          metrics: ["350 Sitemap Pages", "5 Languages (RTL)", "33 Contracted Facilities", "12 Medical Specialties"],
+          metrics: ["355 Sitemap Pages", "5 Languages (RTL)", "33 Contracted Facilities", "12 Medical Specialties"],
           links: [
             { label: "Live Website", url: "https://www.healixistanbul.com.tr" },
             { label: "Developer Case Study", url: "https://www.healixistanbul.com.tr/en/tasarim-gelistirme" }
@@ -455,7 +455,7 @@ export const t = {
           period: "2026",
           type: "تعاقد شركات (Corporate)",
           highlights: [
-            "تصميم وبرمجة منصة Healix Medical (healixistanbul.com.tr) لتنسيق المرضى الدوليين بـ 5 لغات (عربي RTL أصلي) و350 صفحة في خريطة الموقع الحية ودليل 33 منشأة صحية متعاقدة، وخريطة موقع مسجلة بالكامل في Google Search Console",
+            "تصميم وبرمجة منصة Healix Medical (healixistanbul.com.tr) لتنسيق المرضى الدوليين بـ 5 لغات (عربي RTL أصلي) و355 صفحة في خريطة الموقع الحية ودليل 33 منشأة صحية متعاقدة، وخريطة موقع مسجلة بالكامل في Google Search Console",
             "هندسة وبناء المنصة المؤسسية الموحدة لشركة Genç Group بـ 3 لغات (التركية والإنجليزية والعربية RTL) لربط قطاعي الإنشاءات والسيارات على gencgroupinsaat.com.tr",
             "تطوير مختبر التصميم المعماري التفاعلي 3D / AI (/case-study) باستخدام Three.js و Draco مع واجهات تواصل آمنة وتحسين SEO ووكلاء الذكاء الاصطناعي (GEO)",
           ],
@@ -579,11 +579,11 @@ export const t = {
           slug: "healix-medical-platform",
           title: "Healix Medical: منصة تنسيق المرضى الدوليين",
           category: "منصات الشركات والرعاية الصحية · Next.js 16 · 5 لغات",
-          tags: ["Next.js 16.4", "React 19", "5 لغات (عربي RTL)", "350 صفحة في خريطة الموقع", "SEO & GEO"],
+          tags: ["Next.js 16.4", "React 19", "5 لغات (عربي RTL)", "355 صفحة في خريطة الموقع", "SEO & GEO"],
           year: "2026",
-          summary: "منصة تنسيق طبي دولي في إسطنبول بـ 5 لغات (العربية RTL، الإنجليزية، الفرنسية، الروسية، التركية) تضم 350 صفحة في خريطة موقعها الحية عبر 12 تخصصاً طبياً و11 دليلاً ودليل تفاعلي لـ 33 منشأة صحية متعاقدة في 13 مدينة، لكل منها صفحتها الخاصة.",
+          summary: "منصة تنسيق طبي دولي في إسطنبول بـ 5 لغات (العربية RTL، الإنجليزية، الفرنسية، الروسية، التركية) تضم 355 صفحة في خريطة موقعها الحية عبر 12 تخصصاً طبياً و11 دليلاً ودليل تفاعلي لـ 33 منشأة صحية متعاقدة في 13 مدينة، لكل منها صفحتها الخاصة.",
           lesson: "الدرس المستفاد: منصات التنسيق الطبي الدولي تتطلب حدوداً قانونية واضحة وفحصاً آلياً للترجمات وقت البناء (4,395 نصاً محققاً) لتقديم معلومات دقيقة للمرضى بلغتهم الأم.",
-          metrics: ["350 صفحة في خريطة الموقع", "5 لغات (RTL)", "33 منشأة متعاقدة", "12 تخصصاً طبياً"],
+          metrics: ["355 صفحة في خريطة الموقع", "5 لغات (RTL)", "33 منشأة متعاقدة", "12 تخصصاً طبياً"],
           links: [
             { label: "الموقع الحي", url: "https://www.healixistanbul.com.tr" },
             { label: "دراسة الحالة", url: "https://www.healixistanbul.com.tr/ar/tasarim-gelistirme" }
@@ -804,7 +804,7 @@ export const t = {
           period: "2026",
           type: "Kurumsal · Şirket",
           highlights: [
-            "Healix Medical (healixistanbul.com.tr): 5 dilde (doğal Arapça RTL) canlı site haritasında 350 sayfa, 12 tıbbi branş, 33 anlaşmalı sağlık tesisi rehberi ve Search Console'a kayıtlı eksiksiz site haritasına sahip uluslararası hasta koordinasyon platformu",
+            "Healix Medical (healixistanbul.com.tr): 5 dilde (doğal Arapça RTL) canlı site haritasında 355 sayfa, 12 tıbbi branş, 33 anlaşmalı sağlık tesisi rehberi ve Search Console'a kayıtlı eksiksiz site haritasına sahip uluslararası hasta koordinasyon platformu",
             "Genç Group İnşaat ve AutoClub Merter'i birleştiren 3 dilli (TR/EN/AR RTL) kurumsal platform gencgroupinsaat.com.tr sıfırdan geliştirildi",
             "Three.js & Draco ile etkileşimli 3D/AI mimari tasarım laboratuvarı (/case-study), gizlilik-öncelikli iletişim API'leri ve Teknik SEO + GEO (llms.txt) uygulandı",
           ],
@@ -928,11 +928,11 @@ export const t = {
           slug: "healix-medical-platform",
           title: "Healix Medical: Hasta Koordinasyon Platformu",
           category: "Kurumsal & Sağlık · Next.js 16 · 5 Dil",
-          tags: ["Next.js 16.4", "React 19", "5 Dil (AR RTL)", "350 Site Haritası Sayfası", "SEO & GEO"],
+          tags: ["Next.js 16.4", "React 19", "5 Dil (AR RTL)", "355 Site Haritası Sayfası", "SEO & GEO"],
           year: "2026",
-          summary: "İstanbul merkezli 5 dilli (doğal Arapça RTL, İngilizce, Fransızca, Rusça, Türkçe) uluslararası hasta koordinasyon platformu; canlı site haritasında 350 sayfa, 12 tıbbi branş, 11 rehber ve 13 şehirdeki 33 anlaşmalı sağlık tesisinin her birine özel sayfayla etkileşimli rehberi bulunur.",
+          summary: "İstanbul merkezli 5 dilli (doğal Arapça RTL, İngilizce, Fransızca, Rusça, Türkçe) uluslararası hasta koordinasyon platformu; canlı site haritasında 355 sayfa, 12 tıbbi branş, 11 rehber ve 13 şehirdeki 33 anlaşmalı sağlık tesisinin her birine özel sayfayla etkileşimli rehberi bulunur.",
           lesson: "Öğrenilen Ders: Uluslararası sağlık koordinasyonunda net yasal sınırlar ve derleme zamanı i18n doğrulaması (4.395 metin kontrolü), hastaların kendi dillerinde güvenilir bilgiye ulaşması için kritiktir.",
-          metrics: ["Site Haritasında 350 Sayfa", "5 Dil (RTL)", "33 Anlaşmalı Sağlık Tesisi", "12 Tıbbi Branş"],
+          metrics: ["Site Haritasında 355 Sayfa", "5 Dil (RTL)", "33 Anlaşmalı Sağlık Tesisi", "12 Tıbbi Branş"],
           links: [
             { label: "Canlı Web Sitesi", url: "https://www.healixistanbul.com.tr" },
             { label: "Geliştirici Vaka Analizi", url: "https://www.healixistanbul.com.tr/en/tasarim-gelistirme" }
