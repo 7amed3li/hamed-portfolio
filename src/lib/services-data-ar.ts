@@ -84,6 +84,7 @@ export const servicesData: ServicePage[] = [
     relatedReading: [
       { label: "هندسة منصات المطاعم متعددة الفروع: توجيه الطلبات بالفرع و+970 صفحة سيو", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
       { label: "منيو إلكتروني QR للمطاعم بدون عمولة تطبيقات: 11 لغات وطلب مباشر عبر واتساب", href: "/blog/qr-restaurant-menu-without-commissions" },
+      { label: "HamedPrint: طباعة طلبات واتساب أوتوماتيك على طابعة المطبخ", href: "/apps/hamedprint" },
     ],
     faq: [
       {

@@ -1,0 +1,53 @@
+---
+title: "WhatsApp Order Printing: How the Order Message Prints Itself in the Kitchen"
+description: "How to get a WhatsApp order message onto the kitchen printer without watching the phone: no POS change, no monthly fee, with the printer your shop already has."
+lang: "en"
+translationKey: "whatsapp-order-printing"
+date: "2026-12-07"
+author: "Hamed Mohamed"
+tags: ["whatsapp", "restaurant", "android", "thermal-printer"]
+published: true
+summary: "Orders arrive on WhatsApp, but the kitchen works on paper tickets. Today the bridge between them is either a person watching the phone or an expensive POS subscription. There is a third way: print the message itself."
+---
+
+**Summary:** Most small restaurants and shops take their orders on WhatsApp, because that is where customers write. The kitchen, however, works on paper tickets. The bridge between the two is usually a person: watching the phone, reading the message, calling the order out or writing it down again. At rush hour that bridge breaks and orders get forgotten. This article explains how printing the message itself works, and what to check before you rely on it.
+
+---
+
+## The problem is the bridge, not the phone
+
+Orders arriving on WhatsApp are not the problem; for the customer it is the easiest channel there is. The problem is that the message stays on the phone. The cook cannot watch the phone, and the person at the till cannot read every message. The result is a familiar picture: an order noticed late, an item written down wrong, a note missed, a customer waiting.
+
+## The two ways everyone knows
+
+The first way is buying a POS system. POS systems work, but they charge two prices: a subscription that runs every month, and moving your whole ordering flow into their system. Your customer no longer writes a plain message; they talk to the system's bot or order through its order page. For a small shop, that means changing everything to fix one problem.
+
+The second way is today's way: somebody watches the phone. Its price is not money, it is attention. And attention is the scarcest thing in a kitchen at rush hour.
+
+## The third way: print the message itself
+
+Android phones let apps you allow read incoming notifications. An order printing app uses that permission: when a WhatsApp or WhatsApp Business notification arrives, it reads the message, decides whether it is an order, and sends it to the printer if it is. No computer, no server, and nothing changes for the customer. The customer writes as always, and the ticket comes out in the kitchen.
+
+Inside this simple idea there are four technical details:
+
+1. **Separating orders from chat.** Not every message should print. The app looks for your order keyword at the very start of the message. Matching the keyword in the middle of the text means ordinary chat turns into tickets too; I made that mistake in the field and fixed it.
+2. **Never printing the same order twice.** Notifications can pile up and apps restart. A fingerprint built from the chat, the message and the time stops the same order printing a second time.
+3. **A queue with retry.** The printer can be off, or out of paper. Every order enters the queue as its own job; if it cannot print, it is not lost, it is retried and the problem is reported to you.
+4. **Turkish characters.** Most thermal printers work with a single character table, and the factory setting usually lacks letters such as ğ, ş, ı and İ. If you leave the text to the printer's table, those letters come out broken or replaced. The fix is to send the ticket to the printer as an image instead of text: with raster printing, a letter reaches the paper without ever passing through the printer's table. The same route works for Arabic text.
+
+## Is your printer suitable?
+
+The checklist is short:
+
+- Does your printer support the ESC/POS command language? Most restaurant and shop printers do.
+- What is the connection? Network (LAN), Bluetooth and USB all work.
+- Is the paper 58mm or 80mm? The ticket format is set accordingly.
+- A test ticket at setup is a must: the connection, the paper and the characters are verified with a test print, not with a real order.
+
+One WhatsApp Business note: Business notifications, especially group summary notifications, can behave differently from regular WhatsApp notifications. Make sure the solution you use has been tested with Business specifically.
+
+## My solution: HamedPrint
+
+I built my own app for this problem: [HamedPrint](/en/apps/hamedprint). It runs on an Android phone, watches WhatsApp and WhatsApp Business messages, and prints the order on your shop's thermal printer. There is no monthly fee, no computer is needed, and I install it personally at each shop. It is live today in two Istanbul businesses: Kardeşler Kebap and Ulaş Balıkçılık.
+
+If your orders arrive on WhatsApp and your kitchen works on tickets, we can check your printer's compatibility together. Message me on WhatsApp from the button at the bottom of the app page.

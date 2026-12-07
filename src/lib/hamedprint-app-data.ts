@@ -9,6 +9,27 @@ export type HamedPrintStep = {
   description: string;
 };
 
+export type HamedPrintSampleTicket = {
+  label: string;
+  shopLine: string;
+  orderNo: string;
+  dateLine: string;
+  sourceLine: string;
+  lines: string[];
+  footerLine: string;
+};
+
+export type HamedPrintCompareRow = {
+  label: string;
+  pos: string;
+  app: string;
+};
+
+export type HamedPrintFaq = {
+  q: string;
+  a: string;
+};
+
 export type HamedPrintAppData = {
   metaTitle: string;
   metaDescription: string;
@@ -25,6 +46,22 @@ export type HamedPrintAppData = {
   howSteps: HamedPrintStep[];
   pilotLabel: string;
   pilotText: string;
+  ticketLabel: string;
+  ticketHeading: string;
+  ticketText: string;
+  sampleTicket: HamedPrintSampleTicket;
+  compareLabel: string;
+  compareHeading: string;
+  compareText: string;
+  compareColPos: string;
+  compareColApp: string;
+  compareRows: HamedPrintCompareRow[];
+  newsLabel: string;
+  newsHeading: string;
+  newsItems: string[];
+  faqLabel: string;
+  faqHeading: string;
+  faq: HamedPrintFaq[];
   techLabel: string;
   techHeading: string;
   techStack: string[];
@@ -35,20 +72,23 @@ export type HamedPrintAppData = {
   androidOnly: string;
   breadcrumbHome: string;
   breadcrumbApps: string;
+  articleLinkText: string;
+  siblingLinkText: string;
 };
 
-export const HAMEDPRINT_VERSION = "1.0.0";
+export const HAMEDPRINT_VERSION = "1.1.0";
+
 export const HAMEDPRINT_LANGUAGES = ["Türkçe", "العربية", "English"];
 
 export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   en: {
-    metaTitle: "HamedPrint | Order Messages Print Automatically in the Kitchen",
+    metaTitle: "WhatsApp Order Printing App | HamedPrint",
     metaDescription:
-      "Android app for restaurants and shops: order messages from messaging apps print automatically on the kitchen thermal printer. No monthly fee, no PC needed.",
+      "HamedPrint prints order messages from WhatsApp and WhatsApp Business automatically on the kitchen thermal printer. No PC needed, no monthly fee. Android app for restaurants and shops.",
     heroTitle: "HamedPrint",
-    heroSubtitle: "Order messages print themselves in the kitchen",
+    heroSubtitle: "WhatsApp orders print themselves in the kitchen",
     heroDescription:
-      "An Android app for restaurants and shops that take orders on messaging apps. Install it once on the shop phone, connect the thermal printer, and every order message prints automatically in the kitchen, without anyone touching the phone.",
+      "An Android app for restaurants and shops that take orders on WhatsApp and WhatsApp Business. Install it once on the shop phone, connect the thermal printer, and every order message prints automatically in the kitchen, without anyone touching the phone.",
     versionLabel: "Version",
     languagesLabel: "Languages",
     featuresLabel: "What it does",
@@ -116,12 +156,107 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       {
         title: "Set the filter",
         description:
-          "Choose which apps and keywords count as orders, for example Yeni Sipariş.",
+          "Choose which apps and keywords count as orders. The order keyword is matched at the very start of the message, so ordinary chat never prints.",
       },
     ],
     pilotLabel: "Pilot",
     pilotText:
-      "Currently piloting at Kardeşler Kebap in Istanbul, on a Sunlux RP8020 network printer. Installation is done together with me, in person.",
+      "Live today in two businesses: Kardeşler Kebap in Istanbul, on a Sunlux RP8020 network printer, and Ulaş Balıkçılık. Installation is done together with me, in person, at each shop.",
+    ticketLabel: "The printed ticket",
+    ticketHeading: "What comes out in the kitchen",
+    ticketText:
+      "The order prints with the items, notes and address from the customer's own message. The ticket below shows the app's ticket format.",
+    sampleTicket: {
+      label: "Sample ticket",
+      shopLine: "SAMPLE SHOP",
+      orderNo: "#128",
+      dateLine: "07.12.2026 13:42",
+      sourceLine: "WhatsApp - Sample Shop",
+      lines: [
+        "2 x Adana kebab (not spicy)",
+        "1 x Lahmacun",
+        "2 x Ayran",
+        "Note: I will pay by card at the door",
+      ],
+      footerLine: "Printed with HamedPrint",
+    },
+    compareLabel: "The honest comparison",
+    compareHeading: "A POS system, or HamedPrint?",
+    compareText:
+      "HamedPrint is not a POS and does not replace your till. POS systems move your ordering into their own system and charge a subscription every month. HamedPrint does one job: it sends the WhatsApp order to your printer, and everything else stays yours.",
+    compareColPos: "POS systems",
+    compareColApp: "HamedPrint",
+    compareRows: [
+      {
+        label: "Pricing model",
+        pos: "A subscription paid every month",
+        app: "One-time setup, no monthly fee",
+      },
+      {
+        label: "How the customer orders",
+        pos: "Through the system's bot or order page",
+        app: "With a plain WhatsApp message, as always",
+      },
+      {
+        label: "Computer",
+        pos: "A till computer or tablet is needed",
+        app: "Not needed, the shop's phone is enough",
+      },
+      {
+        label: "Printer",
+        pos: "Models the system supports",
+        app: "Your own ESC/POS printer (LAN, Bluetooth, USB)",
+      },
+      {
+        label: "What changes?",
+        pos: "Your ordering moves into a new system",
+        app: "Nothing changes, the ticket simply prints itself",
+      },
+    ],
+    newsLabel: "Latest version",
+    newsHeading: "What is new in version 1.1.0",
+    newsItems: [
+      "Orders inside WhatsApp Business group notifications are now captured too",
+      "A capture log on the diagnostics screen records what the app saw and why it printed or skipped a message",
+      "Full raster printing is now the default on uncalibrated printers, so Turkish characters print correctly whatever code page the printer uses",
+      "The order keyword is now matched at the very start of the message, so chat messages never print by accident",
+    ],
+    faqLabel: "Questions",
+    faqHeading: "What shop owners ask",
+    faq: [
+      {
+        q: "Does it work with my printer?",
+        a: "It works with thermal printers that support the ESC/POS command language, which covers most printers sold for restaurant and shop use. A network printer connects over LAN; otherwise Bluetooth or USB is used. Before any install we check your printer model together; if it is not suitable, we do not install.",
+      },
+      {
+        q: "Does it work with WhatsApp Business?",
+        a: "Yes. The app watches notifications from both WhatsApp and WhatsApp Business. Version 1.1.0 also captures orders that arrive inside Business group summary notifications.",
+      },
+      {
+        q: "Really no computer?",
+        a: "Really. HamedPrint runs on the shop's Android phone and connects to the printer directly. There is no till computer, no server and no program that has to stay open.",
+      },
+      {
+        q: "Do ordinary chat messages print too?",
+        a: "No. Only messages that start with your order keyword are printed, and you choose the keyword. Since version 1.1.0 the keyword is matched at the very start of the message, so a word appearing mid-chat never triggers printing. A confirm-before-print mode is also available if you want it.",
+      },
+      {
+        q: "Do Turkish characters print correctly?",
+        a: "Yes. With full raster printing the ticket is rendered as an image, so letters such as ğ, ş, ı and İ come out correctly whatever code page the printer uses. The calibration screen finds the right print mode for your printer with test tickets.",
+      },
+      {
+        q: "How do I get it?",
+        a: "The app is not in the app stores and there is no public download. You receive the install file and an activation code for your shop from me personally, and I install it with you at the shop. Message me on WhatsApp below and we will check your phone and printer first.",
+      },
+      {
+        q: "What does it cost to run?",
+        a: "There is no monthly fee and no subscription. Once the app is set up, the only running cost is the printer paper. The setup price is agreed with me directly for each shop; ask me on WhatsApp and you will get a clear answer.",
+      },
+      {
+        q: "I have more than one printer. Does that work?",
+        a: "Yes. Separate printers can be defined for the kitchen and the counter, each with its own paper width and print mode.",
+      },
+    ],
     techLabel: "Built with",
     techHeading: "Technology",
     techStack: [
@@ -130,7 +265,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       "ESC/POS",
       "NotificationListenerService",
       "TCP / Bluetooth / USB",
-      "Supabase licence server",
+      "Cloudflare Workers + D1 licence server",
     ],
     ctaTitle: "Ask me about HamedPrint",
     ctaDescription:
@@ -140,16 +275,18 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     androidOnly: "Android only",
     breadcrumbHome: "Home",
     breadcrumbApps: "Apps",
+    articleLinkText: "Read: how WhatsApp order printing works",
+    siblingLinkText: "My other app: Sila, for azkar and prayer",
   },
 
   ar: {
-    metaTitle: "HamedPrint | رسايل الطلبات بتتطبع لوحدها في المطبخ",
+    metaTitle: "تطبيق طباعة طلبات واتساب | HamedPrint",
     metaDescription:
-      "تطبيق أندرويد للمطاعم والمحلات: رسايل الطلبات بتتطبع أوتوماتيك على الطابعة الحرارية في المطبخ. من غير اشتراك شهري ومن غير كمبيوتر.",
+      "HamedPrint بيطبع رسايل الطلبات اللي بتيجي على واتساب وواتساب للأعمال أوتوماتيك على الطابعة الحرارية في المطبخ. من غير كمبيوتر ومن غير اشتراك شهري. تطبيق أندرويد للمطاعم والمحلات.",
     heroTitle: "HamedPrint",
-    heroSubtitle: "رسايل الطلبات بتتطبع لوحدها في المطبخ",
+    heroSubtitle: "طلبات واتساب بتتطبع لوحدها في المطبخ",
     heroDescription:
-      "تطبيق أندرويد للمطاعم والمحلات اللي بتستقبل طلباتها على تطبيقات المراسلة. ثبته مرة واحدة على موبايل المحل، ووصله بالطابعة الحرارية، وكل رسالة طلب توصل تتطبع أوتوماتيك في المطبخ من غير ما حد يلمس الموبايل.",
+      "تطبيق أندرويد للمطاعم والمحلات اللي بتستقبل طلباتها على واتساب وواتساب للأعمال. ثبته مرة واحدة على موبايل المحل، ووصله بالطابعة الحرارية، وكل رسالة طلب توصل تتطبع أوتوماتيك في المطبخ من غير ما حد يلمس الموبايل.",
     versionLabel: "الإصدار",
     languagesLabel: "اللغات",
     featuresLabel: "بيعمل إيه",
@@ -216,12 +353,107 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       {
         title: "اظبط الفلتر",
         description:
-          "اختار أنهي تطبيقات وكلمات بتتحسب طلبات، زي Yeni Sipariş.",
+          "اختار أنهي تطبيقات وكلمات بتتحسب طلبات. كلمة الطلب بتتطابق في أول الرسالة بالظبط، فالمحادثات العادية عمرها ما تتطبع.",
       },
     ],
     pilotLabel: "تجريبي",
     pilotText:
-      "شغال حاليا بشكل تجريبي في مطعم Kardeşler Kebap في إسطنبول، على طابعة شبكة Sunlux RP8020. التثبيت بيتم معايا شخصيا في كل محل.",
+      "شغال دلوقتي فعليا في مكانين: مطعم Kardeşler Kebap في إسطنبول على طابعة شبكة Sunlux RP8020، ومطعم Ulaş Balıkçılık. التثبيت بيتم معايا شخصيا في كل محل.",
+    ticketLabel: "الإيصال المطبوع",
+    ticketHeading: "اللي بيطلع في المطبخ",
+    ticketText:
+      "الطلب بيتطبع بالأصناف والملاحظات والعنوان اللي في رسالة العميل نفسها. الإيصال اللي تحت بيوضح شكل إيصال التطبيق.",
+    sampleTicket: {
+      label: "إيصال تجريبي",
+      shopLine: "محل تجريبي",
+      orderNo: "#128",
+      dateLine: "07.12.2026 13:42",
+      sourceLine: "WhatsApp - محل تجريبي",
+      lines: [
+        "2 x كباب أضنة (من غير شطة)",
+        "1 x لحم عجين",
+        "2 x عيران",
+        "ملاحظة: الدفع بالبطاقة عند الباب",
+      ],
+      footerLine: "طُبع بواسطة HamedPrint",
+    },
+    compareLabel: "المقارنة بصراحة",
+    compareHeading: "نظام نقاط بيع ولا HamedPrint؟",
+    compareText:
+      "HamedPrint مش نظام نقاط بيع ومش بيحل محل الكاشير. أنظمة نقاط البيع بتنقل طلباتك لنظامها وبتاخد اشتراك كل شهر. HamedPrint بيعمل شغلانة واحدة: بيبعت طلب واتساب لطابعتك، وكل حاجة تانية بتفضل بتاعتك.",
+    compareColPos: "أنظمة نقاط البيع",
+    compareColApp: "HamedPrint",
+    compareRows: [
+      {
+        label: "نموذج السعر",
+        pos: "اشتراك بيتدفع كل شهر",
+        app: "تركيب مرة واحدة، من غير اشتراك شهري",
+      },
+      {
+        label: "العميل بيطلب إزاي",
+        pos: "عبر بوت النظام أو صفحة الطلب بتاعته",
+        app: "برسالة واتساب عادية زي ما هو متعود",
+      },
+      {
+        label: "الكمبيوتر",
+        pos: "محتاج كمبيوتر كاشير أو تابلت",
+        app: "مش محتاج، موبايل المحل كفاية",
+      },
+      {
+        label: "الطابعة",
+        pos: "الموديلات اللي النظام بيدعمها",
+        app: "طابعتك الحالية ESC/POS (شبكة، بلوتوث، USB)",
+      },
+      {
+        label: "إيه اللي بيتغير؟",
+        pos: "نظام طلباتك بينتقل لنظام جديد",
+        app: "مفيش حاجة بتتغير، الإيصال بيطلع لوحده بس",
+      },
+    ],
+    newsLabel: "أحدث إصدار",
+    newsHeading: "الجديد في إصدار 1.1.0",
+    newsItems: [
+      "الطلبات اللي جوه إشعارات مجموعات واتساب للأعمال بقت بتتلقط هي كمان",
+      "سجل التقاط في شاشة التشخيص بيبين التطبيق شاف إيه وليه طبع الرسالة أو عداها",
+      "الطباعة بالراستر الكامل بقت هي الافتراضية مع الطابعات غير المعايرة، فالحروف التركية بتطلع صح مهما كانت صفحة رموز الطابعة",
+      "كلمة الطلب بقت بتتطابق في أول الرسالة بالظبط، فالمحادثات العادية عمرها ما تتطبع بالغلط",
+    ],
+    faqLabel: "أسئلة",
+    faqHeading: "اللي أصحاب المحلات بيسألوه",
+    faq: [
+      {
+        q: "هيشتغل مع الطابعة بتاعتي؟",
+        a: "بيشتغل مع الطابعات الحرارية اللي بتدعم لغة أوامر ESC/POS، ودي أغلب الطابعات اللي بتتباع للمطاعم والمحلات. الطابعة الشبكية بتتوصل عبر LAN، وغير كده بلوتوث أو USB. قبل أي تركيب بنتأكد من موديل طابعتك مع بعض؛ لو مش مناسبة مش بنركب.",
+      },
+      {
+        q: "بيشتغل مع واتساب للأعمال؟",
+        a: "أيوه. التطبيق بيراقب إشعارات واتساب وواتساب للأعمال الاتنين. وإصدار 1.1.0 بيلقط كمان الطلبات اللي بتوصل جوه إشعارات ملخص مجموعات واتساب للأعمال.",
+      },
+      {
+        q: "فعلا من غير كمبيوتر؟",
+        a: "فعلا. HamedPrint بيشتغل على موبايل أندرويد بتاع المحل وبيتوصل بالطابعة مباشرة. مفيش كمبيوتر كاشير ولا خادم ولا برنامج لازم يفضل مفتوح.",
+      },
+      {
+        q: "المحادثات العادية بتتطبع هي كمان؟",
+        a: "لا. الرسايل اللي بتبدأ بكلمة الطلب بتاعتك بس هي اللي بتتطبع، وانت اللي بتختار الكلمة. ومن إصدار 1.1.0 الكلمة بتتطابق في أول الرسالة بالظبط، فكلمة في نص الشات عمرها ما تشغل الطباعة. وفي كمان وضع تأكيد قبل الطباعة لو عايزه.",
+      },
+      {
+        q: "الحروف التركية بتطلع صح؟",
+        a: "أيوه. في الطباعة بالراستر الكامل الإيصال بيترسم كصورة، فحروف زي ğ وş وı وİ بتطلع صح مهما كانت صفحة رموز الطابعة. وشاشة المعايرة بتلاقي وضع الطباعة الصح لطابعتك بإيصالات تجريبية.",
+      },
+      {
+        q: "أحصل عليه إزاي؟",
+        a: "التطبيق مش موجود في متاجر التطبيقات ومفيش تحميل عام. ملف التثبيت وكود تفعيل خاص بمحلك بتستلمهم مني شخصيا، وبثبته معاك في المحل. ابعتلي واتساب من الزر اللي تحت ونتأكد من موبايلك وطابعتك الأول.",
+      },
+      {
+        q: "تكلفة تشغيله إيه؟",
+        a: "مفيش اشتراك شهري ولا رسوم متكررة. بعد التركيب، تكلفة التشغيل الوحيدة هي ورق الطابعة. سعر التركيب بيتفق عليه معايا مباشرة لكل محل؛ اسألني على واتساب وهتاخد إجابة واضحة.",
+      },
+      {
+        q: "عندي أكتر من طابعة، ينفع؟",
+        a: "أيوه. ممكن تعريف طابعات منفصلة للمطبخ والكاشير، كل واحدة بعرض ورقها ووضع طباعتها.",
+      },
+    ],
     techLabel: "مبني بـ",
     techHeading: "التقنيات",
     techStack: [
@@ -230,7 +462,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       "ESC/POS",
       "NotificationListenerService",
       "TCP / Bluetooth / USB",
-      "Supabase licence server",
+      "Cloudflare Workers + D1 licence server",
     ],
     ctaTitle: "اسألني عن HamedPrint",
     ctaDescription:
@@ -240,16 +472,18 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     androidOnly: "أندرويد بس",
     breadcrumbHome: "الرئيسية",
     breadcrumbApps: "التطبيقات",
+    articleLinkText: "اقرا: طباعة طلبات واتساب بتشتغل إزاي",
+    siblingLinkText: "تطبيقي التاني: Sila، للأذكار والأدعية",
   },
 
   tr: {
-    metaTitle: "HamedPrint | Sipariş Mesajları Mutfakta Kendiliğinden Yazdırılır",
+    metaTitle: "WhatsApp Sipariş Yazdırma Uygulaması | HamedPrint",
     metaDescription:
-      "Restoran ve dükkanlar için Android uygulaması: sipariş mesajları mutfaktaki termal yazıcıdan otomatik çıkar. Aylık ücret yok, bilgisayar gerekmez.",
+      "HamedPrint, WhatsApp ve WhatsApp Business üzerinden gelen sipariş mesajlarını mutfaktaki termal yazıcıdan otomatik yazdırır. Bilgisayar gerekmez, aylık ücret yok. Restoran ve dükkanlar için Android uygulaması.",
     heroTitle: "HamedPrint",
-    heroSubtitle: "Sipariş mesajları mutfakta kendiliğinden yazdırılır",
+    heroSubtitle: "WhatsApp siparişleri mutfakta kendiliğinden yazdırılır",
     heroDescription:
-      "Mesajlaşma uygulamalarından sipariş alan restoranlar ve dükkanlar için bir Android uygulaması. Dükkan telefonuna bir kez kurun, termal yazıcıya bağlayın, gelen her sipariş mesajı mutfakta otomatik olarak yazdırılsın, kimse telefona dokunmadan.",
+      "WhatsApp ve WhatsApp Business üzerinden sipariş alan restoranlar ve dükkanlar için bir Android uygulaması. Dükkan telefonuna bir kez kurun, termal yazıcıya bağlayın; gelen her sipariş mesajı, kimse telefona dokunmadan mutfakta otomatik yazdırılır.",
     versionLabel: "Sürüm",
     languagesLabel: "Diller",
     featuresLabel: "Ne yapar",
@@ -317,12 +551,107 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       {
         title: "Filtreyi ayarlayın",
         description:
-          "Hangi uygulamaların ve anahtar kelimelerin sipariş sayılacağını seçin, örneğin Yeni Sipariş.",
+          "Hangi uygulamaların ve anahtar kelimelerin sipariş sayılacağını seçin. Sipariş kelimesi mesajın en başında aranır, böylece sıradan sohbetler asla yazdırılmaz.",
       },
     ],
     pilotLabel: "Pilot",
     pilotText:
-      "Şu anda İstanbul'da Kardeşler Kebap'ta pilot olarak çalışıyor, Sunlux RP8020 ağ yazıcısında. Kurulumu her dükkanda benimle birlikte, yüz yüze yapıyoruz.",
+      "Şu anda iki işletmede canlı çalışıyor: İstanbul'da Kardeşler Kebap (Sunlux RP8020 ağ yazıcısı) ve Ulaş Balıkçılık. Kurulum her dükkanda benimle birlikte, yüz yüze yapılır.",
+    ticketLabel: "Yazdırılan fiş",
+    ticketHeading: "Mutfakta çıkan fiş",
+    ticketText:
+      "Sipariş, müşterinin kendi mesajındaki ürünler, notlar ve adresle yazdırılır. Aşağıdaki fiş, uygulamanın fiş biçimini gösterir.",
+    sampleTicket: {
+      label: "Örnek fiş",
+      shopLine: "ÖRNEK DÜKKAN",
+      orderNo: "#128",
+      dateLine: "07.12.2026 13:42",
+      sourceLine: "WhatsApp - Örnek Dükkan",
+      lines: [
+        "2 x Adana kebap (acısız)",
+        "1 x Lahmacun",
+        "2 x Ayran",
+        "Not: Kapıda kartla ödeyeceğim",
+      ],
+      footerLine: "HamedPrint ile yazdırıldı",
+    },
+    compareLabel: "Dürüst karşılaştırma",
+    compareHeading: "POS sistemi mi, HamedPrint mi?",
+    compareText:
+      "HamedPrint bir POS değildir, kasanızın yerine geçmez. POS sistemleri sipariş düzeninizi kendi sistemlerine taşır ve her ay abonelik alır. HamedPrint tek iş yapar: WhatsApp siparişini yazıcınıza gönderir, gerisi sizde kalır.",
+    compareColPos: "POS sistemleri",
+    compareColApp: "HamedPrint",
+    compareRows: [
+      {
+        label: "Ücret modeli",
+        pos: "Her ay ödenen abonelik",
+        app: "Tek seferlik kurulum, aylık ücret yok",
+      },
+      {
+        label: "Müşteri siparişi",
+        pos: "Sistemin botu ya da sipariş sayfası üzerinden verir",
+        app: "Bildiği gibi, düz WhatsApp mesajıyla verir",
+      },
+      {
+        label: "Bilgisayar",
+        pos: "Kasa bilgisayarı ya da tablet gerekir",
+        app: "Gerekmez, dükkanın telefonu yeter",
+      },
+      {
+        label: "Yazıcı",
+        pos: "Sistemin desteklediği modeller",
+        app: "Dükkandaki ESC/POS yazıcınız (LAN, Bluetooth, USB)",
+      },
+      {
+        label: "Ne değişir?",
+        pos: "Sipariş alma düzeniniz yeni sisteme taşınır",
+        app: "Hiçbir şey değişmez, sadece fiş kendiliğinden çıkar",
+      },
+    ],
+    newsLabel: "Son sürüm",
+    newsHeading: "1.1.0 sürümünde neler var",
+    newsItems: [
+      "WhatsApp Business grup bildirimlerindeki siparişler de yakalanıyor",
+      "Tanı ekranına yakalama günlüğü eklendi: uygulama neyi gördüğünü, neden yazdırdığını ya da atladığını kaydeder",
+      "Kalibre edilmemiş yazıcılarda tam raster baskı varsayılan oldu; Türkçe karakterler yazıcının kod sayfasına takılmadan doğru basılır",
+      "Sipariş anahtar kelimesi artık mesajın en başında aranıyor; sohbet mesajları yanlışlıkla yazdırılmıyor",
+    ],
+    faqLabel: "Sorular",
+    faqHeading: "Dükkan sahiplerinin sordukları",
+    faq: [
+      {
+        q: "Yazıcımla çalışır mı?",
+        a: "ESC/POS komut dilini destekleyen termal yazıcılarla çalışır; restoran ve dükkanlar için satılan yazıcıların çoğu bu dili destekler. Ağ yazıcısı LAN üzerinden bağlanır, değilse Bluetooth ya da USB kullanılır. Kurulumdan önce yazıcınızın modelini birlikte kontrol ederiz; uygun değilse kurulum yapmayız.",
+      },
+      {
+        q: "WhatsApp Business ile çalışır mı?",
+        a: "Evet. Uygulama WhatsApp ve WhatsApp Business bildirimlerinin ikisini de izler. 1.1.0 sürümünde Business grup özeti bildirimlerinin içindeki siparişler de yakalanıyor.",
+      },
+      {
+        q: "Gerçekten bilgisayar gerekmiyor mu?",
+        a: "Gerçekten gerekmiyor. HamedPrint dükkanın Android telefonunda çalışır ve yazıcıya doğrudan bağlanır. Kasa bilgisayarı, sunucu ya da açık bekleyen bir program yoktur.",
+      },
+      {
+        q: "Sıradan sohbet mesajları da yazdırılır mı?",
+        a: "Hayır. Yalnızca sipariş anahtar kelimenizle başlayan mesajlar yazdırılır ve kelimeyi siz belirlersiniz. 1.1.0 sürümünde kelime mesajın en başında aranır; sohbetin ortasında geçen bir kelime yazdırmayı asla tetiklemez. Dilerseniz her fişten önce onay modu da açılır.",
+      },
+      {
+        q: "Türkçe karakterler düzgün çıkar mı?",
+        a: "Evet. Tam raster baskıda fiş bir görsel olarak basılır; ğ, ş, ı ve İ gibi harfler, yazıcının kod sayfası ne olursa olsun doğru çıkar. Kalibrasyon ekranı, yazıcınız için doğru baskı biçimini deneme fişleriyle bulur.",
+      },
+      {
+        q: "Uygulamayı nasıl alırım?",
+        a: "Uygulama mağazalarda yok, herkese açık indirme de yok. Kurulum dosyasını ve dükkanınıza özel aktivasyon kodunu benden bizzat alırsınız, kurulumu da dükkanınızda birlikte yaparız. Aşağıdaki düğmeden WhatsApp'tan yazın; önce telefonunuzu ve yazıcınızı birlikte kontrol edelim.",
+      },
+      {
+        q: "Çalıştırma maliyeti nedir?",
+        a: "Aylık ücret ya da abonelik yoktur. Uygulama kurulduktan sonra tek işletme gideri yazıcı kağıdıdır. Kurulum bedeli her dükkan için benimle doğrudan konuşulur; WhatsApp'tan sorun, net cevabı alın.",
+      },
+      {
+        q: "Birden fazla yazıcım var, olur mu?",
+        a: "Olur. Mutfak ve kasa için ayrı yazıcılar tanımlanabilir, her yazıcının kağıt genişliği ve baskı biçimi ayrı ayarlanır.",
+      },
+    ],
     techLabel: "Kullanılan Teknolojiler",
     techHeading: "Teknoloji",
     techStack: [
@@ -331,7 +660,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       "ESC/POS",
       "NotificationListenerService",
       "TCP / Bluetooth / USB",
-      "Supabase licence server",
+      "Cloudflare Workers + D1 lisans sunucusu",
     ],
     ctaTitle: "HamedPrint hakkında sorun",
     ctaDescription:
@@ -341,6 +670,8 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     androidOnly: "Yalnızca Android",
     breadcrumbHome: "Ana Sayfa",
     breadcrumbApps: "Uygulamalar",
+    articleLinkText: "Okuyun: WhatsApp sipariş yazdırma nasıl çalışır",
+    siblingLinkText: "Diğer uygulamam: Sila, azkar ve dua uygulaması",
   },
 };
 

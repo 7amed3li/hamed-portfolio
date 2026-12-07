@@ -1,0 +1,53 @@
+---
+title: "WhatsApp Sipariş Yazdırma: Sipariş Mesajı Mutfak Yazıcısından Nasıl Otomatik Çıkar?"
+description: "WhatsApp'tan gelen sipariş mesajını telefona bakmadan mutfak yazıcısından çıkarmanın yolu. POS değiştirmeden, aylık ücret ödemeden, dükkandaki yazıcınızla."
+lang: "tr"
+translationKey: "whatsapp-order-printing"
+date: "2026-12-07"
+author: "Hamed Mohamed"
+tags: ["whatsapp", "restaurant", "android", "thermal-printer"]
+published: true
+summary: "Sipariş WhatsApp'tan geliyor, mutfak ise fişle çalışıyor. Aradaki köprü bugün ya birinin telefonu izlemesi ya da pahalı bir POS aboneliği. Üçüncü bir yol var: mesajın kendisini yazdırmak."
+---
+
+**Özet:** Çoğu küçük restoran ve dükkan siparişini WhatsApp'tan alıyor, çünkü müşteri oradan yazıyor. Mutfak ise kağıt fişle çalışıyor. Bu ikisi arasındaki köprü genelde bir personel: telefonu izliyor, mesajı okuyor, siparişi ya bağırıyor ya da bir yere tekrar yazıyor. Yoğun saatte bu köprü yıkılıyor ve siparişler unutuluyor. Bu yazı, mesajın kendisini otomatik yazdırmanın nasıl çalıştığını ve nelere dikkat etmek gerektiğini anlatıyor.
+
+---
+
+## Sorun telefonda değil, köprüde
+
+Siparişin WhatsApp'tan gelmesi sorun değil; müşteri için en kolay yol o. Sorun, mesajın telefonda kalması. Mutfaktaki aşçı telefona bakamaz, kasadaki kişi her mesajı okuyamaz. Sonuç bilinen tablo: geç fark edilen sipariş, yanlış yazılan ürün, unutulan not, bekleyen müşteri.
+
+## Bugün bilinen iki yol
+
+Birinci yol, bir POS sistemi almak. POS sistemleri iş görür ama iki bedeli var: her ay devam eden bir abonelik ve sipariş düzeninizin o sisteme taşınması. Müşteriniz artık düz mesaj yazmaz; sistemin botuyla konuşur ya da sipariş sayfasından sipariş verir. Küçük bir dükkan için bu, tek bir sorunu çözmek adına bütün düzeni değiştirmek demek.
+
+İkinci yol, bugünkü yol: birinin telefona bakması. Bedeli para değil, dikkat. Dikkat de yoğun saatte en kıt şey.
+
+## Üçüncü yol: mesajın kendisini yazdırmak
+
+Android telefonlar, gelen bildirimleri izin verdiğiniz uygulamaların okumasına izin verir. Sipariş yazdırma uygulaması bu izni kullanır: WhatsApp ya da WhatsApp Business bildirimi geldiğinde mesajı okur, sipariş olup olmadığına bakar, siparişse yazıcıya gönderir. Bilgisayar yok, sunucu yok, müşterinin değişen bir şeyi yok. Müşteri bildiği gibi yazar, fiş mutfakta çıkar.
+
+Bu basit fikrin içinde dört teknik detay var:
+
+1. **Sipariş ile sohbeti ayırmak.** Her mesaj yazdırılmaz. Uygulama, sizin belirlediğiniz sipariş kelimesini mesajın en başında arar. Kelimeyi mesajın ortasında aramak, sıradan sohbetlerin de fişe dönüşmesi demek; bu hatayı sahada yaşadım ve düzelttim.
+2. **Aynı siparişi iki kez yazdırmamak.** Bildirimler üst üste binebilir, uygulama yeniden başlayabilir. Sohbet, mesaj ve zamandan üretilen bir parmak izi, aynı siparişin ikinci kez basılmasını engeller.
+3. **Kuyruk ve tekrar deneme.** Yazıcı kapalı olabilir, kağıt bitebilir. Her sipariş kendi işi olarak kuyruğa girer; yazdırılamazsa kaybolmaz, tekrar denenir ve sorun size bildirilir.
+4. **Türkçe karakterler.** Termal yazıcıların çoğu tek bir karakter tablosuyla çalışır ve fabrika ayarı genelde ğ, ş, ı, İ harflerini içermez. Metni yazıcının tablosuna bırakırsanız bu harfler ya bozuk çıkar ya da benzerleriyle değişir. Çözüm, fişi yazıcıya metin olarak değil görsel olarak göndermek: raster baskıda harf, yazıcının tablosuna hiç uğramadan kağıda çıkar. Arapça metin için de aynı yol geçerli.
+
+## Yazıcınız uygun mu?
+
+Kontrol listesi kısa:
+
+- Yazıcınız ESC/POS komut dilini destekliyor mu? Restoran ve dükkan yazıcılarının çoğu destekler.
+- Bağlantı tipi ne? Ağ (LAN), Bluetooth ve USB üçü de olur.
+- Kağıt genişliği 58mm mi 80mm mi? Fiş biçimi buna göre ayarlanır.
+- Kurulumda deneme fişi şart: bağlantı, kağıt ve karakterler gerçek bir siparişle değil, deneme fişiyle doğrulanır.
+
+Bir de WhatsApp Business notu: Business bildirimleri, özellikle grup özeti bildirimleri, düz WhatsApp bildirimlerinden farklı davranabilir. Kullandığınız çözümün Business ile ayrıca test edilmiş olmasına bakın.
+
+## Benim çözümüm: HamedPrint
+
+Bu sorunu çözmek için kendi uygulamamı yazdım: [HamedPrint](/tr/apps/hamedprint). Android telefonunda çalışır, WhatsApp ve WhatsApp Business mesajlarını izler, siparişi dükkanınızdaki termal yazıcıdan çıkarır. Aylık ücreti yok, bilgisayar istemez, kurulumu her dükkanda bizzat yapıyorum. Şu anda İstanbul'da iki işletmede canlı çalışıyor: Kardeşler Kebap ve Ulaş Balıkçılık.
+
+Dükkanınızda siparişler WhatsApp'tan geliyorsa ve mutfak fişle çalışıyorsa, yazıcınızın uygunluğunu birlikte kontrol edebiliriz. Sayfanın altındaki düğmeden WhatsApp'tan yazın.

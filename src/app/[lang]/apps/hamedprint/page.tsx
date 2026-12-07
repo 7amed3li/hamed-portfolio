@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   Bell,
+  Check,
   Copy,
   KeyRound,
   ListOrdered,
@@ -157,6 +158,19 @@ export default async function HamedPrintAppPage({
             item: `${siteUrl}/${lang}/apps/hamedprint`,
           },
         ],
+      },
+      // 3. FAQPage: the owner questions, in the words owners search with
+      {
+        "@type": "FAQPage",
+        "@id": `${siteUrl}/${lang}/apps/hamedprint/#faq`,
+        mainEntity: data.faq.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
       },
     ],
   };
@@ -345,6 +359,140 @@ export default async function HamedPrintAppPage({
           </div>
         </section>
 
+        {/* ───── SAMPLE TICKET ───── */}
+        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-5xl flex flex-col md:flex-row items-start gap-10 md:gap-16">
+            <div className="flex-1">
+              <h2 className="section-label mb-4">
+                {data.ticketLabel}
+              </h2>
+              <p className="font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-6">
+                {data.ticketHeading}
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-xl">
+                {data.ticketText}
+              </p>
+            </div>
+
+            <div className="w-full max-w-xs shrink-0">
+              <div className="bg-white text-neutral-900 rounded-[4px] shadow-2xl shadow-black/40 px-5 py-6 font-mono">
+                <p className="text-center text-sm font-bold tracking-wide">
+                  {data.sampleTicket.shopLine}
+                </p>
+                <div className="flex items-center justify-between text-[11px] mt-3">
+                  <span>{data.sampleTicket.orderNo}</span>
+                  <span>{data.sampleTicket.dateLine}</span>
+                </div>
+                <p className="text-[11px] mt-1">{data.sampleTicket.sourceLine}</p>
+                <div className="border-t border-dashed border-neutral-400 my-3" />
+                <div className="space-y-1.5">
+                  {data.sampleTicket.lines.map((line, i) => (
+                    <p key={i} dir="auto" className="text-[13px] leading-snug">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+                <div className="border-t border-dashed border-neutral-400 my-3" />
+                <p className="text-center text-[11px]">{data.sampleTicket.footerLine}</p>
+              </div>
+              <p className="text-xs font-mono text-muted-foreground mt-3 text-center">
+                {data.sampleTicket.label}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ───── COMPARISON ───── */}
+        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-5xl">
+            <h2 className="section-label mb-4">
+              {data.compareLabel}
+            </h2>
+            <p className="font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-6">
+              {data.compareHeading}
+            </p>
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl mb-10">
+              {data.compareText}
+            </p>
+
+            <div className="border border-border rounded-[6px] overflow-hidden">
+              <div className="grid grid-cols-1 md:grid-cols-[180px_1fr_1fr] bg-surface">
+                <div className="hidden md:block p-4 border-b border-border" />
+                <div className="p-4 border-b border-border text-sm font-bold text-muted-foreground">
+                  {data.compareColPos}
+                </div>
+                <div className="p-4 border-b border-border text-sm font-bold text-foreground">
+                  {data.compareColApp}
+                </div>
+              </div>
+              {data.compareRows.map((row, i) => (
+                <div
+                  key={i}
+                  className={`grid grid-cols-1 md:grid-cols-[180px_1fr_1fr] ${i > 0 ? "border-t border-border" : ""}`}
+                >
+                  <div className="px-4 pt-4 md:py-4 text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                    {row.label}
+                  </div>
+                  <div className="px-4 py-2 md:py-4 text-sm text-muted-foreground leading-relaxed">
+                    {row.pos}
+                  </div>
+                  <div className="px-4 pb-4 md:py-4 text-sm text-foreground leading-relaxed">
+                    {row.app}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ───── WHAT IS NEW ───── */}
+        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-5xl">
+            <h2 className="section-label mb-4">
+              {data.newsLabel}
+            </h2>
+            <p className="font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-10">
+              {data.newsHeading}
+            </p>
+
+            <ul className="space-y-4 max-w-3xl">
+              {data.newsItems.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <Check className="w-5 h-5 shrink-0 text-accent mt-0.5" />
+                  <span className="text-sm text-muted-foreground leading-relaxed">
+                    {item}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ───── FAQ ───── */}
+        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-5xl">
+            <h2 className="section-label mb-4">
+              {data.faqLabel}
+            </h2>
+            <p className="font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-12">
+              {data.faqHeading}
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 max-w-5xl">
+              {data.faq.map((item, i) => (
+                <div key={i}>
+                  <h3 className="text-base font-bold text-foreground mb-2">
+                    {item.q}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {item.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ───── TECH STACK ───── */}
         <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
           <div className="max-w-5xl">
@@ -397,8 +545,24 @@ export default async function HamedPrintAppPage({
               </span>
             </div>
 
+            {/* Related links: the article and the sibling app */}
+            <div className="mt-16 pt-8 border-t border-border flex flex-col gap-3">
+              <Link
+                href={`/${lang}/blog/whatsapp-order-printing`}
+                className="text-sm text-muted-foreground hover:text-accent transition-colors"
+              >
+                {data.articleLinkText}
+              </Link>
+              <Link
+                href={`/${lang}/apps/sila`}
+                className="text-sm text-muted-foreground hover:text-accent transition-colors"
+              >
+                {data.siblingLinkText}
+              </Link>
+            </div>
+
             {/* Back to portfolio link */}
-            <div className="mt-16 pt-8 border-t border-border">
+            <div className="mt-8">
               <Link
                 href={`/${lang}`}
                 className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground hover:text-accent transition-colors uppercase tracking-widest"

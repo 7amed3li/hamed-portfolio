@@ -88,6 +88,7 @@ export const servicesData: ServicePage[] = [
     relatedReading: [
       { label: "Çok Şubeli Restoran Sipariş Mimarisi: Şube Yönlendirme ve 970+ SSG Sayfası", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
       { label: "Komisyonsuz QR Restoran Menüsü: 11 Dil, Canlı Kur ve WhatsApp Sipariş Mimarisi", href: "/blog/qr-restaurant-menu-without-commissions" },
+      { label: "HamedPrint: WhatsApp Siparişlerini Mutfak Yazıcısından Otomatik Yazdırma", href: "/apps/hamedprint" },
     ],
     faq: [
       {

@@ -84,6 +84,7 @@ export const servicesData: ServicePage[] = [
     relatedReading: [
       { label: "Multi-Branch Restaurant Ordering Architecture: Branch Routing & 970+ SSG Pages", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
       { label: "Commission-Free QR Restaurant Menus: 11 Languages & WhatsApp Orders", href: "/blog/qr-restaurant-menu-without-commissions" },
+      { label: "HamedPrint: Printing WhatsApp Orders Automatically on the Kitchen Printer", href: "/apps/hamedprint" },
     ],
     faq: [
       {
