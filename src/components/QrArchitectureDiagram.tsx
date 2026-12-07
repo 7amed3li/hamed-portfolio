@@ -116,7 +116,7 @@ export default function QrArchitectureDiagram({ lang }: { lang: string }) {
       <h2 className="section-label mb-6">{copy.heading}</h2>
       <svg
         viewBox={`0 0 480 ${height}`}
-        className="w-full max-w-xl"
+        className="w-full max-w-2xl mx-auto"
         role="img"
         aria-label={copy.diagramLabel}
       >
