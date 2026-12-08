@@ -52,7 +52,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       "Bir web sitesi yaptırmadan önce herkes aynı soruyu soruyor: ne kadar tutar? Cevap tek bir rakam değil, çünkü fiyat kapsamla değişiyor. Bu sayfada önce 2026'da Türkiye'de yayınlanan fiyat rehberlerinin gösterdiği aralıkları, sonra da benim kendi başlangıç fiyatlarımı bulacaksınız. İkisi de açık yazıyor, gizli maliyet yok.",
     marketTitle: "2026'da Türkiye'de web sitesi fiyatları",
     marketIntro:
-      "Aşağıdaki aralıklar 2026'da yayınlanan bağımsız fiyat rehberlerinin ortaklaştığı bantlardır. Aynı iş için ajans, freelancer ve hazır şablon arasında büyük fark var, çünkü fiyatın çoğu emek ve kapsam, yazılımın kendisi değil.",
+      "Aşağıdaki aralıklar 2026'da yayınlanan bağımsız fiyat rehberlerinin ortaklaştığı bantlardır. Aynı iş için ajans, freelancer ve hazır şablon arasında büyük fark var, çünkü fiyatın çoğu yazılıma değil, emeğe ve kapsama gider.",
     marketRows: [
       {
         type: "Tek sayfa / tanıtım sitesi",
@@ -161,7 +161,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         title: "Teslim süresi",
-        desc: "Aynı kapsam daha kısa sürede istenirse daha yoğun çalışma gerekir. Standart teslim sürelerim yukarıda yazıyor.",
+        desc: "Aynı kapsam daha kısa sürede istenirse çalışma yoğunlaşır. Projenizin teslim süresi, işe başlamadan önce yazılı olarak netleşir.",
       },
       {
         title: "Node.js ve API geliştirme",
@@ -220,7 +220,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     eyebrow: "Pricing Guide · 2026",
     h1: "Web design prices in 2026: what does a website cost in Turkey?",
     intro:
-      "Everyone asks the same question before ordering a website: how much will it cost? There is no single number, because the price follows the scope. On this page you will find first the price bands the 2026 Turkish price guides agree on, then my own starting prices. Both are written openly, with no hidden costs.",
+      "Everyone asks the same question before ordering a website: how much will it cost? There is no single number, because the price follows the scope. On this page you will find first the price bands the 2026 Turkish price guides agree on, then my own starting prices. Both are laid out openly, with no hidden costs.",
     marketTitle: "Website prices in Turkey in 2026",
     marketIntro:
       "The bands below are where the independent 2026 price guides agree. The same job can cost very different amounts from an agency, a freelancer, or a ready template, because most of the price is labour and scope, not the software itself.",
@@ -255,7 +255,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       "Sources: Larigo.ai (Mar 2026), Agend.co (2026), Medyografya (Aug 2026), Alis Dijital (2026), Atalay.ai (Jul 2026), Premium Dijital (Nov 2026). The bands are where the guides agree, not one source's figure.",
     myPricesTitle: "My starting prices",
     myPricesIntro:
-      "I work alone, I am not an agency. That is why my prices sit below the agency band, while the work is agency work: the same Next.js stack, the same speed and security standard, real sites running live. The prices below are starting prices; the exact price is fixed on WhatsApp in 10 minutes once the scope is clear.",
+      "I work alone, not as an agency. That is why my prices sit below the agency band, while the standard stays the same: the same Next.js stack, the same speed and security bar, real sites live in production. The prices below are starting prices; once the scope is clear, the exact price is fixed on WhatsApp within 10 minutes.",
     tiers: [
       {
         name: "Starter Package",
@@ -332,7 +332,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         title: "Delivery time",
-        desc: "The same scope in a shorter time needs more intensive work. My standard delivery times are written above.",
+        desc: "The same scope in a shorter time means denser work. Your project's delivery time is fixed in writing before we start.",
       },
       {
         title: "Node.js and API development",
@@ -387,15 +387,15 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     eyebrow: "دليل الأسعار · 2026",
     h1: "أسعار تصميم المواقع 2026: كم تكلفة موقع إلكتروني في تركيا؟",
     intro:
-      "الجميع يسأل نفس السؤال قبل طلب موقع: كم سيكلف؟ لا يوجد رقم واحد، لأن السعر يتبع نطاق العمل. في هذه الصفحة ستجد أولاً النطاقات السعرية التي اتفقت عليها أدلة الأسعار التركية لعام 2026، ثم أسعاري الخاصة. الاثنان مكتوبان بوضوح، وبدون تكاليف خفية.",
+      "الجميع يسأل نفس السؤال قبل طلب موقع: كم سيكلف؟ لا يوجد رقم واحد، لأن السعر يتبع نطاق العمل. في هذه الصفحة ستجد أولاً النطاقات السعرية التي اتفقت عليها أدلة الأسعار التركية لعام 2026، ثم أسعاري أنا. كل شيء مكتوب بصراحة، ولا توجد تكاليف خفية.",
     marketTitle: "أسعار المواقع في تركيا 2026",
     marketIntro:
-      "النطاقات أدناه هي ما اتفقت عليه أدلة الأسعار المستقلة لعام 2026. نفس العمل قد يكلف مبالغ مختلفة جداً بين الوكالة والمستقل والقالب الجاهز، لأن معظم السعر هو الجهد والنطاق، وليس البرنامج نفسه.",
+      "النطاقات أدناه هي ما اتفقت عليه أدلة الأسعار المستقلة لعام 2026. نفس العمل قد يكلف مبالغ مختلفة جداً عند وكالة أو مستقل أو بقالب جاهز، لأن أغلب السعر ثمن الجهد ونطاق العمل، لا ثمن البرنامج نفسه.",
     marketRows: [
       {
         type: "صفحة واحدة / موقع تعريفي",
         band: "5,000 – 50,000 ليرة",
-        note: "صفحة هبوط أو موقع تعريفي من صفحة واحدة. جانب المستقلين يبدأ من 5,000 ليرة.",
+        note: "صفحة هبوط أو موقع تعريفي من صفحة واحدة. عند المستقلين يبدأ السعر من 5,000 ليرة.",
       },
       {
         type: "موقع شركات مبني على قالب",
@@ -422,7 +422,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       "المصادر: Larigo.ai (مارس 2026)، Agend.co (2026)، Medyografya (أغسطس 2026)، Alis Dijital (2026)، Atalay.ai (يوليو 2026)، Premium Dijital (نوفمبر 2026). النطاقات هي ما اتفقت عليه الأدلة، وليست رقم مصدر واحد.",
     myPricesTitle: "أسعاري الخاصة",
     myPricesIntro:
-      "أعمل وحدي، ولست وكالة. لذلك تبقى أسعاري تحت نطاق الوكالات، بينما العمل هو عمل وكالة: نفس بنية Next.js، ونفس معيار السرعة والأمان، ومواقع حقيقية تعمل على الإنترنت. الأسعار أدناه هي أسعار بداية، والسعر الدقيق يُحدَّد على واتساب خلال 10 دقائق بعد وضوح النطاق.",
+      "أعمل وحدي، لست وكالة. لذلك أسعاري أقل من أسعار الوكالات، لكن مستوى العمل نفسه: نفس بنية Next.js، ونفس السرعة والأمان، ومواقع حقيقية تعمل فعلياً. الأسعار أدناه أسعار بداية، والسعر النهائي يتحدد على واتساب خلال 10 دقائق بعد وضوح نطاق العمل.",
     tiers: [
       {
         name: "باقة البداية",
@@ -499,7 +499,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         title: "مدة التسليم",
-        desc: "نفس النطاق في وقت أقصر يحتاج عملاً أكثر كثافة. مدد التسليم القياسية مكتوبة أعلاه.",
+        desc: "نفس النطاق في وقت أقصر يعني عملاً أكثف. ومدة تسليم مشروعك تُثبَّت كتابةً قبل أن نبدأ.",
       },
       {
         title: "تطوير Node.js وواجهات API",
@@ -522,7 +522,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         q: "كم يستغرق إنجاز الموقع؟",
-        a: "العمل يمشي على مراحل بمعاينة حية قبل الإطلاق، ومدة تسليم مشروعك تُثبَّت كتابةً قبل البدء. باقة البداية تنطلق من محتواك وصولاً إلى صفحة مبنية تجرّب فيها مسار الطلب أو التواصل من هاتفك. وباقة الشركات متعددة اللغات تضيف النطاق المكتوب والمعاينات المرحلية كلما اكتملت الصفحات واللغات ولوحة التحكم عند الإطلاق. والبرمجيات المخصصة تُخطَّط حسب النطاق على مراحل. والتسليمات المكتملة ذات المدة المسجلة هي فقط المنصتان الكاملتان متعددتا اللغات: كاردشلر بـ11 لغة في نحو شهرين (يوليو إلى أغسطس 2026) وLucky Sushi بثلاثة فروع في نحو شهر (أغسطس إلى سبتمبر 2026)، أي بمتوسط نحو 6 أسابيع لمنصة بهذا الحجم.",
+        a: "العمل يمشي على مراحل، بمعاينة حية قبل الإطلاق، ومدة تسليم مشروعك تُثبَّت كتابةً قبل البدء. باقة البداية تنطلق من محتواك حتى تصل إلى صفحة جاهزة تجرّب فيها مسار الطلب أو التواصل من هاتفك. باقة الشركات متعددة اللغات تضيف النطاق المكتوب، ومعاينات مرحلية كلما اكتملت الصفحات واللغات، ولوحة التحكم عند الإطلاق. البرمجيات المخصصة تُخطَّط على مراحل حسب النطاق. أما التسليمات المكتملة التي سُجلت مدتها، فهي منصتان كاملتان متعددتا اللغات فقط: كاردشلر، 11 لغة، في نحو شهرين (يوليو إلى أغسطس 2026)، وLucky Sushi، ثلاثة فروع، في نحو شهر (أغسطس إلى سبتمبر 2026)، أي نحو 6 أسابيع في المتوسط لمنصة بهذا الحجم.",
       },
       {
         q: "كيف أحصل على عرض سعر دقيق؟",
