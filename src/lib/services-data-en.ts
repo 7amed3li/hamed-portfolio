@@ -220,7 +220,7 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "A well-built backend is what makes your app reliable, fast, and secure. Hamed focuses on keeping response times low and the database efficient so your app stays responsive even when traffic grows.",
     proof:
-      "Built the Node.js backend for a QR attendance system that went from 94ms response time down to 1.5ms, a 98% improvement, while handling 653 requests per second at peak load.",
+      "Built the Node.js backend for a QR attendance system that went from 94.91ms response time down to 1.53ms, a 98% improvement, while handling 653 requests per second at peak load.",
     faq: [
       {
         q: "What is a backend and why do I need it?",
@@ -342,7 +342,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "Identified and fixed 18 security findings in a high-traffic production system. Debugged complex performance bottlenecks that were causing 94ms response times and brought them down to 1.5ms.",
+      "Identified and fixed 18 security findings in a high-traffic production system. Debugged complex performance bottlenecks that were causing 94.91ms response times and brought them down to 1.53ms.",
     faq: [
       {
         q: "Can you fix bugs in code someone else wrote?",
@@ -576,7 +576,7 @@ export const servicesData: ServicePage[] = [
       "Need a custom system built for your business? Hamed Mohamed builds custom web-based business systems, inventory, booking, management, and more.",
     h1: "Custom Business System Developer for Companies and Organizations",
     intro:
-      "If your business has a process that currently runs on spreadsheets, paper, or a tool that doesn't quite fit, Hamed Mohamed can build a custom web system designed specifically for how your business works. No off-the-shelf software. Built exactly for you.",
+      "If your business has a process that currently runs on spreadsheets, paper, or a tool that doesn't quite fit, Hamed Mohamed can build a custom web system designed specifically for how your business works. No off-the-shelf software. Built exactly for you. Custom systems start at $1,400, with the scope and the fixed price agreed in writing before the build starts.",
     forWho:
       "Companies that have outgrown spreadsheets, businesses with unique workflows, organizations that need a system no existing software covers, and teams that want to automate manual processes.",
     whatIBuild: [

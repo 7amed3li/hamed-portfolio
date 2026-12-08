@@ -224,7 +224,7 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "İyi oluşturulmuş bir arka yüz, uygulamanızı güvenilir, hızlı ve güvenli yapan şeydir. Trafik arttığında bile uygulamanızın duyarlı (responsive) kalması için yanıt sürelerini düşük tutmaya ve veritabanını verimli çalıştırmaya odaklanıyorum.",
     proof:
-      "Bir QR yoklama sistemi için geliştirdiği Node.js API'sinin yanıt süresini %98'lik bir iyileştirmeyle 94ms'den 1.5ms'ye düşürdü ve aynı anda saniyede 653 isteği (req/s) başarıyla işleyebilmesini sağladı.",
+      "Bir QR yoklama sistemi için geliştirdiği Node.js API'sinin yanıt süresini %98'lik bir iyileştirmeyle 94.91ms'den 1.53ms'ye düşürdü ve aynı anda saniyede 653 isteği (req/s) başarıyla işleyebilmesini sağladı.",
     faq: [
       {
         q: "Backend nedir ve neden ihtiyacım var?",
@@ -346,7 +346,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "Yüksek trafiğe sahip bir sistemde 18 güvenlik bulgusunu tespit edip düzeltti. 94ms yanıt sürelerine neden olan karmaşık performans darboğazlarında hata ayıklama yaptı ve bu süreyi 1.5ms'ye düşürdü.",
+      "Yüksek trafiğe sahip bir sistemde 18 güvenlik bulgusunu tespit edip düzeltti. 94.91ms yanıt sürelerine neden olan karmaşık performans darboğazlarında hata ayıklama yaptı ve bu süreyi 1.53ms'ye düşürdü.",
     faq: [
       {
         q: "Başka birinin yazdığı koddaki hataları düzeltebilir misiniz?",
@@ -580,7 +580,7 @@ export const servicesData: ServicePage[] = [
       "İşletmeniz için özel bir sisteme mi ihtiyacınız var? Hamed Mohamed, envanter, rezervasyon ve yönetim için web tabanlı özel işletme sistemleri oluşturur.",
     h1: "Şirketler ve Organizasyonlar için Özel İş Sistemi Geliştiricisi",
     intro:
-      "İşletmenizin şu anda Excel tablolarında, kağıt üzerinde veya tam olarak uymayan hazır bir yazılımla yürüttüğü süreçleri varsa, Hamed Mohamed, işinizin işleyiş şekline özel olarak tasarlanmış web tabanlı bir sistem oluşturabilir. Hazır bir yazılım değil. Tamamen size özel geliştirilir.",
+      "İşletmenizin şu anda Excel tablolarında, kağıt üzerinde veya tam olarak uymayan hazır bir yazılımla yürüttüğü süreçleri varsa, Hamed Mohamed, işinizin işleyiş şekline özel olarak tasarlanmış web tabanlı bir sistem oluşturabilir. Hazır bir yazılım değil. Tamamen size özel geliştirilir. Özel sistemler 35.000 TL'den başlar; kapsam ve sabit fiyat, işe başlamadan önce yazılı olarak netleşir.",
     forWho:
       "Excel tablolarına sığmayan şirketler, benzersiz iş akışlarına sahip işletmeler, mevcut yazılımların kapsamadığı bir sisteme ihtiyaç duyan organizasyonlar ve manuel işlemleri otomatikleştirmek isteyen ekipler.",
     whatIBuild: [

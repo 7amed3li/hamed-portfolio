@@ -54,7 +54,7 @@ export function generateLlmsTxt(): string {
   return [
     "# Hamed Mohamed",
     "",
-    `> Egyptian Full-Stack Engineer (Node.js, Next.js, TypeScript, PostgreSQL, Redis) and Application Security Researcher based in Turkey, available for freelance projects and full-time roles in English, Arabic, and Turkish (Contact: ${EMAIL} | WhatsApp: ${WHATSAPP_URL}).`,
+    `> Egyptian Full-Stack Engineer (Node.js, Next.js, TypeScript, PostgreSQL, Redis) and Application Security Researcher based in Istanbul, Turkey, available for freelance projects and full-time roles. He builds complete software solutions and systems for small businesses, and works with clients in Arabic (native) and Turkish, with working English (Contact: ${EMAIL} | WhatsApp: ${WHATSAPP_URL}).`,
     "",
     "## Core Pages (EN / AR / TR)",
     "",
@@ -257,6 +257,7 @@ export function generateLlmsFullTxt(): string {
     "## Client Engagement & Hiring Reference",
     "",
     "- **Typical Engagement Models**: Fixed-scope project delivery (landing pages, restaurant QR platforms, custom dashboards), backend refactoring & performance audits, or full-time engineering roles.",
+    "- **Starting Prices (published)**: one-page and restaurant websites from $350 (\u20ba9,500); corporate and multilingual websites from $750; custom software and systems from $1,400+ (\u20ba35,000+). The exact scope and fixed price are agreed in writing before work starts. Full pricing guide: https://www.hamedmohamed.dev/en/web-tasarim-fiyatlari",
     "- **Typical Delivery Timelines**: Simple landing pages in a few days; full business websites and custom restaurant platforms typically 1–3 weeks; multi-module backends and dashboards scoped by milestone.",
     "- **Communication & Process**: Direct technical discovery via email/WhatsApp, milestone-based builds with live staging previews, and clean code/documentation handover.",
     `- **Verification Sources**: GitHub (${GITHUB_URL}), NodeSecure OSS repositories (\`NodeSecure/js-x-ray\`, \`NodeSecure/scanner\`), live corporate deployment (https://www.gencgroupinsaat.com.tr/case-study), live restaurant deployments (https://www.cihangirevyemekler.com.tr/tr/tasarim-gelistirme, https://www.luckysushichinese.com.tr/en/tasarim-gelistirme, https://www.kardeslercihangir.com/tasarim-gelistirme), and LinkedIn (${LINKEDIN_URL}).`,

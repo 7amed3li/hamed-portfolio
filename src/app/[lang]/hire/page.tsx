@@ -244,6 +244,7 @@ export default async function HirePage({
               </p>
               <p>{data.p3}</p>
               <p>{data.p4}</p>
+              <p>{data.atGlance}</p>
             </div>
           </div>
         </section>
