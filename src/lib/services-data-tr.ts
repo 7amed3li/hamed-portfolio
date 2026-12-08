@@ -49,7 +49,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Fiyat nasıl belirleniyor?",
-        a: "Fiyat; sayfa sayısı, dil sayısı ve sipariş/rezervasyon gibi özelliklere göre, kapsama göre netleşir. Bana WhatsApp'tan işletmenizi kısaca anlatın; size net bir kapsam ve fiyat teklifiyle döneyim; karar vermek zorunda değilsiniz.",
+        a: "Başlangıç fiyatları açıktır: tek sayfalık site veya açılış sayfası 9.500 TL'den, çok sayfalı ve çok dilli kurumsal site 19.500 TL'den, özel yazılım 35.000 TL'den başlar. Bu aralıkların içinde fiyatı belirleyen; sayfa ve dil sayısı ile sipariş, rezervasyon veya ödeme gibi özelliklerdir. Kesin fiyat, kapsam netleşince WhatsApp üzerinden 10 dakika içinde yazılı olarak sabitlenir; gizli ücret yoktur.",
       },
       {
         q: "Web sitesi yaptırmak istiyorum, süreç nasıl başlıyor?",

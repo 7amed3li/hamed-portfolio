@@ -49,7 +49,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "How is the price determined?",
-        a: "The price depends on scope: the number of pages, languages, and features like ordering or booking. Message me on WhatsApp with a few lines about your business and I'll reply with a clear scope and a fixed quote, with no obligation.",
+        a: "Starting prices are published: from $350 for a landing page or one-page website, from $750 for a multi-page, multilingual company website with an admin panel, and from $1,400 for custom systems. What moves the price inside those ranges is the number of pages and languages and features like ordering, booking or payments. The exact price is fixed in writing on WhatsApp within 10 minutes once the scope is clear, with no hidden fees.",
       },
     ],
   },
