@@ -3,10 +3,37 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { getCaseStudyBySlug, caseStudies, caseStudiesData } from "@/lib/case-studies-data";
+import { servicesData } from "@/lib/services-data";
+import { getPostBySlug } from "@/lib/blog";
 import { BuyerCTA } from "@/components/ui/BuyerCTA";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
 
 const siteUrl = "https://www.hamedmohamed.dev";
+
+// Cluster wiring: each case study links back to the service it proves and,
+// where a real article covers the same project, to that article. The QR case
+// study is absent from the article map because it already renders its
+// architectureArticle link from the case-study data.
+const RELATED_SERVICES_BY_CASE_STUDY: Record<string, string[]> = {
+  "qr-attendance-system": ["qr-attendance-systems"],
+  "kardesler-restaurant-platform": ["restaurant-menu-websites", "wordpress-to-nextjs-migration"],
+  "lucky-sushi-multi-branch-platform": ["restaurant-menu-websites"],
+  "cihangir-ev-yemekleri-platform": ["restaurant-menu-websites"],
+  "healix-medical-platform": ["medical-tourism-website-development"],
+  "genc-group-corporate-platform": ["construction-company-websites", "interactive-3d-websites"],
+  "nodesecure-open-source": ["application-security-review"],
+  dragonsploit: ["application-security-review"],
+};
+
+const RELATED_ARTICLE_BY_CASE_STUDY: Record<string, string> = {
+  "kardesler-restaurant-platform": "migrate-wordpress-to-nextjs-without-losing-seo",
+  "lucky-sushi-multi-branch-platform": "multi-branch-restaurant-whatsapp-ordering-system",
+  "cihangir-ev-yemekleri-platform": "qr-restaurant-menu-without-commissions",
+  "healix-medical-platform": "multilingual-medical-tourism-website-architecture",
+  "genc-group-corporate-platform": "corporate-construction-3d-web-platform-nextjs",
+  "nodesecure-open-source": "from-computer-repair-to-software-engineering",
+  dragonsploit: "refactoring-production-backend-lessons",
+};
 
 export async function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -121,6 +148,8 @@ export default async function CaseStudyPage({
       whatThisProves: "What This Proves",
       viewAllServices: "View All Services",
       otherCaseStudies: "Other Case Studies",
+      relatedService: "Related Service",
+      relatedArticle: "Related Article",
     },
     ar: {
       home: "الرئيسية",
@@ -139,6 +168,8 @@ export default async function CaseStudyPage({
       whatThisProves: "ما يثبته هذا المشروع",
       viewAllServices: "عرض جميع الخدمات",
       otherCaseStudies: "دراسات حالة أخرى",
+      relatedService: "الخدمة المرتبطة",
+      relatedArticle: "المقال المرتبط",
     },
     tr: {
       home: "Ana Sayfa",
@@ -157,6 +188,8 @@ export default async function CaseStudyPage({
       whatThisProves: "Bu Proje Neyi Kanıtlar?",
       viewAllServices: "Tüm Hizmetler",
       otherCaseStudies: "Diğer Vaka Analizleri",
+      relatedService: "İlgili Hizmet",
+      relatedArticle: "İlgili Yazı",
     },
   }[safeLang];
 
@@ -431,6 +464,43 @@ export default async function CaseStudyPage({
                 />
               </div>
             </div>
+
+            {/* Related service and article: close the cluster loop */}
+            {(() => {
+              const localeServices = servicesData[safeLang] || servicesData.en;
+              const relatedServices = (RELATED_SERVICES_BY_CASE_STUDY[slug] || [])
+                .map((serviceSlug) => localeServices.find((s) => s.slug === serviceSlug))
+                .filter((s): s is NonNullable<typeof s> => Boolean(s));
+              const articleSlug = RELATED_ARTICLE_BY_CASE_STUDY[slug];
+              const relatedPost = articleSlug ? getPostBySlug(safeLang, articleSlug) : undefined;
+              if (relatedServices.length === 0 && !relatedPost) return null;
+              return (
+                <div className="border-t border-border pt-10 md:pt-12 space-y-4">
+                  {relatedServices.map((s) => (
+                    <p key={s.slug} className="text-sm text-muted-foreground">
+                      <span className="font-mono uppercase tracking-widest text-xs">{ui.relatedService}: </span>
+                      <Link
+                        href={`/${lang}/services/${s.slug}`}
+                        className="text-base font-bold text-accent hover:underline"
+                      >
+                        {s.title}
+                      </Link>
+                    </p>
+                  ))}
+                  {relatedPost && articleSlug && (
+                    <p className="text-sm text-muted-foreground">
+                      <span className="font-mono uppercase tracking-widest text-xs">{ui.relatedArticle}: </span>
+                      <Link
+                        href={`/${lang}/blog/${articleSlug}`}
+                        className="text-base font-bold text-accent hover:underline"
+                      >
+                        {relatedPost.title}
+                      </Link>
+                    </p>
+                  )}
+                </div>
+              );
+            })()}
 
             {/* Other case studies */}
             <div className="border-t border-border pt-10 md:pt-12">

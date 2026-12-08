@@ -447,6 +447,17 @@ export default async function ServicePage({
                     </a>
                   </div>
                 )}
+
+                {slug === "website-and-landing-page-development" && (
+                  <div className="mt-5 pt-4 border-t border-accent/20 flex flex-wrap items-center gap-4">
+                    <Link
+                      href={`/${lang}/web-tasarim-fiyatlari`}
+                      className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-accent hover:underline font-bold"
+                    >
+                      {lang === 'ar' ? '← أسعار تصميم المواقع 2026: الدليل الكامل' : lang === 'tr' ? 'İstanbul Web Tasarım Fiyatları 2026: Tam Rehber →' : 'Website Design Prices in Istanbul: The Full Guide →'}
+                    </Link>
+                  </div>
+                )}
               </div>
 
               {/* QR architecture flow diagram */}
@@ -545,10 +556,14 @@ export default async function ServicePage({
                   {ui.otherServices}
                 </h2>
                 <div className="space-y-2">
-                  {(servicesData[lang] || servicesData.en)
-                    .filter((s) => s.slug !== slug)
-                    .slice(0, 5)
-                    .map((s) => (
+                  {(() => {
+                    const allServices = servicesData[lang] || servicesData.en;
+                    const currentIndex = allServices.findIndex((s) => s.slug === slug);
+                    const rotated =
+                      currentIndex >= 0
+                        ? [...allServices.slice(currentIndex + 1), ...allServices.slice(0, currentIndex)]
+                        : allServices.filter((s) => s.slug !== slug);
+                    return rotated.slice(0, 5).map((s) => (
                       <Link
                         key={s.slug}
                         href={`/${lang}/services/${s.slug}`}
@@ -556,7 +571,8 @@ export default async function ServicePage({
                       >
                         {isRTL ? "←" : "→"} {s.title}
                       </Link>
-                    ))}
+                    ));
+                  })()}
                   <Link
                     href={`/${lang}/hire`}
                     className="block text-sm text-accent hover:underline py-1 mt-2"

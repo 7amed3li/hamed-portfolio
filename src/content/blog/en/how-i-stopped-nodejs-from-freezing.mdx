@@ -145,4 +145,9 @@ When building bulk-import features in Node.js, your enemy isn't Node, it's how y
 2. **Keep connection hold times as short as possible.**
 3. **Assume data is dirty** and design for partial failures using Savepoints.
 
-<CTA />
+This is the failure pattern I hunt in [Node.js performance optimization](/en/services/performance-optimization) work: slow I/O hiding inside transactions, and connection pools drained by code that looks harmless. The same production mindset runs through my [production backend refactoring lessons](/en/blog/refactoring-production-backend-lessons).
+
+<CTA
+  serviceSlug="nodejs-backend-development"
+  serviceLabel="Node.js Backend Development"
+/>

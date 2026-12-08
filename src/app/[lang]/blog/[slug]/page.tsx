@@ -18,6 +18,11 @@ const RELATED_CASE_STUDIES_BY_POST: Record<string, string[]> = {
   'how-i-stopped-nodejs-from-freezing': ['qr-attendance-system', 'nodesecure-open-source'],
   'refactoring-production-backend-lessons': ['qr-attendance-system', 'dragonsploit'],
   'from-computer-repair-to-software-engineering': ['qr-attendance-system', 'kardesler-restaurant-platform'],
+  'how-to-build-interactive-3d-website-three-js': ['genc-group-corporate-platform'],
+  'nextjs-three-js-tutorial-architecture-website': ['genc-group-corporate-platform'],
+  'three-js-ile-web-sitesi': ['genc-group-corporate-platform'],
+  'three-js-nextjs': ['genc-group-corporate-platform'],
+  'whatsapp-order-printing': ['kardesler-restaurant-platform', 'lucky-sushi-multi-branch-platform'],
 };
 
 interface PostPageProps {
@@ -179,7 +184,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
         {/* Contextual Live Case Study Proof Cards */}
         {(() => {
-          const relatedSlugs = RELATED_CASE_STUDIES_BY_POST[resolvedParams.slug] || ['healix-medical-platform', 'qr-attendance-system'];
+          const relatedSlugs = RELATED_CASE_STUDIES_BY_POST[resolvedParams.slug] || [];
           const relatedStudies = relatedSlugs
             .map((csSlug) => getCaseStudyBySlug(csSlug, post.lang))
             .filter((cs): cs is NonNullable<ReturnType<typeof getCaseStudyBySlug>> => Boolean(cs));
@@ -252,6 +257,35 @@ export default async function PostPage({ params }: PostPageProps) {
             </section>
           );
         })()}
+
+        {/* Path to the hire page */}
+        <p className="mt-10 text-sm sm:text-base text-muted-foreground leading-relaxed" dir={post.lang === 'ar' ? 'rtl' : 'ltr'}>
+          {post.lang === 'ar' ? (
+            <>
+              تحتاج نظاماً مثل هذا لعملك؟{' '}
+              <Link href={`/${post.lang}/hire`} className="font-bold text-accent hover:underline">
+                وظّف مطوّر Full-Stack في إسطنبول
+              </Link>
+              : الخدمات والأسعار الثابتة وخطوات العمل كاملة.
+            </>
+          ) : post.lang === 'tr' ? (
+            <>
+              İşiniz için böyle bir sistem mi gerekiyor?{' '}
+              <Link href={`/${post.lang}/hire`} className="font-bold text-accent hover:underline">
+                İstanbul&apos;da freelance full-stack geliştirici
+              </Link>
+              : hizmetler, sabit başlangıç fiyatları ve çalışma sürecinin tamamı.
+            </>
+          ) : (
+            <>
+              Need a system like this built for your business?{' '}
+              <Link href={`/${post.lang}/hire`} className="font-bold text-accent hover:underline">
+                Hire a full-stack developer in Istanbul
+              </Link>
+              : services, fixed starting prices and the full working process.
+            </>
+          )}
+        </p>
       </article>
     </main>
   )

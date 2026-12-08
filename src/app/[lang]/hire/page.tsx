@@ -472,6 +472,33 @@ export default async function HirePage({
               </div>
             ))}
           </div>
+          <p className="mt-8 text-sm text-muted-foreground leading-relaxed">
+            {lang === 'ar' ? (
+              <>
+                عندك أسئلة أخرى؟{' '}
+                <Link href={`/${lang}/faq`} className="font-bold text-accent hover:underline">
+                  الأسئلة الشائعة الكاملة: التوظيف والمدد الزمنية وملكية الكود
+                </Link>{' '}
+                تجيب عن الباقي.
+              </>
+            ) : lang === 'tr' ? (
+              <>
+                Aklınızda başka sorular mı var?{' '}
+                <Link href={`/${lang}/faq`} className="font-bold text-accent hover:underline">
+                  Tüm SSS: çalışma süreci, teslim süreleri ve kod sahipliği
+                </Link>{' '}
+                geri kalan her şeyi yanıtlıyor.
+              </>
+            ) : (
+              <>
+                Still weighing it up? The{' '}
+                <Link href={`/${lang}/faq`} className="font-bold text-accent hover:underline">
+                  full FAQ on hiring, timelines and code ownership
+                </Link>{' '}
+                covers the rest.
+              </>
+            )}
+          </p>
         </section>
 
         {/* Contact CTA */}
@@ -480,6 +507,34 @@ export default async function HirePage({
         <ProjectCostCalculator lang={lang} page="hire" />
 
         <FreeAuditOffer lang={lang} page="hire" />
+
+        <p className="px-5 sm:px-6 md:px-20 lg:px-28 pb-14 sm:pb-20 text-sm sm:text-base text-muted-foreground leading-relaxed">
+          {lang === 'ar' ? (
+            <>
+              تحب ترى الأرقام أولاً؟ اقرأ دليل{' '}
+              <Link href={`/${lang}/web-tasarim-fiyatlari`} className="font-bold text-accent hover:underline">
+                أسعار تصميم المواقع في تركيا
+              </Link>
+              : كم تكلفة موقع إلكتروني، وما الذي يرفع السعر أو يخفضه.
+            </>
+          ) : lang === 'tr' ? (
+            <>
+              Önce rakamları mı görmek istiyorsunuz?{' '}
+              <Link href={`/${lang}/web-tasarim-fiyatlari`} className="font-bold text-accent hover:underline">
+                İstanbul web tasarım fiyatları
+              </Link>{' '}
+              rehberini okuyun: bir web sitesi Türkiye&apos;de ne kadar ve fiyatı ne belirler.
+            </>
+          ) : (
+            <>
+              Want the numbers first? Read the{' '}
+              <Link href={`/${lang}/web-tasarim-fiyatlari`} className="font-bold text-accent hover:underline">
+                website design prices in Istanbul
+              </Link>{' '}
+              guide: what a website costs in Turkey and what moves the price up or down.
+            </>
+          )}
+        </p>
 
         <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-16 sm:py-24">
           <div className="max-w-3xl">
