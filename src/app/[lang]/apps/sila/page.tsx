@@ -19,6 +19,8 @@ import {
   SILA_DOWNLOAD_URL,
   SILA_DEMO_VIDEO_URL,
   SILA_PROMO_VIDEO_URL,
+  SILA_DEMO_VIDEO_WATCH_URL,
+  SILA_PROMO_VIDEO_WATCH_URL,
 } from "@/lib/sila-app-data";
 import {
   tactileButtonClasses,
@@ -162,6 +164,11 @@ export default async function SilaAppPage({
           {
             "@type": "ListItem",
             position: 2,
+            name: data.breadcrumbApps,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
             name: data.heroTitle,
             item: `${siteUrl}/${lang}/apps/sila`,
           },
@@ -175,7 +182,7 @@ export default async function SilaAppPage({
         description: data.metaDescription,
         thumbnailUrl: `${siteUrl}/apps/sila/icon.png`,
         uploadDate: "2026-06-27T00:00:00Z",
-        contentUrl: SILA_DEMO_VIDEO_URL,
+        contentUrl: SILA_DEMO_VIDEO_WATCH_URL,
         embedUrl: SILA_DEMO_VIDEO_URL,
         inLanguage: lang,
       },
@@ -187,7 +194,7 @@ export default async function SilaAppPage({
         description: data.metaDescription,
         thumbnailUrl: `${siteUrl}/apps/sila/icon.png`,
         uploadDate: "2026-06-27T00:00:00Z",
-        contentUrl: SILA_PROMO_VIDEO_URL,
+        contentUrl: SILA_PROMO_VIDEO_WATCH_URL,
         embedUrl: SILA_PROMO_VIDEO_URL,
         inLanguage: lang,
       },

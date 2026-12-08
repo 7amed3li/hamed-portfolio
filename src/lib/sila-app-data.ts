@@ -45,6 +45,9 @@ export const SILA_LANGUAGES = ["العربية", "Türkçe", "English", "França
 export const SILA_DOWNLOAD_URL = "https://github.com/7amed3li/Sila/releases/download/4.1.0/Sila.apk";
 export const SILA_DEMO_VIDEO_URL = "https://www.youtube.com/embed/8mgO8QjJ0wM";
 export const SILA_PROMO_VIDEO_URL = "https://www.youtube.com/embed/9KujvcqH184";
+// Canonical watch pages (schema contentUrl; the embed URLs above stay in embedUrl and the iframes)
+export const SILA_DEMO_VIDEO_WATCH_URL = "https://www.youtube.com/shorts/8mgO8QjJ0wM";
+export const SILA_PROMO_VIDEO_WATCH_URL = "https://www.youtube.com/watch?v=9KujvcqH184";
 
 export const silaAppData: Record<string, SilaAppData> = {
   en: {
