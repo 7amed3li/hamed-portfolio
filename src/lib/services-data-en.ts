@@ -829,8 +829,24 @@ export const servicesData: ServicePage[] = [
         a: "Yes. I migrated an 11-language restaurant platform and kept its language URLs and hreflang structure intact. Multilingual moves need extra care with URL patterns per language, and that is part of the plan from day one.",
       },
       {
+        q: "How much does a WordPress to Next.js migration cost?",
+        a: "A like-for-like migration is priced inside the published website tiers: from $350 for a small one-page or restaurant site and $750 for a company website. If the move also carries a redesign or custom features, it is custom work from $1,400. What moves the price is the number of pages, posts and languages carried across, and the forms and integrations that must be rebuilt on the new stack. The audit of your current URLs comes first; the fixed price follows from it in writing.",
+      },
+      {
+        q: "What do you need from me for the migration?",
+        a: "WordPress admin access, access to your hosting and domain accounts, and a short list of anything you already know should not move or should change during the move. Everything else (the URL inventory, titles and meta) I pull from the site itself during the audit. If your site has a shop, booking or membership parts, tell me upfront; those decide how the integrations are rebuilt.",
+      },
+      {
+        q: "Do I own the new site and my domain?",
+        a: "Yes. The new site is deployed on your domain and your hosting account, and you receive the full source code. Nothing stays registered or hosted under my name, and the handover documentation lets another developer maintain the site after me. Your old WordPress site stays live until the switch-over, and nothing is deleted from it during the migration.",
+      },
+      {
+        q: "What happens after the new site goes live?",
+        a: "The redirect and indexing verification after launch is part of the migration itself, not an extra. Beyond that, every project includes 30 days of free technical support after launch for anything that does not work as agreed, and the delivered stages include two revision rounds. Later changes (new pages, design updates, added features) are scoped and priced in writing before work starts.",
+      },
+      {
         q: "How long does a WordPress to Next.js migration take?",
-        a: "A small site usually takes one to two weeks; larger or multilingual sites take longer. I give you a written timeline after auditing your current URLs, before any work starts.",
+        a: "The pace is set by the size of the inventory (pages, posts and media), the number of languages, and how much is rebuilt rather than carried across: forms, shops and integrations take longer than plain pages. The order is fixed in advance: audit and redirect map first, the rebuild on a staging address while WordPress keeps serving your visitors, then the switch-over. After the audit you get a written timeline for your site before any work starts, instead of a generic estimate.",
       },
     ],
   },
@@ -897,6 +913,22 @@ export const servicesData: ServicePage[] = [
         q: "Which languages can the website have?",
         a: "Arabic, English, French, Russian and Turkish are the set I shipped on Healix. Every language gets its own URLs, sitemap entries and indexing checks, with content parity enforced at build time.",
       },
+      {
+        q: "How much does a medical tourism website cost?",
+        a: "A multilingual clinic or coordinator platform is custom work and starts at $1,400. What moves the price is the number of languages, the number of specialty pages and patient guides per language, and whether the build includes the searchable facility directory and the inquiry flows. A single-language clinic site without the directory sits inside the published website tiers, from $750 for a company website. The exact price follows from the page plan per language and is fixed in the written scope.",
+      },
+      {
+        q: "What do you need from us to build the site?",
+        a: "Your specialty list and the countries you target, the facilities and doctors that belong in the directory with their details, your logo and brand material, and the WhatsApp number and inbox where inquiries should land. Treatment text you already have is welcome; what you do not have, I structure into specialty pages and guides with sources and verification dates shown, the way the Healix pages are built. No patient files or medical records are needed at any point.",
+      },
+      {
+        q: "Who owns the website and the patient inquiries?",
+        a: "You do. The site runs on your domain and your accounts, inquiries land in your WhatsApp and inbox, and you receive the full source code with the documented handover. Patient data is never stored on accounts of mine, and the inquiry form itself stores no medical files. If you change developer later, everything needed to continue is already in your hands.",
+      },
+      {
+        q: "What happens after the site launches?",
+        a: "Your team publishes and answers inquiries in the patient's language from day one; no developer is needed for daily work. Every project includes 30 days of free technical support after launch for anything that does not work as agreed, and the delivered stages include two revision rounds. Adding a language, new specialty pages or guides later is scoped and priced in writing first.",
+      },
     ],
   },
   {
@@ -962,6 +994,22 @@ export const servicesData: ServicePage[] = [
         q: "Can the site collect quote requests directly?",
         a: "Yes. Request forms and WhatsApp flows come straight to you, with no platform commission and no middleman holding your leads.",
       },
+      {
+        q: "How much does a construction company website cost?",
+        a: "A company website with project galleries in the three languages starts at $750, inside the published website tiers. An interactive 3D showcase or a multi-brand group platform is custom work from $1,400. What moves the price is the number of projects in the gallery, the language versions, whether a 3D showcase is included, and how many brands sit under the same platform. The gallery list and the fixed price are agreed in writing before building starts.",
+      },
+      {
+        q: "What do you need from us before we start?",
+        a: "Your project photos at the best resolution you have, the facts for each project (location, status, completion date, unit types), your logo and brand files, and the WhatsApp number and email where quote requests should arrive. If a project exists only as renders or a model, send those; the 3D showcase is built from them. Domain and hosting access is needed only at launch.",
+      },
+      {
+        q: "Do we own the website and the leads it brings?",
+        a: "Yes, both. The site is published on your domain and your accounts, quote requests arrive in your WhatsApp and inbox with no platform holding them, and you receive the full source code. There is no licence or subscription tying the site to me; another developer can take over from the handover documentation if you ever want that.",
+      },
+      {
+        q: "What happens after the site goes live?",
+        a: "Your team receives the requests the site brings; adding a finished project to the gallery later is a small update scoped in writing. Every project includes 30 days of free technical support after launch for anything that does not work as agreed, and the delivered stages include two revision rounds. Bigger additions later (a new brand section, another 3D showcase) are scoped and priced in writing before work starts.",
+      },
     ],
   },
   {
@@ -1026,6 +1074,22 @@ export const servicesData: ServicePage[] = [
       {
         q: "Do you write the 3D code yourself?",
         a: "Yes. I build the scenes with Three.js and React Three Fiber inside the same Next.js codebase as the rest of your site, so there is one project, one deployment and no plugin dependency.",
+      },
+      {
+        q: "How much does an interactive 3D website cost?",
+        a: "A 3D scene inside a website is custom work and starts at $1,400; the website around it follows the published tiers when it is built in the same project. What moves the price is the number of interactions (materials, colours, options, stages), whether a usable 3D model already exists or has to be built, and the size of the site around the scene. The scene scope and its performance budget are fixed in the written scope with the price.",
+      },
+      {
+        q: "What do you need from me for the 3D scene?",
+        a: "A 3D model if you have one (from your architect, CAD or product team, in any common format), or photos and drawings if the scene must be modelled from scratch. Plus the option lists the visitor will switch between (materials, colours, configurations) and your logo and brand material for the page around it. If no model exists, tell me early; modelling is scoped as part of the work, not a surprise later.",
+      },
+      {
+        q: "Do I own the 3D scene and its code?",
+        a: "Yes. The scene code is part of the same codebase as your site, delivered in full, and it runs on your domain and accounts. There is no plugin, licence or external viewer service the scene depends on, so it keeps working without me, and another developer can extend it from the handover.",
+      },
+      {
+        q: "What happens after the 3D page goes live?",
+        a: "The page runs on your site with content first and the 3D loading after it; your team does not need to touch the scene for daily work. Every project includes 30 days of free technical support after launch for anything that does not work as agreed, and the delivered stages include two revision rounds. New options, materials or a second scene later are scoped and priced in writing first.",
       },
     ],
   },

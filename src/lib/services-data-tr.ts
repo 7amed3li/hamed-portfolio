@@ -829,8 +829,24 @@ export const servicesData: ServicePage[] = [
         a: "Evet. 11 dilli bir restoran platformunu taşıdım ve dil URL'leri ile hreflang yapısını korudum. Çok dilli geçişler, dil bazında URL desenlerine ekstra özen ister; bu, ilk günden planın parçasıdır.",
       },
       {
+        q: "WordPress'ten Next.js'e geçiş ne kadara mal olur?",
+        a: "Olduğu gibi taşınan bir site, yayınlanmış site paketlerinin içinde fiyatlanır: küçük tek sayfalık veya restoran sitesi için 9.500 TL'den, kurumsal site için 19.500 TL'den başlar. Taşınma aynı zamanda bir yeniden tasarım veya özel özellikler içeriyorsa, bu 35.000 TL'den başlayan özel iştir. Fiyatı hareketlendirenler; taşınacak sayfa, yazı ve dil sayısı ile yeni yığında yeniden kurulması gereken form ve entegrasyonlardır. Mevcut URL'lerinizin denetimi önce gelir; sabit fiyat, onun sonucuyla yazılı olarak netleşir.",
+      },
+      {
+        q: "Geçiş için benden neye ihtiyacınız var?",
+        a: "WordPress yönetici erişimi, barındırma ve alan adı hesaplarınıza erişim ve taşınmasını istemediğiniz veya taşınırken değişmesini istediğiniz şeylerin kısa bir listesi. Geri kalanı (URL envanteri, başlıklar ve metalar) denetim sırasında sitenin kendisinden çekerim. Sitenizde mağaza, rezervasyon veya üyelik bölümleri varsa baştan söyleyin; entegrasyonların nasıl yeniden kurulacağını bunlar belirler.",
+      },
+      {
+        q: "Yeni site ve alan adım bana mı ait?",
+        a: "Evet. Yeni site alan adınızda ve barındırma hesabınızda yayınlanır, kaynak kodun tamamını alırsınız. Hiçbir şey benim adıma kayıtlı veya barındırılmış kalmaz; belgeli teslim, sitenin bakımını sonradan başka bir geliştiricinin de sürdürebilmesini sağlar. Eski WordPress siteniz geçiş anına kadar yayında kalır ve geçiş sırasında ondan hiçbir şey silinmez.",
+      },
+      {
+        q: "Yeni site yayına girdikten sonra ne olur?",
+        a: "Yayın sonrası yönlendirme ve dizin doğrulaması, ekstra bir iş değil, geçişin kendisinin parçasıdır. Bunun ötesinde her projede, anlaştığımız gibi çalışmayan her şey için yayın sonrası 30 gün ücretsiz teknik destek vardır; teslim edilen aşamalar iki revizyon turu içerir. Sonradan istenen değişiklikler (yeni sayfalar, tasarım güncellemeleri, ek özellikler) işe başlamadan önce yazılı olarak kapsam ve fiyatla netleşir.",
+      },
+      {
         q: "WordPress'ten Next.js'e geçiş ne kadar sürer?",
-        a: "Küçük bir site genelde bir ila iki hafta sürer; büyük veya çok dilli siteler daha uzun sürer. Mevcut URL'lerinizi denetledikten sonra, iş başlamadan yazılı bir zaman çizelgesi veririm.",
+        a: "Hızı belirleyenler; envanterin büyüklüğü (sayfalar, yazılar ve medya), dil sayısı ve düz taşınmak yerine yeniden kurulacak kısımlardır: formlar, mağaza ve entegrasyonlar düz sayfalardan uzun sürer. Sıra önden sabittir: önce denetim ve yönlendirme haritası, WordPress ziyaretçilerinize hizmet vermeyi sürdürürken önizleme adresinde yeniden yapım, sonra geçiş. Genel bir tahmin yerine, denetim sonrasında sitenize özel yazılı zaman çizelgesini iş başlamadan önce alırsınız.",
       },
     ],
   },
@@ -897,6 +913,22 @@ export const servicesData: ServicePage[] = [
         q: "Web sitesi hangi dillerde olabilir?",
         a: "Healix'te yayına aldığım set Arapça, İngilizce, Fransızca, Rusça ve Türkçedir. Her dil kendi URL'lerini, site haritası kayıtlarını ve indeksleme kontrollerini alır; içerik denkliği derleme anında zorunlu tutulur.",
       },
+      {
+        q: "Medikal turizm web sitesi ne kadara mal olur?",
+        a: "Çok dilli bir klinik veya koordinatör platformu özel iştir ve 35.000 TL'den başlar. Fiyatı hareketlendirenler; dil sayısı, dil başına branş sayfası ve hasta rehberi sayısı ile aranabilir kurum rehberi ve başvuru akışlarının kapsama girip girmediğidir. Rehbersiz, tek dilli bir klinik sitesi yayınlanmış site paketlerinin içinde kalır; kurumsal site 19.500 TL'den başlar. Kesin fiyat, dil başına sayfa planıyla birlikte yazılı kapsamda sabitlenir.",
+      },
+      {
+        q: "Siteyi kurmak için bizden neye ihtiyacınız var?",
+        a: "Uzmanlık listeniz ve hedeflediğiniz ülkeler, rehbere girecek kurumlar ve hekimler ile bilgileri, logonuz ve marka malzemeleriniz ve başvuruların inmesi gereken WhatsApp numarası ile e-posta. Elinizde hazır tedavi metinleri varsa memnuniyetle kullanırım; olmayanları, Healix sayfalarında olduğu gibi, kaynakları ve doğrulama tarihi sayfada görünen branş sayfaları ve rehberler olarak yapılandırırım. Hiçbir aşamada hasta dosyası veya tıbbi kayda ihtiyaç yoktur.",
+      },
+      {
+        q: "Web sitesi ve hasta başvuruları kimin olur?",
+        a: "Sizin. Site alan adınızda ve hesaplarınızda çalışır, başvurular WhatsApp'ınıza ve e-postanıza iner, kaynak kodun tamamını belgeli teslimle alırsınız. Hasta verileri benim hesaplarımda asla saklanmaz; başvuru formu da tıbbi dosya tutmaz. Sonradan geliştirici değiştirirseniz, devam için gereken her şey zaten elinizdedir.",
+      },
+      {
+        q: "Site yayına girdikten sonra ne olur?",
+        a: "Ekibiniz ilk günden, geliştiriciye ihtiyaç duymadan hastanın dilinde yayın yapar ve başvuruları yanıtlar. Her projede, anlaştığımız gibi çalışmayan her şey için yayın sonrası 30 gün ücretsiz teknik destek vardır; teslim edilen aşamalar iki revizyon turu içerir. Sonradan dil, branş sayfası veya rehber eklemek, önce yazılı olarak kapsam ve fiyatla netleşir.",
+      },
     ],
   },
   {
@@ -962,6 +994,22 @@ export const servicesData: ServicePage[] = [
         q: "Site teklif taleplerini doğrudan toplayabilir mi?",
         a: "Evet. Talep formları ve WhatsApp akışları doğrudan size gelir; platform komisyonu yok, taleplerinizi tutan bir aracı yok.",
       },
+      {
+        q: "İnşaat şirketi web sitesi ne kadara mal olur?",
+        a: "Üç dilde proje galerileri içeren bir kurumsal site 19.500 TL'den başlar ve yayınlanmış site paketlerinin içindedir. Etkileşimli 3D sunum veya çok markalı bir grup platformu, 35.000 TL'den başlayan özel iştir. Fiyatı hareketlendirenler; galerideki proje sayısı, dil sürümleri, 3D sunumun kapsama girip girmediği ve aynı platform altında kaç markanın durduğudur. Galeri listesi ve sabit fiyat, inşa başlamadan önce yazılı olarak netleşir.",
+      },
+      {
+        q: "Başlamadan önce bizden neye ihtiyacınız var?",
+        a: "Projelerinizin elinizdeki en iyi çözünürlüklü fotoğrafları, her proje için bilgiler (konum, durum, teslim tarihi, daire tipleri), logonuz ve marka dosyalarınız ve teklif taleplerinin gelmesi gereken WhatsApp numarası ile e-posta. Proje yalnızca render veya model olarak varsa onları gönderin; 3D sunum onlardan kurulur. Alan adı ve barındırma erişimi yalnızca yayında gerekir.",
+      },
+      {
+        q: "Web sitesi ve getirdiği talepler bize mi ait?",
+        a: "İkisi de evet. Site alan adınızda ve hesaplarınızda yayınlanır, teklif talepleri arada bir platform tutmadan WhatsApp'ınıza ve e-postanıza gelir, kaynak kodun tamamını alırsınız. Siteyi bana bağlayan bir lisans veya abonelik yok; istediğinizde başka bir geliştirici, teslim dokümantasyonundan devralabilir.",
+      },
+      {
+        q: "Site yayına girdikten sonra ne olur?",
+        a: "Ekibiniz gelen talepleri karşılar; biten bir projeyi galeriye eklemek, yazılı olarak netleşen küçük bir güncellemedir. Her projede, anlaştığımız gibi çalışmayan her şey için yayın sonrası 30 gün ücretsiz teknik destek vardır; teslim edilen aşamalar iki revizyon turu içerir. Sonradan istenen büyük ekler (yeni bir marka bölümü, ikinci bir 3D sunum) işe başlamadan önce yazılı olarak kapsam ve fiyatla netleşir.",
+      },
     ],
   },
   {
@@ -1026,6 +1074,22 @@ export const servicesData: ServicePage[] = [
       {
         q: "3D kodunu kendiniz mi yazıyorsunuz?",
         a: "Evet. Sahneleri Three.js ve React Three Fiber ile, sitenizin geri kalanıyla aynı Next.js kod tabanında kurarım; tek proje, tek yayın ve eklenti bağımlılığı yok.",
+      },
+      {
+        q: "Etkileşimli 3D web sitesi ne kadara mal olur?",
+        a: "Bir web sitesinin içindeki 3D sahne özel iştir ve 35.000 TL'den başlar; etrafındaki site, aynı projede kuruluyorsa yayınlanmış paketleri izler. Fiyatı hareketlendirenler; etkileşim sayısı (malzemeler, renkler, seçenekler, aşamalar), kullanılabilir bir 3D modelin zaten var olup olmadığı veya sıfırdan mı modelleneceği ve sahnenin etrafındaki sitenin büyüklüğüdür. Sahne kapsamı ve performans bütçesi, fiyatla birlikte yazılı kapsamda sabitlenir.",
+      },
+      {
+        q: "3D sahne için benden neye ihtiyacınız var?",
+        a: "Varsa 3D modeliniz (mimarınızdan, CAD veya ürün ekibinizden, yaygın formatlardan birinde); sahne sıfırdan modellenecekse fotoğraf ve çizimler. Ayrıca ziyaretçinin aralarında geçiş yapacağı seçenek listeleri (malzemeler, renkler, yapılandırmalar) ve sahnenin etrafındaki sayfa için logonuz ile marka malzemeleriniz. Model yoksa baştan söyleyin; modelleme, sonradan sürpriz olarak değil, işin kapsamının parçası olarak planlanır.",
+      },
+      {
+        q: "3D sahne ve kodu bana mı ait?",
+        a: "Evet. Sahne kodu, sitenizle aynı kod tabanının parçasıdır ve eksiksiz teslim edilir; siteniz alan adınızda ve hesaplarınızda çalışır. Sahnenin bağımlı olduğu bir eklenti, lisans veya harici görüntüleyici servisi yok; bensiz de çalışmaya devam eder, başka bir geliştirici de teslim üzerinden genişletebilir.",
+      },
+      {
+        q: "3D sayfa yayına girdikten sonra ne olur?",
+        a: "Sayfa sitenizde, içerik önce ve 3D kodu sonra yüklenerek çalışır; ekibinizin günlük iş için sahneye dokunması gerekmez. Her projede, anlaştığımız gibi çalışmayan her şey için yayın sonrası 30 gün ücretsiz teknik destek vardır; teslim edilen aşamalar iki revizyon turu içerir. Sonradan istenen yeni seçenekler, malzemeler veya ikinci bir sahne, önce yazılı olarak kapsam ve fiyatla netleşir.",
       },
     ],
   },
