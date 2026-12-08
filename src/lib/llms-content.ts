@@ -54,7 +54,7 @@ export function generateLlmsTxt(): string {
   return [
     "# Hamed Mohamed",
     "",
-    `> Egyptian Full-Stack Engineer (Node.js, Next.js, TypeScript, PostgreSQL, Redis) and Application Security Researcher based in Istanbul, Turkey, available for freelance projects and full-time roles. He builds complete software solutions and systems for small businesses, and works with clients in Arabic (native) and Turkish, with working English (Contact: ${EMAIL} | WhatsApp: ${WHATSAPP_URL}).`,
+    `> Egyptian Full-Stack Engineer (Node.js, Next.js, TypeScript, PostgreSQL, Redis) and Application Security Researcher based in Istanbul, Turkey, available for freelance projects and full-time roles. He builds complete software solutions and systems for small businesses, and works with clients in Arabic (native) and Turkish, with limited English (Contact: ${EMAIL} | WhatsApp: ${WHATSAPP_URL}).`,
     "",
     "## Core Pages (EN / AR / TR)",
     "",
