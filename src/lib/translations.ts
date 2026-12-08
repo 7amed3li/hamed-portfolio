@@ -21,7 +21,7 @@ export const t = {
         { label: "Latency Reduction", to: 98, suffix: "%" },
         { label: "Throughput Boost", to: 6100, suffix: "%" },
         { label: "Users on a system I built", to: 1713, suffix: "" },
-        { label: "OSS PRs Merged", to: 7, suffix: "" },
+        { label: "OSS PRs Merged", to: 16, suffix: "" },
       ],
     },
     howIWork: {
@@ -202,7 +202,7 @@ export const t = {
           year: "Apr 2025 – Jun 2026",
           summary: "Production QR attendance system serving 1,713 active users (1,666 students & 40 academics + 7 admins) across 42 courses, 13 departments & 6 faculties. 98% latency reduction (94.91ms → 1.53ms). +6,100% throughput. 313 automated tests across 38 test suites. 18 security findings remediated.",
           lesson: "Lesson Learned: High throughput requires aggressive caching. I had to rip out the original DB queries and rewrite them to use Redis.",
-          metrics: ["94ms → 1.5ms latency", "+6,100% throughput", "1,713 active users", "18 vulns fixed"],
+          metrics: ["94.91ms → 1.53ms latency", "+6,100% throughput", "1,713 active users", "18 vulns fixed"],
           links: [
             { label: "Admin Panel", url: "https://yzdd.gop.edu.tr/qr-admin/dashboard" },
             { label: "Mobile UI", url: "https://yzdd.gop.edu.tr/qr-ui/" }
@@ -370,7 +370,7 @@ export const t = {
         { label: "تقليل وقت الاستجابة", to: 98, suffix: "%" },
         { label: "زيادة قدرة تحمل الطلبات", to: 6100, suffix: "%" },
         { label: "مستخدم نشط على نظام بنيته", to: 1713, suffix: "" },
-        { label: "مساهمات مفتوحة المصدر", to: 7, suffix: "" },
+        { label: "مساهمات مفتوحة المصدر", to: 16, suffix: "" },
       ],
     },
     howIWork: {
@@ -444,8 +444,8 @@ export const t = {
             "المطور الأساسي ضمن فريق من 3 مهندسين، لبرمجة نظام حضور بالـ QR يخدم 1,713 مستخدم نشط (1,666 طالب و40 أكاديمي و7 مسؤولين) عبر 6 كليات.",
             "تقليل وقت استجابة الـ API بنسبة 98% (من 94.91ms إلى 1.53ms)، وزيادة قدرة معالجة الطلبات بأكثر من 6,100%.",
             "دمج تقنية Opossum Circuit Breaker لضمان تعافي النظام التلقائي أثناء أوقات الذروة.",
-            "نقل وترحيل أكثر من 25,000 سجل أكاديمي بشكل آمن وفعال للأنظمة الجديدة.",
-            "كتابة أكثر من 300 اختبار برمجي أوتوماتيكي، وإجراء فحوصات أمنية (SAST/DAST)، أدت لاكتشاف وحل 18 ثغرة.",
+            "نقل وترحيل 25,019 سجلاً أكاديمياً بشكل آمن وفعال للأنظمة الجديدة.",
+            "كتابة 313 اختباراً برمجياً أوتوماتيكياً، وإجراء فحوصات أمنية (SAST/DAST)، أدت لاكتشاف وحل 18 ثغرة.",
           ],
         },
         {
@@ -551,7 +551,7 @@ export const t = {
           year: "أبريل 2025 – يونيو 2026",
           summary: "نظام حضور QR إنتاجي يخدم 1,713 مستخدم نشط (1,666 طالب و40 أكاديمي و7 مسؤولين) عبر 42 مقرراً و13 قسماً و6 كليات. تقليل زمن الاستجابة 98% (94.91ms → 1.53ms). زيادة الطلبات +6,100%. 313 اختباراً آلياً في 38 مجموعة اختبار. إصلاح 18 ثغرة أمنية.",
           lesson: "الدرس المستفاد: المعالجة العالية تتطلب تخزيناً مؤقتاً قوياً. اضطررت لإزالة استعلامات قاعدة البيانات الأصلية وإعادة كتابتها لاستخدام Redis.",
-          metrics: ["94ms → 1.5ms استجابة", "+6,100% معالجة", "1,713 مستخدم نشط", "18 ثغرة مُصلحة"],
+          metrics: ["94.91ms → 1.53ms استجابة", "+6,100% معالجة", "1,713 مستخدم نشط", "18 ثغرة مُصلحة"],
           links: [
             { label: "لوحة التحكم (Admin)", url: "https://yzdd.gop.edu.tr/qr-admin/dashboard" },
             { label: "واجهة المستخدم (Mobile)", url: "https://yzdd.gop.edu.tr/qr-ui/" }
@@ -719,7 +719,7 @@ export const t = {
         { label: "Gecikme Azalması", to: 98, suffix: "%" },
         { label: "Verim Artışı", to: 6100, suffix: "%" },
         { label: "Kurduğum sistemdeki aktif kullanıcı", to: 1713, suffix: "" },
-        { label: "Birleşen OSS PR'ları", to: 7, suffix: "" },
+        { label: "Birleşen OSS PR'ları", to: 16, suffix: "" },
       ],
     },
     howIWork: {
@@ -900,7 +900,7 @@ export const t = {
           year: "Nisan 2025 – Haziran 2026",
           summary: "42 ders, 13 bölüm ve 6 fakültede 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)ya hizmet eden üretim ortamı QR yoklama sistemi. %98 gecikme azalması (94.91ms → 1.53ms). +%6.100 verim. 38 test paketinde 313 otomatik test. 18 güvenlik açığı giderildi.",
           lesson: "Öğrenilen Ders: Yüksek verim (throughput) agresif önbellekleme (caching) gerektirir. Orijinal veritabanı sorgularını kaldırıp Redis kullanacak şekilde yeniden yazmak zorunda kaldım.",
-          metrics: ["94ms → 1.5ms yanıt", "+%6.100 verim", "1.713 aktif kullanıcı", "18 açık giderildi"],
+          metrics: ["94.91ms → 1.53ms yanıt", "+%6.100 verim", "1.713 aktif kullanıcı", "18 açık giderildi"],
           links: [
             { label: "Yönetici Paneli (Admin)", url: "https://yzdd.gop.edu.tr/qr-admin/dashboard" },
             { label: "Kullanıcı Arayüzü (Mobil)", url: "https://yzdd.gop.edu.tr/qr-ui/" }
