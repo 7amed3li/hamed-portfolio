@@ -290,6 +290,10 @@ export const faqData = {
             a: "نعم. يقوم حامد بتحسين أوقات التحميل الأمامية والخلفية. حقق تقليلًا بنسبة 98% في زمن استجابة نظام حقيقي، من 94.91ms إلى 1.53ms.",
           },
           {
+            q: "هل يستطيع حامد تقليل زمن استجابة واجهات البرمجة (API)؟",
+            a: "نعم. باستخدام التخزين المؤقت عبر Redis وتحسين الاستعلامات وإجراء تغييرات في بنية النظام، خفّض حامد زمن استجابة واجهات البرمجة بنسبة وصلت إلى 98% في أنظمة إنتاج حقيقية.",
+          },
+          {
             q: "هل تحسين الأداء يساعد في محركات البحث (SEO)؟",
             a: "بالتأكيد. يستخدم محرك Google سرعة الصفحة كعامل لترتيب المواقع. المواقع السريعة تظهر في مراتب أعلى وتقلل من معدل ارتداد الزوار.",
           },
@@ -314,6 +318,10 @@ export const faqData = {
           {
             q: "هل يستطيع حامد بناء نظام لتسجيل الحضور عبر QR؟",
             a: "نعم. بنى حامد ونشر نظام حضور بـ QR يخدم 1,713 مستخدم (1,666 طالب و40 أكاديمي و7 مسؤولين) عبر 6 كليات. يمسح الطلاب الرمز ليتم تسجيل الحضور في ثوانٍ، ويتوفر للإدارة لوحة تحكم شاملة للتقارير.",
+          },
+          {
+            q: "هل يمكن لحامد بناء نظام لتتبع حضور الطلاب؟",
+            a: "نعم. نظام الحضور بالـ QR الذي بناه حامد مصمم خصيصاً لتسجيل حضور الطلاب في الجامعات، ويدعم كليات متعددة ويُصدر التقارير تلقائياً.",
           },
           {
             q: "هل يمكن لحامد بناء نظام مخصص لإدارة شركتي؟",
@@ -368,6 +376,10 @@ export const faqData = {
             a: "Evet. Hamed, React ve Next.js kullanarak hızlı, mobil uyumlu ve arama motorları için optimize edilmiş profesyonel işletme web siteleri kurar.",
           },
           {
+            q: "Hamed Mohamed bir açılış sayfası (landing page) yapabilir mi?",
+            a: "Evet. Hamed, ziyaretçileri müşteriye dönüştürmeye odaklanan sade ve hızlı açılış sayfaları kurar.",
+          },
+          {
             q: "Hamed Mohamed bir restoran veya kafe menüsü yapabilir mi?",
             a: "Evet. Müşterilerin telefonlarıyla bir QR kodu tarayarak menünüzün tamamını anında görebildiği dijital bir menü sitesi yapabilir, uygulama indirmeye gerek yoktur.",
           },
@@ -388,6 +400,14 @@ export const faqData = {
             q: "Hamed Mohamed bir yönetim veya kontrol paneli yapabilir mi?",
             a: "Evet. İşletmeler ve organizasyonlar için grafikler, tablolar, kullanıcı yönetimi ve raporlama özellikleri içeren özel yönetim (admin) panelleri kurar.",
           },
+          {
+            q: "Hamed Mohamed ön yüz ile arka ucu birbirine bağlayabilir mi?",
+            a: "Evet. Mevcut bir ön yüzünüz veya arka ucunuz varsa ve ikisinin birbirine bağlanması gerekiyorsa, Hamed eksik parçayı geliştirip ikisini entegre edebilir.",
+          },
+          {
+            q: "Hamed Mohamed REST API geliştirebilir mi?",
+            a: "Evet. Hamed, web uygulamaları, mobil uygulamalar ve üçüncü taraf servis entegrasyonları için REST API'ler tasarlar ve geliştirir.",
+          },
         ],
       },
       {
@@ -396,6 +416,10 @@ export const faqData = {
           {
             q: "Hamed Mohamed Node.js ile çalışıyor mu?",
             a: "Evet. Node.js Hamed'in birincil arka uç teknolojisidir. Yanıt süresini 94.91ms'den 1.53ms'ye optimize ettiği bir Node.js API dahil, üretim ortamında (production) yüksek performanslı sistemler geliştirmiştir.",
+          },
+          {
+            q: "Hamed Mohamed uygulamam için bir veritabanı tasarlayabilir mi?",
+            a: "Evet. Hamed PostgreSQL, MongoDB, MySQL ve Redis ile çalışır. Veritabanı şemaları tasarlar ve optimize edilmiş sorgular yazar.",
           },
           {
             q: "Hamed Mohamed mobil uygulamam için bir backend kurabilir mi?",
@@ -411,21 +435,46 @@ export const faqData = {
             a: "Evet. Hamed React, Next.js, Node.js ve full-stack uygulamalardaki (arayüz hataları, API sorunları ve veritabanı sorunları dahil) hataları bulup çözebilir.",
           },
           {
+            q: "Hamed Mohamed React veya Next.js hatalarını düzeltebilir mi?",
+            a: "Evet. Hamed React ve Next.js konusunda deneyimlidir; arayüz hatalarını, durum yönetimi (state) sorunlarını, yönlendirme problemlerini ve render hatalarını düzeltebilir.",
+          },
+          {
+            q: "Hamed Mohamed sürekli çöken bir Node.js API'sini düzeltebilir mi?",
+            a: "Evet. Hamed, bir Node.js API'sinin neden çöktüğünü (bellek sızıntıları, işlenmemiş promise'ler, veritabanı zaman aşımları) teşhis edip kök nedeni düzeltebilir.",
+          },
+          {
             q: "Web sitem çöktü. Yardımcı olabilir misiniz?",
             a: "Sorunun ayrıntılarıyla birlikte hemen hamed.m.abdelalim@gmail.com veya +90 506 045 3906 numaralı telefondan Hamed ile iletişime geçin. Mümkün olan en kısa sürede yanıt verecektir.",
           },
         ],
       },
       {
-        category: "Performans & Güvenlik",
+        category: "Performans Optimizasyonu",
         questions: [
           {
             q: "Hamed Mohamed sitemi hızlandırabilir mi?",
             a: "Evet. Hamed ön yüz yükleme sürelerini ve arka yüz yanıt sürelerini optimize eder. Gerçek bir sistemde 94.91ms'den 1.53ms'ye kadar, %98'lik bir gecikme düşüşü elde etti.",
           },
           {
+            q: "Hamed Mohamed API yanıt süresini kısaltabilir mi?",
+            a: "Evet. Redis önbellekleme, sorgu optimizasyonu ve mimari değişikliklerle Hamed, üretim ortamında API yanıt sürelerini %98'e varan oranlarda kısalttı.",
+          },
+          {
+            q: "Daha iyi performans SEO'ma yardımcı olur mu?",
+            a: "Evet. Google, sayfa hızını bir sıralama faktörü olarak kullanır. Daha hızlı sayfalar arama sonuçlarında daha üst sıralarda yer alır ve sabırsız ziyaretçilerin hemen ayrılma oranını azaltır.",
+          },
+        ],
+      },
+      {
+        category: "Uygulama Güvenliği",
+        questions: [
+          {
             q: "Hamed Mohamed uygulamamın güvenliğini inceleyebilir mi?",
-            a: "Evet. Hamed web uygulamalarını yaygın güvenlik açıkları (SQL injection, XSS, CSRF vb.) için inceler. NodeSecure açık kaynak güvenlik projesine katkıda bulunmuştur.",
+            a: "Evet. Hamed web uygulamalarını yaygın güvenlik açıkları (SQL injection, XSS, CSRF, kimlik doğrulama kusurları ve güvensiz yapılandırmalar) için inceler ve bulguları sade bir dille açıklar.",
+          },
+          {
+            q: "Hamed Mohamed bir Node.js uygulamasını güvenli hale getirmeye yardımcı olabilir mi?",
+            a: "Evet. Hamed, NodeSecure açık kaynak güvenlik projesinin aktif bir katkıcısıdır ve Node.js API'leri ile arka uç sistemlerini güvenli hale getirme konusunda gerçek üretim deneyimine sahiptir.",
           },
         ],
       },
@@ -435,6 +484,10 @@ export const faqData = {
           {
             q: "Hamed Mohamed bir QR yoklama sistemi kurabilir mi?",
             a: "Evet. Hamed, bir üniversitenin 6 fakültesinde 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)ye hizmet veren bir QR yoklama sistemi kurdu ve devreye aldı. Öğrenciler kodu okutur, katılım anında kaydedilir ve yöneticiler rapor alır.",
+          },
+          {
+            q: "Hamed Mohamed bir öğrenci yoklama takip sistemi kurabilir mi?",
+            a: "Evet. Hamed'in kurduğu QR yoklama sistemi, üniversitelerde öğrenci yoklaması için özel olarak tasarlanmıştır; birden çok fakülteyi ve otomatik raporlamayı destekler.",
           },
           {
             q: "Hamed Mohamed özel bir iş yönetim sistemi yapabilir mi?",
