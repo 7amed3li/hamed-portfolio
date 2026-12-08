@@ -3,6 +3,7 @@ import { servicesData } from "@/lib/services-data";
 import { caseStudiesData } from "@/lib/case-studies-data";
 import { posts } from "#site/content";
 import { CONTENT_LAST_MODIFIED, SITE_URL } from "@/lib/seo-config";
+import { HUB_SLUG, STORIES_LAST_MODIFIED, spokeDefs } from "@/lib/nodesecure-pr-meta";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
@@ -78,7 +79,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const cs of currentCaseStudies) {
       entries.push({
         url: `${baseUrl}/${locale}/case-studies/${cs.slug}`,
-        lastModified: new Date(CONTENT_LAST_MODIFIED.caseStudies),
+        // The NodeSecure hub's pull request section was rebuilt on the
+        // stories date; other case studies keep their own honest date.
+        lastModified: new Date(
+          cs.slug === HUB_SLUG ? STORIES_LAST_MODIFIED : CONTENT_LAST_MODIFIED.caseStudies
+        ),
         ...(cs.images && cs.images.length > 0
           ? { images: cs.images.map((img) => `${baseUrl}${img.src}`) }
           : {}),
@@ -86,6 +91,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
           languages: {
             "x-default": `${baseUrl}/en/case-studies/${cs.slug}`,
             ...Object.fromEntries(locales.map((l) => [l, `${baseUrl}/${l}/case-studies/${cs.slug}`])),
+          },
+        },
+      });
+    }
+
+    // NodeSecure pull request story pages (spokes under the hub)
+    for (const spoke of spokeDefs) {
+      entries.push({
+        url: `${baseUrl}/${locale}/case-studies/${HUB_SLUG}/${spoke.slug}`,
+        lastModified: new Date(STORIES_LAST_MODIFIED),
+        alternates: {
+          languages: {
+            "x-default": `${baseUrl}/en/case-studies/${HUB_SLUG}/${spoke.slug}`,
+            ...Object.fromEntries(
+              locales.map((l) => [l, `${baseUrl}/${l}/case-studies/${HUB_SLUG}/${spoke.slug}`])
+            ),
           },
         },
       });

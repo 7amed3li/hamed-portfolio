@@ -8,6 +8,9 @@ import { servicesData } from "@/lib/services-data";
 import { getPostBySlug } from "@/lib/blog";
 import { BuyerCTA } from "@/components/ui/BuyerCTA";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
+import { NodeSecurePrHub } from "@/components/sections/NodeSecurePrHub";
+import { prMeta, HUB_SLUG } from "@/lib/nodesecure-pr-meta";
+import { getPrLocale } from "@/lib/nodesecure-pr-content";
 
 const siteUrl = "https://www.hamedmohamed.dev";
 
@@ -130,6 +133,35 @@ export default async function CaseStudyPage({
       },
     ],
   };
+
+  // The NodeSecure hub carries an ItemList of its story pages so the set of
+  // 16 pull requests and their stories is machine-readable as one collection.
+  const mergedLabels: Record<number, string> = {};
+  if (slug === HUB_SLUG && cs.pullRequests) {
+    cs.pullRequests.forEach((group) =>
+      group.items.forEach((item) => {
+        mergedLabels[item.number] = item.mergedLabel;
+      })
+    );
+    const locale = getPrLocale(lang === "ar" || lang === "tr" ? lang : "en");
+    (jsonLd["@graph"] as unknown[]).push({
+      "@type": "ItemList",
+      "@id": `${siteUrl}/${lang}/case-studies/${slug}/#pull-requests`,
+      name:
+        lang === "ar"
+          ? "طلبات السحب المدمجة في NodeSecure"
+          : lang === "tr"
+            ? "NodeSecure'da Birleştirilmiş Pull Request'ler"
+            : "Merged Pull Requests in NodeSecure",
+      numberOfItems: prMeta.length,
+      itemListElement: prMeta.map((m, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: locale.cards[m.number]?.title,
+        url: `${siteUrl}/${lang}/case-studies/${slug}/${m.spoke}`,
+      })),
+    });
+  }
 
   const safeLang = lang === "ar" || lang === "tr" ? lang : "en";
   const isRTL = safeLang === "ar";
@@ -386,50 +418,13 @@ export default async function CaseStudyPage({
               </div>
             </div>
 
-            {/* Merged pull requests: the full verifiable record, grouped by repo */}
+            {/* Merged pull requests: stats, featured cards, filterable full list */}
             {cs.pullRequests && cs.pullRequests.length > 0 && (
               <div id="merged-pull-requests">
                 <h2 className="section-label mb-6">
                   {ui.mergedPullRequests}
                 </h2>
-                <div className="space-y-8">
-                  {cs.pullRequests.map((group) => (
-                    <div key={group.repo}>
-                      <h3 className="text-base sm:text-lg font-bold text-foreground mb-4">
-                        <a
-                          href={group.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="hover:text-accent transition-colors"
-                        >
-                          NodeSecure/{group.repo}
-                        </a>
-                      </h3>
-                      <ul className="border-t border-border">
-                        {group.items.map((pr) => (
-                          <li key={pr.number} className="border-b border-border">
-                            <a
-                              href={pr.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-3 px-2 -mx-2 hover:bg-surface transition-colors group"
-                            >
-                              <span className="font-mono text-sm font-bold text-accent shrink-0">
-                                #{pr.number}
-                              </span>
-                              <span className="flex-1 min-w-[200px] text-sm text-muted-foreground group-hover:text-foreground transition-colors">
-                                {pr.title}
-                              </span>
-                              <span className="font-mono text-xs text-muted-foreground shrink-0">
-                                {pr.mergedLabel}
-                              </span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
+                <NodeSecurePrHub lang={safeLang} mergedLabels={mergedLabels} />
               </div>
             )}
 
