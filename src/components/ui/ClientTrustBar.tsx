@@ -31,9 +31,9 @@ const CLIENTS: ClientItem[] = [
 ];
 
 const LABEL: Record<Lang, string> = {
-  tr: "Canlı Yayın Referansları",
-  ar: "مشاريع حية منشورة",
-  en: "Live Production Clients",
+  tr: "İstanbul'da Canlı Müşteri Projeleri",
+  ar: "مشاريع عملاء شغالة في إسطنبول",
+  en: "Live Production Clients in Istanbul",
 };
 
 export function ClientTrustBar({ lang }: { lang: string }) {

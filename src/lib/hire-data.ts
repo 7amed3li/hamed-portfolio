@@ -49,6 +49,31 @@ export const hireData = {
         desc: "Arabic (native), Turkish (fluent), English (basic). Communication stays easy for clients across the Middle East, Turkey, and beyond.",
       },
     ],
+    localProof: "Local Proof in Istanbul",
+    localProofH2: "Websites running live for Istanbul businesses",
+    localProofIntro: "Hamed is based in Istanbul, and the clearest proof is the work already running there. These Istanbul businesses take orders, bookings and leads through sites he built, and every one of them is live in production today.",
+    localClients: [
+      {
+        name: "Kardeşler Kebap, Cihangir",
+        slug: "kardesler-restaurant-platform",
+        fact: "A 28-year-old restaurant in Cihangir, near Taksim. Its platform runs in 11 languages, shows live prices in 6 currencies and takes orders on WhatsApp.",
+      },
+      {
+        name: "Lucky Sushi & Chinese",
+        slug: "lucky-sushi-multi-branch-platform",
+        fact: "Three kitchens across European Istanbul: Alibeyköy, Zeytinburnu and Reşitpaşa/Sarıyer. One platform routes each order to the right branch, in 5 languages.",
+      },
+      {
+        name: "Cihangir Ev Yemekleri",
+        slug: "cihangir-ev-yemekleri-platform",
+        fact: "A home-cooking restaurant in Cihangir, Beyoğlu. Its menu platform runs in 10 languages, and the owner updates the daily menu and prices from an admin panel, with no developer needed.",
+      },
+      {
+        name: "Genç Group",
+        slug: "genc-group-corporate-platform",
+        fact: "A construction and automotive group in Istanbul: Genç Group İnşaat in Zeytinburnu and AutoClub Merter in Güngören, presented on one corporate platform in Turkish, English and Arabic.",
+      },
+    ],
     commonQuestions: "Common Questions",
     faqH2: "FAQ",
     readyToStart: "Ready to start?",
@@ -139,6 +164,31 @@ export const hireData = {
         desc: "العربية (اللغة الأم)، التركية (بطلاقة)، الإنجليزية (مستوى أساسي)، مما يجعل التواصل سهلاً للعملاء من الشرق الأوسط، وتركيا، وما وراءها.",
       },
     ],
+    localProof: "أعمال منشورة في إسطنبول",
+    localProofH2: "مواقع شغالة الآن لأعمال في إسطنبول",
+    localProofIntro: "حامد مقيم في إسطنبول، وأوضح دليل هو الشغل المنشور هناك فعلا. هذه الأعمال في إسطنبول بتستقبل طلباتها وحجوزاتها ورسائل عملائها عن طريق مواقع هو بناها، وكلها شغالة في الإنتاج النهاردة.",
+    localClients: [
+      {
+        name: "كاردشلر كباب، جيهانغير",
+        slug: "kardesler-restaurant-platform",
+        fact: "مطعم عمره 28 سنة في جيهانغير، قريب من تقسيم. منصته شغالة بـ11 لغة، وبتعرض أسعار حية بـ6 عملات، وبتستقبل الطلبات على واتساب.",
+      },
+      {
+        name: "Lucky Sushi & Chinese",
+        slug: "lucky-sushi-multi-branch-platform",
+        fact: "ثلاثة مطابخ في الجانب الأوروبي من إسطنبول: علي بيه كوي وزيتين بورنو ورشيد باشا/ساريير. منصة واحدة بتوجه كل طلب للفرع الصح بـ5 لغات.",
+      },
+      {
+        name: "Cihangir Ev Yemekleri",
+        slug: "cihangir-ev-yemekleri-platform",
+        fact: "مطعم أكلات منزلية في جيهانغير، بيه أوغلو. منصة المنيو شغالة بـ10 لغات، وصاحب المطعم بيحدث المنيو اليومي والأسعار من لوحة تحكمه من غير ما يحتاج مطور.",
+      },
+      {
+        name: "Genç Group",
+        slug: "genc-group-corporate-platform",
+        fact: "مجموعة إنشاءات وسيارات في إسطنبول: Genç Group İnşaat في زيتين بورنو وAutoClub Merter في غونغورن، على منصة شركات واحدة بالتركية والإنجليزية والعربية.",
+      },
+    ],
     commonQuestions: "الأسئلة الشائعة",
     faqH2: "أسئلة شائعة",
     readyToStart: "جاهز للبدء؟",
@@ -227,6 +277,31 @@ export const hireData = {
       {
         title: "Çok dilli: Arapça, İngilizce, Türkçe",
         desc: "Arapça (ana dil), Türkçe (akıcı), İngilizce (temel seviye). Bu da iletişimi çok daha kolay hale getirir.",
+      },
+    ],
+    localProof: "İstanbul'da Canlı Referanslar",
+    localProofH2: "İstanbul'daki işletmeler için yayında olan siteler",
+    localProofIntro: "Hamed İstanbul'da yaşıyor ve bunun en net kanıtı, orada çoktan yayına girmiş işler. Bu İstanbul işletmeleri siparişlerini, rezervasyonlarını ve müşteri taleplerini onun yaptığı siteler üzerinden alıyor. Hepsi bugün canlıda çalışıyor.",
+    localClients: [
+      {
+        name: "Kardeşler Kebap, Cihangir",
+        slug: "kardesler-restaurant-platform",
+        fact: "Cihangir'de, Taksim'e yakın 28 yıllık bir restoran. Platformu 11 dilde çalışıyor, 6 para biriminde canlı fiyat gösteriyor ve WhatsApp üzerinden sipariş alıyor.",
+      },
+      {
+        name: "Lucky Sushi & Chinese",
+        slug: "lucky-sushi-multi-branch-platform",
+        fact: "Avrupa yakasında üç mutfak: Alibeyköy, Zeytinburnu ve Reşitpaşa/Sarıyer. Tek platform, her siparişi doğru şubeye 5 dilde yönlendiriyor.",
+      },
+      {
+        name: "Cihangir Ev Yemekleri",
+        slug: "cihangir-ev-yemekleri-platform",
+        fact: "Cihangir, Beyoğlu'nda bir ev yemekleri restoranı. Menü platformu 10 dilde çalışıyor; günlük menüyü ve fiyatları sahibi, geliştiriciye gerek duymadan kendi yönetim panelinden güncelliyor.",
+      },
+      {
+        name: "Genç Group",
+        slug: "genc-group-corporate-platform",
+        fact: "İstanbul'da bir inşaat ve otomotiv grubu: Zeytinburnu'nda Genç Group İnşaat ve Güngören'de AutoClub Merter, Türkçe, İngilizce ve Arapça yayın yapan tek kurumsal platformda.",
       },
     ],
     commonQuestions: "Sık Sorulan Sorular",

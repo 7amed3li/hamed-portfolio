@@ -115,6 +115,8 @@ export default async function HirePage({
         description: data.metaDesc,
         url: `${siteUrl}/${lang}/hire`,
         provider: { "@id": `${siteUrl}/#person` },
+        email: "hamed.m.abdelalim@gmail.com",
+        telephone: "+905060453906",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Istanbul",
@@ -289,6 +291,40 @@ export default async function HirePage({
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Local Proof: Istanbul Clients */}
+        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-b border-border">
+          <p className="section-label mb-4">
+            {data.localProof}
+          </p>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-6 sm:mb-8 text-foreground">
+            {data.localProofH2}
+          </h2>
+          <p className="text-base text-muted-foreground leading-relaxed max-w-3xl mb-10 sm:mb-14">
+            {data.localProofIntro}
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            {data.localClients.map((c: { name: string; slug: string; fact: string }) => (
+              <Link
+                key={c.slug}
+                href={`/${lang}/case-studies/${c.slug}`}
+                className="group p-5 sm:p-6 border border-border hover:border-secondary/70 transition-all duration-200 bg-surface rounded-[6px] flex flex-col justify-between"
+              >
+                <div>
+                  <h3 className="text-base font-bold text-foreground leading-snug group-hover:text-accent transition-colors mb-2.5">
+                    {c.name}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {c.fact}
+                  </p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-border/50 text-xs font-mono uppercase tracking-widest text-accent">
+                  {data.learnMore}
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
 

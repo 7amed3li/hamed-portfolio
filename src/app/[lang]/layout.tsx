@@ -256,6 +256,14 @@ export default async function LangLayout({
         ],
         email: "hamed.m.abdelalim@gmail.com",
         telephone: "+905060453906",
+        homeLocation: {
+          "@type": "Place",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Istanbul",
+            addressCountry: "TR"
+          }
+        },
         description: lang === "ar"
           ? "حامد محمد مهندس برمجيات متكامل (Full-Stack) وباحث أمني متخصص في Node.js وReact وبناء الأنظمة عالية الأداء. طوّر منصة حضور جامعية بالـ QR مع تقليل زمن الاستجابة بنسبة 98%، وساهم بـ 7 طلبات دمج في NodeSecure."
           : lang === "tr"
