@@ -151,6 +151,22 @@ export const servicesData: ServicePage[] = [
         q: "Can you build my restaurant website in Turkish, English and Arabic?",
         a: "Yes. Multilingual menus and restaurant websites in Turkish, English and Arabic are my standard work, with full right-to-left layout for Arabic. The platforms I run live today serve guests in up to 11 languages.",
       },
+      {
+        q: "What do you need from me to build the restaurant website?",
+        a: "Your current menu with prices (a photo of the printed menu is enough), photos of your dishes and your place, your logo if you have one, your branch addresses, and the languages your guests speak. If part of it is missing, you get the exact list in writing from me before we start, so the build never waits on material nobody asked for.",
+      },
+      {
+        q: "Do I own the website, the menu and the orders it brings?",
+        a: "Yes. The site runs on your domain and your accounts, you receive the full source code and your admin login, and orders placed on your site land in your WhatsApp and your records, with no platform in between holding them. Nothing is rented from me and there is no licence or subscription tie.",
+      },
+      {
+        q: "What happens after the restaurant website goes live?",
+        a: "You run the menu yourself from the admin panel from day one. Every project includes 30 days of free technical support after launch for anything that does not work as agreed, and the delivered stages include two revision rounds for adjustments once you see the site live with real orders. New pages or features later are scoped and priced in writing before I start.",
+      },
+      {
+        q: "How long does a restaurant website take?",
+        a: "The pace is set by how much is being built (a QR menu and one page, or a multilingual multi-branch platform), how many languages it speaks, and how quickly your menu and photos are ready. The order is fixed: menu structured first, then the site in stages with live previews, then your own test orders before the tables go live. You get a written timeline for your scope before work starts, instead of a general estimate.",
+      },
     ],
   },
   {
@@ -226,6 +242,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Do I own the code and the accounts?",
         a: "Yes. The source code is delivered to you, and the application runs on accounts in your name (hosting, domain, database), so you are never renting your own product from me.",
+      },
+      {
+        q: "What happens after the application goes live?",
+        a: "The application keeps running on your accounts, and every project includes 30 days of free technical support after launch for anything that does not work as agreed. The delivered stages include two revision rounds for adjustments once you use the real product. New features later are scoped and priced in writing before I start, against the same codebase you already own.",
+      },
+      {
+        q: "How long does a full-stack application take?",
+        a: "The pace is set by the scope: how many user roles and flows the application has, what it must connect to, and how fast decisions come back on the staged previews. The order is fixed: scope conversation, architecture and written quote, then the build in stages with live previews, then deployment and handover. You get a written timeline for your scope before building starts, instead of a general estimate.",
       },
     ],
   },
@@ -378,6 +402,10 @@ export const servicesData: ServicePage[] = [
         q: "Which admin panels have you already built?",
         a: "Two live examples: the admin panel of a three-branch restaurant platform, where the owner manages menus, prices and branches, and the university attendance dashboard used across 6 faculties, 13 departments and 42 courses. The restaurant case study on my site walks through its panel in detail.",
       },
+      {
+        q: "How long does an admin panel take?",
+        a: "The pace is set by the number of screens and roles, and by how ready your data is: a panel built on a clean database moves faster than one that starts from years of spreadsheets. The order is fixed: the who-manages-what map first, screens and price in writing, then the build in stages with live previews on data shaped like yours. You get a written timeline for your scope before building starts, instead of a general estimate.",
+      },
     ],
   },
   {
@@ -451,6 +479,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Will you explain what actually caused the bug?",
         a: "Yes. Every fix ends with a plain-language explanation of the root cause and what I changed, so the same problem does not come back through another door. If the cause sits in a part of the system you plan to replace anyway, I will say so.",
+      },
+      {
+        q: "What do you need from me to start on a bug?",
+        a: "A description of what is broken and when it started, access to the code or the server, and any error message or screenshot you have. If the problem comes and goes, tell me what you were doing when it appeared; that pattern is often half the diagnosis. Your access and your code stay with you throughout; nothing has to move to my accounts for the work to start.",
+      },
+      {
+        q: "What if the same bug comes back after the fix?",
+        a: "Tell me and I look again at the same spot first. If the cause is the one I fixed, putting it right is part of the same job, not a new quote. If the trail leads somewhere new, you hear that plainly, and the new cause is priced in writing before any work starts, the same way the first fix was handled.",
       },
     ],
   },
@@ -528,6 +564,22 @@ export const servicesData: ServicePage[] = [
       {
         q: "What does an API performance audit include?",
         a: "I profile your endpoints, list the slowest database queries, check caching and connection settings, and hand you a written report with the bottlenecks ranked by impact. My Node.js production article shows the same diagnostic approach on a real incident.",
+      },
+      {
+        q: "How much does performance optimization cost?",
+        a: "The price follows the measurement, and I will not guess it before profiling. The audit comes first: you receive the bottlenecks ranked by impact with a fixed written price for applying the fixes, and the report is yours whether or not I do the work. What moves the price is how many pages and endpoints are in scope and whether the fix is caching and queries or deeper architecture work.",
+      },
+      {
+        q: "What do you need from me to start?",
+        a: "Access to the site or the code and the server it runs on, and your own sense of where it hurts: the pages visitors complain about, the endpoint that times out, the hour traffic peaks. Analytics or Search Console access helps if you have it, but the profiling starts from the system itself, not from dashboards.",
+      },
+      {
+        q: "How long does performance work take?",
+        a: "The pace is set by what the measurement finds: a caching and query pass is a different job from restructuring a slow code path. The order is fixed: profiling first, the ranked report and written quote, then fixes applied in measurement order, each re-measured before the next starts. After the audit you get a written timeframe for the fixes your system actually needs.",
+      },
+      {
+        q: "What happens after the optimization is done?",
+        a: "You receive the before-and-after record for the pages and endpoints that were targeted, so the improvement stays checkable after I leave. Every project includes 30 days of free technical support after the work for anything that does not behave as the record shows. If traffic grows or a new bottleneck appears later, a fresh measurement round is scoped and priced in writing first.",
       },
     ],
   },
@@ -609,6 +661,14 @@ export const servicesData: ServicePage[] = [
         q: "What do you need from me to start a review?",
         a: "Access to the source code repository and a short conversation about how the application is used and what data it holds. The review is read-only work on the code; I do not need production credentials, and nothing is run against your live system.",
       },
+      {
+        q: "How long does a security review take?",
+        a: "The pace is set by the size of the codebase and the surface in scope: a small API is a shorter read than a platform with admin panels and payments. The order is fixed: scoping first, then the review, then the written findings report, then fixes by me or by your developer from the report. The timeframe for your codebase is agreed in writing at scoping, before the review starts.",
+      },
+      {
+        q: "After we fix the findings, do you check them again?",
+        a: "Yes. A verification pass over the fixed findings is the natural close of the review: you or your developer apply the fixes from the report, and I re-check those spots and confirm in writing which findings are closed and which need another look. If the fixes open a wider change, anything beyond the original findings is scoped and priced in writing first.",
+      },
     ],
   },
   {
@@ -682,6 +742,22 @@ export const servicesData: ServicePage[] = [
         q: "What does a custom QR attendance system cost for an institution?",
         a: "It depends on the number of faculties, integrations with your existing student database and reporting needs. Custom systems fall in my custom software tier; message me with your structure and I will reply with a written quote and scope.",
       },
+      {
+        q: "What do you need from our institution to start?",
+        a: "Your structure as it exists today: faculties, departments and courses, the admin roles who will run it, and your student or employee records in whatever form they are kept now, spreadsheet or existing database. I also need how attendance is recorded today and which reports your administration actually reads, so the system is designed around your rules, not a generic template.",
+      },
+      {
+        q: "Who owns the system and the attendance data?",
+        a: "Your institution does, on both counts. The system runs on your servers, the records stay in your database, and you receive the full source code with a documented handover, so your IT team can run and extend it without me. It is built as your own software, not rented per student or per term.",
+      },
+      {
+        q: "What happens after the system is rolled out?",
+        a: "Your admins run the daily work from the dashboard, and every project includes 30 days of free technical support after rollout for anything that does not work as agreed. The delivered stages include two revision rounds for adjustments once lecturers have used it with real classes. Adding faculties, new report formats or integrations later is scoped and priced in writing first.",
+      },
+      {
+        q: "How long does a custom attendance system take?",
+        a: "The pace is set by the size of your structure (faculties, departments, courses), whether it links to an existing student database, and how much record migration the launch carries. The order is fixed: structure mapped first, scope and price in writing, a pilot with a small set of courses, then the full rollout with your records inside. You get a written timeline for your structure before building starts, instead of a general estimate.",
+      },
     ],
   },
   {
@@ -745,7 +821,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "How long does it take to build a custom system?",
-        a: "It depends on the complexity. A basic system can be built in 2–4 weeks. More complex systems with many features may take 6–12 weeks. Hamed will give you a realistic timeline after discussing your requirements.",
+        a: "The pace is set by the scope: how many roles, flows and integrations the system carries, and how fast decisions come back on the staged previews. The order is fixed: scope and fixed price in writing first, then the build in stages with live previews, then launch and handover. After scoping you get a written timeline for your system, instead of a general estimate.",
       },
       {
         q: "Do you build custom business systems for companies in Turkey?",

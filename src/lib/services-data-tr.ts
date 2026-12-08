@@ -141,7 +141,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Restoran web sitesi ne kadar sürede hazır olur?",
-        a: "Başlangıç kapsamındaki bir restoran sitesi 5-7 iş gününde, kurumsal ve çok dilli kapsam 1-3 haftada yayına girer. Menünüz ve fotoğraflarınız hazırsa süreç kısalır; teslim tarihi başlamadan önce yazılı olarak netleşir.",
+        a: "Hızı belirleyenler; yapılan işin büyüklüğü (QR menü ve tek sayfa mı, çok dilli ve çok şubeli bir platform mu), sitenin konuşacağı dil sayısı ve menü ile fotoğraflarınızın ne kadar hızlı hazır olduğudur. Sıra sabittir: önce menü yapılandırılır, sonra site canlı önizlemelerle aşama aşama kurulur, masalar yayına girmeden önce kendi test siparişlerinizi verirsiniz. Genel bir tahmin yerine, işe başlamadan önce kapsamınıza özel yazılı zaman çizelgesini alırsınız.",
       },
       {
         q: "Restoranım için komisyonsuz online sipariş sistemi kurar mısınız?",
@@ -150,6 +150,18 @@ export const servicesData: ServicePage[] = [
       {
         q: "Menüyü Türkçe, İngilizce ve Arapça yapabilir misiniz?",
         a: "Evet. Türkçe, İngilizce ve Arapça çok dilli menü ve restoran siteleri, Arapça için tam sağdan sola düzen ile standart işimdir. Canlıda çalıştırdığım platformlar bugün 11 dile kadar hizmet veriyor.",
+      },
+      {
+        q: "Restoran sitesi için benden neye ihtiyacınız var?",
+        a: "Güncel menünüz ve fiyatlarınız (basılı menünün fotoğrafı yeter), yemeklerinizin ve mekânınızın fotoğrafları, varsa logonuz, şube adresleriniz ve misafirlerinizin konuştuğu diller. Bir kısmı eksikse, başlamadan önce benden yazılı olarak tam listesini alırsınız; böylece yapım, kimsenin istemediği bir malzemeyi beklemez.",
+      },
+      {
+        q: "Site, menü ve getirdiği siparişler bana mı ait?",
+        a: "Evet. Site alan adınızda ve hesaplarınızda çalışır, kaynak kodun tamamını ve yönetici girişinizi alırsınız; sitenizden gelen siparişler WhatsApp'ınıza ve kayıtlarınıza düşer, arada onları tutan bir platform olmaz. Benden kiralanan bir şey yoktur; lisans veya abonelik bağı da yoktur.",
+      },
+      {
+        q: "Restoran sitesi yayına girdikten sonra ne olur?",
+        a: "Menüyü ilk günden yönetici panelinden kendiniz yönetirsiniz. Her projede, anlaştığımız gibi çalışmayan her şey için yayın sonrası 30 gün ücretsiz teknik destek vardır; teslim edilen aşamalar, siteyi gerçek siparişlerle canlı gördükten sonra yapılacak ayarlamalar için iki revizyon turu içerir. Sonradan istenen yeni sayfa veya özellikler, işe başlamadan önce yazılı olarak kapsam ve fiyatla netleşir.",
       },
     ],
   },
@@ -226,6 +238,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Kod ve hesaplar benim mi olur?",
         a: "Evet. Kaynak kod size teslim edilir; uygulama sizin adınıza açılmış hesaplarda (barındırma, alan adı, veritabanı) çalışır. Kendi ürününüzü benden kiralamış olmazsınız.",
+      },
+      {
+        q: "Uygulama yayına girdikten sonra ne olur?",
+        a: "Uygulama hesaplarınızda çalışmaya devam eder ve her projede, anlaştığımız gibi çalışmayan her şey için yayın sonrası 30 gün ücretsiz teknik destek vardır. Teslim edilen aşamalar, gerçek ürünü kullandıktan sonra yapılacak ayarlamalar için iki revizyon turu içerir. Sonradan istenen yeni özellikler, zaten size ait olan aynı kod tabanı üzerinde, işe başlamadan önce yazılı olarak kapsam ve fiyatla netleşir.",
+      },
+      {
+        q: "Full-stack bir uygulama ne kadar sürer?",
+        a: "Hızı belirleyen kapsamdır: uygulamanın kaç kullanıcı rolü ve akışı olduğu, nelere bağlanması gerektiği ve aşamalı önizlemelere kararların ne hızla döndüğü. Sıra sabittir: kapsam görüşmesi, mimari ve yazılı fiyat, canlı önizlemelerle aşamalı yapım, sonra yayın ve teslim. Genel bir tahmin yerine, yapım başlamadan önce kapsamınıza özel yazılı zaman çizelgesini alırsınız.",
       },
     ],
   },
@@ -378,6 +398,10 @@ export const servicesData: ServicePage[] = [
         q: "Daha önce hangi yönetim panellerini geliştirdiniz?",
         a: "Canlı iki örnek: sahibinin menüleri, fiyatları ve şubeleri yönettiği üç şubeli bir restoran platformunun yönetim paneli ve 6 fakülte, 13 bölüm ve 42 derste kullanılan üniversite yoklama paneli. Restoran vaka analizi, paneli sitemde ayrıntılı anlatır.",
       },
+      {
+        q: "Bir yönetim paneli ne kadar sürer?",
+        a: "Hızı belirleyenler; ekran ve rol sayısı ile verinizin ne kadar hazır olduğudur: temiz bir veritabanı üzerine kurulan panel, yılların tablolarından başlayan panelden hızlı ilerler. Sıra sabittir: önce kimin neyi yönettiğinin haritası, ekranlar ve fiyat yazılı olarak, sonra verinize benzeyen kayıtlarla canlı önizlemeli aşamalı yapım. Genel bir tahmin yerine, yapım başlamadan önce kapsamınıza özel yazılı zaman çizelgesini alırsınız.",
+      },
     ],
   },
   {
@@ -451,6 +475,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Hatanın gerçek nedenini açıklar mısınız?",
         a: "Evet. Her düzeltme, kök nedenin ve değiştirdiğimin sade bir açıklamasıyla biter; aynı sorun başka bir kapıdan geri gelmesin diye. Neden, zaten değiştirmeyi planladığınız bir parçadaysa onu da söylerim.",
+      },
+      {
+        q: "Bir hataya başlamak için benden ne gerekir?",
+        a: "Neyin bozuk olduğunun ve ne zaman başladığının tarifi, koda veya sunucuya erişim ve elinizde varsa hata mesajı ya da ekran görüntüsü. Sorun ara ara ortaya çıkıyorsa, belirdiğinde ne yaptığınızı söyleyin; o desen çoğu zaman teşhisin yarısıdır. Erişiminiz ve kodunuz baştan sona sizde kalır; işin başlaması için hiçbir şeyin benim hesaplarıma taşınması gerekmez.",
+      },
+      {
+        q: "Düzeltmeden sonra aynı hata geri gelirse ne olur?",
+        a: "Bana söyleyin, önce aynı noktaya tekrar bakarım. Sebep, düzelttiğim sebebin kendisiyse, düzeltmek aynı işin parçasıdır, yeni bir fiyat konusu olmaz. İz yeni bir yere çıkarsa bunu açıkça duyarsınız; yeni sebep, ilk düzeltmede olduğu gibi, iş başlamadan önce yazılı fiyatla netleşir.",
       },
     ],
   },
@@ -528,6 +560,22 @@ export const servicesData: ServicePage[] = [
       {
         q: "Core Web Vitals değerlerimi iyileştirir misiniz?",
         a: "Evet. LCP, INP ve CLS değerlerinizi gerçek sayfalarınızda ölçer, düşüren sebepleri (büyük görseller, engelleyici scriptler, kayan düzen) düzeltir ve yeniden ölçerim.",
+      },
+      {
+        q: "Performans optimizasyonu ne kadara mal olur?",
+        a: "Fiyat ölçüme göre belirlenir; profil çıkarmadan bir sayı tahmin etmem. Önce denetim gelir: darboğazları etki sırasına göre dizilmiş hâlde, düzeltmelerin uygulanması için sabit yazılı fiyatla birlikte alırsınız; rapor, işi ben yapmasam da sizindir. Fiyatı hareketlendirenler; kapsamdaki sayfa ve uç sayısı ile işin önbellek ve sorgu düzeyinde mi, daha derin mimari düzeyde mi olduğudur.",
+      },
+      {
+        q: "Başlamak için benden ne gerekir?",
+        a: "Siteye veya koda ve çalıştığı sunucuya erişim, bir de sizin kendi hissiniz: ziyaretçilerin şikâyet ettiği sayfalar, zaman aşımına uğrayan uç, trafiğin tepe yaptığı saat. Analitik veya Search Console erişiminiz varsa işe yarar ama profil çıkarma, panolardan değil, sistemin kendisinden başlar.",
+      },
+      {
+        q: "Performans çalışması ne kadar sürer?",
+        a: "Hızı, ölçümün ne bulduğu belirler: önbellek ve sorgu geçişi ile yavaş bir kod yolunun yeniden yapılandırılması farklı işlerdir. Sıra sabittir: önce profil, sıralı rapor ve yazılı fiyat, sonra ölçüm sırasına göre uygulanan ve her biri bir sonrakinden önce yeniden ölçülen düzeltmeler. Denetimden sonra, sisteminizin gerçekten ihtiyaç duyduğu düzeltmeler için yazılı zaman çerçevesini alırsınız.",
+      },
+      {
+        q: "Optimizasyon bittikten sonra ne olur?",
+        a: "Hedeflenen sayfa ve uçlar için öncesi-sonrası kaydını alırsınız; böylece iyileştirme ben gittikten sonra da denetlenebilir kalır. Her projede, kaydın gösterdiği gibi davranmayan her şey için iş sonrası 30 gün ücretsiz teknik destek vardır. Trafiğiniz büyür veya sonradan yeni bir darboğaz belirirse, yeni bir ölçüm turu önce yazılı olarak kapsam ve fiyatla netleşir.",
       },
     ],
   },
@@ -609,6 +657,14 @@ export const servicesData: ServicePage[] = [
         q: "İncelemeye başlamak için benden ne gerekir?",
         a: "Kaynak kod deposuna erişim ve uygulamanın nasıl kullanıldığı, hangi verileri tuttuğu hakkında kısa bir görüşme. İnceleme kod üzerinde salt okunur bir iştir; üretim (canlı) kimlik bilgilerinize ihtiyacım olmaz ve canlı sisteminize karşı hiçbir şey çalıştırılmaz.",
       },
+      {
+        q: "Güvenlik incelemesi ne kadar sürer?",
+        a: "Hızı, kod tabanının büyüklüğü ve kapsamdaki yüzey belirler: küçük bir API, yönetim panelleri ve ödemeleri olan bir platformdan daha kısa bir okumadır. Sıra sabittir: önce kapsam, sonra inceleme, sonra yazılı bulgu raporu, ardından düzeltmeler (benden veya rapor üzerinden sizin geliştiricinizden). Kod tabanınıza özel zaman çerçevesi, inceleme başlamadan önce kapsam aşamasında yazılı olarak netleşir.",
+      },
+      {
+        q: "Bulguları düzelttikten sonra tekrar kontrol eder misiniz?",
+        a: "Evet. Düzeltilen bulgular üzerinde bir doğrulama turu, incelemenin doğal kapanışıdır: düzeltmeleri siz veya geliştiriciniz rapordan uygularsınız, ben de o noktaları yeniden kontrol eder ve hangi bulguların kapandığını, hangilerinin bir bakış daha istediğini yazılı olarak doğrularım. Düzeltmeler daha geniş bir değişikliğe açılırsa, ilk bulguların ötesindeki her şey önce yazılı olarak kapsam ve fiyatla netleşir.",
+      },
     ],
   },
   {
@@ -682,6 +738,22 @@ export const servicesData: ServicePage[] = [
         q: "Kuruma özel QR yoklama yazılımının fiyatı nasıl belirlenir?",
         a: "Fiyat; fakülte sayısı, mevcut öğrenci veritabanınızla entegrasyon ve raporlama ihtiyaçlarına göre belirlenir. Bu tür sistemler özel yazılım bandıma girer; yapınızı bana yazın, size yazılı kapsam ve fiyat teklifiyle döneyim. Genel fiyat aralıklarımı fiyat rehberi sayfamda da bulabilirsiniz.",
       },
+      {
+        q: "Başlamak için kurumumuzdan ne gerekir?",
+        a: "Bugünkü yapınız: fakülteler, bölümler ve dersler; sistemi yönetecek yönetici rolleri ve öğrenci ya da personel kayıtlarınız şu an hangi biçimde tutuluyorsa (tablo veya mevcut veritabanı). Bir de yoklamanın bugün nasıl alındığını ve yönetiminizin gerçekten hangi raporları okuduğunu bilmem gerekir; böylece sistem genel bir şablona değil, sizin kurallarınıza göre tasarlanır.",
+      },
+      {
+        q: "Sistem ve yoklama verileri kime ait?",
+        a: "İki açıdan da kurumunuza. Sistem sunucularınızda çalışır, kayıtlar veritabanınızda kalır ve kaynak kodun tamamını belgeli teslimle alırsınız; böylece BT ekibiniz sistemi bensiz de çalıştırıp genişletebilir. Öğrenci veya dönem başına kiralanan bir yazılım değil, kurumunuzun kendi yazılımı olarak kurulur.",
+      },
+      {
+        q: "Sistem kullanıma açıldıktan sonra ne olur?",
+        a: "Yöneticileriniz günlük işi panelden yürütür ve her projede, anlaştığımız gibi çalışmayan her şey için yayın sonrası 30 gün ücretsiz teknik destek vardır. Teslim edilen aşamalar, hocalar sistemi gerçek derslerde kullandıktan sonra yapılacak ayarlamalar için iki revizyon turu içerir. Sonradan fakülte, yeni rapor biçimi veya entegrasyon eklemek, önce yazılı olarak kapsam ve fiyatla netleşir.",
+      },
+      {
+        q: "Özel bir yoklama sistemi ne kadar sürer?",
+        a: "Hızı belirleyenler; yapınızın büyüklüğü (fakülte, bölüm, ders), mevcut bir öğrenci veritabanına bağlanıp bağlanmayacağı ve yayına almanın ne kadar kayıt taşıması taşıdığıdır. Sıra sabittir: önce yapı haritası, kapsam ve fiyat yazılı olarak, az sayıda dersle pilot, sonra kayıtlarınız içinde tam yayına alma. Genel bir tahmin yerine, yapım başlamadan önce yapınıza özel yazılı zaman çizelgesini alırsınız.",
+      },
     ],
   },
   {
@@ -745,7 +817,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Özel bir sistem oluşturmak ne kadar sürer?",
-        a: "Karmaşıklığa bağlıdır. Temel bir sistem 2-4 hafta içinde kurulabilir. Birçok özelliğe sahip daha karmaşık sistemler 6-12 hafta sürebilir. İhtiyaçlarınızı ayrıntılı olarak tartıştıktan sonra size gerçekçi bir zaman çizelgesi sunacağım.",
+        a: "Hızı kapsam belirler: sistemin kaç rol, akış ve entegrasyon taşıdığı ve aşamalı önizlemelere kararların ne hızla döndüğü. Sıra sabittir: önce kapsam ve sabit fiyat yazılı olarak, sonra canlı önizlemelerle aşamalı yapım, ardından yayın ve teslim. Genel bir tahmin yerine, kapsam netleştikten sonra sisteminize özel yazılı zaman çizelgesini alırsınız.",
       },
       {
         q: "Türkiye'deki şirketler için özel iş sistemi geliştiriyor musunuz?",
