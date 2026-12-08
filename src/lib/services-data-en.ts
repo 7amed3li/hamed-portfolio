@@ -136,17 +136,33 @@ export const servicesData: ServicePage[] = [
       "Booking, scheduling, and reservation systems",
       "E-commerce stores and product catalogs",
       "Multi-tenant applications for teams or organizations",
+      "Third-party API integrations (payments, messaging, webhooks)",
+      "Data migration from legacy systems into a new database",
     ],
     technologies: ["React.js", "Next.js", "Node.js", "Express.js", "PostgreSQL", "Redis", "MongoDB", "Docker", "TypeScript"],
     businessValue:
       "Instead of hiring a frontend developer, a backend developer, and a DevOps engineer separately, Hamed handles the full stack. One point of contact. One consistent codebase. Faster delivery.",
-    proof:
-      "Built a complete QR attendance web system, React frontend, Node.js backend, PostgreSQL database, admin dashboard, and deployed to production, serving 1,713 active users (1,666 students & 40 academics + 7 admins) across 6 faculties with 98% latency improvement.",
-    faq: [
+    processSteps: [
       {
-        q: "What does full-stack mean?",
-        a: "Full-stack means handling both the frontend (what users see and click on) and the backend (the server, database, and logic that makes it work). Hamed can build both sides of your application.",
+        title: "Scope conversation",
+        text: "We talk through the idea on WhatsApp or email: what the application must do, who uses it, and what it has to connect to. I reply within 24 hours.",
       },
+      {
+        title: "Architecture and written quote",
+        text: "I plan the architecture (frontend, backend, database, deployment) and give you a written scope with a fixed price before building starts.",
+      },
+      {
+        title: "Build with live previews",
+        text: "I build both sides of the application in one codebase and share live previews as features land, so you see the real product taking shape.",
+      },
+      {
+        title: "Deployment and handover",
+        text: "The application is deployed on your accounts, and you receive the source code and a documented handover at launch.",
+      },
+    ],
+    proof:
+      "Built a complete QR attendance web system, React frontend, Node.js backend, PostgreSQL database, admin dashboard, and deployed to production, serving 1,713 active users (1,666 students & 40 academics + 7 admins) across 6 faculties with 98% latency improvement. The same full-stack pattern runs through my client platforms: Healix Medical, a live 5-language platform with a searchable facility directory and privacy-first inquiry forms, and the Genç Group corporate platform with interactive 3D showcases.",
+    faq: [
       {
         q: "Can you build a web app from scratch?",
         a: "Yes. Hamed can take your idea, plan the architecture, build the frontend and backend, connect them, and deploy the final product.",
@@ -158,6 +174,22 @@ export const servicesData: ServicePage[] = [
       {
         q: "Do you handle deployment?",
         a: "Yes. Hamed can deploy your application to Vercel, a VPS with Nginx, or a cloud provider and make sure it's live and running.",
+      },
+      {
+        q: "How much does a full-stack web application cost?",
+        a: "It depends on which tier the scope lands in: websites start at $350, multi-page business sites with an admin panel at $750, and custom systems at $1,400 and up. A full-stack application with its own backend and database usually sits in the custom tier; you get the exact figure as a fixed written price once the scope is clear.",
+      },
+      {
+        q: "Who actually writes the code?",
+        a: "I do, all of it. You work directly with the developer who designs, builds and deploys your application. Nothing is subcontracted to an agency or handed to a junior team.",
+      },
+      {
+        q: "What do you need from me to start?",
+        a: "A plain-language description of what the application should do and who it is for. I turn that into the architecture plan and written scope; you do not need technical documents or designs ready.",
+      },
+      {
+        q: "Do I own the code and the accounts?",
+        a: "Yes. The source code is delivered to you, and the application runs on accounts in your name (hosting, domain, database), so you are never renting your own product from me.",
       },
     ],
   },
@@ -291,6 +323,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["React.js", "Next.js", "Node.js", "Express.js", "PostgreSQL", "MongoDB", "Redis", "Docker", "Nginx"],
     businessValue:
       "A broken application loses customers and revenue every minute it's down. Hamed focuses on diagnosing the root cause quickly and fixing it properly, not just applying patches that break again.",
+    processSteps: [
+      {
+        title: "Send the symptoms",
+        text: "You describe what is broken, when it started, and share access to the code or the server. I reply within 24 hours.",
+      },
+      {
+        title: "Diagnosis first",
+        text: "I reproduce the problem and find the root cause before changing anything, so the fix targets the cause instead of covering the symptom.",
+      },
+      {
+        title: "Written quote for the fix",
+        text: "Once the cause is known, you get the fix priced in writing before I start on it. The diagnosis findings are yours either way.",
+      },
+      {
+        title: "Fix and verification",
+        text: "I apply the fix, verify the failing case now passes, and tell you plainly what caused the problem and what changed.",
+      },
+    ],
     proof:
       "Identified and fixed 15+ security vulnerabilities and bugs before production deployment in a high-traffic system. Debugged complex performance bottlenecks that were causing 94ms response times and brought them down to 1.5ms.",
     faq: [
@@ -309,6 +359,18 @@ export const servicesData: ServicePage[] = [
       {
         q: "Can you fix a Node.js API that keeps crashing?",
         a: "Yes. Hamed can diagnose why your Node.js API is crashing (whether it's a memory leak, unhandled promise, database timeout, or configuration issue) and fix it.",
+      },
+      {
+        q: "How much does a bug fix cost?",
+        a: "It depends on the diagnosis, and I will not guess a number before seeing the problem. Once I find the cause, you get one fixed price in writing for the fix, with no hidden fees. A small configuration fault and a deep architecture bug are different jobs, and the quote reflects that.",
+      },
+      {
+        q: "How quickly can you start?",
+        a: "Send the problem and I reply within 24 hours. How long the fix itself takes depends on the cause: a broken deployment or a wrong configuration is usually a short job, while data corruption or an architecture problem takes longer. After diagnosis I give you a realistic timeframe in writing.",
+      },
+      {
+        q: "Will you explain what actually caused the bug?",
+        a: "Yes. Every fix ends with a plain-language explanation of the root cause and what I changed, so the same problem does not come back through another door. If the cause sits in a part of the system you plan to replace anyway, I will say so.",
       },
     ],
   },
@@ -396,6 +458,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Node.js", "SAST/DAST tools", "AST Analysis", "Docker", "GitHub Actions", "Opossum Circuit Breaker"],
     businessValue:
       "A security breach can cost far more than a security review, in money, reputation, and user trust. Reviewing and fixing vulnerabilities before launch is always cheaper than dealing with a data breach after.",
+    processSteps: [
+      {
+        title: "Scoping",
+        text: "We agree what is in the review: the codebase, the APIs, the dependencies and the configuration, and what the application handles (accounts, payments, personal data).",
+      },
+      {
+        title: "The review",
+        text: "I read the code and configuration for injection points, broken authentication and authorization, unsafe data handling and vulnerable dependencies, using the same tooling approach as my NodeSecure open-source work.",
+      },
+      {
+        title: "Written findings report",
+        text: "You receive a written report: each finding with its severity, where it sits, how it could be used, and the fix, explained in plain language.",
+      },
+      {
+        title: "Fixes",
+        text: "I can apply the fixes and hardening myself, or your developer works from the report. Either way, the findings are specific enough to act on without a second review to interpret them.",
+      },
+    ],
     proof:
       "Active contributor to the NodeSecure open-source security ecosystem with 7 merged pull requests. Built custom security probes that detect unsafe code patterns. Caught and fixed 18 security findings before production in a live university system.",
     faq: [
@@ -422,6 +502,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Do you review React applications as well as Node.js backends?",
         a: "Yes. On the React side I check XSS exposure, token storage, unsafe rendering and leaked keys; on the Node.js side I check authentication, authorization, injection points and dependency risks. My NodeSecure case study shows the tooling side of this work.",
+      },
+      {
+        q: "How much does a security review cost?",
+        a: "The price follows the size of the codebase and how much surface there is to review: a small API is a different job from a full platform with admin panels and payments. After a short scoping conversation you get a fixed price in writing before the review starts.",
+      },
+      {
+        q: "What do you need from me to start a review?",
+        a: "Access to the source code repository and a short conversation about how the application is used and what data it holds. The review is read-only work on the code; I do not need production credentials, and nothing is run against your live system.",
       },
     ],
   },
@@ -499,12 +587,33 @@ export const servicesData: ServicePage[] = [
       "Order tracking and fulfillment systems",
       "Financial tracking and invoicing dashboards",
       "Custom reporting and data export tools",
+      "Integrations with the tools and databases you already use",
+      "Data migration from spreadsheets and legacy systems into the new system",
+      "Role-based access for admins, managers and staff",
     ],
     technologies: ["Node.js", "React.js", "Next.js", "PostgreSQL", "Redis", "Docker", "TypeScript"],
     businessValue:
       "A custom system built for your specific workflow is faster, easier to use, and more reliable than adapting a generic tool. It removes manual steps, reduces human error, and gives you full ownership of your data.",
+    processSteps: [
+      {
+        title: "We map the workflow as it runs today",
+        text: "You show me the process in its current form: the spreadsheets, paper forms and workarounds your team uses. I ask how each step works and where it breaks, so the system is designed around your real workflow, not a template.",
+      },
+      {
+        title: "Written scope and a fixed price",
+        text: "You receive a written scope covering screens, user roles, business rules and integrations, with the price fixed in writing before any build starts. What is not in the scope is stated too, so there are no surprises later.",
+      },
+      {
+        title: "Build in stages you can open",
+        text: "I build the system in working stages and share live previews you can open from anywhere, so you test real screens with your own data while the build continues, not a slide deck at the end.",
+      },
+      {
+        title: "Migration, launch and handover",
+        text: "Your existing data is migrated into the new system, the system goes live on your accounts, and you receive the full source code with a documented handover. The system and the data are yours.",
+      },
+    ],
     proof:
-      "Built a complete attendance management system from scratch for a university, covering multiple faculties, thousands of students, admin control, and automated reporting. Handles real production traffic reliably every day.",
+      "The reference build is the QR attendance system I delivered as primary developer in a 3-engineer team at Tokat Gaziosmanpaşa University (Apr 2025 to Jun 2026): 1,713 active users (1,666 students, 40 academics, 7 admins), response time cut from 94.91ms to 1.53ms, 313 automated tests, 18 security findings fixed, and 25,019 records migrated from the old setup. The same approach produced Healix Medical, a live 5-language platform coordinating patients across 33 contracted healthcare facilities in Türkiye, and the Genç Group dual-brand corporate platform. The case studies on this site document each build.",
     faq: [
       {
         q: "How do I know if I need a custom system?",
@@ -525,6 +634,22 @@ export const servicesData: ServicePage[] = [
       {
         q: "Do you build custom business systems for companies in Turkey?",
         a: "Yes. I am based in Istanbul and build custom business systems for companies across Turkey: internal management systems, booking and inventory systems, and workflow tools shaped around how your company actually works, not around a generic template.",
+      },
+      {
+        q: "What does a custom business system cost?",
+        a: "Custom systems are my custom software tier, starting from $1,400. The exact price depends on the number of screens, user roles and integrations, and on how much data has to move from your current tools. After we map your workflow you get one fixed price in writing, and that is the price you pay.",
+      },
+      {
+        q: "Can the system connect to the tools and database we already use?",
+        a: "Yes, where those tools expose an API or an export. I have integrated existing student databases, WhatsApp ordering flows and multi-branch data into the systems I built. If a tool cannot connect, I tell you during scoping and we plan the data migration instead.",
+      },
+      {
+        q: "What do you need from me before we start?",
+        a: "One conversation about how the process runs today, examples of the spreadsheets or forms you use, and a decision maker who can confirm the scope. I turn that into the written scope and fixed price; you do not need to write technical specifications.",
+      },
+      {
+        q: "What happens after the system goes live?",
+        a: "You hold the full source code and a documented handover, so you are never locked to me. If you want changes later, we scope each addition in writing before it starts, the same way the first build was scoped.",
       },
     ],
   },

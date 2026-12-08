@@ -140,17 +140,33 @@ export const servicesData: ServicePage[] = [
       "Rezervasyon ve randevu sistemleri",
       "E-ticaret mağazaları ve ürün katalogları",
       "Ekipler veya organizasyonlar için çok kiracılı (multi-tenant) uygulamalar",
+      "Üçüncü taraf API entegrasyonları (ödeme, mesajlaşma, webhook)",
+      "Eski sistemlerden yeni veritabanına veri taşıma",
     ],
     technologies: ["React.js", "Next.js", "Node.js", "Express.js", "PostgreSQL", "Redis", "MongoDB", "Docker", "TypeScript"],
     businessValue:
       "Ayrı ayrı bir frontend, backend ve DevOps mühendisi işe almak yerine, tüm yığını (full-stack) ben yönetiyorum. Tek iletişim noktası. Tek tutarlı kod tabanı. Daha hızlı teslimat.",
-    proof:
-      "1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)ye hizmet veren ve yanıt süresinde %98 iyileşme sağlayan tam bir QR yoklama web sistemi (React, Node.js, PostgreSQL, yönetici paneli) geliştirdi ve üretime (production) aldı.",
-    faq: [
+    processSteps: [
       {
-        q: "Full-stack ne anlama geliyor?",
-        a: "Full-stack, uygulamanızın hem ön yüzünü (kullanıcıların gördüğü ve tıkladığı kısımlar) hem de arka yüzünü (sunucu, veritabanı ve mantığı çalıştıran kodlar) oluşturmak anlamına gelir. Ben uygulamanızın her iki tarafını da yapabiliyorum.",
+        title: "Kapsam görüşmesi",
+        text: "Fikri WhatsApp veya e-posta üzerinden konuşuruz: uygulama ne yapmalı, kim kullanacak, nelere bağlanacak. 24 saat içinde dönüş yaparım.",
       },
+      {
+        title: "Mimari ve yazılı teklif",
+        text: "Mimariyi (ön yüz, arka yüz, veritabanı, yayın) planlarım; inşa başlamadan önce sabit fiyatlı yazılı bir kapsam alırsınız.",
+      },
+      {
+        title: "Canlı önizlemelerle inşa",
+        text: "Uygulamanın iki tarafını da tek kod tabanında kurarım; özellikler tamamlandıkça canlı önizlemeler paylaşırım, ürünü şekillenirken görürsünüz.",
+      },
+      {
+        title: "Yayın ve teslim",
+        text: "Uygulama sizin hesaplarınızda yayına girer; kaynak kodu ve belgeli teslimi lansmanda alırsınız.",
+      },
+    ],
+    proof:
+      "1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)ye hizmet veren ve yanıt süresinde %98 iyileşme sağlayan tam bir QR yoklama web sistemi (React, Node.js, PostgreSQL, yönetici paneli) geliştirdi ve üretime (production) aldı. Aynı full-stack düzen müşteri platformlarımda da çalışıyor: aranabilir tesis rehberi ve gizlilik öncelikli başvuru formlarıyla yayında olan 5 dilli Healix Medical platformu ve etkileşimli 3D vitrinleriyle Genç Group kurumsal platformu.",
+    faq: [
       {
         q: "Sıfırdan bir web uygulaması yapabilir misiniz?",
         a: "Evet. Fikrinizi alıp, mimariyi planlayıp, hem ön yüzü hem de arka yüzü oluşturabilir, bunları bağlayabilir ve son ürünü canlıya (deploy) alabilirim.",
@@ -162,6 +178,22 @@ export const servicesData: ServicePage[] = [
       {
         q: "Dağıtım (Deployment) işlemlerini siz mi yapıyorsunuz?",
         a: "Evet. Uygulamanızı Vercel'e, Nginx'li bir VPS'ye veya bir bulut (cloud) sağlayıcısına dağıtabilir ve sorunsuz çalıştığından emin olabilirim.",
+      },
+      {
+        q: "Full-stack bir web uygulaması ne kadara mal olur?",
+        a: "Kapsamın hangi pakete düştüğüne bağlı: web siteleri 9.500 TL'den, yönetim panelli çok sayfalı kurumsal siteler 19.500 TL'den, özel sistemler 35.000 TL'den başlar. Kendi arka yüzü ve veritabanı olan bir full-stack uygulama genelde özel sistem paketine girer; kesin tutarı, kapsam netleşince sabit ve yazılı olarak alırsınız.",
+      },
+      {
+        q: "Kodu gerçekte kim yazıyor?",
+        a: "Tamamını ben yazıyorum. Uygulamanızı tasarlayan, kuran ve yayına alan geliştiriciyle doğrudan çalışırsınız. İş bir ajansa devredilmez, junior bir ekibe aktarılmaz.",
+      },
+      {
+        q: "Başlamak için benden ne gerekir?",
+        a: "Uygulamanın ne yapması gerektiğini ve kimin için olduğunu sade bir dille anlatmanız yeterli. Mimari planı ve yazılı kapsamı ben çıkarırım; teknik doküman veya tasarım hazır getirmeniz gerekmez.",
+      },
+      {
+        q: "Kod ve hesaplar benim mi olur?",
+        a: "Evet. Kaynak kod size teslim edilir; uygulama sizin adınıza açılmış hesaplarda (barındırma, alan adı, veritabanı) çalışır. Kendi ürününüzü benden kiralamış olmazsınız.",
       },
     ],
   },
@@ -295,6 +327,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["React.js", "Next.js", "Node.js", "Express.js", "PostgreSQL", "MongoDB", "Redis", "Docker", "Nginx"],
     businessValue:
       "Bozuk bir uygulama, kapalı kaldığı her dakika müşteri ve gelir kaybettirir. Sorunun asıl nedenini hızla teşhis etmeye ve geçici yamalar yapmak yerine sorunu tamamen çözmeye odaklanıyorum.",
+    processSteps: [
+      {
+        title: "Belirtileri gönderin",
+        text: "Neyin bozuk olduğunu, ne zaman başladığını anlatır ve kod ya da sunucu erişimini paylaşırsınız. 24 saat içinde dönüş yaparım.",
+      },
+      {
+        title: "Önce teşhis",
+        text: "Hiçbir şeyi değiştirmeden sorunu yeniden üretir, kök nedeni bulurum. Böylece düzeltme belirtiyi örtmek yerine nedeni hedefler.",
+      },
+      {
+        title: "Düzeltme için yazılı fiyat",
+        text: "Neden belli olduktan sonra, düzeltmeye başlamadan önce yazılı sabit fiyat alırsınız. Teşhis bulguları her durumda sizindir.",
+      },
+      {
+        title: "Düzeltme ve doğrulama",
+        text: "Düzeltmeyi uygular, hata veren durumun artık çalıştığını doğrular ve sorunu neyin çıkardığını, neyin değiştiğini sade bir dille anlatırım.",
+      },
+    ],
     proof:
       "Yüksek trafiğe sahip bir sistemde üretime (canlıya) geçmeden önce 15'ten fazla güvenlik açığını ve hatayı tespit edip düzeltti. 94ms yanıt sürelerine neden olan karmaşık performans darboğazlarında hata ayıklama yaptı ve bu süreyi 1.5ms'ye düşürdü.",
     faq: [
@@ -313,6 +363,18 @@ export const servicesData: ServicePage[] = [
       {
         q: "Sürekli çöken bir Node.js API'sini düzeltebilir misiniz?",
         a: "Evet. Node.js API'nizin neden çöktüğünü, bunun bir bellek sızıntısı mı (memory leak), işlenmemiş söz (unhandled promise) mü, veritabanı zaman aşımı mı yoksa yapılandırma sorunu mu olduğunu, teşhis edebilir ve düzeltebilirim.",
+      },
+      {
+        q: "Bir hata düzeltmesi ne kadara mal olur?",
+        a: "Teşhise bağlıdır; sorunu görmeden rakam tahmin etmem. Nedeni bulduktan sonra düzeltme için gizli ücret içermeyen tek bir sabit fiyatı yazılı alırsınız. Küçük bir yapılandırma hatası ile derin bir mimari hata farklı işlerdir; teklif de bunu yansıtır.",
+      },
+      {
+        q: "Ne kadar hızlı başlayabilirsiniz?",
+        a: "Sorunu gönderin, 24 saat içinde dönüş yapayım. Düzeltmenin kendisi nedene bağlı: bozuk bir yayın veya yanlış yapılandırma genelde kısa iştir; veri bozulması veya mimari sorun daha uzun sürer. Teşhisten sonra gerçekçi süreyi yazılı olarak veririm.",
+      },
+      {
+        q: "Hatanın gerçek nedenini açıklar mısınız?",
+        a: "Evet. Her düzeltme, kök nedenin ve değiştirdiğimin sade bir açıklamasıyla biter; aynı sorun başka bir kapıdan geri gelmesin diye. Neden, zaten değiştirmeyi planladığınız bir parçadaysa onu da söylerim.",
       },
     ],
   },
@@ -400,6 +462,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Node.js", "SAST/DAST Araçları", "AST Analysis", "Docker", "GitHub Actions", "Opossum Circuit Breaker"],
     businessValue:
       "Bir güvenlik ihlali (hacklenmek), bir güvenlik incelemesinden (para, itibar ve kullanıcı güveni açısından) çok daha maliyetlidir. Lansmandan önce açıkları bulup kapatmak, daha sonra bir veri sızıntısıyla uğraşmaktan her zaman daha ucuzdur.",
+    processSteps: [
+      {
+        title: "Kapsam belirleme",
+        text: "İncelemeye neyin gireceğini birlikte netleştiririz: kod tabanı, API'ler, bağımlılıklar ve yapılandırma; ayrıca uygulamanın ne işlediği (hesaplar, ödemeler, kişisel veriler).",
+      },
+      {
+        title: "İnceleme",
+        text: "Kodu ve yapılandırmayı enjeksiyon noktaları, bozuk kimlik doğrulama ve yetkilendirme, güvensiz veri işleme ve zafiyetli bağımlılıklar açısından okurum; NodeSecure açık kaynak işimdeki araç yaklaşımının aynısını kullanırım.",
+      },
+      {
+        title: "Yazılı bulgu raporu",
+        text: "Yazılı bir rapor alırsınız: her bulgu; önem derecesi, yeri, nasıl kullanılabileceği ve düzeltmesiyle, sade bir dille açıklanmış olarak.",
+      },
+      {
+        title: "Düzeltmeler",
+        text: "Düzeltmeleri ve güçlendirmeyi ben uygulayabilirim ya da geliştiriciniz rapordan çalışır. Her iki durumda da bulgular, ikinci bir yorum incelemesine gerek kalmadan uygulanabilecek kadar nettir.",
+      },
+    ],
     proof:
       "7 birleştirilmiş (merged) pull request ile NodeSecure açık kaynak güvenlik ekosistemine aktif bir şekilde katkıda bulunmaktadır. Güvensiz kod desenlerini tespit eden özel güvenlik probları geliştirdi. Gerçek bir üniversite sisteminde canlıya çıkmadan önce 18 güvenlik bulgusunu yakalayıp düzeltti.",
     faq: [
@@ -426,6 +506,14 @@ export const servicesData: ServicePage[] = [
       {
         q: "Node.js backend yanında React uygulamalarını da inceler misiniz?",
         a: "Evet. React tarafında XSS riskini, token saklamayı, güvensiz render işlemlerini ve sızmış anahtarları; Node.js tarafında kimlik doğrulama, yetkilendirme, enjeksiyon noktaları ve bağımlılık risklerini kontrol ederim. NodeSecure vaka analizim bu işin araç tarafını gösterir.",
+      },
+      {
+        q: "Güvenlik incelemesi ne kadara mal olur?",
+        a: "Fiyat, kod tabanının büyüklüğüne ve incelenecek yüzeyin genişliğine göre belirlenir: küçük bir API ile yönetim panelli ve ödemeli tam bir platform farklı işlerdir. Kısa bir kapsam görüşmesinden sonra, inceleme başlamadan önce yazılı sabit fiyat alırsınız.",
+      },
+      {
+        q: "İncelemeye başlamak için benden ne gerekir?",
+        a: "Kaynak kod deposuna erişim ve uygulamanın nasıl kullanıldığı, hangi verileri tuttuğu hakkında kısa bir görüşme. İnceleme kod üzerinde salt okunur bir iştir; üretim (canlı) kimlik bilgilerinize ihtiyacım olmaz ve canlı sisteminize karşı hiçbir şey çalıştırılmaz.",
       },
     ],
   },
@@ -503,12 +591,33 @@ export const servicesData: ServicePage[] = [
       "Sipariş takibi ve karşılama sistemleri",
       "Finansal takip ve faturalandırma panelleri",
       "Özel raporlama ve veri dışa aktarma (export) araçları",
+      "Kullandığınız araç ve veritabanlarıyla entegrasyon",
+      "Excel tablolarından ve eski sistemlerden yeni sisteme veri taşıma",
+      "Yönetici, müdür ve personel için rol bazlı erişim",
     ],
     technologies: ["Node.js", "React.js", "Next.js", "PostgreSQL", "Redis", "Docker", "TypeScript"],
     businessValue:
       "Özel iş akışınız için oluşturulmuş özel bir sistem; hazır ve genel bir aracı uyarlamaya çalışmaktan daha hızlı, kullanımı daha kolay ve daha güvenilirdir. Manuel adımları ortadan kaldırır, insan hatasını azaltır ve verilerinizin tam mülkiyetini size verir.",
+    processSteps: [
+      {
+        title: "Süreci bugünkü haliyle çıkarırız",
+        text: "Sürecin bugün nasıl yürüdüğünü gösterirsiniz: ekibinizin kullandığı Excel tabloları, kağıt formlar ve geçici çözümler. Her adımın nasıl işlediğini ve nerede tıkandığını sorarım; sistem şablona göre değil, sizin gerçek iş akışınıza göre tasarlanır.",
+      },
+      {
+        title: "Yazılı kapsam ve sabit fiyat",
+        text: "Ekranları, kullanıcı rollerini, iş kurallarını ve entegrasyonları içeren yazılı bir kapsam alırsınız; fiyat, inşa başlamadan önce yazılı olarak sabitlenir. Kapsamda olmayanlar da yazılı olur, sonradan sürpriz çıkmaz.",
+      },
+      {
+        title: "Açıp bakabildiğiniz aşamalarla inşa",
+        text: "Sistemi çalışan aşamalar halinde kurarım ve her yerden açabildiğiniz canlı önizlemeler paylaşırım. Böylece sona saklanan bir sunum yerine, kendi verinizle gerçek ekranları inşa sürerken test edersiniz.",
+      },
+      {
+        title: "Veri taşıma, yayına alma ve teslim",
+        text: "Mevcut veriniz yeni sisteme taşınır, sistem sizin hesaplarınızda yayına girer ve kaynak kodun tamamını belgeli bir teslimle alırsınız. Sistem de veri de sizindir.",
+      },
+    ],
     proof:
-      "Bir üniversite için sıfırdan eksiksiz bir yoklama yönetim sistemi oluşturdu, birden fazla fakülteyi, binlerce öğrenciyi, yönetici kontrolünü ve otomatik raporlamayı kapsıyor. Her gün gerçek üretim (production) trafiğinde güvenilir bir şekilde çalışıyor.",
+      "Referans işim, Tokat Gaziosmanpaşa Üniversitesi'nde 3 kişilik ekipte ana geliştirici olarak (Nis 2025 - Haz 2026) teslim ettiğim QR yoklama sistemidir: 1.713 aktif kullanıcı (1.666 öğrenci, 40 akademisyen, 7 yönetici), 94,91 ms'den 1,53 ms'ye inen yanıt süresi, 313 otomatik test, kapatılan 18 güvenlik bulgusu ve eski düzenden taşınan 25.019 kayıt. Aynı yaklaşımla, Türkiye'de 33 anlaşmalı sağlık kuruluşuyla çalışan 5 dilli Healix Medical platformunu ve çift markalı Genç Group kurumsal platformunu da kurdum. Her işin vaka analizi bu sitede belgeli.",
     faq: [
       {
         q: "Özel bir sisteme ihtiyacım olup olmadığını nasıl anlarım?",
@@ -529,6 +638,22 @@ export const servicesData: ServicePage[] = [
       {
         q: "Türkiye'deki şirketler için özel iş sistemi geliştiriyor musunuz?",
         a: "Evet. İstanbul merkezliyim ve Türkiye genelindeki şirketler için özel iş sistemleri geliştiriyorum: iç yönetim sistemleri, rezervasyon ve envanter sistemleri ve hazır şablonlara değil, şirketinizin gerçek işleyişine göre şekillenen akış araçları.",
+      },
+      {
+        q: "Özel bir iş sistemi ne kadara mal olur?",
+        a: "Özel sistemler, 35.000 TL'den başlayan özel yazılım paketimin içindedir. Kesin fiyat; ekran sayısına, kullanıcı rollerine, entegrasyonlara ve mevcut araçlarınızdan taşınacak veri miktarına göre belirlenir. İş akışınızı çıkardıktan sonra yazılı tek bir sabit fiyat alırsınız ve ödeyeceğiniz tutar odur.",
+      },
+      {
+        q: "Sistem, kullandığımız araçlara ve veritabanına bağlanabilir mi?",
+        a: "O araçlar bir API veya dışa aktarma sunuyorsa evet. Kurduğum sistemlerde mevcut öğrenci veritabanlarını, WhatsApp sipariş akışlarını ve çok şubeli verileri entegre ettim. Bir araç bağlanamıyorsa bunu kapsam aşamasında söylerim; onun yerine veri taşıma planlarız.",
+      },
+      {
+        q: "Başlamadan önce benden ne gerekir?",
+        a: "Sürecin bugün nasıl yürüdüğüne dair tek bir görüşme, kullandığınız tablo veya formlardan örnekler ve kapsamı onaylayacak bir karar verici. Gerisini ben yazılı kapsama ve sabit fiyata çeviririm; teknik şartname hazırlamanız gerekmez.",
+      },
+      {
+        q: "Sistem yayına girdikten sonra ne olur?",
+        a: "Kaynak kodun tamamı ve belgeli teslim sizde olur; bana bağımlı kalmazsınız. Sonradan değişiklik isterseniz, her ekleme ilk inşa gibi başlamadan önce yazılı olarak kapsamlanır.",
       },
     ],
   },

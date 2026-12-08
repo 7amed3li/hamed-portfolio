@@ -143,6 +143,7 @@ export default async function ServicePage({
       whoThisIsFor: "Who This Is For",
       whatHamedCanBuild: "What Hamed Can Build",
       businessValue: "Business Value",
+      processTitle: "How the Project Runs",
       realWorldProof: "Real-World Experience",
       relatedReading: "Related Reading",
       commonQuestions: "Common Questions",
@@ -168,6 +169,7 @@ export default async function ServicePage({
       whoThisIsFor: "لمن هذه الخدمة؟",
       whatHamedCanBuild: "ما الذي سأبنيه لك",
       businessValue: "القيمة التجارية",
+      processTitle: "كيف يجري تنفيذ المشروع؟",
       realWorldProof: "خبرة حقيقية ومشاريع حية",
       relatedReading: "قراءات ذات صلة",
       commonQuestions: "أسئلة شائعة",
@@ -193,6 +195,7 @@ export default async function ServicePage({
       whoThisIsFor: "Kimler İçin Uygun?",
       whatHamedCanBuild: "Neler Geliştirebilirim?",
       businessValue: "İş Değeri",
+      processTitle: "Süreç Nasıl İşliyor?",
       realWorldProof: "Gerçek Dünya Deneyimi",
       relatedReading: "İlgili Yazılar",
       commonQuestions: "Sıkça Sorulan Sorular",
@@ -324,6 +327,28 @@ export default async function ServicePage({
                   {service.businessValue}
                 </p>
               </div>
+
+              {/* Process */}
+              {service.processSteps && service.processSteps.length > 0 && (
+                <div>
+                  <h2 className="section-label mb-6">
+                    {ui.processTitle}
+                  </h2>
+                  <ol className="space-y-5">
+                    {service.processSteps.map((step, i) => (
+                      <li key={step.title} className="flex items-start gap-4">
+                        <span className="flex-shrink-0 w-7 h-7 flex items-center justify-center rounded-full border border-accent text-accent text-xs font-mono font-bold">
+                          {i + 1}
+                        </span>
+                        <div>
+                          <h3 className="text-sm font-bold text-foreground mb-1">{step.title}</h3>
+                          <p className="text-sm text-muted-foreground leading-relaxed">{step.text}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
 
               {/* Proof */}
               <div className="p-6 border-s-2 border-accent bg-accent/5">

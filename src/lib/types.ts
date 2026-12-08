@@ -9,6 +9,7 @@ export type ServicePage = {
   whatIBuild: string[];
   technologies: string[];
   businessValue: string;
+  processSteps?: { title: string; text: string }[];
   proof: string;
   relatedReading?: { label: string; href: string }[];
   faq: { q: string; a: string }[];
