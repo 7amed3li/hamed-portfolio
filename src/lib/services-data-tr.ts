@@ -481,7 +481,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "7 birleştirilmiş (merged) pull request ile NodeSecure açık kaynak güvenlik ekosistemine aktif bir şekilde katkıda bulunmaktadır. Güvensiz kod desenlerini tespit eden özel güvenlik probları geliştirdi. Gerçek bir üniversite sisteminde canlıya çıkmadan önce 18 güvenlik bulgusunu yakalayıp düzeltti.",
+      "16 birleştirilmiş (merged) pull request ile NodeSecure açık kaynak güvenlik ekosistemine aktif bir şekilde katkıda bulunmaktadır. Güvensiz kod desenlerini tespit eden özel güvenlik probları geliştirdi. Gerçek bir üniversite sisteminde canlıya çıkmadan önce 18 güvenlik bulgusunu yakalayıp düzeltti.",
     faq: [
       {
         q: "Güvenlik incelemesi neleri kapsar?",

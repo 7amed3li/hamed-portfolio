@@ -84,7 +84,7 @@ export const hireData = {
     stats: [
       { value: "1,713", label: "Users on a system I built" },
       { value: "98%", label: "Latency reduction achieved in production" },
-      { value: "7", label: "Open-source security PRs merged" },
+      { value: "16", label: "Open-source security PRs merged" },
       { value: "3", label: "Languages: Arabic, English, Turkish" },
     ],
     faqs: [
@@ -235,7 +235,7 @@ export const hireData = {
     stats: [
       { value: "1,713", label: "مستخدم نشط على نظام بنيته" },
       { value: "98%", label: "تقليل في زمن الاستجابة" },
-      { value: "7", label: "مساهمات أمنية مفتوحة المصدر" },
+      { value: "16", label: "مساهمات أمنية مفتوحة المصدر" },
       { value: "3", label: "لغات: العربية، الإنجليزية، التركية" },
     ],
     faqs: [
@@ -390,7 +390,7 @@ export const hireData = {
     stats: [
       { value: "1.713", label: "Kurduğum sistemdeki aktif kullanıcı" },
       { value: "%98", label: "Üretimde elde edilen gecikme azalması" },
-      { value: "7", label: "Birleştirilen açık kaynak güvenlik PR'ları" },
+      { value: "16", label: "Birleştirilen açık kaynak güvenlik PR'ları" },
       { value: "3", label: "Diller: Arapça, İngilizce, Türkçe" },
     ],
     faqs: [

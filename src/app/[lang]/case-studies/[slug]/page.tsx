@@ -152,6 +152,7 @@ export default async function CaseStudyPage({
       otherCaseStudies: "Other Case Studies",
       relatedService: "Related Service",
       relatedArticle: "Related Article",
+      mergedPullRequests: "Merged Pull Requests",
     },
     ar: {
       home: "الرئيسية",
@@ -172,6 +173,7 @@ export default async function CaseStudyPage({
       otherCaseStudies: "دراسات حالة أخرى",
       relatedService: "الخدمة المرتبطة",
       relatedArticle: "المقال المرتبط",
+      mergedPullRequests: "طلبات السحب المدمجة",
     },
     tr: {
       home: "Ana Sayfa",
@@ -192,6 +194,7 @@ export default async function CaseStudyPage({
       otherCaseStudies: "Diğer Vaka Analizleri",
       relatedService: "İlgili Hizmet",
       relatedArticle: "İlgili Yazı",
+      mergedPullRequests: "Birleştirilmiş Pull Request'ler",
     },
   }[safeLang];
 
@@ -381,6 +384,53 @@ export default async function CaseStudyPage({
                 ))}
               </div>
             </div>
+
+            {/* Merged pull requests: the full verifiable record, grouped by repo */}
+            {cs.pullRequests && cs.pullRequests.length > 0 && (
+              <div id="merged-pull-requests">
+                <h2 className="section-label mb-6">
+                  {ui.mergedPullRequests}
+                </h2>
+                <div className="space-y-8">
+                  {cs.pullRequests.map((group) => (
+                    <div key={group.repo}>
+                      <h3 className="text-base sm:text-lg font-bold text-foreground mb-4">
+                        <a
+                          href={group.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-accent transition-colors"
+                        >
+                          NodeSecure/{group.repo}
+                        </a>
+                      </h3>
+                      <ul className="border-t border-border">
+                        {group.items.map((pr) => (
+                          <li key={pr.number} className="border-b border-border">
+                            <a
+                              href={pr.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-3 px-2 -mx-2 hover:bg-surface transition-colors group"
+                            >
+                              <span className="font-mono text-sm font-bold text-accent shrink-0">
+                                #{pr.number}
+                              </span>
+                              <span className="flex-1 min-w-[200px] text-sm text-muted-foreground group-hover:text-foreground transition-colors">
+                                {pr.title}
+                              </span>
+                              <span className="font-mono text-xs text-muted-foreground shrink-0">
+                                {pr.mergedLabel}
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Visual Showcase */}
             {cs.images && cs.images.length > 0 && (

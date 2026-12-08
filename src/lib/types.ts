@@ -34,6 +34,11 @@ export type CaseStudy = {
   architectureArticle?: { label: string; slug: string };
   technologies: string[];
   results: { metric: string; description: string }[];
+  pullRequests?: {
+    repo: string;
+    repoUrl: string;
+    items: { number: number; title: string; url: string; mergedLabel: string }[];
+  }[];
   clientProof: string;
   cta: string;
   liveUrl?: string;

@@ -477,7 +477,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "Active contributor to the NodeSecure open-source security ecosystem with 7 merged pull requests. Built custom security probes that detect unsafe code patterns. Caught and fixed 18 security findings before production in a live university system.",
+      "Active contributor to the NodeSecure open-source security ecosystem with 16 merged pull requests. Built custom security probes that detect unsafe code patterns. Caught and fixed 18 security findings before production in a live university system.",
     faq: [
       {
         q: "What does a security review include?",

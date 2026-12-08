@@ -258,10 +258,10 @@ export default async function LangLayout({
           }
         },
         description: lang === "ar"
-          ? "حامد محمد مهندس برمجيات متكامل (Full-Stack) وباحث أمني متخصص في Node.js وReact وبناء الأنظمة عالية الأداء. طوّر منصة حضور جامعية بالـ QR مع تقليل زمن الاستجابة بنسبة 98%، وساهم بـ 7 طلبات دمج في NodeSecure."
+          ? "حامد محمد مهندس برمجيات متكامل (Full-Stack) وباحث أمني متخصص في Node.js وReact وبناء الأنظمة عالية الأداء. طوّر منصة حضور جامعية بالـ QR مع تقليل زمن الاستجابة بنسبة 98%، وساهم بـ 16 طلب دمج في NodeSecure."
           : lang === "tr"
-          ? "Hamed Mohamed; Node.js, React ve uygulama güvenliği alanında uzmanlaşmış Full-Stack yazılım mühendisidir. Bir üniversite için yüksek performanslı bir QR yoklama platformu geliştirdi (%98 gecikme azaltımı) ve NodeSecure açık kaynak ekosistemine 7 PR ile katkıda bulundu."
-          : "Hamed Mohamed is an Egyptian Full-Stack Engineer and Security Researcher who studied in Turkey. He specializes in Node.js, React, and building highly secure, scalable backend architectures. He shipped a QR attendance platform used by 1,713 active users at a Turkish university, cutting latency by 98%. He is an active open-source contributor to the NodeSecure ecosystem with 7 merged pull requests.",
+          ? "Hamed Mohamed; Node.js, React ve uygulama güvenliği alanında uzmanlaşmış Full-Stack yazılım mühendisidir. Bir üniversite için yüksek performanslı bir QR yoklama platformu geliştirdi (%98 gecikme azaltımı) ve NodeSecure açık kaynak ekosistemine 16 PR ile katkıda bulundu."
+          : "Hamed Mohamed is an Egyptian Full-Stack Engineer and Security Researcher who studied in Turkey. He specializes in Node.js, React, and building highly secure, scalable backend architectures. He shipped a QR attendance platform used by 1,713 active users at a Turkish university, cutting latency by 98%. He is an active open-source contributor to the NodeSecure ecosystem with 16 merged pull requests.",
         makesOffer: [
           { "@id": `${siteUrl}/#service` }
         ]

@@ -138,30 +138,31 @@ export const caseStudies: CaseStudy[] = [
     title: "NodeSecure Open-Source Security Contributions",
     metaTitle: "NodeSecure Open-Source Contributions | Hamed Mohamed",
     metaDescription:
-      "Hamed Mohamed contributed 7 merged pull requests to NodeSecure, a security scanning ecosystem, improving AST analysis, SSRF detection, and benchmarking.",
+      "Hamed Mohamed contributed 16 merged pull requests to NodeSecure, a security scanning ecosystem, improving AST analysis, SSRF detection, and benchmarking.",
     category: "Security Research · Open Source",
-    year: "January 2026",
+    year: "2026",
     tags: ["TypeScript", "AST Analysis", "SSRF Detection", "Node.js", "Security", "Open Source"],
-    heroStat: { value: "7", label: "Merged Pull Requests" },
+    heroStat: { value: "16", label: "Merged Pull Requests" },
     problem:
       "NodeSecure is a security scanning ecosystem used by developers worldwide to analyze JavaScript and Node.js code for vulnerabilities. The tools needed improvements in several areas: better detection of unsafe code patterns (like insecure random number generation), smarter SSRF (Server-Side Request Forgery) detection, the ability to tune detection sensitivity, and performance benchmarking to track analysis speed over time.",
     solution:
-      "Hamed contributed 7 pull requests across the NodeSecure repositories (js-x-ray and scanner), each targeting a specific improvement: building new security probes that detect unsafe code patterns, improving URL analysis to catch SSRF risks, adding configurable sensitivity levels so developers can choose between strict and lenient analysis, and setting up a benchmarking system to measure analysis performance over time.",
+      "Hamed contributed 16 pull requests across the NodeSecure repositories (js-x-ray, scanner and cli), each targeting a specific improvement: building new security probes that detect unsafe code patterns, improving URL analysis to catch SSRF risks, adding configurable sensitivity levels so developers can choose between strict and lenient analysis, and setting up a benchmarking system to measure analysis performance over time.",
     technologies: [
       "TypeScript (all contributions)",
       "AST (Abstract Syntax Tree) analysis",
       "NodeSecure js-x-ray (code analysis engine)",
       "NodeSecure scanner (full project scanner)",
+      "NodeSecure cli (command-line interface)",
       "mitata (benchmarking library)",
       "Node.js runtime security patterns",
     ],
     results: [
       {
-        metric: "PR #452. Insecure Random Probe",
+        metric: "PR #516. Insecure Random Probe",
         description: "Built a probe that flags use of Math.random() in security-sensitive contexts, helping developers avoid a common cryptography mistake.",
       },
       {
-        metric: "PR #462, SSRF Detection",
+        metric: "PR #452, SSRF Detection",
         description: "Improved the shady-url checker to better detect localhost references and SSRF-risky URL patterns in Node.js code.",
       },
       {
@@ -169,7 +170,7 @@ export const caseStudies: CaseStudy[] = [
         description: "Added conservative/aggressive sensitivity modes across AstAnalyser, ProbeRunner, and SourceFile, without breaking any existing behavior.",
       },
       {
-        metric: "PR #467. Named Main Handlers",
+        metric: "PR #467. isSerializeEnv Named Handler",
         description: "Added the Named Main Handlers pattern to isSerializeEnv so probes can handle multiple validation scenarios cleanly.",
       },
       {
@@ -179,6 +180,42 @@ export const caseStudies: CaseStudy[] = [
       {
         metric: "PR #496. Benchmarking Infrastructure",
         description: "Built a complete benchmarking setup using mitata to track AST analysis performance across NodeSecure releases.",
+      },
+    ],
+    pullRequests: [
+      {
+        repo: "js-x-ray",
+        repoUrl: "https://github.com/NodeSecure/js-x-ray",
+        items: [
+          { number: 452, title: "feat: implement shady-url detection for local IPs and localhost (#449)", url: "https://github.com/NodeSecure/js-x-ray/pull/452", mergedLabel: "January 2026" },
+          { number: 456, title: "feat: introduce sensitivity option and adapt isUnsafeCommand probe (#367)", url: "https://github.com/NodeSecure/js-x-ray/pull/456", mergedLabel: "January 2026" },
+          { number: 462, title: "feat: support multiple named main handlers in probes (#460)", url: "https://github.com/NodeSecure/js-x-ray/pull/462", mergedLabel: "January 2026" },
+          { number: 467, title: "feat(isSerializeEnv): add named handler for direct process.env detection", url: "https://github.com/NodeSecure/js-x-ray/pull/467", mergedLabel: "January 2026" },
+          { number: 468, title: "feat(isLiteral): collect email literals using CollectableSet", url: "https://github.com/NodeSecure/js-x-ray/pull/468", mergedLabel: "January 2026" },
+          { number: 496, title: "feat: implement benchmarks using mitata", url: "https://github.com/NodeSecure/js-x-ray/pull/496", mergedLabel: "January 2026" },
+          { number: 517, title: "feat(i18n): add support for Arabic and Turkish languages", url: "https://github.com/NodeSecure/js-x-ray/pull/517", mergedLabel: "February 2026" },
+          { number: 516, title: "feat: add insecure-random probe", url: "https://github.com/NodeSecure/js-x-ray/pull/516", mergedLabel: "February 2026" },
+          { number: 512, title: "feat(probes): add prototype pollution detection for __proto__ usage", url: "https://github.com/NodeSecure/js-x-ray/pull/512", mergedLabel: "February 2026" },
+        ],
+      },
+      {
+        repo: "scanner",
+        repoUrl: "https://github.com/NodeSecure/scanner",
+        items: [
+          { number: 618, title: "feat: add stats tracking for pacote.extract", url: "https://github.com/NodeSecure/scanner/pull/618", mergedLabel: "January 2026" },
+          { number: 622, title: "feat(i18n): add force option to setLocalLang", url: "https://github.com/NodeSecure/scanner/pull/622", mergedLabel: "January 2026" },
+          { number: 627, title: "feat(i18n): add support for Arabic and Turkish languages", url: "https://github.com/NodeSecure/scanner/pull/627", mergedLabel: "February 2026" },
+          { number: 624, title: "fix(scanner): support string format for 'repository' field in comparePayloads", url: "https://github.com/NodeSecure/scanner/pull/624", mergedLabel: "February 2026" },
+          { number: 631, title: "fix(i18n): ensure CLI section loads properly by adding active class", url: "https://github.com/NodeSecure/scanner/pull/631", mergedLabel: "February 2026" },
+        ],
+      },
+      {
+        repo: "cli",
+        repoUrl: "https://github.com/NodeSecure/cli",
+        items: [
+          { number: 659, title: "feat(i18n): add Arabic and Turkish languages", url: "https://github.com/NodeSecure/cli/pull/659", mergedLabel: "February 2026" },
+          { number: 767, title: "fix(cli): add early Node.js version check wrapper", url: "https://github.com/NodeSecure/cli/pull/767", mergedLabel: "June 2026" },
+        ],
       },
     ],
     clientProof:

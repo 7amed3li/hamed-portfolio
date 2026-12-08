@@ -140,28 +140,29 @@ export const caseStudies: CaseStudy[] = [
     metaDescription:
       "Hamed Mohamed'in Node.js için bir güvenlik tarama ekosistemi olan NodeSecure projesine yaptığı ve AST analizi ile SSRF tespitini geliştiren katkıları.",
     category: "Güvenlik Araştırması · Açık Kaynak (Open Source)",
-    year: "1. Çeyrek 2026",
+    year: "2026",
     tags: ["TypeScript", "AST Analizi", "SSRF Tespiti", "Node.js", "Güvenlik", "Açık Kaynak"],
-    heroStat: { value: "7", label: "Birleştirilmiş (Merged) Pull Request" },
+    heroStat: { value: "16", label: "Birleştirilmiş (Merged) Pull Request" },
     problem:
       "NodeSecure, dünyadaki geliştiriciler tarafından JavaScript ve Node.js kodlarını güvenlik açıkları açısından analiz etmek için kullanılan bir güvenlik tarama ekosistemidir. Araçların birkaç alanda iyileştirmeye ihtiyacı vardı: güvenli olmayan kod desenlerinin (güvensiz rastgele sayı üretimi gibi) daha iyi tespiti, daha akıllı SSRF (Sunucu Tarafı İstek Sahtekarlığı) tespiti, tarama hassasiyetini ayarlama yeteneği ve analiz hızını zaman içinde takip etmek için performans karşılaştırması (benchmarking).",
     solution:
-      "Hamed, NodeSecure depolarında (js-x-ray ve scanner) her biri belirli bir iyileştirmeyi hedefleyen 7 pull request'te katkıda bulundu: güvenli olmayan kod desenlerini tespit eden yeni güvenlik probları oluşturmak, SSRF risklerini yakalamak için URL analizini iyileştirmek, geliştiricilerin katı ve esnek analiz arasında seçim yapabilmesi için yapılandırılabilir hassasiyet seviyeleri eklemek ve analiz performansını zaman içinde ölçmek için bir karşılaştırma (benchmarking) sistemi kurmak.",
+      "Hamed, NodeSecure depolarında (js-x-ray, scanner ve cli) her biri belirli bir iyileştirmeyi hedefleyen 16 pull request'te katkıda bulundu: güvenli olmayan kod desenlerini tespit eden yeni güvenlik probları oluşturmak, SSRF risklerini yakalamak için URL analizini iyileştirmek, geliştiricilerin katı ve esnek analiz arasında seçim yapabilmesi için yapılandırılabilir hassasiyet seviyeleri eklemek ve analiz performansını zaman içinde ölçmek için bir karşılaştırma (benchmarking) sistemi kurmak.",
     technologies: [
       "TypeScript (tüm katkılarda)",
       "AST (Soyut Sözdizimi Ağacı) analizi",
       "NodeSecure js-x-ray (kod analiz motoru)",
       "NodeSecure scanner (tam proje tarayıcısı)",
+      "NodeSecure cli (komut satırı arayüzü)",
       "mitata (benchmarking kütüphanesi)",
       "Node.js çalışma zamanı güvenlik kalıpları",
     ],
     results: [
       {
-        metric: "PR #452. Güvensiz Rastgele Sayı Probu",
+        metric: "PR #516. Güvensiz Rastgele Sayı Probu",
         description: "Geliştiricilerin yaygın bir kriptografi hatasından kaçınmasına yardımcı olmak için güvenlik açısından hassas bağlamlarda Math.random() kullanımını işaretleyen bir prob geliştirdi.",
       },
       {
-        metric: "PR #462, SSRF Tespiti",
+        metric: "PR #452, SSRF Tespiti",
         description: "Node.js kodundaki localhost referanslarını ve SSRF riski taşıyan URL desenlerini daha iyi tespit etmek için shady-url denetleyicisini iyileştirdi.",
       },
       {
@@ -169,7 +170,7 @@ export const caseStudies: CaseStudy[] = [
         description: "Mevcut herhangi bir davranışı bozmadan AstAnalyser, ProbeRunner ve SourceFile genelinde muhafazakar/agresif (conservative/aggressive) hassasiyet modları ekledi.",
       },
       {
-        metric: "PR #467. Adlandırılmış Ana İşleyiciler (Named Main Handlers)",
+        metric: "PR #467. isSerializeEnv Adlandırılmış İşleyici",
         description: "Probların birden fazla doğrulama senaryosunu temiz bir şekilde ele alabilmesi için isSerializeEnv'ye Adlandırılmış Ana İşleyiciler (Named Main Handlers) modelini ekledi.",
       },
       {
@@ -179,6 +180,42 @@ export const caseStudies: CaseStudy[] = [
       {
         metric: "PR #496. Kıyaslama (Benchmarking) Altyapısı",
         description: "NodeSecure sürümleri arasında AST analiz performansını izlemek için mitata kütüphanesini kullanarak eksiksiz bir kıyaslama (benchmarking) kurulumu geliştirdi.",
+      },
+    ],
+    pullRequests: [
+      {
+        repo: "js-x-ray",
+        repoUrl: "https://github.com/NodeSecure/js-x-ray",
+        items: [
+          { number: 452, title: "feat: implement shady-url detection for local IPs and localhost (#449)", url: "https://github.com/NodeSecure/js-x-ray/pull/452", mergedLabel: "Ocak 2026" },
+          { number: 456, title: "feat: introduce sensitivity option and adapt isUnsafeCommand probe (#367)", url: "https://github.com/NodeSecure/js-x-ray/pull/456", mergedLabel: "Ocak 2026" },
+          { number: 462, title: "feat: support multiple named main handlers in probes (#460)", url: "https://github.com/NodeSecure/js-x-ray/pull/462", mergedLabel: "Ocak 2026" },
+          { number: 467, title: "feat(isSerializeEnv): add named handler for direct process.env detection", url: "https://github.com/NodeSecure/js-x-ray/pull/467", mergedLabel: "Ocak 2026" },
+          { number: 468, title: "feat(isLiteral): collect email literals using CollectableSet", url: "https://github.com/NodeSecure/js-x-ray/pull/468", mergedLabel: "Ocak 2026" },
+          { number: 496, title: "feat: implement benchmarks using mitata", url: "https://github.com/NodeSecure/js-x-ray/pull/496", mergedLabel: "Ocak 2026" },
+          { number: 517, title: "feat(i18n): add support for Arabic and Turkish languages", url: "https://github.com/NodeSecure/js-x-ray/pull/517", mergedLabel: "Şubat 2026" },
+          { number: 516, title: "feat: add insecure-random probe", url: "https://github.com/NodeSecure/js-x-ray/pull/516", mergedLabel: "Şubat 2026" },
+          { number: 512, title: "feat(probes): add prototype pollution detection for __proto__ usage", url: "https://github.com/NodeSecure/js-x-ray/pull/512", mergedLabel: "Şubat 2026" },
+        ],
+      },
+      {
+        repo: "scanner",
+        repoUrl: "https://github.com/NodeSecure/scanner",
+        items: [
+          { number: 618, title: "feat: add stats tracking for pacote.extract", url: "https://github.com/NodeSecure/scanner/pull/618", mergedLabel: "Ocak 2026" },
+          { number: 622, title: "feat(i18n): add force option to setLocalLang", url: "https://github.com/NodeSecure/scanner/pull/622", mergedLabel: "Ocak 2026" },
+          { number: 627, title: "feat(i18n): add support for Arabic and Turkish languages", url: "https://github.com/NodeSecure/scanner/pull/627", mergedLabel: "Şubat 2026" },
+          { number: 624, title: "fix(scanner): support string format for 'repository' field in comparePayloads", url: "https://github.com/NodeSecure/scanner/pull/624", mergedLabel: "Şubat 2026" },
+          { number: 631, title: "fix(i18n): ensure CLI section loads properly by adding active class", url: "https://github.com/NodeSecure/scanner/pull/631", mergedLabel: "Şubat 2026" },
+        ],
+      },
+      {
+        repo: "cli",
+        repoUrl: "https://github.com/NodeSecure/cli",
+        items: [
+          { number: 659, title: "feat(i18n): add Arabic and Turkish languages", url: "https://github.com/NodeSecure/cli/pull/659", mergedLabel: "Şubat 2026" },
+          { number: 767, title: "fix(cli): add early Node.js version check wrapper", url: "https://github.com/NodeSecure/cli/pull/767", mergedLabel: "Haziran 2026" },
+        ],
       },
     ],
     clientProof:
