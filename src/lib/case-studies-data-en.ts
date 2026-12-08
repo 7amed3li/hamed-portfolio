@@ -8,7 +8,7 @@ export const caseStudies: CaseStudy[] = [
     metaDescription:
       "QR attendance system built by Hamed Mohamed for 1,713 users (1,666 students, 40 academics, 7 admins) across 6 faculties: 98% latency reduction, 99.9% uptime.",
     category: "Full-Stack System · Performance Engineering",
-    year: "2025–Present",
+    year: "2025–2026",
     tags: ["Node.js", "React.js", "PostgreSQL", "Redis", "Docker", "QR", "Admin Dashboard"],
     heroStat: { value: "1,713", label: "Users in Production" },
     problem:
@@ -83,6 +83,7 @@ export const caseStudies: CaseStudy[] = [
     clientProof:
       "This is a live production system, not a demo. It runs every day for real students and faculty at Tokat Gaziosmanpaşa University, Turkey. The admin panel is accessible at yzdd.gop.edu.tr/qr-admin/ and the student UI at yzdd.gop.edu.tr/qr-ui/.",
     cta: "If you need an attendance system for your school, company, or event, Hamed can build one for you.",
+    liveUrl: "https://yzdd.gop.edu.tr/qr-ui/",
   },
   {
     slug: "kardesler-restaurant-platform",
@@ -183,6 +184,7 @@ export const caseStudies: CaseStudy[] = [
     clientProof:
       "These contributions are public and verifiable on GitHub under the NodeSecure organization. They demonstrate Hamed's ability to work on real security tooling, understand complex AST analysis code, and contribute clean, tested improvements to a production open-source project used by developers globally.",
     cta: "If you need security expertise applied to your application (code review, vulnerability scanning, or security architecture) Hamed can help.",
+    liveUrl: "https://github.com/NodeSecure",
   },
   {
     slug: "dragonsploit",
@@ -482,7 +484,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Healix Medical: 5-Language International Patient Coordination Platform",
     metaTitle: "Healix Medical Case Study | 5-Language Healthcare Platform | Hamed Mohamed",
     metaDescription:
-      "Case study: 5-language patient coordination platform in Istanbul. 355 pages in the live sitemap, Arabic RTL, 33 contracted healthcare facilities.",
+      "Case study: 5-language patient coordination platform in Istanbul. Full live sitemap registered in Search Console, Arabic RTL, 33 contracted healthcare facilities in Türkiye.",
     category: "Corporate & Healthcare Platforms · Next.js 16 · Multilingual SEO & GEO",
     year: "2026",
     tags: [
@@ -496,20 +498,20 @@ export const caseStudies: CaseStudy[] = [
       "Privacy-First Enquiry API",
     ],
     heroStat: {
-      value: "355 sitemap pages registered in Search Console",
+      value: "Full sitemap registered in Search Console",
       label: "5 languages (native Arabic RTL), 12 medical specialties, 11 guides & 33 contracted facilities",
     },
     problem:
       "Healix Medical, an Istanbul-based international patient coordination company, had no official website, causing prospective international patients to land on third-party marketplaces instead. They needed an authoritative, privacy-first platform across 5 languages (Arabic RTL, English, French, Russian, and Turkish) covering 12 medical coordination specialties, 11 guides, and a directory of 33 contracted healthcare facilities, each with its own page, without collecting sensitive medical files on-site or making clinical promises.",
     solution:
-      "I designed and engineered the platform end-to-end using Next.js 16.4 App Router, React 19 Server Components, and Tailwind CSS v4 logical properties. I built a zero-dependency prebuild i18n verification gate (validate-i18n.mjs) enforcing 100% key parity across 1,556 content keys in each of the 5 locales before compilation. For search and AI discovery, I implemented a 355-URL multilingual XML image sitemap with reciprocal hreflang tags, resolved www vs non-www canonical alignment, added an AI-crawler-aware Edge Proxy serving instant 200 OK SSR responses, and shipped a privacy-first enquiry API with honeypot and fill-duration anti-bot guards.",
+      "I designed and engineered the platform end-to-end using Next.js 16.4 App Router, React 19 Server Components, and Tailwind CSS v4 logical properties. I built a zero-dependency prebuild i18n verification gate (validate-i18n.mjs) enforcing 100% key parity across 1,556 content keys in each of the 5 locales before compilation. For search and AI discovery, I implemented a full multilingual XML image sitemap with reciprocal hreflang tags, resolved www vs non-www canonical alignment, added an AI-crawler-aware Edge Proxy serving instant 200 OK SSR responses, and shipped a privacy-first enquiry API with honeypot and fill-duration anti-bot guards.",
     technologies: [
       "Next.js 16.4 (App Router & Static Site Generation)",
       "React 19 Server Components",
       "TypeScript 5",
       "Tailwind CSS v4 Logical Properties (0.00 CLS Native Arabic RTL)",
       "Build-Time i18n Schema Verifier (validate-i18n.mjs · 1,556 keys per locale)",
-      "355-URL Multilingual XML Image Sitemap & Reciprocal Hreflang",
+      "Multilingual XML Image Sitemap & Reciprocal Hreflang",
       "AI-Crawler Edge Proxy + /llms.txt & /llms-full.txt (GEO)",
       "Privacy-First Webhook / Resend Enquiry API + Anti-Bot Guards",
     ],
@@ -517,17 +519,17 @@ export const caseStudies: CaseStudy[] = [
       {
         metric: "Sitemap Registered in Search Console and Bing Webmaster Tools",
         description:
-          "The full 355-URL sitemap is registered in Google Search Console and Bing Webmaster Tools, so all 5 language versions are submitted for indexing.",
+          "The full sitemap is registered in Google Search Console and Bing Webmaster Tools, so all 5 language versions are submitted for indexing.",
       },
       {
-        metric: "355 Pages in the Live Sitemap Across 5 Languages",
+        metric: "Full Live Sitemap Across 5 Languages",
         description:
-          "The live sitemap lists 355 URLs across Arabic (native RTL), English, French, Russian, and Turkish, covering 12 specialties, 11 guides, and a dedicated page for each of the 33 contracted healthcare facilities.",
+          "The live sitemap lists every page across Arabic (native RTL), English, French, Russian, and Turkish, covering 12 specialties, 11 guides, and a dedicated page for each of the 33 contracted healthcare facilities.",
       },
       {
         metric: "33-Facility Interactive Healthcare Directory",
         description:
-          "Searchable registry of 33 contracted healthcare facilities across 13 Turkish cities (Medical Park, Liv Hospital, İstinye & Aydın University), each with its own page in 5 languages.",
+          "Searchable registry of 33 contracted healthcare facilities in Türkiye (Medical Park, Liv Hospital, İstinye & Aydın University), each with its own page in 5 languages.",
       },
       {
         metric: "Privacy-First Architecture & Zero Clinical Drift",
@@ -559,7 +561,7 @@ export const caseStudies: CaseStudy[] = [
       {
         src: "/case-studies/healix-medical/tablet-facilities.png",
         alt: "Healix Medical Tablet View of 33 Contracted Healthcare Facilities Directory",
-        caption: "Tablet (820×1080) interactive directory filtering 33 contracted healthcare facilities across 13 Turkish cities",
+        caption: "Tablet (820×1080) interactive directory filtering 33 contracted healthcare facilities in Türkiye",
       },
       {
         src: "/case-studies/healix-medical/mobile-en.jpg",

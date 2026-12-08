@@ -8,7 +8,7 @@ export const caseStudies: CaseStudy[] = [
     metaDescription:
       "6 fakültede 1.713 aktif kullanıcıya (1.666 öğrenci, 40 akademisyen, 7 yönetici) hizmet veren, %98 gecikme azalması sağlayan QR yoklama sistemi vaka analizi.",
     category: "Full-Stack Sistem · Performans Mühendisliği",
-    year: "2025–Günümüz",
+    year: "2025–2026",
     tags: ["Node.js", "React.js", "PostgreSQL", "Redis", "Docker", "QR", "Yönetici Paneli"],
     heroStat: { value: "1.713", label: "Canlı Kullanıcı" },
     problem:
@@ -83,6 +83,7 @@ export const caseStudies: CaseStudy[] = [
     clientProof:
       "Bu, bir demo değil, canlı bir sistemdir. Türkiye'de Tokat Gaziosmanpaşa Üniversitesi'nde gerçek öğrenciler ve öğretim üyeleri tarafından her gün çalışmaktadır. Yönetici paneline yzdd.gop.edu.tr/qr-admin/ ve öğrenci arayüzüne yzdd.gop.edu.tr/qr-ui/ adresinden erişilebilir.",
     cta: "Okulunuz, şirketiniz veya etkinliğiniz için bir yoklama sistemine ihtiyacınız varsa, Hamed sizin için bir tane geliştirebilir.",
+    liveUrl: "https://yzdd.gop.edu.tr/qr-ui/",
   },
   {
     slug: "kardesler-restaurant-platform",
@@ -183,6 +184,7 @@ export const caseStudies: CaseStudy[] = [
     clientProof:
       "Bu katkılar NodeSecure organizasyonu altında GitHub'da herkese açık ve doğrulanabilirdir. Hamed'in gerçek güvenlik araçları üzerinde çalışma, karmaşık AST analiz kodunu anlama ve küresel olarak geliştiriciler tarafından kullanılan bir açık kaynak (open-source) projesine temiz, test edilmiş iyileştirmeler ekleme yeteneğini göstermektedir.",
     cta: "Uygulamanız için güvenlik uzmanlığına (kod incelemesi, güvenlik açığı taraması veya güvenlik mimarisi) ihtiyacınız varsa, Hamed yardımcı olabilir.",
+    liveUrl: "https://github.com/NodeSecure",
   },
   {
     slug: "dragonsploit",
@@ -482,7 +484,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Healix Medical: 5 Dilli Uluslararası Hasta Koordinasyon Platformu",
     metaTitle: "Healix Medical Vaka Analizi | 5 Dilli Sağlık Platformu | Hamed Mohamed",
     metaDescription:
-      "İstanbul'da 5 dilde (Arapça RTL) hasta koordinasyon platformu: canlı site haritasında 355 sayfa ve 33 anlaşmalı sağlık tesisi rehberi.",
+      "İstanbul'da 5 dilde (Arapça RTL) hasta koordinasyon platformu: Search Console'a kayıtlı eksiksiz site haritası ve 33 anlaşmalı sağlık tesisi rehberi.",
     category: "Kurumsal & Sağlık Platformları · Next.js 16 · Çok Dilli SEO & GEO",
     year: "2026",
     tags: [
@@ -496,20 +498,20 @@ export const caseStudies: CaseStudy[] = [
       "Gizlilik Öncelikli İletişim API",
     ],
     heroStat: {
-      value: "Search Console'a kayıtlı 355 sayfalık site haritası",
+      value: "Search Console'a kayıtlı eksiksiz site haritası",
       label: "5 dil (doğal Arapça RTL), 12 tıbbi branş, 11 rehber ve 33 anlaşmalı sağlık tesisi",
     },
     problem:
       "İstanbul merkezli uluslararası hasta koordinasyon şirketi Healix Medical'in resmi bir web sitesi yoktu ve yurt dışından araştırma yapan hastalar aracı pazar yerlerine yöneliyordu. Şirketin 5 dilde (Arapça RTL, İngilizce, Fransızca, Rusça ve Türkçe) 12 koordinasyon branşını, 11 rehberi ve her birine özel sayfası olan 33 anlaşmalı sağlık tesisini sunan; tıbbi vaat içermeyen ve hasta dosyası depolamayan güvenilir bir platforma ihtiyacı vardı.",
     solution:
-      "Platformu Next.js 16.4 App Router, React 19 Server Components ve Tailwind CSS v4 mantıksal özellikleri ile sıfırdan tasarlayıp geliştirdim. Derleme öncesinde 5 dilin her birindeki 1.556 içerik anahtarını doğrulayan sıfır bağımlılıklı bir i18n kontrol betiği (validate-i18n.mjs) kurdum. Karşılıklı hreflang etiketlerine sahip 355 URL'lik görsel site haritası, www kanonik hizalaması, yapay zeka botlarına 200 OK SSR yanıtı veren Edge Proxy, llms.txt dosyaları ve bot korumalı gizlilik-öncelikli iletişim API'si uyguladım.",
+      "Platformu Next.js 16.4 App Router, React 19 Server Components ve Tailwind CSS v4 mantıksal özellikleri ile sıfırdan tasarlayıp geliştirdim. Derleme öncesinde 5 dilin her birindeki 1.556 içerik anahtarını doğrulayan sıfır bağımlılıklı bir i18n kontrol betiği (validate-i18n.mjs) kurdum. Karşılıklı hreflang etiketlerine sahip eksiksiz görsel site haritası, www kanonik hizalaması, yapay zeka botlarına 200 OK SSR yanıtı veren Edge Proxy, llms.txt dosyaları ve bot korumalı gizlilik-öncelikli iletişim API'si uyguladım.",
     technologies: [
       "Next.js 16.4 (App Router & Statik Sayfa Üretimi)",
       "React 19 Server Components",
       "TypeScript 5",
       "Tailwind CSS v4 Logical Properties (0.00 CLS Doğal Arapça RTL)",
       "Derleme Zamanı i18n Doğrulayıcı (validate-i18n.mjs · 4.395 metin)",
-      "355 URL Görsel XML Site Haritası & Karşılıklı Hreflang",
+      "Görsel XML Site Haritası & Karşılıklı Hreflang",
       "AI Bot Edge Proxy + /llms.txt & /llms-full.txt (GEO)",
       "Gizlilik Öncelikli Webhook / Resend API + Anti-Bot Koruması",
     ],
@@ -517,17 +519,17 @@ export const caseStudies: CaseStudy[] = [
       {
         metric: "Site Haritası Search Console ve Bing Webmaster Tools'a Kayıtlı",
         description:
-          "355 URL'lik site haritasının tamamı Google Search Console ve Bing Webmaster Tools'a kaydedildi ve 5 dilin tamamını kapsıyor.",
+          "Site haritasının tamamı Google Search Console ve Bing Webmaster Tools'a kaydedildi ve 5 dilin tamamını kapsıyor.",
       },
       {
-        metric: "5 Dilde Canlı Site Haritasında 355 Sayfa",
+        metric: "5 Dilde Eksiksiz Canlı Site Haritası",
         description:
-          "Canlı site haritası Arapça (tam RTL), İngilizce, Fransızca, Rusça ve Türkçe dillerinde 355 URL listeler: 12 branş, 11 rehber ve 33 anlaşmalı sağlık tesisinin her birine özel sayfa.",
+          "Canlı site haritası Arapça (tam RTL), İngilizce, Fransızca, Rusça ve Türkçe dillerinde tüm sayfaları listeler: 12 branş, 11 rehber ve 33 anlaşmalı sağlık tesisinin her birine özel sayfa.",
       },
       {
         metric: "33 Anlaşmalı Sağlık Kurumu Rehberi",
         description:
-          "13 Türkiye şehrindeki 33 anlaşmalı sağlık tesisini (Medical Park, Liv Hospital, İstinye ve Aydın Üniversitesi) filtreleyen etkileşimli rehber.",
+          "Türkiye genelindeki 33 anlaşmalı sağlık tesisini (Medical Park, Liv Hospital, İstinye ve Aydın Üniversitesi) filtreleyen etkileşimli rehber.",
       },
       {
         metric: "Gizlilik Öncelikli Mimari & Sıfır Veri Riski",

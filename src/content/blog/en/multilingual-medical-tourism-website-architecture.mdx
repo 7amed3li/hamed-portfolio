@@ -1,6 +1,6 @@
 ---
 title: "5-Language Medical Tourism Website Architecture: Arabic RTL & Privacy"
-description: "How to build a 5-language international patient coordination platform in Next.js 16 with native Arabic RTL, a 355-URL sitemap, and privacy-first forms."
+description: "How to build a 5-language international patient coordination platform in Next.js 16 with native Arabic RTL, a full multilingual sitemap, and privacy-first forms."
 lang: "en"
 translationKey: "multilingual-medical-tourism-website-architecture"
 date: "2026-11-23"
@@ -34,13 +34,13 @@ When a patient or family member abroad searches for organ transplant regulations
 | **Arabic RTL Quality** | Generic template | Frequent CSS & font shift | **0.00 CLS server-rendered logical RTL** |
 | **Translation Integrity** | Manual copy-paste | Silent missing strings at runtime | **Build-time schema gate (4,395 keys)** |
 | **Patient Privacy** | Shared lead database | Plugin database exposure | **Zero medical file storage, webhook API** |
-| **Google & AI Search (GEO)** | Ranks the marketplace | Bloated markup | **355-URL XML sitemap + `llms.txt`** |
+| **Google & AI Search (GEO)** | Ranks the marketplace | Bloated markup | **Full XML sitemap + `llms.txt`** |
 
 ---
 
 ## Build-Time i18n Parity Gate: Catching Missing Translations Before Deployment
 
-In a 5-language medical platform covering 12 specialties and 11 guides (`355 URLs in the live sitemap`), a single missing translation key in Arabic or Russian breaks user trust. Instead of checking translations at runtime, we enforce 100% key parity during `prebuild`:
+In a 5-language medical platform covering 12 specialties and 11 guides (`the full live sitemap`), a single missing translation key in Arabic or Russian breaks user trust. Instead of checking translations at runtime, we enforce 100% key parity during `prebuild`:
 
 ```ts
 // scripts/validate-i18n.mjs: Zero-dependency build-time translation parity check
@@ -77,10 +77,10 @@ export function assertLocaleParity(
 
 I designed and engineered this exact architecture for **[Healix Medical](https://www.healixistanbul.com.tr)**, an international patient coordination platform in Istanbul:
 
-- **355 URLs in the live sitemap** across **5 languages** (`AR` native RTL, `EN`, `FR`, `RU`, `TR`).
+- **Full live sitemap** across **5 languages** (`AR` native RTL, `EN`, `FR`, `RU`, `TR`).
 - **12 medical specialty coordination pages** + **11 guides** per language, including the Turkish transplant law & Ethics Commission guides.
-- **33 contracted healthcare facilities** (Medical Park, Liv Hospital, İstinye & Aydın University centers) in an interactive searchable directory across 13 Turkish cities.
-- Full **355-URL sitemap** registered in Google Search Console, covering all 5 languages.
+- **33 contracted healthcare facilities** (Medical Park, Liv Hospital, İstinye & Aydın University centers) in an interactive searchable directory across Türkiye.
+- Full **sitemap** registered in Google Search Console, covering all 5 languages.
 - Read the full engineering breakdown in the **[Healix Medical Case Study](/en/case-studies/healix-medical-platform)**, see the **[Medical Tourism Website Development service](/en/services/medical-tourism-website-development)** if you run a clinic or coordination company, or view the **[live developer attribution on healixistanbul.com.tr](https://www.healixistanbul.com.tr/en/tasarim-gelistirme)**.
 
 <CTA />

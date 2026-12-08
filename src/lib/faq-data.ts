@@ -340,7 +340,7 @@ export const faqData = {
         questions: [
           {
             q: "Hamed Mohamed kimdir?",
-            a: "Hamed Mohamed; React, Next.js, Node.js ve PostgreSQL kullanarak web siteleri, yönetim panelleri, arka uç (backend) API'leri, QR yoklama sistemleri ve güvenli web uygulamaları geliştiren bir Full-Stack Mühendisidir. Günlük 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)sı olan sistemler kurma üretim tecrübesine sahiptir.",
+            a: "Hamed Mohamed; React, Next.js, Node.js ve PostgreSQL kullanarak web siteleri, yönetim panelleri, arka uç (backend) API'leri, QR yoklama sistemleri ve güvenli web uygulamaları geliştiren bir Full-Stack Mühendisidir. 1.713 aktif kullanıcıya (1.666 öğrenci ve 40 akademisyen ve 7 yönetici) hizmet veren sistemler kurma üretim tecrübesine sahiptir.",
           },
           {
             q: "Hamed Mohamed neler geliştirir?",
