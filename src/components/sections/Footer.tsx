@@ -43,9 +43,9 @@ export function Footer({ lang }: { lang: string }) {
     },
     tr: {
       services: "Hizmetler",
-      caseStudies: "Örnek Olaylar",
+      caseStudies: "Vaka Çalışmaları",
       quickLinks: "Hızlı Bağlantılar",
-      hire: "Beni İşe Al",
+      hire: "İşe Al",
       faq: "SSS",
       pricingGuide: "Web Tasarım Fiyatları",
       home: "Ana Sayfa",
