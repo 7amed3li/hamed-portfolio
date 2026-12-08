@@ -46,28 +46,28 @@ export const servicesData: ServicePage[] = [
       "My work is live and you can inspect it yourself: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 languages, prices in 6 currencies, commission-free WhatsApp ordering), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 languages, 960 pages, daily menu), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 branches, 5 languages, 142 products, admin panel), and Genç Group (gencgroupinsaat.com.tr, a dual-brand corporate site for construction and automotive, with a live 8-stage project diary).",
     faq: [
       {
-        q: "Can you build a website for a small business?",
-        a: "Yes. Whether you need a simple 1-page site or a multi-page business website, Hamed can design and build it using modern tools that make it fast and professional.",
+        q: "How is the price determined?",
+        a: "Starting prices are published: from $350 for a landing page or one-page website, from $750 for a multi-page, multilingual company website with an admin panel, and from $1,400 for custom systems. What moves the price inside those ranges is the number of pages and languages and features like ordering, booking or payments. The exact price is fixed in writing on WhatsApp within 10 minutes once the scope is clear, with no hidden fees.",
       },
       {
-        q: "Can you build a landing page for my product?",
-        a: "Absolutely. Landing pages are one of the most effective ways to convert visitors into customers. Hamed builds clean, fast landing pages focused on your message and your CTA.",
+        q: "What do you need from me before we start?",
+        a: "Your menu or service list with current prices, photos of your place and what you sell, your logo if you have one, and the languages your customers speak. If something is missing, you get the exact list in writing from me. The site is built around your real content, not stock photos and placeholder text, because that is what your customers trust and what Google can index.",
       },
       {
         q: "How long does it take to build a website?",
-        a: "A simple landing page can be ready in a few days. A full business website typically takes 1–3 weeks depending on the number of pages and features needed.",
+        a: "Three things set the pace: how many pages and languages the site has, how quickly your content is ready, and how fast your feedback comes back on the staged previews. Before work starts, the scope and the delivery order are fixed in writing, and you watch the site take shape in stages instead of seeing it for the first time at the end.",
       },
       {
-        q: "Will the website work on mobile?",
-        a: "Yes. Every website Hamed builds is responsive, it looks and works great on phones, tablets, and desktops.",
+        q: "Do I own the website, the domain and the code?",
+        a: "Yes, all of it. The domain is registered in your name, the site runs on your accounts, and you receive the full source code and your admin login. Nothing is rented from me, so you can move the site to another host or hand it to a different developer whenever you want.",
       },
       {
-        q: "Can you build a website in Arabic?",
-        a: "Yes. Hamed has built multilingual websites with full RTL (right-to-left) support for Arabic, as well as English and Turkish.",
+        q: "What happens after the website goes live?",
+        a: "You update prices, menus and photos yourself in the admin panel, with no developer in the loop. Every project includes 30 days of free technical support after launch for anything that does not work as agreed. Adjustments on the delivered stages are covered by the two included revision rounds, and new pages or features later are scoped and priced in writing before I start.",
       },
       {
-        q: "How is the price determined?",
-        a: "Starting prices are published: from $350 for a landing page or one-page website, from $750 for a multi-page, multilingual company website with an admin panel, and from $1,400 for custom systems. What moves the price inside those ranges is the number of pages and languages and features like ordering, booking or payments. The exact price is fixed in writing on WhatsApp within 10 minutes once the scope is clear, with no hidden fees.",
+        q: "I take orders through delivery platforms now. Do I have to give them up?",
+        a: "No. Your own website adds a channel that answers to you: orders placed there reach you on WhatsApp and carry no commission. Keep the platforms for discovery if they bring you new faces, and move your repeat customers to your own site, where the same order costs you nothing in commission.",
       },
     ],
   },
@@ -277,28 +277,32 @@ export const servicesData: ServicePage[] = [
       "Built the Node.js backend for a QR attendance system that went from 94.91ms response time down to 1.53ms, a 98% improvement, while handling 653 requests per second at peak load.",
     faq: [
       {
-        q: "What is a backend and why do I need it?",
-        a: "The backend is the server-side of your application. It stores your data, handles business logic, and responds to requests from your frontend or mobile app. Without a backend, your app can't save data or process transactions.",
+        q: "How much does a Node.js backend cost?",
+        a: "A standalone backend is custom work and starts at $1,400. What moves the price is the size of the API surface, the integrations it must talk to (payments, file storage, messaging, third-party services), authentication, and whether the database is designed from scratch or untangled from an existing one. The exact price is fixed in writing once the API surface is listed, before building starts.",
       },
       {
-        q: "Can you connect my frontend to a backend?",
-        a: "Yes. Hamed can build a backend API that your existing React, Next.js, or mobile frontend can connect to.",
+        q: "What do you need from me to build the backend?",
+        a: "Your frontend or its screens, a plain list of what the app must store and do (accounts, orders, payments, files), and the third-party services it has to connect to. If a database or a partial backend already exists, access to it. That is enough for me to fix the API surface, the scope and the price in writing.",
       },
       {
-        q: "Can you improve my existing Node.js backend?",
-        a: "Yes. Hamed can review your current backend, identify bottlenecks, and optimize queries, caching, and architecture to improve performance.",
+        q: "I already have a Node.js backend, but it is slow and unreliable. Can you take it over?",
+        a: "Yes, and it is a common starting point. I read the code and measure where the time actually goes before touching anything; the university backend I rebuilt went from 94.91ms to 1.53ms average response time. Any fix is scoped and priced in writing first, and you get a plain-language explanation of what was wrong.",
       },
       {
-        q: "Do you work with databases?",
-        a: "Yes. Hamed works with PostgreSQL, MongoDB, MySQL, and Redis. He can design your database schema and write optimized queries.",
+        q: "Which database will my backend run on?",
+        a: "PostgreSQL is my default for business data: it stays reliable as records grow and it reports well. I model it with Prisma and ship migrations with the code. If your project already runs on MongoDB or MySQL, I work with what you have instead of forcing a move. The attendance platform I built migrated 25,019 records into PostgreSQL.",
       },
       {
-        q: "Do you build backends with PostgreSQL and Prisma?",
-        a: "Yes, that is my main stack. I design the PostgreSQL schema, model it with Prisma ORM, write migrations, and optimize the queries that turn out slow in production. The attendance system I built migrated 25,019 records into this setup.",
+        q: "Do I own the backend, the code and the data?",
+        a: "Yes. The backend is deployed on your server or cloud account, the database lives in your infrastructure, and you receive the full source code. Your data is never held on accounts you cannot reach, and the handover documentation lets another developer continue from where I stopped if you ever switch.",
       },
       {
-        q: "Do you build Express.js APIs?",
-        a: "Yes. I build REST APIs with Express.js: routing, middleware, input validation, authentication and error handling, documented so your frontend or mobile team can integrate quickly.",
+        q: "What happens after the backend goes live?",
+        a: "Day-to-day running is yours, with the documentation covering configuration and how the system is operated. Every project includes 30 days of free technical support after launch for anything that does not work as agreed. New endpoints or bigger changes later are scoped and priced in writing before work starts.",
+      },
+      {
+        q: "How long does a backend take?",
+        a: "It depends on the size of the API surface, the number of integrations, and how much existing code is involved. What I can fix in advance is the order: endpoints are delivered in stages against a written scope, so your frontend work starts early against finished parts instead of waiting for a single delivery date.",
       },
     ],
   },
@@ -347,28 +351,32 @@ export const servicesData: ServicePage[] = [
       "Built a full admin dashboard for a QR attendance system used by university staff across 42 courses, 13 departments & 6 faculties. The panel allows managing students, viewing attendance records, and monitoring system health, all from a browser.",
     faq: [
       {
-        q: "What is an admin panel?",
-        a: "An admin panel is a private web page where you and your team can manage your application's data (users, content, orders, reports) without touching code.",
+        q: "How much does a custom admin panel cost?",
+        a: "A panel that ships inside a website build sits within the published website tiers, from $750 for a company website with an admin panel. A standalone panel for a system you already run is custom work from $1,400. What moves the price is the number of screens, the roles your team needs, and the reports and exports. The screen list and the fixed price are agreed in writing before building starts.",
       },
       {
-        q: "Can multiple people use the admin panel at the same time?",
-        a: "Yes. Hamed can build role-based access so different team members (admin, manager, viewer) have different permissions.",
+        q: "What do you need from me before we start?",
+        a: "A plain list of what your team manages every day (orders, users, products, records), who should be able to see or change each part, and your current data if there is any: a database, or the spreadsheets your team works from today. Spreadsheets are genuinely useful here; they show the real structure of your data faster than a meeting does.",
       },
       {
-        q: "Can the dashboard show charts and reports?",
-        a: "Yes. Hamed can add data visualizations like line charts, bar charts, and summary statistics to help you understand your business data at a glance.",
+        q: "Can you add an admin panel to my existing website or system?",
+        a: "Yes, and it is the most common way these projects start. The panel is built against your existing database and your site keeps running while it is built. I have done exactly this for a three-branch restaurant platform whose website was already live; its owner now manages menus and prices from the panel instead of calling a developer.",
       },
       {
-        q: "Can I use it on my phone?",
-        a: "Yes. Dashboards Hamed builds are responsive and work on both desktop and mobile browsers.",
+        q: "Can different people on my team have different permissions?",
+        a: "Yes. Every login carries a role, and each role sees and changes only what it is allowed to. On the restaurant panel I built, developer, owner and admin accounts manage the same menu with different rights, so a staff login can update a price without being able to touch user accounts or settings.",
       },
       {
-        q: "Can you add an admin panel to my existing website?",
-        a: "Yes. I can build a custom admin panel on top of your current system so you manage content, orders or users yourself, with logins and roles for your team, instead of asking a developer for every change.",
+        q: "Do I own the panel and our data?",
+        a: "Yes. The panel runs on your accounts, your team logs in with its own accounts, and the data stays in your database. You also receive the source code, so your access never depends on me being available.",
+      },
+      {
+        q: "What happens after my team starts using the panel?",
+        a: "Your team runs the daily work in the panel without a developer. Every project includes 30 days of free technical support after launch for anything that does not work as agreed, and the delivered stages include two revision rounds for adjustments once your team has worked with the real screens. New screens or reports later are scoped and priced in writing first.",
       },
       {
         q: "Which admin panels have you already built?",
-        a: "Two live examples: the role-based admin panel of a three-branch restaurant platform, where developer, owner and admin roles manage the menu with different permissions, and the university attendance dashboard used across 6 faculties. The restaurant case study on my site walks through the panel in detail.",
+        a: "Two live examples: the admin panel of a three-branch restaurant platform, where the owner manages menus, prices and branches, and the university attendance dashboard used across 6 faculties, 13 departments and 42 courses. The restaurant case study on my site walks through its panel in detail.",
       },
     ],
   },
@@ -625,7 +633,7 @@ export const servicesData: ServicePage[] = [
     ],
     technologies: ["Node.js", "React.js", "PostgreSQL", "Redis", "JWT", "Docker", "QR Code libraries"],
     businessValue:
-      "Manual attendance tracking wastes time and is easy to cheat. A QR system saves hours per week, gives you accurate records, and generates reports automatically. Hamed built one that runs in production for 1,713 active users (1,666 students & 40 academics + 7 admins) daily.",
+      "Manual attendance tracking wastes time and is easy to cheat. A QR system saves hours per week, gives you accurate records, and generates reports automatically. Hamed built one that runs in production for 1,713 active users (1,666 students & 40 academics + 7 admins), averaging about 300 check-ins a day.",
     processSteps: [
       {
         title: "Your structure mapped first",

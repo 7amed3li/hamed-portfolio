@@ -46,32 +46,28 @@ export const servicesData: ServicePage[] = [
       "Yaptığım işler yayında ve incelenebilir durumda: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 dil, 6 para biriminde fiyat, komisyonsuz WhatsApp siparişi), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 dil, 960 sayfa, günlük menü), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 şube, 5 dil, 142 ürün, yönetim paneli) ve Genç Group (gencgroupinsaat.com.tr, inşaat ve otomotiv için iki markalı kurumsal site, 8 aşamalı canlı proje günlüğü).",
     faq: [
       {
-        q: "Küçük bir işletme için web sitesi oluşturabilir misiniz?",
-        a: "Evet. İster basit 1 sayfalık bir siteye, ister çok sayfalı bir işletme web sitesine ihtiyacınız olsun, hızlı ve profesyonel olması için modern araçlar kullanarak tasarlayıp oluşturabilirim.",
-      },
-      {
-        q: "Ürünüm için bir açılış sayfası yapabilir misiniz?",
-        a: "Kesinlikle. Açılış sayfaları (landing pages), ziyaretçileri müşteriye dönüştürmenin en etkili yollarından biridir. Sadece mesajınıza ve yönlendirmenize odaklanan temiz, hızlı açılış sayfaları tasarlıyorum.",
-      },
-      {
-        q: "Bir web sitesini oluşturmak ne kadar sürer?",
-        a: "Basit bir açılış sayfası birkaç gün içinde hazır olabilir. Tam bir işletme web sitesi, gereken sayfa sayısına ve özelliklere bağlı olarak genellikle 1-3 hafta sürer.",
-      },
-      {
-        q: "Web sitesi mobilde çalışacak mı?",
-        a: "Evet. Oluşturduğum her web sitesi duyarlıdır (responsive); telefonlarda, tabletlerde ve masaüstü bilgisayarlarda harika görünür ve çalışır.",
-      },
-      {
-        q: "Arapça bir web sitesi yapabilir misiniz?",
-        a: "Evet. İngilizce ve Türkçe'nin yanı sıra Arapça (sağdan sola) (RTL) tam destekli çok dilli web siteleri geliştirdim.",
-      },
-      {
         q: "Fiyat nasıl belirleniyor?",
         a: "Başlangıç fiyatları açıktır: tek sayfalık site veya açılış sayfası 9.500 TL'den, çok sayfalı ve çok dilli kurumsal site 19.500 TL'den, özel yazılım 35.000 TL'den başlar. Bu aralıkların içinde fiyatı belirleyen; sayfa ve dil sayısı ile sipariş, rezervasyon veya ödeme gibi özelliklerdir. Kesin fiyat, kapsam netleşince WhatsApp üzerinden 10 dakika içinde yazılı olarak sabitlenir; gizli ücret yoktur.",
       },
       {
-        q: "Web sitesi yaptırmak istiyorum, süreç nasıl başlıyor?",
-        a: "WhatsApp'tan işletmenizi kısaca anlatmanız yeterli. İhtiyacınızı dinler, size yazılı kapsam ve fiyat teklifi gönderirim. Onaylarsanız tasarımı ve içeriği birlikte netleştirir, siteyi kurar ve yayına alırım; ajans yok, doğrudan benimle çalışırsınız.",
+        q: "Başlamadan önce benden neye ihtiyacınız var?",
+        a: "Menünüz veya hizmet listeniz ve güncel fiyatlarınız, işletmenizin ve ürünlerinizin fotoğrafları, varsa logonuz ve müşterilerinizin konuştuğu diller. Bir şey eksikse, tam listeyi size yazılı olarak gönderirim. Site, stok fotoğraflar ve doldurma metinlerle değil, gerçek içeriğinizle kurulur; müşterinizin güvendiği ve Google'ın dizine eklediği şey odur.",
+      },
+      {
+        q: "Bir web sitesi ne kadar sürede hazır olur?",
+        a: "Süreyi üç şey belirler: sitenin kaç sayfa ve kaç dilden oluştuğu, içeriğinizin (menü, fiyatlar, fotoğraflar) ne kadar çabuk hazır olduğu ve aşamalı önizlemelere dönüş hızınız. İşe başlamadan önce kapsam ve teslim sırası yazılı olarak sabitlenir; siteyi en sonda ilk kez görmek yerine, aşama aşama şekillenişini izlersiniz.",
+      },
+      {
+        q: "Web sitesi, alan adı ve kod bana mı ait?",
+        a: "Evet, hepsi sizin. Alan adı sizin adınıza kayıtlıdır, site sizin hesaplarınızda çalışır ve kaynak kodun tamamı ile yönetici girişiniz size teslim edilir. Benden kiralanan hiçbir şey yok; siteyi istediğiniz zaman başka bir sunucuya taşıyabilir veya başka bir geliştiriciye devredebilirsiniz.",
+      },
+      {
+        q: "Site yayına girdikten sonra ne olur?",
+        a: "Fiyatları, menüleri ve fotoğrafları yönetici panelinden kendiniz güncellersiniz; arada geliştirici beklemezsiniz. Her projede, anlaştığımız gibi çalışmayan her şey için yayın sonrası 30 gün ücretsiz teknik destek vardır. Teslim edilen aşamalardaki düzeltmeler, dahil olan iki revizyon turu kapsamındadır; sonradan istenen yeni sayfa ve özellikler, başlamadan önce yazılı olarak kapsam ve fiyatla netleşir.",
+      },
+      {
+        q: "Şu an teslimat platformlarından sipariş alıyorum. Onları bırakmak zorunda mıyım?",
+        a: "Hayır. Kendi siteniz, size bağlı bir kanal ekler: oradan gelen siparişler WhatsApp üzerinden doğrudan size ulaşır ve komisyon ödemezsiniz. Platformları yeni müşteri keşfi için tutabilir, tekrar eden müşterilerinizi kendi sitenize taşıyabilirsiniz; aynı sipariş orada size komisyona mal olmaz.",
       },
     ],
   },
@@ -281,28 +277,32 @@ export const servicesData: ServicePage[] = [
       "Bir QR yoklama sistemi için geliştirdiği Node.js API'sinin yanıt süresini %98'lik bir iyileştirmeyle 94.91ms'den 1.53ms'ye düşürdü ve aynı anda saniyede 653 isteği (req/s) başarıyla işleyebilmesini sağladı.",
     faq: [
       {
-        q: "Backend nedir ve neden ihtiyacım var?",
-        a: "Backend (arka yüz), uygulamanızın sunucu tarafıdır. Verilerinizi depolar, iş mantığını yönetir ve ön yüzünüzden veya mobil uygulamanızdan gelen isteklere yanıt verir. Bir backend olmadan uygulamanız verileri kaydedemez veya işlemleri gerçekleştiremez.",
+        q: "Node.js backend geliştirme ne kadara mal olur?",
+        a: "Tek başına bir backend özel iştir ve 35.000 TL'den başlar. Fiyatı belirleyen; API yüzeyinin büyüklüğü, bağlanacağı entegrasyonlar (ödeme, dosya depolama, mesajlaşma, üçüncü taraf servisler), kimlik doğrulama ve veritabanının sıfırdan mı tasarlanacağı yoksa mevcut bir yapının mı düzeltileceğidir. Kesin fiyat, API yüzeyi listelendikten sonra, işe başlamadan önce yazılı olarak sabitlenir.",
       },
       {
-        q: "Ön yüzümü bir backend sistemine bağlayabilir misiniz?",
-        a: "Evet. Mevcut React, Next.js veya mobil ön yüzünüzün bağlanabileceği bir backend API'si oluşturabilirim.",
+        q: "Backend'i kurmak için benden neye ihtiyacınız var?",
+        a: "Ön yüzünüz veya ekranları, uygulamanın saklaması ve yapması gerekenlerin sade bir listesi (hesaplar, siparişler, ödemeler, dosyalar) ve bağlanması gereken üçüncü taraf servisler. Mevcut bir veritabanı veya yarım bir backend varsa ona erişim. API yüzeyini, kapsamı ve fiyatı yazılı olarak sabitlemek için bu kadarı yeter.",
       },
       {
-        q: "Mevcut Node.js backend sistemimi iyileştirebilir misiniz?",
-        a: "Evet. Mevcut backend'inizi inceleyebilir, darboğazları (bottleneck) tespit edebilir ve performansı artırmak için sorguları, önbelleğe almayı (caching) ve mimariyi optimize edebilirim.",
+        q: "Node.js backend'im var ama yavaş ve kararsız. Devralır mısınız?",
+        a: "Evet, sık karşılaşılan bir başlangıç noktası bu. Hiçbir şeye dokunmadan önce kodu okur ve zamanın gerçekte nerede harcandığını ölçerim; yeniden kurduğum üniversite backend'i ortalama yanıt süresinde 94,91 ms'den 1,53 ms'ye indi. Her düzeltme önce yazılı olarak kapsam ve fiyatla netleşir; sorunun ne olduğunu da sade bir dille anlatan bir not alırsınız.",
       },
       {
-        q: "Veritabanları ile çalışıyor musunuz?",
-        a: "Evet. PostgreSQL, MongoDB, MySQL ve Redis ile çalışıyorum. Veritabanı şemanızı tasarlayabilir ve optimize edilmiş sorgular yazabilirim.",
+        q: "Backend'im hangi veritabanında çalışacak?",
+        a: "İş verileri için varsayılanım PostgreSQL: kayıtlar büyüdükçe güvenilir kalır ve raporlama tarafı güçlüdür. Prisma ile modeller, migration'ları kodla birlikte teslim ederim. Projeniz zaten MongoDB veya MySQL üzerindeyse, taşıma dayatmadan elinizdekiyle çalışırım. Geliştirdiğim yoklama platformunda 25.019 kayıt PostgreSQL'e taşındı.",
       },
       {
-        q: "PostgreSQL ve Prisma ile backend geliştirir misiniz?",
-        a: "Evet, ana yığınım bu. PostgreSQL şemasını tasarlar, Prisma ORM ile modeller, migration'ları yazar ve üretimde yavaş çıkan sorguları optimize ederim. Geliştirdiğim yoklama sisteminde 25.019 kayıt bu yapıya taşındı.",
+        q: "Backend, kod ve veriler bana mı ait?",
+        a: "Evet. Backend sizin sunucunuzda veya bulut hesabınızda yayınlanır, veritabanı sizin altyapınızda durur ve kaynak kodun tamamını alırsınız. Verileriniz, erişemeyeceğiniz hesaplarda asla tutulmaz; teslim dokümantasyonu, bir gün geliştirici değiştirirseniz, başka birinin kaldığım yerden devam etmesini sağlar.",
       },
       {
-        q: "Express.js ile API geliştirir misiniz?",
-        a: "Evet. Express.js ile REST API'ler kurarım: yönlendirme, middleware, girdi doğrulama, kimlik doğrulama ve hata yönetimi; ön yüz veya mobil ekibinizin hızlı entegre edebilmesi için dokümante ederim.",
+        q: "Backend yayına girdikten sonra ne olur?",
+        a: "Günlük işletme sizde; dokümantasyon yapılandırmayı ve sistemin nasıl çalıştırıldığını kapsar. Her projede, anlaştığımız gibi çalışmayan her şey için yayın sonrası 30 gün ücretsiz teknik destek vardır. Sonradan istenen yeni uç noktalar veya büyük değişiklikler, işe başlamadan önce yazılı olarak kapsam ve fiyatla netleşir.",
+      },
+      {
+        q: "Backend ne kadar sürer?",
+        a: "API yüzeyinin büyüklüğüne, entegrasyon sayısına ve mevcut kodun ne kadarının devrede olduğuna bağlı. Önceden sabitleyebildiğim şey sıradır: uç noktalar yazılı bir kapsamla aşama aşama teslim edilir, böylece ön yüz çalışmanız tek bir teslim tarihini beklemek yerine biten parçalarla erken başlar.",
       },
     ],
   },
@@ -351,28 +351,32 @@ export const servicesData: ServicePage[] = [
       "6 fakültedeki üniversite personeli tarafından kullanılan bir QR yoklama sistemi için tam bir yönetici paneli (admin dashboard) geliştirdi. Panel, sadece bir tarayıcı üzerinden öğrencileri yönetmeye, yoklama kayıtlarını görmeye ve sistem sağlığını izlemeye olanak tanır.",
     faq: [
       {
-        q: "Yönetici paneli (Admin panel) nedir?",
-        a: "Yönetici paneli, koda dokunmadan uygulamanızın verilerini (kullanıcılar, içerik, siparişler, raporlar) sizin ve ekibinizin yönetebileceği özel bir web sayfasıdır.",
+        q: "Özel bir yönetim paneli ne kadara mal olur?",
+        a: "Web sitesi işinin içinde gelen bir panel, yayınlanmış site paketlerinin içindedir; yönetici panelli kurumsal site 19.500 TL'den başlar. Zaten çalışan sisteminiz için tek başına bir panel özel iştir ve 35.000 TL'den başlar. Fiyatı belirleyen; ekran sayısı, ekibinizin ihtiyaç duyduğu roller ve rapor ile dışa aktarımlardır. Ekran listesi ve sabit fiyat, işe başlamadan önce yazılı olarak netleşir.",
       },
       {
-        q: "Yönetici panelini aynı anda birden fazla kişi kullanabilir mi?",
-        a: "Evet. Farklı ekip üyelerinin (yönetici, müdür, görüntüleyici) farklı yetkilere sahip olması için rol tabanlı erişim (role-based access) yapısı oluşturabilirim.",
+        q: "Başlamadan önce benden neye ihtiyacınız var?",
+        a: "Ekibinizin her gün yönettiği şeylerin sade bir listesi (siparişler, kullanıcılar, ürünler, kayıtlar), her bölümü kimin görüp değiştirebileceği ve varsa mevcut veriniz: bir veritabanı veya ekibinizin bugün çalıştığı tablolar. Tablolar burada gerçekten işe yarar; verinizin gerçek yapısını bir toplantıdan daha hızlı gösterirler.",
       },
       {
-        q: "Kontrol paneli grafikleri ve raporları gösterebilir mi?",
-        a: "Evet. İş verilerinizi bir bakışta anlamanıza yardımcı olmak için çizgi grafikleri, sütun grafikleri ve özet istatistikler gibi veri görselleştirmeleri ekleyebilirim.",
+        q: "Mevcut siteme veya sistemime yönetim paneli ekleyebilir misiniz?",
+        a: "Evet, bu projeler en sık böyle başlar. Panel, mevcut veritabanınızın üzerine kurulur ve siteniz kurulurken çalışmaya devam eder. Bunu, web sitesi zaten yayında olan üç şubeli bir restoran platformunda aynen yaptım; sahibi artık menü ve fiyatları geliştirici aramak yerine panelden yönetiyor.",
       },
       {
-        q: "Paneli telefonumda kullanabilir miyim?",
-        a: "Evet. Oluşturduğum tüm paneller duyarlıdır (responsive) ve hem masaüstü hem de mobil tarayıcılarda sorunsuz çalışır.",
+        q: "Ekibimdeki farklı kişiler farklı yetkilere sahip olabilir mi?",
+        a: "Evet. Her giriş bir rol taşır ve her rol yalnızca izinli olduğu şeyleri görür ve değiştirir. Geliştirdiğim restoran panelinde geliştirici, sahip ve yönetici hesapları aynı menüyü farklı haklarla yönetir; böylece bir personel girişi, kullanıcı hesaplarına veya ayarlara dokunamadan fiyat güncelleyebilir.",
       },
       {
-        q: "Mevcut siteme yönetim paneli ekleyebilir misiniz?",
-        a: "Evet. Mevcut sisteminizin üzerine, içeriği, siparişleri veya kullanıcıları ekibinizin giriş ve rollerle kendisinin yöneteceği özel bir yönetim paneli kurabilirim; böylece her değişiklik için geliştirici beklemezsiniz.",
+        q: "Panel ve verilerimiz bize mi ait?",
+        a: "Evet. Panel sizin hesaplarınızda çalışır, ekibiniz kendi hesaplarıyla giriş yapar ve veriler sizin veritabanınızda kalır. Kaynak kodu da alırsınız; erişiminiz hiçbir zaman benim müsait olmama bağlı değildir.",
+      },
+      {
+        q: "Ekibim paneli kullanmaya başladıktan sonra ne olur?",
+        a: "Günlük işi ekibiniz geliştirici olmadan panelden yürütür. Her projede, anlaştığımız gibi çalışmayan her şey için yayın sonrası 30 gün ücretsiz teknik destek vardır; teslim edilen aşamalar, ekibiniz gerçek ekranlarla çalıştıktan sonra yapılacak düzeltmeler için iki revizyon turu içerir. Sonradan istenen yeni ekran ve raporlar, önce yazılı olarak kapsam ve fiyatla netleşir.",
       },
       {
         q: "Daha önce hangi yönetim panellerini geliştirdiniz?",
-        a: "Canlı iki örnek: üç şubeli bir restoran platformunun rol tabanlı yönetim paneli (geliştirici, sahip ve yönetici rolleri menüyü farklı yetkilerle yönetir) ve 6 fakültede kullanılan üniversite yoklama paneli. Restoran vaka analizi, paneli sitemde ayrıntılı anlatır.",
+        a: "Canlı iki örnek: sahibinin menüleri, fiyatları ve şubeleri yönettiği üç şubeli bir restoran platformunun yönetim paneli ve 6 fakülte, 13 bölüm ve 42 derste kullanılan üniversite yoklama paneli. Restoran vaka analizi, paneli sitemde ayrıntılı anlatır.",
       },
     ],
   },
