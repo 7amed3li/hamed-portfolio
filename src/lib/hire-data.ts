@@ -130,7 +130,7 @@ export const hireData = {
       },
       {
         q: "How do revisions and changes work?",
-        a: "You do not see the finished work for the first time at launch. Hamed builds in stages and shows you a live preview you can click through, so your feedback and change requests come while the work is still being built. If you ask for something outside the written scope, its effect on the price and the timeline is agreed with you before it is built, never added silently.",
+        a: "You do not see the finished work for the first time at launch. Hamed builds in stages and shows you a live preview you can click through, so your feedback and change requests come while the work is still being built. Two revision rounds are included in the agreed price: one round is a single consolidated set of changes you send on a delivered stage. If you need more rounds after that, you get their price in writing before the work starts, so there are no surprise costs. If you ask for something outside the written scope, its effect on the price and the timeline is agreed with you before it is built, never added silently.",
       },
       {
         q: "Who owns the code and the website when the project is done?",
@@ -285,7 +285,7 @@ export const hireData = {
       },
       {
         q: "كيف تتم التعديلات والتغييرات؟",
-        a: "لن ترى العمل النهائي لأول مرة عند الإطلاق. حامد يبني على مراحل ويعرض عليك معاينة حية تتصفحها بنفسك، فتأتي ملاحظاتك وطلبات التعديل أثناء البناء لا بعده. وإذا طلبت شيئاً خارج النطاق المكتوب، يُتفق معك على أثره في السعر والمدة قبل تنفيذه، ولا يُضاف بصمت أبداً.",
+        a: "لن ترى العمل النهائي لأول مرة عند الإطلاق. حامد يبني على مراحل ويعرض عليك معاينة حية تتصفحها بنفسك، فتأتي ملاحظاتك وطلبات التعديل أثناء البناء لا بعده. ويشمل السعر المتفق عليه جولتي تعديل: الجولة الواحدة هي مجموعة واحدة مجمعة من التغييرات ترسلها على مرحلة جرى تسليمها. وإذا احتجت إلى جولات إضافية، يصلك سعرها مكتوباً قبل أن تبدأ، فلا توجد تكاليف مفاجئة. وإذا طلبت شيئاً خارج النطاق المكتوب، يُتفق معك على أثره في السعر والمدة قبل تنفيذه، ولا يُضاف بصمت أبداً.",
       },
       {
         q: "من يملك الكود والموقع بعد انتهاء المشروع؟",
@@ -440,7 +440,7 @@ export const hireData = {
       },
       {
         q: "Revizyonlar ve değişiklikler nasıl işliyor?",
-        a: "Bitmiş işi ilk kez yayında görmezsiniz. Hamed aşamalar hâlinde ilerler ve tıklayıp gezebileceğiniz canlı bir önizleme gösterir; böylece görüşleriniz ve değişiklik istekleriniz iş bittikten sonra değil, yapılırken gelir. Yazılı kapsamın dışında bir şey isterseniz, fiyata ve süreye etkisi yapılmadan önce sizinle netleşir; sessizce eklenmez.",
+        a: "Bitmiş işi ilk kez yayında görmezsiniz. Hamed aşamalar hâlinde ilerler ve tıklayıp gezebileceğiniz canlı bir önizleme gösterir; böylece görüşleriniz ve değişiklik istekleriniz iş bittikten sonra değil, yapılırken gelir. Anlaşılan fiyata iki revizyon turu dahildir: bir tur, teslim edilen bir aşama için gönderdiğiniz değişikliklerin tek seferde toplanmış hâlidir. Daha fazla tura ihtiyacınız olursa fiyatı başlamadan önce yazılı olarak size iletilir; maliyet sürprizi olmaz. Yazılı kapsamın dışında bir şey isterseniz, fiyata ve süreye etkisi yapılmadan önce sizinle netleşir; sessizce eklenmez.",
       },
       {
         q: "Proje bitince kod ve site kimin oluyor?",
