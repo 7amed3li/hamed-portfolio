@@ -96,6 +96,7 @@ export default async function PostPage({ params }: PostPageProps) {
   const url = `${siteUrl}/${post.lang}/blog/${resolvedParams.slug}`;
   const homeLabel = post.lang === 'ar' ? 'الرئيسية' : post.lang === 'tr' ? 'Ana Sayfa' : 'Home';
   const blogLabel = post.lang === 'ar' ? 'المدونة' : 'Blog';
+  const updatedLabel = post.lang === 'ar' ? 'آخر تحديث' : post.lang === 'tr' ? 'Güncellendi' : 'Updated';
 
   // Schema.org JSON-LD
   const jsonLd = {
@@ -160,6 +161,20 @@ export default async function PostPage({ params }: PostPageProps) {
             </time>
             <span>•</span>
             <span>{post.author}</span>
+            {post.updated && post.updated !== post.date && (
+              <>
+                <span>•</span>
+                <span>
+                  {updatedLabel}:{' '}
+                  <time dateTime={post.updated}>
+                    {new Date(post.updated).toLocaleDateString(
+                      resolvedParams.lang === 'ar' ? 'ar-EG' : resolvedParams.lang === 'tr' ? 'tr-TR' : 'en-US',
+                      { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }
+                    )}
+                  </time>
+                </span>
+              </>
+            )}
           </div>
           
           <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 sm:mb-6 leading-tight break-words">
