@@ -565,7 +565,13 @@ export default async function HirePage({
                   WhatsApp
                 </span>
                 <a
-                  href="https://wa.me/905060453906"
+                  href={`https://wa.me/905060453906?text=${encodeURIComponent(
+                    lang === 'ar'
+                      ? 'مرحباً حامد، أود مناقشة تفاصيل مشروعي.'
+                      : lang === 'tr'
+                        ? 'Merhaba Hamed, projemi görüşmek istiyorum.'
+                        : "Hi Hamed, I'd like to discuss my project."
+                  )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-accent hover:underline transition-colors"
