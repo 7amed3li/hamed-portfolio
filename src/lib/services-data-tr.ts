@@ -617,7 +617,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "Referans işim, Tokat Gaziosmanpaşa Üniversitesi'nde 3 kişilik ekipte ana geliştirici olarak (Nis 2025 - Haz 2026) teslim ettiğim QR yoklama sistemidir: 1.713 aktif kullanıcı (1.666 öğrenci, 40 akademisyen, 7 yönetici), 94,91 ms'den 1,53 ms'ye inen yanıt süresi, 313 otomatik test, kapatılan 18 güvenlik bulgusu ve eski düzenden taşınan 25.019 kayıt. Aynı yaklaşımla, Türkiye'de 33 anlaşmalı sağlık kuruluşuyla çalışan 5 dilli Healix Medical platformunu ve çift markalı Genç Group kurumsal platformunu da kurdum. Her işin vaka analizi bu sitede belgeli.",
+      "Referans işim, Tokat Gaziosmanpaşa Üniversitesi'nde 3 kişilik ekipte ana geliştirici olarak (Nis 2025 - Haz 2026) teslim ettiğim QR yoklama sistemidir: 1.713 aktif kullanıcı (1.666 öğrenci, 40 akademisyen, 7 yönetici), 94,91 ms'den 1,53 ms'ye inen yanıt süresi, 313 otomatik test, kapatılan 18 güvenlik bulgusu ve eski düzenden taşınan 25.019 kayıt. Aynı yaklaşımla, Türkiye'de 33 anlaşmalı sağlık kuruluşuyla çalışan 5 dilli Healix Medical platformunu ve çift markalı Genç Group kurumsal platformunu da kurdum. Her işin vaka analizi bu sitede belgeli. Aynı yaklaşımın güncel bir örneği: açık kaynak Twenty CRM üzerinde, uygulamalı tam bir denemenin ardından tasarladığım küçük işletme CRM paketi; sektörlere göre satış hatları ve takibin müşteri kaydından başladığı bir düzenle. Şu an ürünleştirme aşamasında; önce Türkçe, ardından sağdan sola düzenli Arapça sürüm geliyor.",
     faq: [
       {
         q: "Özel bir sisteme ihtiyacım olup olmadığını nasıl anlarım?",

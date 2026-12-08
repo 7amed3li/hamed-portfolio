@@ -4,7 +4,7 @@ export type Story = {
   period: string;
   text: string;
   metrics: string;
-  href: string;
+  href?: string;
   linkLabel?: string;
 };
 
@@ -236,6 +236,13 @@ export const storiesData: Record<
           "2 divisions on one platform · 3 languages with full Arabic RTL · Interactive 3D architecture studio",
         href: "/case-studies/genc-group-corporate-platform",
       },
+      {
+        name: "CRM Package for Small Businesses",
+        period: "In productisation · 2026",
+        text: "Most small businesses in Türkiye run their sales across WhatsApp chats and spreadsheets, and leads get lost between the two. Hamed is turning that problem into a packaged system. He ran the open-source Twenty CRM locally end to end, checked its Turkish interface screen by screen and proofed the Arabic right-to-left layout, then completed the design of the package he is now productising on top of it. The design pairs sector sales pipelines, for restaurants, clinics and tourism, with follow-up that starts from the customer record itself, and the finished system is delivered as the client's own system, with their data in their hands. His own instance is planned at crm.hamedmohamed.dev, set up to receive the leads that come through this site's contact and cost calculator forms.",
+        metrics:
+          "Hands-on Twenty CRM trial · Turkish interface checked screen by screen · Arabic RTL layout proofed · Sector pipelines and WhatsApp follow-up designed, build in progress",
+      },
     ],
     appsLabel: "Apps for Clients",
     appsH2: "Mobile apps, built for individual clients",
@@ -307,6 +314,13 @@ export const storiesData: Record<
           "Tek platformda 2 bölüm · Tam Arapça RTL ile 3 dil · Etkileşimli 3D mimari stüdyo",
         href: "/case-studies/genc-group-corporate-platform",
       },
+      {
+        name: "Küçük İşletmeler için CRM Paketi",
+        period: "Ürünleştirme aşamasında · 2026",
+        text: "Türkiye'de küçük işletmelerin çoğu satışını WhatsApp yazışmaları ile Excel tabloları arasında yürütüyor ve potansiyel müşteriler bu ikisinin arasında kayboluyor. Hamed bu sorunu paket bir sisteme dönüştürüyor. Açık kaynak Twenty CRM'i yerel ortamda uçtan uca çalıştırdı, Türkçe arayüzünü ekran ekran denetledi, Arapça sağdan sola düzeni prova etti ve şimdi üzerine ürünleştirdiği paketin tasarımını tamamladı. Tasarım; restoran, klinik ve turizm gibi sektörlere göre satış hatlarını, takibin bizzat müşteri kaydından başlamasıyla birleştiriyor ve biten sistem, verisiyle birlikte müşterinin kendi sistemi olarak teslim ediliyor. Kendi örneği crm.hamedmohamed.dev adresinde planlı; bu sitedeki iletişim ve maliyet hesaplayıcı formlarından gelen talepleri karşılayacak şekilde kurulacak.",
+        metrics:
+          "Twenty CRM uygulamalı denendi · Türkçe arayüz ekran ekran kontrol edildi · Arapça RTL düzeni prova edildi · Sektör satış hatları ve WhatsApp takibi tasarlandı, yapım sürüyor",
+      },
     ],
     appsLabel: "Müşteriler İçin Uygulamalar",
     appsH2: "Bireysel müşteriler için mobil uygulamalar",
@@ -377,6 +391,13 @@ export const storiesData: Record<
         metrics:
           "قسمان على منصة واحدة · 3 لغات مع عربية كاملة باتجاه RTL · استوديو معماري ثلاثي الأبعاد تفاعلي",
         href: "/case-studies/genc-group-corporate-platform",
+      },
+      {
+        name: "حزمة CRM للشركات الصغيرة",
+        period: "في مرحلة التحويل إلى منتج · 2026",
+        text: "أغلب الشركات الصغيرة في تركيا تدير مبيعاتها بين محادثات واتساب وجداول إكسل، وتضيع الفرص بين الاثنين. يعمل حامد على تحويل هذه المشكلة إلى نظام متكامل: شغّل نظام Twenty CRM مفتوح المصدر محلياً من البداية إلى النهاية، وفحص واجهته التركية شاشة شاشة، وتحقق من التخطيط العربي من اليمين إلى اليسار، ثم أكمل تصميم الحزمة التي يحوّلها الآن إلى منتج فوقه. يجمع التصميم بين خطوط مبيعات لقطاعات مثل المطاعم والعيادات والسياحة ومتابعة تنطلق من سجل العميل نفسه، ويُسلَّم النظام في النهاية نظاماً خاصاً بالعميل وبياناته بين يديه. ونسخته الخاصة مخططة على crm.hamedmohamed.dev لتستقبل الطلبات الواردة من نماذج التواصل وحاسبة التكلفة في هذا الموقع.",
+        metrics:
+          "تجربة عملية كاملة لنظام Twenty CRM · فحص الواجهة التركية شاشة شاشة · التحقق من التخطيط العربي RTL · تصميم خطوط مبيعات قطاعية ومتابعة عبر واتساب، والبناء جارٍ",
       },
     ],
     appsLabel: "تطبيقات للعملاء",

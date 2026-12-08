@@ -405,7 +405,7 @@ export default async function HirePage({
           <div className="space-y-6 sm:space-y-8 max-w-4xl">
             {stories.stories.map((story) => (
               <article
-                key={story.href}
+                key={story.href ?? story.name}
                 className="p-5 sm:p-7 border border-border bg-surface rounded-[6px]"
               >
                 <h3 className="text-lg font-bold text-foreground leading-snug mb-1.5">
@@ -420,12 +420,14 @@ export default async function HirePage({
                 <p className="text-sm text-foreground leading-relaxed border-t border-border/50 pt-3 mb-4">
                   {story.metrics}
                 </p>
-                <Link
-                  href={`/${lang}${story.href}`}
-                  className="text-xs font-mono uppercase tracking-widest text-accent hover:underline"
-                >
-                  {stories.readStory}
-                </Link>
+                {story.href && (
+                  <Link
+                    href={`/${lang}${story.href}`}
+                    className="text-xs font-mono uppercase tracking-widest text-accent hover:underline"
+                  >
+                    {stories.readStory}
+                  </Link>
+                )}
               </article>
             ))}
           </div>

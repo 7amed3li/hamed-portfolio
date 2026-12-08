@@ -613,7 +613,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "The reference build is the QR attendance system I delivered as primary developer in a 3-engineer team at Tokat Gaziosmanpaşa University (Apr 2025 to Jun 2026): 1,713 active users (1,666 students, 40 academics, 7 admins), response time cut from 94.91ms to 1.53ms, 313 automated tests, 18 security findings fixed, and 25,019 records migrated from the old setup. The same approach produced Healix Medical, a live 5-language platform coordinating patients across 33 contracted healthcare facilities in Türkiye, and the Genç Group dual-brand corporate platform. The case studies on this site document each build.",
+      "The reference build is the QR attendance system I delivered as primary developer in a 3-engineer team at Tokat Gaziosmanpaşa University (Apr 2025 to Jun 2026): 1,713 active users (1,666 students, 40 academics, 7 admins), response time cut from 94.91ms to 1.53ms, 313 automated tests, 18 security findings fixed, and 25,019 records migrated from the old setup. The same approach produced Healix Medical, a live 5-language platform coordinating patients across 33 contracted healthcare facilities in Türkiye, and the Genç Group dual-brand corporate platform. The case studies on this site document each build. A current example of the same approach: a CRM package for small businesses, designed on the open-source Twenty CRM after a full hands-on trial, with sector sales pipelines and follow-up that starts from the customer record. It is in productisation now, Turkish first and the Arabic right-to-left version next.",
     faq: [
       {
         q: "How do I know if I need a custom system?",
