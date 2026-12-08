@@ -7,6 +7,7 @@ import { getCaseStudyBySlug, caseStudies, caseStudiesData } from "@/lib/case-stu
 import { servicesData } from "@/lib/services-data";
 import { getPostBySlug } from "@/lib/blog";
 import { BuyerCTA } from "@/components/ui/BuyerCTA";
+import { RichText } from "@/components/ui/RichText";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
 import { NodeSecurePrHub } from "@/components/sections/NodeSecurePrHub";
 import { prMeta, HUB_SLUG } from "@/lib/nodesecure-pr-meta";
@@ -313,13 +314,15 @@ export default async function CaseStudyPage({
 
         {/* Content */}
         <div className="px-5 md:px-20 lg:px-28 py-12 md:py-20">
-          <div className="max-w-4xl space-y-12 md:space-y-16">
+          <div className="longform max-w-4xl space-y-12 md:space-y-16">
             {/* Problem */}
             <div>
               <h2 className="section-label mb-5">
                 {ui.theProblem}
               </h2>
-              <p className="text-base text-muted-foreground leading-relaxed">{cs.problem}</p>
+              <p className="text-base text-muted-foreground leading-relaxed">
+                <RichText text={cs.problem} />
+              </p>
             </div>
 
             {/* Solution */}
@@ -327,7 +330,9 @@ export default async function CaseStudyPage({
               <h2 className="section-label mb-5">
                 {ui.theSolution}
               </h2>
-              <p className="text-base text-muted-foreground leading-relaxed">{cs.solution}</p>
+              <p className="text-base text-muted-foreground leading-relaxed">
+                <RichText text={cs.solution} />
+              </p>
             </div>
 
             {/* Technologies */}
@@ -491,7 +496,9 @@ export default async function CaseStudyPage({
               <p className="text-xs font-mono uppercase tracking-widest text-accent mb-3">
                 {ui.whatThisProves}
               </p>
-              <p className="text-sm text-muted-foreground leading-relaxed">{cs.clientProof}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                <RichText text={cs.clientProof} />
+              </p>
             </div>
 
             {/* CTA */}

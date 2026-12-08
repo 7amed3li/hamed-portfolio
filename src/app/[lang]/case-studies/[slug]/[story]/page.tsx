@@ -4,6 +4,11 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { getCaseStudyBySlug } from "@/lib/case-studies-data";
 import { BuyerCTA } from "@/components/ui/BuyerCTA";
+import {
+  CodeBlockParagraph,
+  RichText,
+  isCodeBlockParagraph,
+} from "@/components/ui/RichText";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
 import {
   HUB_SLUG,
@@ -276,7 +281,7 @@ export default async function PrStoryPage({
           </span>
         </nav>
 
-        <article className="px-5 md:px-20 lg:px-28 py-8 sm:py-12 max-w-4xl">
+        <article className="longform px-5 md:px-20 lg:px-28 py-8 sm:py-12 max-w-4xl">
           <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight text-foreground">
             {content.title}
           </h1>
@@ -331,7 +336,9 @@ export default async function PrStoryPage({
             </div>
             <div className="sm:col-span-2">
               <dt className="font-mono text-xs uppercase text-muted-foreground">{t.changed}</dt>
-              <dd className="mt-1 text-base text-foreground leading-relaxed">{content.changed}</dd>
+              <dd className="mt-1 text-base text-foreground leading-relaxed">
+                <RichText text={content.changed} />
+              </dd>
             </div>
             <div className="sm:col-span-2 flex flex-wrap gap-3 pt-1">
               {metas.map((m) => (
@@ -357,7 +364,9 @@ export default async function PrStoryPage({
           {/* TL;DR */}
           <div className="mt-8 border-s-2 border-accent ps-4 sm:ps-5">
             <p className="font-mono text-xs uppercase text-muted-foreground mb-2">{t.tldr}</p>
-            <p className="text-base sm:text-lg leading-relaxed text-foreground">{content.tldr}</p>
+            <p className="text-base sm:text-lg leading-relaxed text-foreground">
+              <RichText text={content.tldr} />
+            </p>
           </div>
 
           {/* Narrative sections */}
@@ -365,11 +374,15 @@ export default async function PrStoryPage({
             <section key={key} className="mt-10">
               <h2 className="section-label mb-4">{t.sections[key]}</h2>
               <div className="space-y-4">
-                {content.sections[key].map((paragraph, i) => (
-                  <p key={i} className="text-base leading-relaxed text-muted-foreground">
-                    {paragraph}
-                  </p>
-                ))}
+                {content.sections[key].map((paragraph, i) =>
+                  isCodeBlockParagraph(paragraph) ? (
+                    <CodeBlockParagraph key={i} text={paragraph} />
+                  ) : (
+                    <p key={i} className="text-base leading-relaxed text-muted-foreground">
+                      <RichText text={paragraph} />
+                    </p>
+                  )
+                )}
               </div>
             </section>
           ))}

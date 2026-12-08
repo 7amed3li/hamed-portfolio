@@ -102,7 +102,7 @@
   }
 
   html[lang="ar"] body {
-    line-height: 1.75;
+    line-height: 1.85;
   }
 
   html[lang="ar"] em,
@@ -239,4 +239,52 @@ pre code {
   white-space: pre !important;
   word-break: normal !important;
   word-wrap: normal !important;
+}
+
+/* Inline code is an LTR island inside any-direction prose (W3C inline
+   bidi guidance). `direction` and `unicode-bidi: isolate` must ship
+   together: either one alone is measured to fail on inline boxes.
+   Isolation changes visual order only; the DOM text, copied text and
+   search indexing keep the logical order untouched. */
+:not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 0.875em;
+  overflow-wrap: break-word;
+}
+
+/* Block code: an LTR island of its own, left-aligned (never `start`,
+   which is the right side in RTL), horizontally scrollable. */
+pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
+pre code {
+  unicode-bidi: inherit;
+}
+
+/* No decorative backticks around inline code. */
+.prose code::before,
+.prose code::after {
+  content: none;
+}
+
+/* Long-form containers: emergency wrap safety net so a long token can
+   break instead of overflowing. break-word (not anywhere) is used, so
+   min-content sizing is unaffected. */
+.prose,
+.longform {
+  overflow-wrap: break-word;
+}
+
+/* Arabic long-form prose: roomier leading for mixed-direction lines. */
+html[lang="ar"] :is(.prose, .longform) :is(p, li) {
+  line-height: 1.85;
+}
+
+/* Turkish prose hyphenation; the dictionary follows <html lang="tr">. */
+html[lang="tr"] :is(.prose, .longform) :is(p, li) {
+  hyphens: auto;
 }

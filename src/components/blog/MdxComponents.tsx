@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import { Callout } from './Callout'
 import { CodeBlock } from './CodeBlock'
 import { CTA } from './CTA'
+import { breakLongToken, inlineCodeChipClassName } from '@/components/ui/codeText'
 
 const getMDXComponent = (code: string) => {
   const fn = new Function(code)
@@ -72,14 +73,35 @@ const components = {
   ),
   pre: ({ className = '', ...props }: React.HTMLAttributes<HTMLPreElement>) => (
     <pre
+      dir="ltr"
       tabIndex={0}
       className={`overflow-x-auto max-w-full my-6 rounded-lg p-4 font-mono text-sm leading-relaxed border border-border bg-surface-2 focus:outline-none focus:ring-1 focus:ring-accent ${className}`}
       {...props}
     />
   ),
-  code: ({ className = '', ...props }: React.HTMLAttributes<HTMLElement>) => (
-    <code className={`font-mono text-sm ${className}`} {...props} />
-  ),
+  code: ({ className = '', children, ...props }: React.HTMLAttributes<HTMLElement>) => {
+    // Block code (inside <pre>) is marked by rehype-pretty-code with a
+    // data-language attribute (and language-* class in some setups), and
+    // its children are highlighted span elements, never a plain string.
+    // It is handled by the pre rule; leave it completely untouched.
+    const isBlock =
+      className.includes('language-') ||
+      'data-language' in props ||
+      (typeof children !== 'string' && typeof children !== 'number');
+    if (isBlock) {
+      return (
+        <code className={className} {...props}>
+          {children}
+        </code>
+      )
+    }
+    // Inline code: an isolated LTR chip in any-direction prose.
+    return (
+      <code dir="ltr" lang="en" className={`${inlineCodeChipClassName} ${className}`} {...props}>
+        {typeof children === 'string' ? breakLongToken(children) : children}
+      </code>
+    )
+  },
   img: ({ className = '', alt = '', ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img
