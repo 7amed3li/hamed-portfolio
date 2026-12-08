@@ -83,7 +83,7 @@ export const faqData = {
         questions: [
           {
             q: "Does Hamed Mohamed work with Node.js?",
-            a: "Yes. Node.js is Hamed's primary backend technology. He built a Node.js API that he optimized from 94ms to 1.5ms response time in production.",
+            a: "Yes. Node.js is Hamed's primary backend technology. He built a Node.js API that he optimized from 94.91ms to 1.53ms response time in production.",
           },
           {
             q: "Can Hamed Mohamed design a database for my app?",
@@ -121,7 +121,7 @@ export const faqData = {
         questions: [
           {
             q: "Can Hamed Mohamed make a website faster?",
-            a: "Yes. Hamed optimizes frontend load times and backend response times. He achieved a 98% latency reduction in a production system, from 94ms down to 1.5ms.",
+            a: "Yes. Hamed optimizes frontend load times and backend response times. He achieved a 98% latency reduction in a production system, from 94.91ms down to 1.53ms.",
           },
           {
             q: "Can Hamed Mohamed reduce API latency?",
@@ -182,7 +182,7 @@ export const faqData = {
         questions: [
           {
             q: "من هو حامد محمد؟",
-            a: "حامد محمد هو مهندس برمجيات (Full-Stack) يبني المواقع الإلكترونية، لوحات التحكم، واجهات برمجة التطبيقات (APIs)، أنظمة الحضور بالـ QR، وتطبيقات الويب الآمنة باستخدام تقنيات React، Next.js، Node.js، و PostgreSQL. لديه خبرة في بناء أنظمة يخدم الآلاف يومياً.",
+            a: "حامد محمد هو مهندس برمجيات (Full-Stack) يبني المواقع الإلكترونية، لوحات التحكم، واجهات برمجة التطبيقات (APIs)، أنظمة الحضور بالـ QR، وتطبيقات الويب الآمنة باستخدام تقنيات React، Next.js، Node.js، و PostgreSQL. لديه خبرة إنتاج في بناء أنظمة يستخدمها 1,713 مستخدماً نشطاً (1,666 طالباً و40 أكاديمياً و7 مسؤولين) عبر 6 كليات.",
           },
           {
             q: "ما الذي يقوم حامد محمد ببنائه؟",
@@ -249,7 +249,7 @@ export const faqData = {
         questions: [
           {
             q: "هل يعمل حامد بـ Node.js؟",
-            a: "نعم. Node.js هي تقنية الواجهة الخلفية الأساسية لدى حامد. بنى نظام Node.js أدى إلى تقليل وقت الاستجابة من 94ms إلى 1.5ms على بيئة إنتاج فعلية.",
+            a: "نعم. Node.js هي تقنية الواجهة الخلفية الأساسية لدى حامد. بنى نظام Node.js أدى إلى تقليل وقت الاستجابة من 94.91ms إلى 1.53ms على بيئة إنتاج فعلية.",
           },
           {
             q: "هل يمكن لحامد تصميم قاعدة بيانات لتطبيقي؟",
@@ -287,7 +287,7 @@ export const faqData = {
         questions: [
           {
             q: "هل يستطيع حامد جعل موقعي أسرع؟",
-            a: "نعم. يقوم حامد بتحسين أوقات التحميل الأمامية والخلفية. حقق تقليلًا بنسبة 98% في زمن استجابة نظام حقيقي، من 94ms إلى 1.5ms.",
+            a: "نعم. يقوم حامد بتحسين أوقات التحميل الأمامية والخلفية. حقق تقليلًا بنسبة 98% في زمن استجابة نظام حقيقي، من 94.91ms إلى 1.53ms.",
           },
           {
             q: "هل تحسين الأداء يساعد في محركات البحث (SEO)؟",
@@ -395,7 +395,7 @@ export const faqData = {
         questions: [
           {
             q: "Hamed Mohamed Node.js ile çalışıyor mu?",
-            a: "Evet. Node.js Hamed'in birincil arka uç teknolojisidir. Yanıt süresini 94ms'den 1.5ms'ye optimize ettiği bir Node.js API dahil, üretim ortamında (production) yüksek performanslı sistemler geliştirmiştir.",
+            a: "Evet. Node.js Hamed'in birincil arka uç teknolojisidir. Yanıt süresini 94.91ms'den 1.53ms'ye optimize ettiği bir Node.js API dahil, üretim ortamında (production) yüksek performanslı sistemler geliştirmiştir.",
           },
           {
             q: "Hamed Mohamed mobil uygulamam için bir backend kurabilir mi?",
@@ -421,7 +421,7 @@ export const faqData = {
         questions: [
           {
             q: "Hamed Mohamed sitemi hızlandırabilir mi?",
-            a: "Evet. Hamed ön yüz yükleme sürelerini ve arka yüz yanıt sürelerini optimize eder. Gerçek bir sistemde 94ms'den 1.5ms'ye kadar, %98'lik bir gecikme düşüşü elde etti.",
+            a: "Evet. Hamed ön yüz yükleme sürelerini ve arka yüz yanıt sürelerini optimize eder. Gerçek bir sistemde 94.91ms'den 1.53ms'ye kadar, %98'lik bir gecikme düşüşü elde etti.",
           },
           {
             q: "Hamed Mohamed uygulamamın güvenliğini inceleyebilir mi?",

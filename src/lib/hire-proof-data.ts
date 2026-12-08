@@ -237,6 +237,14 @@ export const storiesData: Record<
         href: "/case-studies/genc-group-corporate-platform",
       },
       {
+        name: "Healix Medical",
+        period: "2026 · Istanbul, Türkiye",
+        text: "An international patient coordination company in Istanbul had no website of its own, so prospective patients landed on third-party marketplaces instead. Hamed designed and built its complete platform in 5 languages: 12 coordination specialties, 11 guides, and a dedicated page for each contracted facility, with a privacy-first enquiry flow that stores no medical files on the site.",
+        metrics:
+          "5 languages with native Arabic RTL · 12 specialties · 33 contracted healthcare facilities in Türkiye",
+        href: "/case-studies/healix-medical-platform",
+      },
+      {
         name: "CRM Package for Small Businesses",
         period: "In productisation · 2026",
         text: "Most small businesses in Türkiye run their sales across WhatsApp chats and spreadsheets, and leads get lost between the two. Hamed is turning that problem into a packaged system. He ran the open-source Twenty CRM locally end to end, checked its Turkish interface screen by screen and proofed the Arabic right-to-left layout, then completed the design of the package he is now productising on top of it. The design pairs sector sales pipelines, for restaurants, clinics and tourism, with follow-up that starts from the customer record itself, and the finished system is delivered as the client's own system, with their data in their hands. His own instance is planned at crm.hamedmohamed.dev, set up to receive the leads that come through this site's contact and cost calculator forms.",
@@ -315,6 +323,14 @@ export const storiesData: Record<
         href: "/case-studies/genc-group-corporate-platform",
       },
       {
+        name: "Healix Medical",
+        period: "2026 · İstanbul, Türkiye",
+        text: "İstanbul'da uluslararası hasta koordinasyonu yapan bir şirketin kendi sitesi yoktu; hastalar üçüncü taraf pazar yerlerine düşüyordu. Hamed, şirketin eksiksiz platformunu 5 dilde tasarladı ve yaptı: 12 koordinasyon uzmanlığı, 11 rehber ve anlaşmalı her tesis için ayrı bir sayfa; sitede tıbbi dosya saklamayan, gizlilik öncelikli bir başvuru akışıyla.",
+        metrics:
+          "Ana dili düzeyinde Arapça RTL ile 5 dil · 12 uzmanlık · Türkiye'de 33 anlaşmalı sağlık kuruluşu",
+        href: "/case-studies/healix-medical-platform",
+      },
+      {
         name: "Küçük İşletmeler için CRM Paketi",
         period: "Ürünleştirme aşamasında · 2026",
         text: "Türkiye'de küçük işletmelerin çoğu satışını WhatsApp yazışmaları ile Excel tabloları arasında yürütüyor ve potansiyel müşteriler bu ikisinin arasında kayboluyor. Hamed bu sorunu paket bir sisteme dönüştürüyor. Açık kaynak Twenty CRM'i yerel ortamda uçtan uca çalıştırdı, Türkçe arayüzünü ekran ekran denetledi, Arapça sağdan sola düzeni prova etti ve şimdi üzerine ürünleştirdiği paketin tasarımını tamamladı. Tasarım; restoran, klinik ve turizm gibi sektörlere göre satış hatlarını, takibin bizzat müşteri kaydından başlamasıyla birleştiriyor ve biten sistem, verisiyle birlikte müşterinin kendi sistemi olarak teslim ediliyor. Kendi örneği crm.hamedmohamed.dev adresinde planlı; bu sitedeki iletişim ve maliyet hesaplayıcı formlarından gelen talepleri karşılayacak şekilde kurulacak.",
@@ -391,6 +407,14 @@ export const storiesData: Record<
         metrics:
           "قسمان على منصة واحدة · 3 لغات مع عربية كاملة باتجاه RTL · استوديو معماري ثلاثي الأبعاد تفاعلي",
         href: "/case-studies/genc-group-corporate-platform",
+      },
+      {
+        name: "Healix Medical",
+        period: "2026 · إسطنبول، تركيا",
+        text: "شركة تنسيق مرضى دوليين في إسطنبول لم يكن لها موقع خاص بها، فكان المرضى المحتملون يصلون إلى منصات وسيطة بدلاً منها. صمم حامد منصتها الكاملة وبناها بـ5 لغات: 12 تخصص تنسيق و11 دليلاً وصفحة مستقلة لكل منشأة متعاقد معها، مع مسار استفسار يحفظ الخصوصية ولا يخزن أي ملفات طبية على الموقع.",
+        metrics:
+          "5 لغات مع عربية أصلية باتجاه RTL · 12 تخصصاً · 33 منشأة رعاية صحية متعاقداً معها في تركيا",
+        href: "/case-studies/healix-medical-platform",
       },
       {
         name: "حزمة CRM للشركات الصغيرة",

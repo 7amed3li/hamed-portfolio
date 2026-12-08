@@ -15,7 +15,7 @@ export const hireData = {
     whoIs: "Who is Hamed Mohamed?",
     whoIsH2: "A Full-Stack Engineer who builds things that actually work in production.",
     p1: "Hamed Mohamed is an Egyptian Full-Stack Engineer and freelance web app developer based in Istanbul, Turkey, with over a year of production experience building and securing web systems. He has built complete applications used by real people, not just demo projects.",
-    p2_1: "His most recent project is a QR-based attendance system running daily for ",
+    p2_1: "His most recent project is a QR-based attendance system running in production for ",
     p2_bold1: "1,713 users (1,666 students & 40 academics + 7 admins) across 6 university faculties",
     p2_2: ". He took the API response time from 94.91ms down to 1.53ms, a ",
     p2_bold2: "98% improvement",
@@ -183,7 +183,7 @@ export const hireData = {
     whyPoints: [
       {
         title: "خبرة في مشاريع حقيقية وليست مجرد تطبيقات تدريبية",
-        desc: "الأنظمة التي بناها حامد تُستخدم فعلياً وتخدم آلاف المستخدمين يومياً. لقد تعامل مع تحديات حقيقية في الأداء، وحل ثغرات أمنية فعلية، والتزم بمواعيد تسليم صارمة.",
+        desc: "الأنظمة التي بناها حامد تعمل في الإنتاج الفعلي وتخدم مستخدمين حقيقيين كل يوم. لقد تعامل مع تحديات حقيقية في الأداء، وحل ثغرات أمنية فعلية، والتزم بمواعيد تسليم صارمة.",
       },
       {
         title: "مطور واحد يدير المنظومة بالكامل",
@@ -323,7 +323,7 @@ export const hireData = {
     whoIs: "Hamed Mohamed Kimdir?",
     whoIsH2: "Gerçek üretim (production) ortamında çalışan ürünler geliştiren bir Full-Stack Mühendisi.",
     p1: "Hamed Mohamed, Türkiye'de yaşayan Mısırlı bir Full-Stack Mühendisidir ve web sistemleri oluşturma ile güvenliğini sağlama konusunda bir yılı aşkın üretim (production) tecrübesine sahiptir. Sadece demo projeler değil, gerçek insanlar tarafından kullanılan eksiksiz uygulamalar geliştirmiştir.",
-    p2_1: "En son projesi, her gün ",
+    p2_1: "En son projesi, ",
     p2_bold1: "6 üniversite fakültesinden 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)nin",
     p2_2: " kullandığı QR tabanlı bir yoklama sistemidir. API yanıt süresini 94.91ms'den 1.53ms'ye indirmiş (",
     p2_bold2: "%98'lik bir iyileşme",
