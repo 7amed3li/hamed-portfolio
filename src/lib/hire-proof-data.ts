@@ -24,7 +24,7 @@ export const comparisonData: Record<
     label: "Freelancer or Agency?",
     h2: "One accountable developer, or an agency team?",
     intro:
-      "For a complete software solution or system, the real question is who plans it, who writes the code, and who answers for the result. This is an honest comparison, including where an agency is the better fit.",
+      "When you need a website or a system built, what matters is who plans it, who writes the code and who answers for the result. This comparison is an honest one, including the cases where an agency is the better fit.",
     colMe: "Working with Hamed",
     colAgency: "A typical agency",
     rows: [
@@ -50,7 +50,7 @@ export const comparisonData: Record<
       },
       {
         label: "How fast work starts",
-        me: "As soon as the written quote is agreed. There is no internal queue",
+        me: "Work starts as soon as you approve the written quote. No internal queue to wait in",
         agency: "The project waits in a team schedule until the right staff are free",
       },
       {
@@ -101,7 +101,7 @@ export const comparisonData: Record<
       },
       {
         label: "İşe başlama hızı",
-        me: "Yazılı teklif onaylanır onaylanmaz. İçeride bekleyen bir sıra yok",
+        me: "Yazılı teklifi onayladığınız an iş başlar; içeride sıra beklemezsiniz",
         agency: "Proje, uygun ekip üyeleri boşa çıkana kadar takım programında bekler",
       },
       {
@@ -148,7 +148,7 @@ export const comparisonData: Record<
       {
         label: "هيكل التكلفة",
         me: "تدفع ثمن العمل نفسه فقط. لا مكاتب ولا فريق مبيعات ولا إدارة حسابات فوق السعر. أسعار البداية منشورة في هذه الصفحة",
-        agency: "السعر يحمّل فوق البناء مصاريف المكتب والإدارة والمبيعات",
+        agency: "يُضاف إلى تكلفة البناء مصاريف المكتب والإدارة والمبيعات",
       },
       {
         label: "سرعة البدء",
@@ -171,7 +171,7 @@ export const comparisonData: Record<
         agency: "الفرق تستطيع تشغيل التصميم والمحتوى والتطوير بالتوازي وتنظيم مناوبات دعم",
       },
     ],
-    note: "أغلب المواقع وأنظمة الأعمال لا تحتاج فريقاً كاملاً. تحتاج بانياً واحداً مسؤولاً يبقى في المتناول بعد الإطلاق.",
+    note: "أغلب المواقع وأنظمة الأعمال لا تحتاج فريقاً كاملاً. تحتاج بانياً واحداً مسؤولاً يبقى متاحاً للتواصل بعد الإطلاق.",
   },
 };
 
@@ -193,7 +193,7 @@ export const storiesData: Record<
     label: "Work Stories",
     h2: "Systems and platforms, delivered",
     intro:
-      "Not a list of logos. Each story below is a real engagement: the situation, what Hamed built, and the measured result, with the delivery period.",
+      "Not a list of logos. Each story below is a real job: where things stood, what Hamed built, the measured result and when it shipped.",
     readStory: "Read the full case study →",
     stories: [
       {
@@ -247,7 +247,7 @@ export const storiesData: Record<
       {
         name: "CRM Package for Small Businesses",
         period: "In productisation · 2026",
-        text: "Most small businesses in Türkiye run their sales across WhatsApp chats and spreadsheets, and leads get lost between the two. Hamed is turning that problem into a packaged system. He ran the open-source Twenty CRM locally end to end, checked its Turkish interface screen by screen and proofed the Arabic right-to-left layout, then completed the design of the package he is now productising on top of it. The design pairs sector sales pipelines, for restaurants, clinics and tourism, with follow-up that starts from the customer record itself, and the finished system is delivered as the client's own system, with their data in their hands. His own instance is planned at crm.hamedmohamed.dev, set up to receive the leads that come through this site's contact and cost calculator forms.",
+        text: "Most small businesses in Türkiye run their sales across WhatsApp chats and spreadsheets, and leads get lost between the two. Hamed is turning that problem into a packaged system. He ran the open-source Twenty CRM locally from start to finish, checked its Turkish interface screen by screen, tested the Arabic right-to-left layout, then finished designing the package he is now building on top of it. The design has sales pipelines by sector, for restaurants, clinics and tourism, with follow-up that starts from the customer record itself. The finished system is delivered as the client's own, with their data in their hands. His own instance is planned at crm.hamedmohamed.dev, set up to receive the leads that come through this site's contact and cost calculator forms.",
         metrics:
           "Hands-on Twenty CRM trial · Turkish interface checked screen by screen · Arabic RTL layout proofed · Sector pipelines and WhatsApp follow-up designed, build in progress",
       },
@@ -268,7 +268,7 @@ export const storiesData: Record<
       {
         name: "Sila",
         period: "His own published app · Flutter",
-        text: "Sila is a complete mobile app Hamed designed, built and published himself: an azkar app with daily remembrances, built with Flutter. Release 4.1.0 is distributed through GitHub Releases. It is standing proof that he ships finished apps, not only prototypes.",
+        text: "Sila is a complete mobile app Hamed designed, built and published himself: an azkar app with daily remembrances, built with Flutter. Release 4.1.0 is distributed through GitHub Releases. Proof that he ships finished apps, not just prototypes.",
         metrics: "Flutter · Release 4.1.0 · Distributed via GitHub Releases",
         href: "/apps/sila",
         linkLabel: "See the Sila app →",
@@ -333,7 +333,7 @@ export const storiesData: Record<
       {
         name: "Küçük İşletmeler için CRM Paketi",
         period: "Ürünleştirme aşamasında · 2026",
-        text: "Türkiye'de küçük işletmelerin çoğu satışını WhatsApp yazışmaları ile Excel tabloları arasında yürütüyor ve potansiyel müşteriler bu ikisinin arasında kayboluyor. Hamed bu sorunu paket bir sisteme dönüştürüyor. Açık kaynak Twenty CRM'i yerel ortamda uçtan uca çalıştırdı, Türkçe arayüzünü ekran ekran denetledi, Arapça sağdan sola düzeni prova etti ve şimdi üzerine ürünleştirdiği paketin tasarımını tamamladı. Tasarım; restoran, klinik ve turizm gibi sektörlere göre satış hatlarını, takibin bizzat müşteri kaydından başlamasıyla birleştiriyor ve biten sistem, verisiyle birlikte müşterinin kendi sistemi olarak teslim ediliyor. Kendi örneği crm.hamedmohamed.dev adresinde planlı; bu sitedeki iletişim ve maliyet hesaplayıcı formlarından gelen talepleri karşılayacak şekilde kurulacak.",
+        text: "Türkiye'de küçük işletmelerin çoğu satışını WhatsApp yazışmaları ile Excel tabloları arasında yürütüyor ve potansiyel müşteriler bu ikisinin arasında kayboluyor. Hamed bu sorunu paket bir sisteme dönüştürüyor. Açık kaynak Twenty CRM'i yerel ortamda uçtan uca çalıştırdı, Türkçe arayüzünü ekran ekran denetledi, Arapça sağdan sola düzeni prova etti ve şimdi üzerine ürünleştirdiği paketin tasarımını tamamladı. Tasarımda restoran, klinik ve turizm gibi sektörlere göre satış hatları var; takip, müşteri kaydının kendisinden başlıyor. Biten sistem, verileriyle birlikte müşterinin kendi sistemi olarak teslim ediliyor. Kendi örneği crm.hamedmohamed.dev adresinde planlı; bu sitedeki iletişim ve maliyet hesaplayıcı formlarından gelen talepleri karşılayacak şekilde kurulacak.",
         metrics:
           "Twenty CRM uygulamalı denendi · Türkçe arayüz ekran ekran kontrol edildi · Arapça RTL düzeni prova edildi · Sektör satış hatları ve WhatsApp takibi tasarlandı, yapım sürüyor",
       },
@@ -341,7 +341,7 @@ export const storiesData: Record<
     appsLabel: "Müşteriler İçin Uygulamalar",
     appsH2: "Bireysel müşteriler için mobil uygulamalar",
     appsIntro:
-      "Kurumlara yönelik sistemlerin yanında Hamed, bireysel müşteriler ve dükkân sahipleri için mobil uygulamalar da yapıyor. Bunlar kişisel siparişlerdir ve doğrudan kendisi teslim eder.",
+      "Kurumlara yönelik sistemlerin yanında Hamed, bireysel müşteriler ve dükkân sahipleri için mobil uygulamalar da yapıyor. Bunlar özel sipariş işler; teslimi de bizzat kendisi yapar.",
     appStories: [
       {
         name: "HamedPrint",
@@ -440,7 +440,7 @@ export const storiesData: Record<
       {
         name: "Sila",
         period: "تطبيقه المنشور بنفسه · Flutter",
-        text: "Sila تطبيق موبايل كامل صممه حامد وبناه ونشره بنفسه: تطبيق أذكار بذكر يومي، مبني بـFlutter. الإصدار 4.1.0 يُوزع عبر GitHub Releases. وهو الدليل القائم على أنه يسلّم تطبيقات منتهية، لا نماذج أولية فقط.",
+        text: "Sila تطبيق موبايل كامل صممه حامد وبناه ونشره بنفسه: تطبيق أذكار بذكر يومي، مبني بـFlutter. الإصدار 4.1.0 يُوزع عبر GitHub Releases. ودليل عملي على أنه يسلّم تطبيقات مكتملة، لا نماذج أولية فقط.",
         metrics: "Flutter · الإصدار 4.1.0 · التوزيع عبر GitHub Releases",
         href: "/apps/sila",
         linkLabel: "شاهد تطبيق Sila ←",

@@ -12,9 +12,9 @@ export const caseStudies: CaseStudy[] = [
     tags: ["Node.js", "React.js", "PostgreSQL", "Redis", "Docker", "QR", "Yönetici Paneli"],
     heroStat: { value: "1.713", label: "Canlı Kullanıcı" },
     problem:
-      "Bir üniversitenin 6 farklı fakültedeki binlerce öğrencinin yoklamasını takip etmesi gerekiyordu. Mevcut süreç manueldi, kağıt yoklama listeleri, Excel tabloları ve eğitmenler için büyük bir zaman kaybı. Kurulacak sistem, bir dersin başlangıcında yüzlerce öğrencinin aynı anda kod taradığı yoğun yük (peak load) anlarını kaldırabilmeli, uygulama indirmeden herhangi bir telefonda çalışabilmeli, yöneticilere kayıtları görüntülemeleri ve dışa aktarmaları için bir kontrol paneli sunmalı ve mesai saatlerinde %100 oranında kesintisiz çalışmalıydı.",
+      "Bir üniversitenin 6 farklı fakültedeki binlerce öğrencinin yoklamasını takip etmesi gerekiyordu. Mevcut süreç manueldi, kağıt yoklama listeleri, Excel tabloları ve eğitmenler için büyük bir zaman kaybı. Kurulacak sistemin, ders başlarken yüzlerce öğrencinin aynı anda kod okuttuğu yoğun anları kaldırması, uygulama indirmeden her telefonda çalışması, yöneticilere kayıtları görüp dışa aktarabilecekleri bir panel sunması ve mesai saatleri boyunca hiç kesintiye uğramaması gerekiyordu.",
     solution:
-      "Hamed, eksiksiz bir QR tabanlı yoklama sistemi tasarladı ve geliştirdi. Öğrenciler, sınıfta görüntülenen bir QR kodunu tarar, kod tarayıcılarında açılır, yoklamayı anında kaydeder ve kapanır. Hile yapılmasını önlemek için her QR kodun kısa bir geçerlilik süresi vardır. Eğitmenler ve fakülte yöneticileri; kayıtları görmek, raporlar oluşturmak ve sistemi yönetmek için bir kontrol paneline giriş yaparlar. Arka planda (backend) Hamed hibrit bir doğrulama hattı kurdu: hız için bellek içi (in-memory) kontroller, doğruluk için veritabanı onayı ve herhangi bir parçanın arızalanması durumunda otomatik yedekleme (fallback). Yoğun tarama zamanlarında veritabanı yükünü büyük ölçüde azaltmak için Redis önbellekleme (caching) eklendi.",
+      "Hamed, eksiksiz bir QR tabanlı yoklama sistemi tasarladı ve geliştirdi. Öğrenciler, sınıfta görüntülenen bir QR kodunu tarar, kod tarayıcılarında açılır, yoklamayı anında kaydeder ve kapanır. Hile yapılmasını önlemek için her QR kodun kısa bir geçerlilik süresi vardır. Eğitmenler ve fakülte yöneticileri; kayıtları görmek, raporlar oluşturmak ve sistemi yönetmek için bir kontrol paneline giriş yaparlar. Sunucu tarafında Hamed karma bir doğrulama hattı kurdu: hız için bellek içi kontroller, doğruluk için veritabanı onayı, bir parça arızalanırsa da devreye giren otomatik yedek akış. Okutmaların yoğunlaştığı anlarda veritabanı yükünü ciddi ölçüde azaltmak için Redis önbelleği eklendi.",
     architectureDecisions: [
       {
         decision: "Opossum Circuit Breaker ve CI Güvenlik Taramalı Express 5 Backend",
@@ -48,7 +48,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     results: [
       {
-        metric: "%98 gecikme (latency) azalması",
+        metric: "%98 daha düşük gecikme",
         description: "Redis önbelleğe alma ve sorgu optimizasyonundan sonra API yanıt süresi 94.91ms'den yalnızca 1.53ms'ye düştü.",
       },
       {
@@ -57,15 +57,15 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         metric: "1.713 aktif kullanıcı (1.666 öğrenci + 40 akademisyen + 7 yönetici)",
-        description: "Sistem, 6 üniversite fakültesindeki öğrenciler ve öğretim üyeleri tarafından canlı (production) olarak kullanılıyor.",
+        description: "Sistem, 6 üniversite fakültesindeki öğrenciler ve öğretim üyeleri tarafından her gün kullanılıyor.",
       },
       {
         metric: "Devre kesici ve otomatik yedekleme",
-        description: "Devre Kesici (Circuit Breaker) deseni, bir arka uç (backend) hizmeti sorun yaşasa bile sistemin canlı kalmasını sağlar.",
+        description: "Devre kesici deseni, arka plandaki bir hizmet sorun yaşasa bile sistemin ayakta kalmasını sağlar.",
       },
       {
         metric: "38 test paketi",
-        description: "Doğrulama akışlarını, başarısızlık senaryolarını ve uç (edge) durumları kapsayan kapsamlı test paketi.",
+        description: "Doğrulama akışları, hata senaryoları ve uç durumlar 38 pakete bölünerek kapsanıyor.",
       },
       {
         metric: "18 güvenlik bulgusu düzeltildi",
@@ -73,7 +73,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         metric: "313 otomatik test",
-        description: "Doğrulama akışlarını, başarısızlık senaryolarını ve uç durumları kapsayan 313 testlik bir paket.",
+        description: "Aynı akış ve senaryoları kapsayan 313 testin tamamı otomatik çalışıyor.",
       },
       {
         metric: "25.019 kayıt taşındı",
@@ -87,13 +87,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "kardesler-restaurant-platform",
-    title: "Kardeşler Cihangir: Canlı Üretim Restoran Platformu",
+    title: "Kardeşler Cihangir: Yayındaki Restoran Platformu",
     metaTitle: "Kardeşler Restoran Platformu Vaka Analizi | Hamed Mohamed",
     metaDescription: "Hamed Mohamed'in kardeslercihangir.com için geliştirdiği restoran platformu: 11 dil, 6 para biriminde canlı döviz, WhatsApp sipariş ve Schema.org Yerel SEO.",
     category: "Full-Stack · Next.js · Canlı Müşteri Web Sitesi",
     year: "2026",
     tags: ["Next.js 16", "React 19", "Supabase", "Tailwind CSS v4", "Schema.org SEO", "11 Dil", "Canlı Döviz", "WhatsApp Sipariş"],
-    heroStat: { value: "100+", label: "Canlı Üretimde Günlük Ziyaretçi" },
+    heroStat: { value: "100+", label: "Günlük Ziyaretçi (Site Yayında)" },
     problem: "Kardeşler Kebap & Cafe, İstanbul Cihangir'de (Taksim yakınlarında en turistik semtlerden biri) 28 yıldır faaliyet gösteren köklü bir restorandır. Restoran, yavaş, mobil uyumlu olmayan ve yalnızca Türkçe kullanılabilen eski bir WordPress sitesi kullanıyordu. Menü, turistlerin okuyamadığı ve arama yapamadığı statik bir PDF idi ve işletme sahibinin geliştiriciyi aramadan fiyatları güncellemesinin hiçbir yolu yoktu. Sitede Google için hiçbir yapılandırılmış veri (Structured Data) ve çoklu dil desteği bulunmuyordu; bu da bölgedeki restoranları arayan uluslararası turistlerin restoranı bulmasını imkansız kılıyordu.",
     solution: "Next.js 16 (App Router), React 19, Tailwind CSS v4 ve Supabase kullanılarak sıfırdan eksiksiz ve modern bir dijital restoran platformu inşa edildi. 11 dil için (Türkçe, İngilizce, Arapça, Rusça, Fransızca, Farsça, Almanca, İtalyanca, İspanyolca, Çince, Korece) dinamik yönlendirme ve eksiksiz hreflang etiketleri uygulandı. Gerçek zamanlı döviz kuru API'si ile 6 para birimini (TRY, USD, EUR, GBP, RUB, SAR) destekleyen canlı bir para birimi dönüştürücüsü geliştirildi. Her ziyaretçinin diline göre yerelleştirilmiş mesaj şablonlarıyla WhatsApp üzerinden doğrudan sipariş sistemi ve sepet akışı kuruldu. İşletme sahibinin teknik bilgiye ihtiyaç duymadan Supabase üzerinden fiyat ve ürün durumunu anında güncelleyebileceği bir yönetim paneli hazırlandı. Google sıralamalarını korumak için 25'ten fazla kalıcı 301 yönlendirme kuralıyla eksiksiz bir WordPress göçü gerçekleştirildi. Kapsamlı Yerel SEO uygulandı: Schema.org yapılandırılmış verileri (Restaurant, Menu, ImageGallery, BreadcrumbList, WebSite), Open Graph etiketleri, Twitter Cards, dinamik site haritası ve kanonik URL'ler.",
     architectureDecisions: [
@@ -124,9 +124,9 @@ export const caseStudies: CaseStudy[] = [
       { metric: "Yönetici Paneli (Kodsuz)", description: "Restoran sahibi, fiyatları ve menü öğelerini bir geliştiriciye ihtiyaç duymadan anında güncelleyebilir" },
     ],
     clientProof: "Bu, bir demo veya yan proje değil; gerçek bir ticari web sitesidir. İstanbul'un en turistik semtlerinden birinde 28 yıldır faaliyet gösteren gerçek bir restoran için her gün kesintisiz çalışmaktadır. kardeslercihangir.com adresinden ziyaret edebilirsiniz. Geliştirici referans sayfası kardeslercihangir.com/tasarim-gelistirme adresinde resmi olarak belgelenmiştir.",
-    cta: "Bir restoran web sitesine, dijital menüye veya çok dilli bir işletme platformuna ihtiyacınız varsa, Hamed sizin için en yüksek kalitede inşa edebilir.",
+    cta: "Bir restoran web sitesine, dijital menüye veya çok dilli bir işletme platformuna ihtiyacınız varsa, Hamed sizin için de geliştirebilir.",
     liveUrl: "https://www.kardeslercihangir.com",
-    statusBadge: "Canlı Üretimde (Live in Production)",
+    statusBadge: "Yayında",
     images: [
       { src: "/case-studies/kardesler/hero.png", alt: "Kardeşler Cihangir Masaüstü Ana Sayfa", caption: "Anlık döviz seçici ve 11 dil desteğine sahip modern ana sayfa" },
       { src: "/case-studies/kardesler/menu.png", alt: "Kardeşler Cihangir Dijital Menü ve Sipariş", caption: "6 para biriminde canlı fiyatlar ve WhatsApp siparişi içeren dijital menü" },
@@ -139,14 +139,14 @@ export const caseStudies: CaseStudy[] = [
     metaTitle: "NodeSecure Açık Kaynak Katkıları | Hamed Mohamed",
     metaDescription:
       "Hamed Mohamed'in Node.js için bir güvenlik tarama ekosistemi olan NodeSecure projesine yaptığı ve AST analizi ile SSRF tespitini geliştiren katkıları.",
-    category: "Güvenlik Araştırması · Açık Kaynak (Open Source)",
+    category: "Güvenlik Araştırması · Açık Kaynak",
     year: "2026",
     tags: ["TypeScript", "AST Analizi", "SSRF Tespiti", "Node.js", "Güvenlik", "Açık Kaynak"],
-    heroStat: { value: "16", label: "Birleştirilmiş (Merged) Pull Request" },
+    heroStat: { value: "16", label: "Kabul Edilen Pull Request" },
     problem:
-      "NodeSecure, dünyadaki geliştiriciler tarafından JavaScript ve Node.js kodlarını güvenlik açıkları açısından analiz etmek için kullanılan bir güvenlik tarama ekosistemidir. Araçların birkaç alanda iyileştirmeye ihtiyacı vardı: güvenli olmayan kod desenlerinin (güvensiz rastgele sayı üretimi gibi) daha iyi tespiti, daha akıllı SSRF (Sunucu Tarafı İstek Sahtekarlığı) tespiti, tarama hassasiyetini ayarlama yeteneği ve analiz hızını zaman içinde takip etmek için performans karşılaştırması (benchmarking).",
+      "NodeSecure, dünyadaki geliştiriciler tarafından JavaScript ve Node.js kodlarını güvenlik açıkları açısından analiz etmek için kullanılan bir güvenlik tarama ekosistemidir. Araçların birkaç alanda iyileştirmeye ihtiyacı vardı: güvenli olmayan kod desenlerinin (güvensiz rastgele sayı üretimi gibi) daha iyi tespiti, daha akıllı SSRF (Sunucu Tarafı İstek Sahtekarlığı) tespiti, tarama hassasiyetini ayarlama yeteneği ve analiz hızını zaman içinde takip etmek için performans kıyaslaması.",
     solution:
-      "Hamed, NodeSecure depolarında (js-x-ray, scanner ve cli) her biri belirli bir iyileştirmeyi hedefleyen 16 pull request'te katkıda bulundu: güvenli olmayan kod desenlerini tespit eden yeni güvenlik probları oluşturmak, SSRF risklerini yakalamak için URL analizini iyileştirmek, geliştiricilerin katı ve esnek analiz arasında seçim yapabilmesi için yapılandırılabilir hassasiyet seviyeleri eklemek ve analiz performansını zaman içinde ölçmek için bir karşılaştırma (benchmarking) sistemi kurmak.",
+      "Hamed, NodeSecure depolarında (js-x-ray, scanner ve cli) her biri belirli bir iyileştirmeyi hedefleyen 16 pull request'te katkıda bulundu: güvenli olmayan kod desenlerini tespit eden yeni güvenlik probları oluşturmak, SSRF risklerini yakalamak için URL analizini iyileştirmek, geliştiricilerin katı ve esnek analiz arasında seçim yapabilmesi için yapılandırılabilir hassasiyet seviyeleri eklemek ve analiz performansını zaman içinde ölçmek için bir kıyaslama sistemi kurmak.",
     technologies: [
       "TypeScript (tüm katkılarda)",
       "AST (Soyut Sözdizimi Ağacı) analizi",
@@ -234,14 +234,14 @@ export const caseStudies: CaseStudy[] = [
     tags: ["Node.js", "AI Orkestrasyonu", "Güvenlik Açığı Taraması", "Yığın (Stack) Tespiti", "Güvenlik"],
     heroStat: { value: "6", label: "Kapsanan Saldırı Vektörü" },
     problem:
-      "Geleneksel güvenlik açığı tarayıcıları, hangi teknolojiyi çalıştırdığına bakılmaksızın her hedefte aynı kontrolleri çalıştırır. Bu iki sorun yaratır: Alakasız kontrolleri çalıştırarak kaybedilen zaman ve geliştiricilerin görmezden gelmeyi öğrendiği çok fazla yanlış alarm (false positive). Buradaki zorluk, taradığı sistemin ne tür bir sistem olduğunu anlayan ve yalnızca ilgili güvenlik testlerini çalıştıran daha akıllı bir tarayıcı (scanner) oluşturmaktı.",
+      "Geleneksel güvenlik açığı tarayıcıları, hangi teknolojiyi çalıştırdığına bakılmaksızın her hedefte aynı kontrolleri çalıştırır. Bu iki sorun yaratır: Alakasız kontrolleri çalıştırarak kaybedilen zaman ve geliştiricilerin görmezden gelmeyi öğrendiği çok fazla yanlış pozitif sonuç. Buradaki zorluk, taradığı sistemin ne tür bir sistem olduğunu anlayan ve yalnızca ilgili güvenlik testlerini çalıştıran daha akıllı bir tarayıcı oluşturmaktı.",
     solution:
-      "Hamed, DragonSploit'i niyet tabanlı (intent-based) bir orkestrasyon motoruyla oluşturdu. Motor, sabit bir kontrol listesi çalıştırmak yerine, hedefi analiz ederek hangi teknoloji yığınını (WordPress, Nginx, Node.js vb.) kullandığını tespit eder ve ardından çalıştırılacak en alakalı güvenlik açıklarını dinamik olarak seçer. Bir Yapay Zeka (AI) katmanı, tarama niyetini yorumlamaya ve doğru stratejiye yönlendirmeye yardımcı olur. Deterministik (belirleyici) bir doğrulama katmanı, yapay zekanın uydurduğu (hallucination) verilerin yanlış sonuçlar üretmesini önlemek için AI çıktılarını doğrular.",
+      "Hamed, DragonSploit'i niyet tabanlı (intent-based) bir orkestrasyon motoruyla oluşturdu. Motor, sabit bir kontrol listesi çalıştırmak yerine, hedefi analiz ederek hangi teknoloji yığınını (WordPress, Nginx, Node.js vb.) kullandığını tespit eder ve ardından çalıştırılacak en alakalı güvenlik açıklarını dinamik olarak seçer. Bir Yapay Zeka (AI) katmanı, tarama niyetini yorumlamaya ve doğru stratejiye yönlendirmeye yardımcı olur. Deterministik (belirleyici) bir doğrulama katmanı, yapay zekâ halüsinasyonlarının yanlış sonuç üretmesini önlemek için AI çıktılarını doğrular.",
     technologies: [
       "Node.js (orkestrasyon motoru)",
       "Yapay Zeka / LLM entegrasyonu (niyet tabanlı yönlendirme)",
       "Teknoloji yığını (stack) tespiti modülü (WordPress, Nginx, Node.js vb.)",
-      "Deterministik (belirleyici) doğrulama katmanı",
+      "Deterministik doğrulama katmanı",
       "Modüler prob mimarisi",
     ],
     results: [
@@ -250,20 +250,20 @@ export const caseStudies: CaseStudy[] = [
         description: "Her hedef için yalnızca ilgili kontrolleri çalıştırarak, tarayıcı statik kuyruk tabanlı yaklaşımlardan daha hızlı tamamlanır.",
       },
       {
-        metric: "Teknoloji (stack) tespiti",
-        description: "Bağlama duyarlı yığın (stack) tespiti, tarayıcının hedefin gerçek teknolojisiyle alakalı olmayan sorunları işaretlemediği anlamına gelir.",
+        metric: "Teknoloji yığını tespiti",
+        description: "Bağlama duyarlı teknoloji tespiti, tarayıcının hedefin gerçek teknolojisiyle alakalı olmayan sorunları işaretlemediği anlamına gelir.",
       },
       {
-        metric: "Niyet tabanlı (Intent-based) orkestrasyon",
+        metric: "Niyet tabanlı orkestrasyon",
         description: "Motor, tarama niyetini yorumlar ve stratejileri dinamik olarak seçer, manuel yapılandırma gerekmez.",
       },
       {
         metric: "AI halüsinasyon koruması",
-        description: "Deterministik (belirleyici) bir doğrulama katmanı, yapay zeka tarafından oluşturulan bulguları raporlanmadan önce onaylayarak doğruluğu garanti eder.",
+        description: "Deterministik bir doğrulama katmanı, yapay zeka tarafından oluşturulan bulguları raporlanmadan önce onaylayarak doğruluğu garanti eder.",
       },
     ],
     clientProof:
-      "DragonSploit, Hamed'in yapay zeka yeteneklerini pratik güvenlik mühendisliği ile birleştirme, sadece teknik olarak etkileyici değil, aynı zamanda geleneksel yaklaşımlardan daha doğru ve kullanışlı sistemler kurma, yeteneğini göstermektedir.",
+      "DragonSploit, Hamed'in yapay zekâyı pratik güvenlik mühendisliğiyle birleştirip geleneksel yaklaşımlardan daha doğru ve günlük işte daha kullanışlı sistemler kurabildiğini gösterir.",
     cta: "Uygulamanızın güvenlik incelemesine ihtiyacınız varsa veya özel bir güvenlik aracı hakkında görüşmek isterseniz, Hamed'le iletişime geçin.",
   },
   {
@@ -341,7 +341,7 @@ export const caseStudies: CaseStudy[] = [
       "İstanbul'da (Zeytinburnu ve Platform Merter Suites) Genç Group için yayına alınan gerçek bir kurumsal şirket web sitesidir. gencgroupinsaat.com.tr adresinde yayındadır ve etkileşimli 3D stüdyosu gencgroupinsaat.com.tr/case-study sayfasında belgelenmiştir.",
     cta: "Bunun gibi bir inşaat şirketi sitesi veya etkileşimli 3D platform mu gerekiyor? İnşaat ve 3D hizmet sayfalarına bakın ve Hamed ile iletişime geçin.",
     liveUrl: "https://www.gencgroupinsaat.com.tr",
-    statusBadge: "Canlı Üretimde (Live in Production)",
+    statusBadge: "Yayında",
     images: [
       {
         src: "/case-studies/genc-group/hero.png",
@@ -419,7 +419,7 @@ export const caseStudies: CaseStudy[] = [
       "Beyoğlu, İstanbul'da cihangirevyemekler.com.tr adresinde aktif olarak çalışan canlı bir ticari platformdur. Resmi geliştirici vaka analizi cihangirevyemekler.com.tr/tr/tasarim-gelistirme sayfasında yer almaktadır.",
     cta: "Gerçek PostgreSQL yönetim paneline sahip 10 dilli ve ultra hızlı bir restoran platformu mu istiyorsunuz? Hamed ile iletişime geçin.",
     liveUrl: "https://www.cihangirevyemekler.com.tr",
-    statusBadge: "Canlı Üretimde (Live in Production)",
+    statusBadge: "Yayında",
     images: [
       {
         src: "/case-studies/cihangir-ev-yemekleri/hero.png",
@@ -497,7 +497,7 @@ export const caseStudies: CaseStudy[] = [
       "İstanbul genelinde luckysushichinese.com.tr adresinden gerçek siparişlere hizmet veren canlı çok şubeli platformdur. Geliştirici vaka çalışması ve mobil akış simülatörü luckysushichinese.com.tr/en/tasarim-gelistirme adresinde yayındadır.",
     cta: "Birden fazla şubesi olan bir restoran veya bulut mutfak mı yönetiyorsunuz? Komisyonsuz platformunuzu birlikte kuralım.",
     liveUrl: "https://www.luckysushichinese.com.tr",
-    statusBadge: "Canlı Üretimde (Live in Production)",
+    statusBadge: "Yayında",
     images: [
       {
         src: "/case-studies/lucky-sushi/hero.png",
@@ -564,7 +564,7 @@ export const caseStudies: CaseStudy[] = [
           "Canlı site haritası Arapça (tam RTL), İngilizce, Fransızca, Rusça ve Türkçe dillerinde tüm sayfaları listeler: 12 branş, 11 rehber ve 33 anlaşmalı sağlık tesisinin her birine özel sayfa.",
       },
       {
-        metric: "33 Anlaşmalı Sağlık Kurumu Rehberi",
+        metric: "33 Anlaşmalı Sağlık Tesisi Rehberi",
         description:
           "Türkiye genelindeki 33 anlaşmalı sağlık tesisini (Medical Park, Liv Hospital, İstinye ve Aydın Üniversitesi) filtreleyen etkileşimli rehber.",
       },
@@ -578,7 +578,7 @@ export const caseStudies: CaseStudy[] = [
       "Platform healixistanbul.com.tr adresinde 5 dilde canlı olarak hizmet vermektedir. Geliştirici referansı ve mimari vaka analizi doğrudan müşteri alan adında healixistanbul.com.tr/en/tasarim-gelistirme ve healixistanbul.com.tr/ar/tasarim-gelistirme adreslerinde yayındadır.",
     cta: "Bunun gibi çok dilli bir medikal turizm web sitesine mi ihtiyacınız var? Medikal turizm web sitesi geliştirme hizmetine bakın ve Hamed ile iletişime geçin.",
     liveUrl: "https://www.healixistanbul.com.tr",
-    statusBadge: "Canlı Üretimde (Live in Production)",
+    statusBadge: "Yayında",
     images: [
       {
         src: "/case-studies/healix-medical/hero-en.png",

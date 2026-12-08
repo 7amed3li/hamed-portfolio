@@ -129,11 +129,11 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Can I update the menu myself after it's built?",
-        a: "Yes. Hamed can build a simple admin page where you can add, remove, or update menu items and prices without needing a developer.",
+        a: "Yes. You get a simple admin panel where you can add, remove or update items and prices yourself, with no developer in the loop.",
       },
       {
         q: "Can the menu be in Arabic and English?",
-        a: "Yes. Hamed can build bilingual menus that display correctly in both Arabic (right-to-left) and English.",
+        a: "Yes. I build menus that render correctly in both, with a proper right-to-left layout for Arabic.",
       },
       {
         q: "How much does a restaurant menu website cost?",
@@ -174,10 +174,10 @@ export const servicesData: ServicePage[] = [
     title: "Full-Stack Web Development",
     metaTitle: "Full-Stack Developer in Istanbul | Hamed Mohamed",
     metaDescription:
-      "Need a full-stack web developer? Hamed Mohamed builds complete web applications (frontend, backend, database, and deployment) using React, Next.js, and Node.js.",
+      "Need a full-stack web developer? I build complete web applications, frontend, backend, database and deployment, with React, Next.js and Node.js.",
     h1: "Full-Stack Web Developer for Custom Web Applications",
     intro:
-      "Need someone who can handle the entire project, from the interface your users see to the database and server running behind it? Hamed Mohamed is a Full-Stack Engineer who can build, connect, and deploy your complete web application from scratch.",
+      "Need one person to handle the whole project, from the interface your users see to the database and server behind it? I am Hamed Mohamed, a full-stack engineer. I build your web application from scratch, connect all its parts and put it live.",
     forWho:
       "Startups, founders, small businesses, and teams who need a complete web application built, not just a frontend or just a backend, but everything connected and working together.",
     whatIBuild: [
@@ -193,7 +193,7 @@ export const servicesData: ServicePage[] = [
     ],
     technologies: ["React.js", "Next.js", "Node.js", "Express.js", "PostgreSQL", "Redis", "MongoDB", "Docker", "TypeScript"],
     businessValue:
-      "Instead of hiring a frontend developer, a backend developer, and a DevOps engineer separately, Hamed handles the full stack. One point of contact. One consistent codebase. Faster delivery.",
+      "Instead of hiring a frontend developer, a backend developer and a DevOps engineer separately, I handle the whole stack. One point of contact, one codebase, faster delivery.",
     processSteps: [
       {
         title: "Scope conversation",
@@ -217,15 +217,15 @@ export const servicesData: ServicePage[] = [
     faq: [
       {
         q: "Can you build a web app from scratch?",
-        a: "Yes. Hamed can take your idea, plan the architecture, build the frontend and backend, connect them, and deploy the final product.",
+        a: "Yes. I take your idea, plan the architecture, build the frontend and the backend, connect them and deploy the finished product.",
       },
       {
         q: "Can you work with an existing codebase?",
-        a: "Yes. Hamed can join an existing project, understand the current code, and add features or fix issues.",
+        a: "Yes. I can step into an existing project, get to grips with the current code, and add features or fix what is broken.",
       },
       {
         q: "Do you handle deployment?",
-        a: "Yes. Hamed can deploy your application to Vercel, a VPS with Nginx, or a cloud provider and make sure it's live and running.",
+        a: "Yes. I deploy to Vercel, a VPS with Nginx or a cloud provider, and check that everything is live and running.",
       },
       {
         q: "How much does a full-stack web application cost?",
@@ -258,10 +258,10 @@ export const servicesData: ServicePage[] = [
     title: "Node.js Backend Development",
     metaTitle: "Node.js Backend Developer | Hamed Mohamed",
     metaDescription:
-      "Need a Node.js backend developer? Hamed Mohamed builds fast, reliable backend systems and APIs using Node.js, Express.js, PostgreSQL, and Redis.",
+      "Need a Node.js backend developer? I build fast, reliable backend systems and APIs with Node.js, Express.js, PostgreSQL and Redis.",
     h1: "Node.js Backend Developer for APIs, Databases, and Server Logic",
     intro:
-      "If your project needs a solid backend, the server that processes requests, stores data, handles users, and connects to your frontend, Hamed Mohamed specializes in building reliable, fast Node.js backends that scale without breaking.",
+      "If your project needs a solid backend, the server that processes requests, stores data, handles users and talks to your frontend, I build Node.js backends that stay fast and reliable as you grow.",
     forWho:
       "Startups and businesses who need a backend API built, teams with a frontend that needs a backend connected to it, and projects that need their existing backend improved or fixed.",
     whatIBuild: [
@@ -278,7 +278,7 @@ export const servicesData: ServicePage[] = [
     ],
     technologies: ["Node.js", "Express.js", "PostgreSQL", "Redis", "MongoDB", "MySQL", "Prisma ORM", "JWT", "Docker"],
     businessValue:
-      "A well-built backend is what makes your app reliable, fast, and secure. Hamed focuses on keeping response times low and the database efficient so your app stays responsive even when traffic grows.",
+      "A well-built backend is what makes your app reliable, fast and secure. I focus on keeping response times low and the database efficient, so your app stays responsive even when traffic grows.",
     processSteps: [
       {
         title: "The API contract comes first",
@@ -335,10 +335,10 @@ export const servicesData: ServicePage[] = [
     title: "Dashboard & Admin Panel Development",
     metaTitle: "Custom Admin Panel Development Services | Hamed Mohamed",
     metaDescription:
-      "Need a dashboard or admin panel? Hamed Mohamed builds custom dashboards and admin panels for businesses using React, Next.js, and Node.js.",
+      "Need a dashboard or admin panel? I build custom dashboards and admin panels for businesses with React, Next.js and Node.js.",
     h1: "Custom Admin Panel and Dashboard Development for Businesses",
     intro:
-      "If you need a place to manage your data, users, orders, or system settings, Hamed Mohamed builds custom dashboards and admin panels that give you full control over your business without needing a developer for every change.",
+      "If you need one place to manage your data, users, orders or system settings, I build custom dashboards and admin panels that put you in control of your business, with no developer needed for every change.",
     forWho:
       "Business owners who want to manage their data visually, SaaS founders who need an admin area, schools and universities managing student records, and any team that needs an internal control panel.",
     whatIBuild: [
@@ -413,10 +413,10 @@ export const servicesData: ServicePage[] = [
     title: "Bug Fixing & Debugging",
     metaTitle: "Website Bug Fixing and Debugging Services | Hamed Mohamed",
     metaDescription:
-      "Is your website or app broken? Hamed Mohamed offers bug fixing and debugging services for React, Next.js, Node.js, and full-stack web applications.",
+      "Is your website or app broken? I fix bugs and debug React, Next.js, Node.js and full-stack web applications.",
     h1: "Website Bug Fixing and Debugging Services",
     intro:
-      "Is something broken in your website or application? Hamed Mohamed can identify and fix bugs in React frontends, Node.js backends, APIs, databases, and deployment setups. Share your issue, he'll find the problem and fix it.",
+      "Is something broken in your website or application? I find and fix bugs in React frontends, Node.js backends, APIs, databases and deployment setups. Tell me what is happening and I will track down the cause.",
     forWho:
       "Anyone with a broken website, a buggy app, a failing API, a deployment that isn't working, or performance issues they can't figure out.",
     whatIBuild: [
@@ -430,7 +430,7 @@ export const servicesData: ServicePage[] = [
     ],
     technologies: ["React.js", "Next.js", "Node.js", "Express.js", "PostgreSQL", "MongoDB", "Redis", "Docker", "Nginx"],
     businessValue:
-      "A broken application loses customers and revenue every minute it's down. Hamed focuses on diagnosing the root cause quickly and fixing it properly, not just applying patches that break again.",
+      "A broken application loses customers and revenue for every minute it is down. I focus on finding the root cause quickly and fixing it properly, not on patches that break again.",
     processSteps: [
       {
         title: "Send the symptoms",
@@ -454,19 +454,19 @@ export const servicesData: ServicePage[] = [
     faq: [
       {
         q: "Can you fix bugs in code someone else wrote?",
-        a: "Yes. Hamed can read existing code written by other developers, understand how it works, and fix issues without rewriting everything from scratch.",
+        a: "Yes. I read code written by other developers, work out how it behaves, and fix the problem without rewriting everything from scratch.",
       },
       {
         q: "My website is down. Can you help urgently?",
-        a: "Contact Hamed directly at hamed.m.abdelalim@gmail.com or call +90 506 045 3906 and explain the situation. He'll respond as quickly as possible.",
+        a: "Email me directly at hamed.m.abdelalim@gmail.com or call +90 506 045 3906 and tell me what happened. I will get back to you as quickly as I can.",
       },
       {
         q: "Can you fix a React or Next.js bug?",
-        a: "Yes. Hamed is experienced in React and Next.js and can fix UI bugs, state management issues, routing problems, and rendering errors.",
+        a: "Yes. I work in React and Next.js every day and fix UI bugs, state management issues, routing problems and rendering errors.",
       },
       {
         q: "Can you fix a Node.js API that keeps crashing?",
-        a: "Yes. Hamed can diagnose why your Node.js API is crashing (whether it's a memory leak, unhandled promise, database timeout, or configuration issue) and fix it.",
+        a: "Yes. I track down why your Node.js API keeps crashing, whether that is a memory leak, an unhandled promise, a database timeout or a configuration fault, and fix it.",
       },
       {
         q: "How much does a bug fix cost?",
@@ -495,10 +495,10 @@ export const servicesData: ServicePage[] = [
     title: "Performance Optimization",
     metaTitle: "Website and Backend Performance Optimization | Hamed Mohamed",
     metaDescription:
-      "Is your website slow? Hamed Mohamed optimizes website and backend performance, faster load times, faster APIs, and better user experience.",
+      "Is your website slow? I optimize website and backend performance: faster load times, faster APIs and a better experience for your users.",
     h1: "Website and Backend Performance Optimization",
     intro:
-      "If your website is slow to load, your API takes too long to respond, or your users keep complaining about lag, Hamed Mohamed can identify the bottlenecks and make things significantly faster. Slow websites lose users. Fast websites convert.",
+      "If your website is slow to load, your API takes too long to respond, or your users keep complaining about lag, I find the bottlenecks and make things measurably faster. Slow websites lose users. Fast ones keep them.",
     forWho:
       "Businesses with slow websites, developers with slow APIs, teams experiencing high server load, and anyone who wants their web application to handle more traffic without crashing.",
     whatIBuild: [
@@ -539,11 +539,11 @@ export const servicesData: ServicePage[] = [
     faq: [
       {
         q: "How do you make a website faster?",
-        a: "It depends on what's causing the slowness. Common fixes include optimizing images, reducing JavaScript bundle size, caching database results with Redis, and improving server response times. Hamed starts with profiling and then applies targeted fixes.",
+        a: "It depends on what is causing the slowness. Common fixes include optimizing images, cutting JavaScript bundle size, caching database results with Redis and improving server response times. I start by measuring, then apply the fixes the numbers point to.",
       },
       {
         q: "Can you make my API respond faster?",
-        a: "Yes. Hamed can profile your API, find slow database queries, add caching with Redis, and restructure slow code paths to dramatically reduce response times.",
+        a: "Yes. I profile your API, find the slow database queries, add Redis caching and restructure slow code paths to bring response times down.",
       },
       {
         q: "Will faster performance help my SEO?",
@@ -551,7 +551,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Can you handle high traffic without the server crashing?",
-        a: "Yes. Hamed has experience implementing caching, connection pooling, Circuit Breaker patterns, and load balancing to keep systems stable under high traffic.",
+        a: "Yes. I use caching, connection pooling, circuit breaker patterns and load balancing to keep systems stable under heavy traffic.",
       },
       {
         q: "Do you improve Core Web Vitals scores?",
@@ -588,10 +588,10 @@ export const servicesData: ServicePage[] = [
     title: "Application Security Review",
     metaTitle: "Secure Code Review for Node.js and React Apps | Hamed Mohamed",
     metaDescription:
-      "Professional security reviews for Node.js and React web apps. Hamed Mohamed finds and fixes vulnerabilities before they become problems in production.",
+      "Professional security reviews for Node.js and React web apps. I find and fix vulnerabilities before they become problems in production.",
     h1: "Secure Code Review for Node.js, React and API Applications",
     intro:
-      "If you want to know whether your web application has security vulnerabilities before a hacker finds them, Hamed Mohamed can review your code and infrastructure. He identifies risks, explains them in plain language, and helps you fix them.",
+      "If you want to know whether your web application has security holes before an attacker finds them, I can review your code and infrastructure. I flag the risks, explain them in plain language and help you fix them.",
     forWho:
       "Startups about to launch, businesses handling user data, developers who inherited an old codebase, and anyone who wants confidence that their web application is secure.",
     whatIBuild: [
@@ -631,7 +631,7 @@ export const servicesData: ServicePage[] = [
     faq: [
       {
         q: "What does a security review include?",
-        a: "Hamed reviews your codebase for common vulnerabilities like SQL injection, XSS, CSRF, insecure authentication, and improper input validation. He also checks your API design and environment configuration.",
+        a: "I review your codebase for common vulnerabilities such as SQL injection, XSS, CSRF, insecure authentication and weak input validation. I also check your API design and environment configuration.",
       },
       {
         q: "My app handles user data. Should I get a security review?",
@@ -639,11 +639,11 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Can you review a Node.js application?",
-        a: "Yes. Hamed specializes in Node.js security and is a contributor to NodeSecure, open-source security tooling for the Node.js ecosystem.",
+        a: "Yes. Node.js security is my specialty, and I contribute to NodeSecure, the open-source security tooling for the Node.js ecosystem.",
       },
       {
         q: "Will you explain the issues in simple terms?",
-        a: "Yes. Hamed explains security issues in plain language so you understand the risk, how serious it is, and what needs to be fixed.",
+        a: "Yes. I explain each issue in plain language: what the risk is, how serious it is, and what needs to change.",
       },
       {
         q: "What exactly is the scope of the review, and what does it not include?",
@@ -693,7 +693,7 @@ export const servicesData: ServicePage[] = [
     ],
     technologies: ["Node.js", "React.js", "PostgreSQL", "Redis", "JWT", "Docker", "QR Code libraries"],
     businessValue:
-      "Manual attendance tracking wastes time and is easy to cheat. A QR system saves hours per week, gives you accurate records, and generates reports automatically. Hamed built one that runs in production for 1,713 active users (1,666 students & 40 academics + 7 admins), averaging about 300 check-ins a day.",
+      "Manual attendance tracking wastes time and is easy to cheat. A QR system saves hours per week, gives you accurate records and generates reports automatically. I built one that runs in production for 1,713 active users (1,666 students & 40 academics + 7 admins), averaging about 300 check-ins a day.",
     processSteps: [
       {
         title: "Your structure mapped first",
@@ -724,7 +724,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Can students cheat by sharing the QR code?",
-        a: "Hamed builds time-limited QR codes that expire after a few minutes, preventing screenshots from being shared and scanned later.",
+        a: "I use time-limited QR codes that expire after a few minutes, so a screenshot shared later no longer works.",
       },
       {
         q: "Can I export attendance reports to Excel?",
@@ -732,7 +732,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Can it handle hundreds of students scanning at the same time?",
-        a: "Yes. The system Hamed built handles high concurrency, tested at 653 requests per second, so hundreds of students can scan at the same time without issues.",
+        a: "Yes. The system I built was tested at 653 requests per second, so hundreds of students can scan at the same time without issues.",
       },
       {
         q: "Do you build custom attendance management software for universities?",
@@ -765,10 +765,10 @@ export const servicesData: ServicePage[] = [
     title: "Custom Business System Development",
     metaTitle: "Custom Business Systems for Companies in Turkey | Hamed Mohamed",
     metaDescription:
-      "Need a custom system built for your business? Hamed Mohamed builds custom web-based business systems, inventory, booking, management, and more.",
+      "Need a custom system built for your business? I build custom web-based business systems: inventory, booking, management and more.",
     h1: "Custom Business System Developer for Companies and Organizations",
     intro:
-      "If your business has a process that currently runs on spreadsheets, paper, or a tool that doesn't quite fit, Hamed Mohamed can build a custom web system designed specifically for how your business works. No off-the-shelf software. Built exactly for you. Custom systems start at $1,400, with the scope and the fixed price agreed in writing before the build starts.",
+      "If your business has a process that currently runs on spreadsheets, paper or a tool that doesn't quite fit, I can build a custom web system designed specifically for how your business works. No off-the-shelf software. Built exactly for you. Custom systems start at $1,400, with the scope and the fixed price agreed in writing before the build starts.",
     forWho:
       "Companies that have outgrown spreadsheets, businesses with unique workflows, organizations that need a system no existing software covers, and teams that want to automate manual processes.",
     whatIBuild: [
@@ -813,11 +813,11 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Can I add features later?",
-        a: "Yes. Hamed builds systems with clean architecture that makes it straightforward to add new features as your business grows.",
+        a: "Yes. I build with a clean architecture, so adding new features as your business grows stays straightforward.",
       },
       {
         q: "Who owns the system after it's built?",
-        a: "You do. Hamed delivers the full source code and you have complete ownership and control of the system.",
+        a: "You do. I hand over the full source code, and ownership and control of the system are entirely yours.",
       },
       {
         q: "How long does it take to build a custom system?",

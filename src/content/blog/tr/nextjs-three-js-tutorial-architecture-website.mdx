@@ -13,7 +13,7 @@ featured: false
 summary: "Three.js eğitiminin mimari hali: kütle, cephe ve ışığı veri olarak modelleyip ziyaretçinin üçünü de hızlı bir Next.js sayfasında değiştirmesini sağlamak."
 ---
 
-**Özet:** Bir mimari web sitesi, ziyaretçi mimarların gerçekten tartıştığı üç şeyi değiştirebildiğinde 3D'sini hak eder: binanın kütlesi, cephe malzemesi ve ışığı. Bunları veri olarak modelleyin, canvas'ı tek bir müşteri bileşeninin içinde tutun, Next.js sayfasının geri kalanını arama motorlarının okuyabildiği sunucu metni olarak bırakın. Genç Group'un inşaat bölümü için kurduğum tasarım laboratuvarının arkasındaki desen bu.
+**Özet:** Bir mimari web sitesi, ziyaretçi mimarların gerçekten tartıştığı üç şeyi değiştirebildiğinde 3D'sini hak eder: binanın kütlesi, cephe malzemesi ve ışığı. Bunları veri olarak modelleyin, canvas'ı tek bir istemci bileşeninin içinde tutun, Next.js sayfasının geri kalanını arama motorlarının okuyabildiği sunucu metni olarak bırakın. Genç Group'un inşaat bölümü için kurduğum tasarım laboratuvarının arkasındaki desen bu.
 
 ---
 
@@ -25,12 +25,12 @@ Zorluk şu: mimari sayfalar aynı zamanda ağır SEO ve güven içeriği taşır
 
 ---
 
-## Sayfa Mimarisi: Sunucu İçeriği, Tek Müşteri Stüdyosu
+## Sayfa Mimarisi: Sunucu İçeriği, Tek İstemci Stüdyosu
 
 Sayfayı görsel bölümlere göre değil, render modeline göre ayırın:
 
 - **Sunucuda render edilen:** başlıklar, proje metinleri, teknik detaylar, SSS, yapılandırılmış veri. Google'ın indekslediği ve GPU'su sorunlu bir ziyaretçinin yine de aldığı kısım bu.
-- **Tek müşteri bileşeni:** Three.js stüdyosu. Proje verisini prop olarak alır; canvas, yükleyiciler ve render döngüsü ona ait.
+- **Tek istemci bileşeni:** Three.js stüdyosu. Proje verisini prop olarak alır; canvas, yükleyiciler ve render döngüsü ona ait.
 - **Sayfa düzeyinde durum:** seçili kütle, cephe ve ışık senaryosu canvas'ın üstünde React durumunda yaşar, böylece stüdyonun yanındaki metin mevcut seçimi anlatabilir. Bu anlatım, canvas'ın tek başına asla veremeyeceği indekslenebilir içeriktir.
 
 Next.js'te bu, stüdyo bileşeninin `"use client"` sınırını taşıması ve dinamik import ile yüklenmesi, etrafındaki her şeyin sunucuda render edilmesi demek. Entegrasyon mekaniği [Three.js'i Next.js içinde kullanmak](/tr/blog/three-js-nextjs) yazısında; bu yazı onun üstündeki mimari katman hakkında.

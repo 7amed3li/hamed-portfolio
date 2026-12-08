@@ -31,7 +31,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         title: "İçerik tasarımdan önce toplanır",
-        text: "Menü, fiyatlar, fotoğraflar ve metinler; site hangi dillerde çıkacaksa hepsiyle, tasarım başlamadan önce toplanır. Eksik ne varsa size yazılı olarak listelenir; inşa, kimsenin haberinin olmadığı bir fotoğrafı beklemez.",
+        text: "Menü, fiyatlar, fotoğraflar ve metinler; site hangi dillerde çıkacaksa hepsiyle, tasarım başlamadan önce toplanır. Eksik ne varsa size yazılı olarak listelenir; böylece iş, eksik olduğu sonradan fark edilen bir fotoğraf yüzünden beklemez.",
       },
       {
         title: "Sipariş ve rezervasyon akışları canlı test edilir",
@@ -96,7 +96,7 @@ export const servicesData: ServicePage[] = [
     ],
     technologies: ["React 19", "Next.js 16", "Supabase", "Node.js", "Tailwind CSS", "Schema.org Local SEO", "WhatsApp API", "Gerçek Zamanlı Döviz API"],
     businessValue:
-      "Dijital bir menüyü güncellemek, yeni menüler yazdırmaktan daha ucuzdur, daha profesyonel görünür ve müşteriler QR kodu tarayarak anında erişebilir. Ayrıca, restoranınızın Google aramalarında görünmesine yardımcı olur. Siparişler bir pazar yeri uygulaması yerine kendi sitenizden aktığında, kendi sitenizden gelen doğrudan siparişlerde platform komisyonu ödemezsiniz.",
+      "Dijital bir menüyü güncellemek, yeni menüler yazdırmaktan daha ucuzdur, daha profesyonel görünür ve müşteriler QR kodu tarayarak anında erişebilir. Ayrıca restoranınızın Google aramalarında görünmesine yardımcı olur. Siparişler bir pazar yeri uygulaması yerine kendi sitenizden geldiğinde, o siparişler için platform komisyonu ödemezsiniz.",
     processSteps: [
       {
         title: "Menüyü bugünkü haliyle gönderin",
@@ -116,7 +116,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "İstanbul'da üç canlı üretim restoran platformu geliştirdi: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 10 dilde 960 SSG sayfası, 6 canlı döviz kuru ve PostgreSQL + Prisma 7 & Argon2 yönetici paneli), Lucky Sushi & Chinese (luckysushichinese.com.tr. Alibeyköy, Zeytinburnu ve Sarıyer şubeleri için 5 dilli ve şubeye özel WhatsApp sipariş akışı) ve Kardeşler Cihangir (kardeslercihangir.com, 11 dil, 6 para birimi ve 25+ 301 WordPress yönlendirmesi).",
+      "İstanbul'da yayında olan üç restoran platformu kurdum: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 10 dilde 960 SSG sayfası, 6 canlı döviz kuru ve PostgreSQL + Prisma 7 & Argon2 yönetici paneli), Lucky Sushi & Chinese (luckysushichinese.com.tr. Alibeyköy, Zeytinburnu ve Sarıyer şubeleri için 5 dilli ve şubeye özel WhatsApp sipariş akışı) ve Kardeşler Cihangir (kardeslercihangir.com, 11 dil, 6 para birimi ve 25+ 301 WordPress yönlendirmesi).",
     relatedReading: [
       { label: "Çok Şubeli Restoran Sipariş Mimarisi: Şube Yönlendirme ve 960 SSG Sayfası", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
       { label: "Komisyonsuz QR Restoran Menüsü: 11 Dil, Canlı Kur ve WhatsApp Sipariş Mimarisi", href: "/blog/qr-restaurant-menu-without-commissions" },
@@ -170,10 +170,10 @@ export const servicesData: ServicePage[] = [
     title: "Full-Stack Web Geliştirme",
     metaTitle: "İstanbul Full-Stack Web Geliştirici | Hamed Mohamed",
     metaDescription:
-      "Bir Full-Stack web geliştiricisine mi ihtiyacınız var? Hamed Mohamed; ön yüz, arka yüz ve veritabanından oluşan eksiksiz web uygulamaları oluşturur.",
+      "Full-stack bir web geliştiricisi mi arıyorsunuz? Ön yüz, arka yüz ve veritabanıyla eksiksiz web uygulamaları kuruyorum.",
     h1: "Özel Web Uygulamaları için Full-Stack Geliştirici",
     intro:
-      "Kullanıcılarınızın gördüğü arayüzden, arkasında çalışan veritabanı ve sunucuya kadar tüm projeyi idare edebilecek birine mi ihtiyacınız var? Hamed Mohamed, eksiksiz web uygulamanızı sıfırdan oluşturabilen, bağlayabilen ve canlıya alabilen bir Full-Stack Mühendisidir.",
+      "Kullanıcılarınızın gördüğü arayüzden arkasında çalışan veritabanı ve sunucuya kadar projenin tamamını üstlenecek birini mi arıyorsunuz? Ben Hamed Mohamed; web uygulamanızı sıfırdan kuran, parçalarını birbirine bağlayan ve yayına alan full-stack geliştiriciyim.",
     forWho:
       "Sadece bir ön yüz veya sadece bir arka yüz değil; birbirine bağlı ve sorunsuz çalışan eksiksiz bir web uygulamasına ihtiyaç duyan girişimciler, kurucular, küçük işletmeler ve ekipler.",
     whatIBuild: [
@@ -209,19 +209,19 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)ye hizmet veren ve yanıt süresinde %98 iyileşme sağlayan tam bir QR yoklama web sistemi (React, Node.js, PostgreSQL, yönetici paneli) geliştirdi ve üretime (production) aldı. Aynı full-stack düzen müşteri platformlarımda da çalışıyor: aranabilir tesis rehberi ve gizlilik öncelikli başvuru formlarıyla yayında olan 5 dilli Healix Medical platformu ve etkileşimli 3D vitrinleriyle Genç Group kurumsal platformu.",
+      "React ön yüz, Node.js arka yüz, PostgreSQL veritabanı ve yönetim paneliyle eksiksiz bir QR yoklama sistemi kurdum ve yayına aldım; sistem 1.713 aktif kullanıcıya (1.666 öğrenci, 40 akademisyen, 7 yönetici) hizmet veriyor ve yanıt süresinde %98 iyileşme sağladı. Aynı düzen müşteri işlerimde de çalışıyor: aranabilir tesis rehberi ve gizlilik öncelikli başvuru formlarıyla 5 dilde yayında olan Healix Medical ile etkileşimli 3D sunumlarıyla Genç Group kurumsal platformu.",
     faq: [
       {
         q: "Sıfırdan bir web uygulaması yapabilir misiniz?",
-        a: "Evet. Fikrinizi alıp, mimariyi planlayıp, hem ön yüzü hem de arka yüzü oluşturabilir, bunları bağlayabilir ve son ürünü canlıya (deploy) alabilirim.",
+        a: "Evet. Fikrinizi alıp mimariyi planlar, ön yüzü ve arka yüzü kurar, parçaları birbirine bağlar ve son ürünü yayına alırım.",
       },
       {
-        q: "Mevcut bir kod tabanı (codebase) ile çalışabilir misiniz?",
-        a: "Evet. Mevcut bir projeye katılabilir, şu anki kodu anlayabilir ve üzerine yeni özellikler ekleyebilir veya hataları düzeltebilirim.",
+        q: "Elinizde hazır bir kod varken de çalışabilir misiniz?",
+        a: "Evet. Mevcut bir projeye dahil olur, kodu okuyup anlar, üzerine yeni özellik ekler veya hataları düzeltirim.",
       },
       {
-        q: "Dağıtım (Deployment) işlemlerini siz mi yapıyorsunuz?",
-        a: "Evet. Uygulamanızı Vercel'e, Nginx'li bir VPS'ye veya bir bulut (cloud) sağlayıcısına dağıtabilir ve sorunsuz çalıştığından emin olabilirim.",
+        q: "Uygulamayı yayına almayı da siz mi üstleniyorsunuz?",
+        a: "Evet. Uygulamanızı Vercel'e, Nginx'li bir VPS'ye veya bir bulut sağlayıcısına kurar, sorunsuz çalıştığını kontrol ederim.",
       },
       {
         q: "Full-stack bir web uygulaması ne kadara mal olur?",
@@ -254,10 +254,10 @@ export const servicesData: ServicePage[] = [
     title: "Node.js Backend Geliştirme",
     metaTitle: "Node.js Backend Geliştiricisi | Hamed Mohamed",
     metaDescription:
-      "Bir Node.js backend geliştiricisine mi ihtiyacınız var? Hamed Mohamed, Node.js ve PostgreSQL ile hızlı, güvenilir backend sistemleri ve API'ler oluşturur.",
+      "Node.js tarafında bir geliştirici mi arıyorsunuz? Node.js ve PostgreSQL ile hızlı, güvenilir sunucu sistemleri ve API'ler kuruyorum.",
     h1: "API'ler, Veritabanları ve Sunucu Mantığı için Node.js Backend Geliştiricisi",
     intro:
-      "Projenizin sağlam bir arka yüze (backend), istekleri işleyen, veri depolayan, kullanıcıları yöneten ve ön yüzünüze bağlanan bir sunucuya, ihtiyacı varsa, Hamed Mohamed güvenilir ve çökmeden ölçeklenen hızlı Node.js arka yüzleri oluşturma konusunda uzmandır.",
+      "Projeniz için istekleri işleyen, veriyi saklayan, kullanıcıları yöneten ve ön yüzünüze bağlanan sağlam bir sunucu tarafı gerekiyorsa, o işi ben yapıyorum: trafik büyürken de çökmeyen, hızlı Node.js sistemleri kuruyorum.",
     forWho:
       "Bir backend API'si oluşturulmasına ihtiyaç duyan girişimler ve işletmeler, ön yüzü olup arkasında bir sisteme ihtiyaç duyan ekipler ve mevcut backend sistemlerini iyileştirmek veya onarmak isteyenler.",
     whatIBuild: [
@@ -274,7 +274,7 @@ export const servicesData: ServicePage[] = [
     ],
     technologies: ["Node.js", "Express.js", "PostgreSQL", "Redis", "MongoDB", "MySQL", "Prisma ORM", "JWT", "Docker"],
     businessValue:
-      "İyi oluşturulmuş bir arka yüz, uygulamanızı güvenilir, hızlı ve güvenli yapan şeydir. Trafik arttığında bile uygulamanızın duyarlı (responsive) kalması için yanıt sürelerini düşük tutmaya ve veritabanını verimli çalıştırmaya odaklanıyorum.",
+      "İyi kurulmuş bir sunucu tarafı, uygulamanızı güvenilir, hızlı ve güvenli yapan şeydir. Trafik artsa bile uygulamanız hızlı kalsın diye yanıt sürelerini düşük tutmaya ve veritabanını verimli çalıştırmaya odaklanırım.",
     processSteps: [
       {
         title: "Önce API sözleşmesi",
@@ -285,8 +285,8 @@ export const servicesData: ServicePage[] = [
         text: "Veritabanı şemasını tasarlarım; API yüzeyini, kimlik doğrulamayı, entegrasyonları ve yayını içeren kapsamı, fiyatı belirlenmiş olarak inşa başlamadan önce yazılı hâle getiririm.",
       },
       {
-        title: "Uç noktalar tek tek iner",
-        text: "Backend aşama aşama kurulur ve biten her uç nokta, indiği anda belgelenir. Böylece ön yüz ekibiniz tek bir büyük finali beklemeden gerçek yanıtlar üzerinde çalışmaya başlar.",
+        title: "Uç noktalar hazır oldukça teslim edilir",
+        text: "Sunucu tarafı aşama aşama kurulur ve biten her uç nokta, hazır olduğu anda belgelenir. Böylece ön yüz ekibiniz tek bir büyük finali beklemeden gerçek yanıtlar üzerinde çalışmaya başlar.",
       },
       {
         title: "Sizin altyapınızda yayın",
@@ -294,7 +294,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "Bir QR yoklama sistemi için geliştirdiği Node.js API'sinin yanıt süresini %98'lik bir iyileştirmeyle 94.91ms'den 1.53ms'ye düşürdü ve aynı anda saniyede 653 isteği (req/s) başarıyla işleyebilmesini sağladı.",
+      "QR yoklama sistemi için kurduğum Node.js arka yüzünde yanıt süresini 94,91 ms'den 1,53 ms'ye indirdim; %98'lik bu iyileşme, yoğun anda saniyede 653 isteğin karşılanmasıyla birlikte geldi.",
     faq: [
       {
         q: "Node.js backend geliştirme ne kadara mal olur?",
@@ -331,10 +331,10 @@ export const servicesData: ServicePage[] = [
     title: "Kontrol Paneli (Dashboard) ve Yönetim Paneli Geliştirme",
     metaTitle: "Özel Yönetim Paneli Geliştirme Hizmeti | Hamed Mohamed",
     metaDescription:
-      "Bir yönetici paneline mi ihtiyacınız var? Hamed Mohamed, işletmeler için React ve Node.js kullanarak özel kontrol panelleri geliştirir.",
+      "Bir yönetim paneline mi ihtiyacınız var? İşletmeler için React ve Node.js ile özel paneller geliştiriyorum.",
     h1: "İşletmeler için Özel Yönetim Paneli ve Dashboard Geliştirme",
     intro:
-      "Verilerinizi, kullanıcılarınızı, siparişlerinizi veya sistem ayarlarınızı yönetmek için bir alana ihtiyacınız varsa, Hamed Mohamed, her değişiklik için bir geliştiriciye ihtiyaç duymadan işiniz üzerinde tam kontrol sahibi olmanızı sağlayan özel kontrol panelleri ve yönetici panelleri oluşturur.",
+      "Verilerinizi, kullanıcılarınızı, siparişlerinizi veya sistem ayarlarınızı tek yerden yönetmek istiyorsanız, size özel paneller kurarım; her değişiklik için bir geliştirici beklemeden işinizin kontrolü sizde olur.",
     forWho:
       "Verilerini görsel olarak yönetmek isteyen işletme sahipleri, bir yönetici alanına ihtiyaç duyan SaaS kurucuları, öğrenci kayıtlarını yöneten okullar ve üniversiteler ve şirket içi bir kontrol paneline ihtiyaç duyan ekipler.",
     whatIBuild: [
@@ -348,7 +348,7 @@ export const servicesData: ServicePage[] = [
     ],
     technologies: ["React.js", "Next.js", "Node.js", "PostgreSQL", "Redis", "TypeScript", "Chart.js / Recharts"],
     businessValue:
-      "İyi bir kontrol paneli (dashboard), saatler süren manuel çalışmayı kurtarır. Elektronik tabloları (Excel) dışa aktarmak veya veri çekmesi için bir programcıdan yardım istemek yerine, işinizde neler olup bittiğini gerçek zamanlı olarak gösteren görsel bir arayüz elde edersiniz.",
+      "İyi bir panel, saatler süren el işini ortadan kaldırır. Excel tabloları dışa aktarmak ya da veri çeksin diye bir geliştirici beklemek yerine, işinizde ne olup bittiğini anlık gösteren görsel bir arayüzünüz olur.",
     processSteps: [
       {
         title: "Önce kim neyi yönetiyor çıkarılır",
@@ -368,7 +368,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "6 fakültedeki üniversite personeli tarafından kullanılan bir QR yoklama sistemi için tam bir yönetici paneli (admin dashboard) geliştirdi. Panel, sadece bir tarayıcı üzerinden öğrencileri yönetmeye, yoklama kayıtlarını görmeye ve sistem sağlığını izlemeye olanak tanır.",
+      "6 fakültede üniversite personelinin kullandığı QR yoklama sistemi için eksiksiz bir yönetim paneli kurdum. Panelden öğrenciler yönetiliyor, yoklama kayıtları görülüyor ve sistemin durumu tarayıcıdan izleniyor.",
     faq: [
       {
         q: "Özel bir yönetim paneli ne kadara mal olur?",
@@ -406,13 +406,13 @@ export const servicesData: ServicePage[] = [
   },
   {
     slug: "bug-fixing-and-debugging",
-    title: "Hata Ayıklama ve Hata Giderme (Bug Fixing)",
+    title: "Hata Ayıklama ve Hata Giderme",
     metaTitle: "Web Sitesi Hata Giderme ve Onarım Hizmetleri | Hamed Mohamed",
     metaDescription:
-      "Web siteniz veya uygulamanız bozuk mu? Hamed Mohamed, React, Node.js ve full-stack web uygulamaları için hata ayıklama (debugging) hizmetleri sunar.",
+      "Web siteniz veya uygulamanız bozuk mu? React, Node.js ve full-stack web uygulamaları için hata bulma ve giderme hizmeti veriyorum.",
     h1: "Web Sitesi Hata Giderme ve Sorun Çözme Hizmetleri",
     intro:
-      "Web sitenizde veya uygulamanızda çalışmayan bir şeyler mi var? Hamed Mohamed, React ön yüzlerindeki, Node.js arka yüzlerindeki, API'lerdeki, veritabanlarındaki ve sunucu dağıtım kurulumlarındaki hataları tespit edebilir ve çözebilir. Sorununuzu paylaşın, problemi bulup onaracaktır.",
+      "Web sitenizde veya uygulamanızda çalışmayan bir şey mi var? React ön yüzlerindeki, Node.js arka yüzlerindeki, API'lerdeki, veritabanlarındaki ve yayın kurulumlarındaki hataları bulur ve düzeltirim. Sorunu anlatın; sebebini bulup çözerim.",
     forWho:
       "Bozuk bir web sitesi olan, hatalı bir uygulaması olan, başarısız bir API'si olan, çalışmayan bir dağıtımı (deployment) olan veya çözemediği performans sorunları yaşayan herkes.",
     whatIBuild: [
@@ -446,7 +446,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "Yüksek trafiğe sahip bir sistemde 18 güvenlik bulgusunu tespit edip düzeltti. 94.91ms yanıt sürelerine neden olan karmaşık performans darboğazlarında hata ayıklama yaptı ve bu süreyi 1.53ms'ye düşürdü.",
+      "Yüksek trafik alan bir üretim sisteminde 18 güvenlik bulgusunu buldum ve kapattım. 94,91 ms yanıt sürelerine yol açan karmaşık performans darboğazlarını da ayıklayıp süreyi 1,53 ms'ye indirdim.",
     faq: [
       {
         q: "Başka birinin yazdığı koddaki hataları düzeltebilir misiniz?",
@@ -462,7 +462,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Sürekli çöken bir Node.js API'sini düzeltebilir misiniz?",
-        a: "Evet. Node.js API'nizin neden çöktüğünü, bunun bir bellek sızıntısı mı (memory leak), işlenmemiş söz (unhandled promise) mü, veritabanı zaman aşımı mı yoksa yapılandırma sorunu mu olduğunu, teşhis edebilir ve düzeltebilirim.",
+        a: "Evet. Node.js API'nizin neden çöktüğünü bulurum: bellek sızıntısı mı, ele alınmamış bir promise mi, veritabanı zaman aşımı mı, yoksa bir yapılandırma sorunu mu? Sebebi bulup düzeltirim.",
       },
       {
         q: "Bir hata düzeltmesi ne kadara mal olur?",
@@ -491,19 +491,19 @@ export const servicesData: ServicePage[] = [
     title: "Performans Optimizasyonu",
     metaTitle: "Web Sitesi ve Backend Performans Optimizasyonu | Hamed Mohamed",
     metaDescription:
-      "Web siteniz yavaş mı? Hamed Mohamed, web sitesi ve backend performansını optimize ederek daha hızlı yükleme süreleri sağlar.",
+      "Web siteniz yavaş mı? Site ve sunucu tarafı performansını iyileştiriyor, açılış sürelerini kısaltıyorum.",
     h1: "Web Sitesi ve Backend Performans Optimizasyonu",
     intro:
-      "Web sitenizin yüklenmesi yavaşsa, API'nizin yanıt vermesi çok uzun sürüyorsa veya kullanıcılarınız sürekli gecikmelerden şikayet ediyorsa, Hamed Mohamed darboğazları belirleyebilir ve sistemi önemli ölçüde hızlandırabilir. Yavaş web siteleri müşteri kaybettirir. Hızlı web siteleri kazandırır.",
+      "Web siteniz yavaş açılıyorsa, API'niz geç yanıt veriyorsa veya kullanıcılarınız gecikmeden şikayet ediyorsa, darboğazları bulur ve sistemi ölçülebilir şekilde hızlandırırım. Yavaş siteler müşteri kaybettirir, hızlı siteler kazandırır.",
     forWho:
       "Yavaş web siteleri olan işletmeler, yavaş API'lerle uğraşan geliştiriciler, yüksek sunucu yükü yaşayan ekipler ve web uygulamasının çökmeden daha fazla trafiği kaldırabilmesini isteyen herkes.",
     whatIBuild: [
       "Ön yüz yükleme süresi optimizasyonu (resimler, fontlar, bundle'lar)",
       "Backend API yanıt süresini azaltma",
-      "Veritabanı sorgu optimizasyonu (Query Optimization)",
-      "Yüksek trafikli rotalar için Redis önbellekleme (caching)",
+      "Veritabanı sorgularını iyileştirme",
+      "Yüksek trafikli sayfalar için Redis önbelleği",
       "Sunucu tarafı oluşturma (SSR) ve statik üretim (SSG)",
-      "Kod bölme (Code splitting) ve tembel yükleme (Lazy loading)",
+      "Kod bölme ve tembel yükleme",
       "CDN ve varlık (asset) dağıtım optimizasyonu",
       "Core Web Vitals iyileştirme (LCP, INP, CLS)",
       "WordPress site hızlandırma (önbellek, görsel ve veritabanı temizliği)",
@@ -531,11 +531,11 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "Önbellekleme, sorgu optimizasyonu ve mimari değişiklikleri aracılığıyla bir API yanıt süresini 94.91ms'den 1.53ms'ye düşürdü (%98 iyileşme) ve saniyede işlenen isteği (throughput) 653'e çıkardı (+%6.100).",
+      "Önbellek, sorgu iyileştirmesi ve mimari değişikliklerle bir API'nin yanıt süresini 94,91 ms'den 1,53 ms'ye indirdim (%98 iyileşme) ve saniyede karşılanan isteği 653'e çıkardım (+%6.100).",
     faq: [
       {
         q: "Bir web sitesini nasıl hızlandırırsınız?",
-        a: "Bu, yavaşlığa neyin neden olduğuna bağlıdır. Yaygın çözümler arasında resimleri optimize etmek, JavaScript dosyalarının boyutunu azaltmak, veritabanı sonuçlarını Redis ile önbelleğe almak ve sunucu yanıt sürelerini iyileştirmek yer alır. Profilleme analizi ile başlayıp ardından hedeflenen çözümleri uygularım.",
+        a: "Bu, yavaşlığa neyin yol açtığına bağlı. Sık çıkan çözümler: görselleri iyileştirmek, JavaScript dosyalarının boyutunu azaltmak, veritabanı sonuçlarını Redis ile önbelleğe almak ve sunucu yanıt sürelerini kısaltmak. Önce ölçümle başlar, sonra rakamların gösterdiği düzeltmeleri uygularım.",
       },
       {
         q: "API'min daha hızlı yanıt vermesini sağlayabilir misiniz?",
@@ -543,11 +543,11 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Daha yüksek hız SEO'ma yardımcı olur mu?",
-        a: "Evet. Google, sayfa hızını bir sıralama faktörü olarak kullanır. Daha hızlı sayfalar daha üst sıralarda yer alır, daha iyi bir kullanıcı deneyimi sağlar ve yüksek hemen çıkma (bounce) oranlarını azaltır.",
+        a: "Evet. Google, sayfa hızını sıralamada hesaba katar. Daha hızlı sayfalar üstte çıkar, ziyaretçiyi daha iyi karşılar ve siteden hemen ayrılma oranını düşürür.",
       },
       {
         q: "Sunucu çökmeden yüksek trafiği yönetebilir misiniz?",
-        a: "Evet. Yüksek trafik altında sistemleri istikrarlı tutmak için önbellekleme (caching), bağlantı havuzlama (connection pooling), Devre Kesici (Circuit Breaker) modelleri ve yük dengeleme (load balancing) uygulama konularında tecrübem var.",
+        a: "Evet. Önbellek, bağlantı havuzu, devre kesici ve yük dengeleme gibi yöntemlerle sistemin yoğun trafikte de ayakta kalmasını sağlayacak tecrübeye sahibim.",
       },
       {
         q: "Web sitemi nasıl hızlandırırsınız, süreç nasıl işler?",
@@ -584,26 +584,26 @@ export const servicesData: ServicePage[] = [
     title: "Uygulama Güvenlik İncelemesi",
     metaTitle: "Güvenli Kod İncelemesi: Node.js ve React | Hamed Mohamed",
     metaDescription:
-      "Hamed Mohamed, Node.js ve React web uygulamalarınızdaki güvenlik açıklarını canlıya geçmeden önce tespit edip çözen kapsamlı güvenlik incelemeleri sunar.",
+      "Node.js ve React uygulamalarınızdaki güvenlik açıklarını, yayına çıkmadan önce bulup kapatan kapsamlı güvenlik incelemeleri yapıyorum.",
     h1: "Node.js ve React için Güvenli Kod İncelemesi",
     intro:
-      "Bir bilgisayar korsanı (hacker) bulmadan önce web uygulamanızın güvenlik açıkları olup olmadığını bilmek istiyorsanız, Hamed Mohamed kodunuzu ve altyapınızı inceleyebilir. Riskleri tespit eder, bunları size açık bir dille anlatır ve düzeltmenize yardımcı olur.",
+      "Bir saldırgan bulmadan önce web uygulamanızda güvenlik açığı olup olmadığını bilmek istiyorsanız, kodunuzu ve altyapınızı inceleyebilirim. Riskleri bulur, size açık bir dille anlatır ve kapatmanıza yardım ederim.",
     forWho:
       "Yayına (canlıya) geçmek üzere olan girişimler, kullanıcı verilerini işleyen işletmeler, eski bir kod devralan geliştiriciler ve web uygulamasının güvenli olduğundan emin olmak isteyen herkes.",
     whatIBuild: [
       "Yaygın güvenlik açıkları için kod incelemesi",
       "API güvenlik incelemesi (kimlik doğrulama, yetkilendirme, girdi doğrulama)",
-      "Bağımlılık (Dependency) zafiyet taraması",
+      "Bağımlılıklardaki güvenlik açıklarının taranması",
       "Ortam ve sunucu yapılandırma incelemesi",
       "SSRF ve enjeksiyon zafiyeti tespiti",
-      "Güvenlik düzeltmeleri ve güçlendirme (hardening) önerileri",
+      "Güvenlik düzeltmeleri ve sıkılaştırma önerileri",
       "CI/CD güvenlik ardışık düzeni kurulumu (SAST/DAST)",
       "Node.js güvenlik incelemesi (OWASP riskleri, kimlik doğrulama, oturumlar)",
       "React ön yüz güvenlik kontrolleri (XSS, token saklama)",
     ],
     technologies: ["Node.js", "SAST/DAST Araçları", "AST Analysis", "Docker", "GitHub Actions", "Opossum Circuit Breaker"],
     businessValue:
-      "Bir güvenlik ihlali (hacklenmek), bir güvenlik incelemesinden (para, itibar ve kullanıcı güveni açısından) çok daha maliyetlidir. Lansmandan önce açıkları bulup kapatmak, daha sonra bir veri sızıntısıyla uğraşmaktan her zaman daha ucuzdur.",
+      "Bir güvenlik açığı, bir incelemeden çok daha pahalıya patlar; maddi kaybın yanında itibar ve kullanıcı güveni de sarsılır. Açıkları yayından önce tespit edip gidermek, sonradan bir veri sızıntısıyla uğraşmaktan her zaman ucuzdur.",
     processSteps: [
       {
         title: "Kapsam belirleme",
@@ -623,15 +623,15 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "16 birleştirilmiş (merged) pull request ile NodeSecure açık kaynak güvenlik ekosistemine aktif bir şekilde katkıda bulunmaktadır. Güvensiz kod desenlerini tespit eden özel güvenlik probları geliştirdi. Gerçek bir üniversite sisteminde canlıya çıkmadan önce 18 güvenlik bulgusunu yakalayıp düzeltti.",
+      "NodeSecure açık kaynak güvenlik ekosistemine 16 kabul edilmiş pull request ile katkıda bulunuyorum. Güvenli olmayan kod kalıplarını yakalayan özel güvenlik araçları yazdım. Yayında olan bir üniversite sisteminde, 18 güvenlik bulgusunu yayına çıkmadan önce bulup kapattım.",
     faq: [
       {
         q: "Güvenlik incelemesi neleri kapsar?",
-        a: "SQL injection, XSS, CSRF, güvensiz kimlik doğrulama ve yanlış girdi doğrulaması gibi yaygın açıklar için kod tabanınızı incelerim. Ayrıca API tasarımınızı ve ortam yapılandırmanızı (environment config) kontrol ederim.",
+        a: "SQL injection, XSS, CSRF, güvensiz kimlik doğrulama ve yanlış girdi doğrulaması gibi yaygın açıklar için kodunuzu incelerim. Ayrıca API tasarımınızı ve ortam yapılandırmanızı kontrol ederim.",
       },
       {
         q: "Uygulamam kullanıcı verilerini işliyor. Güvenlik incelemesi yaptırmalı mıyım?",
-        a: "Evet. Uygulamanız kullanıcı hesaplarını, kişisel bilgileri veya ödeme verilerini depoluyorsa, canlıya (production) geçmeden önce güvenlik incelemesi son derece önemlidir.",
+        a: "Evet. Uygulamanız kullanıcı hesaplarını, kişisel bilgileri veya ödeme verilerini saklıyorsa, yayına çıkmadan önce güvenlik incelemesi çok önemlidir.",
       },
       {
         q: "Bir Node.js uygulamasını inceleyebilir misiniz?",
@@ -643,7 +643,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "İncelemenin kapsamı tam olarak nedir, neleri içermez?",
-        a: "Kapsamı açıkça yazıyorum: kaynak kodunuzu, API tasarımınızı, bağımlılıklarınızı ve yapılandırmanızı inceler, önem derecesi ve düzeltmeleriyle yazılı bir bulgu raporu teslim ederim. Bu hizmet yalnızca kod incelemesidir; sızma testi (penetration testing), otomatik tarayıcı aboneliği veya canlı bir sisteme saldırı içermez.",
+        a: "Kapsamı açıkça yazıyorum: kaynak kodunuzu, API tasarımınızı, bağımlılıklarınızı ve yapılandırmanızı inceler, önem derecesi ve düzeltmeleriyle yazılı bir bulgu raporu teslim ederim. Bu hizmet yalnızca kod incelemesidir; sızma testi, otomatik tarayıcı aboneliği veya canlı bir sisteme saldırı içermez.",
       },
       {
         q: "Node.js backend yanında React uygulamalarını da inceler misiniz?",
@@ -655,7 +655,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "İncelemeye başlamak için benden ne gerekir?",
-        a: "Kaynak kod deposuna erişim ve uygulamanın nasıl kullanıldığı, hangi verileri tuttuğu hakkında kısa bir görüşme. İnceleme kod üzerinde salt okunur bir iştir; üretim (canlı) kimlik bilgilerinize ihtiyacım olmaz ve canlı sisteminize karşı hiçbir şey çalıştırılmaz.",
+        a: "Kaynak kod deposuna erişim ve uygulamanın nasıl kullanıldığı, hangi verileri tuttuğu hakkında kısa bir görüşme. İnceleme, kod üzerinde yalnızca okuma yapılan bir iştir; canlı ortam giriş bilgilerinize ihtiyacım olmaz ve canlı sisteminize karşı hiçbir şey çalıştırılmaz.",
       },
       {
         q: "Güvenlik incelemesi ne kadar sürer?",
@@ -680,8 +680,8 @@ export const servicesData: ServicePage[] = [
       "Okullar ve üniversiteler, şirket içi İK ekipleri, konferans ve etkinlik organizatörleri, eğitim programları ve kimin katıldığını takip etmesi gereken her türlü organizasyon.",
     whatIBuild: [
       "Dersler, etkinlikler veya vardiyalar için QR kod üretimi",
-      "Mobil uyumlu check-in (yoklama) sayfaları (tara ve bitti)",
-      "Yoklama kayıtlarını görüntülemek ve dışa aktarmak için yönetici (Admin) paneli",
+      "Telefondan kolay yoklama sayfaları (tara, bitti)",
+      "Yoklama kayıtlarını görmek ve dışa aktarmak için yönetim paneli",
       "Sınıf, departman veya tarihe göre otomatik raporlar",
       "Paylaşımı engellemek için süre sınırlı (dinamik) QR kodları",
       "Çoklu fakülte veya çoklu departman desteği",
@@ -689,7 +689,7 @@ export const servicesData: ServicePage[] = [
     ],
     technologies: ["Node.js", "React.js", "PostgreSQL", "Redis", "JWT", "Docker", "QR Kod kütüphaneleri"],
     businessValue:
-      "Manuel yoklama takibi zaman kaybettirir ve hile yapılması kolaydır. Bir QR sistemi size haftada saatlerce zaman kazandırır, doğru kayıtlar sunar ve otomatik olarak raporlar üretir. Ben 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)nin canlı (production) olarak kullandığı böyle bir sistem inşa ettim.",
+      "Elle yoklama almak hem vakit kaybettirir hem de suistimale açıktır. QR sistem haftada saatler kazandırır, kayıtları doğru tutar ve raporları kendiliğinden çıkarır. 1.713 aktif kullanıcının (1.666 öğrenci, 40 akademisyen, 7 yönetici) üretimde kullandığı böyle bir sistemi ben kurdum.",
     processSteps: [
       {
         title: "Önce kurumunuzun yapısı çıkarılır",
@@ -709,7 +709,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "Tokat Gaziosmanpaşa Üniversitesi'nde 6 fakültedeki 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)ye hizmet veren tam bir QR yoklama sistemi geliştirdi ve devreye aldı. Sistem %98 gecikme azalması elde etti; devre kesici ve otomatik yedekleme, bir arka uç hizmeti sorun yaşasa bile sistemi canlı tutar.",
+      "Tokat Gaziosmanpaşa Üniversitesi için 42 ders, 13 bölüm ve 6 fakültede 1.713 aktif kullanıcıya (1.666 öğrenci, 40 akademisyen, 7 yönetici) hizmet veren eksiksiz bir QR yoklama sistemi kurdum ve devreye aldım. Sistem, gecikmede %98 azalma sağladı (94,91 ms'den 1,53 ms'ye).",
     relatedReading: [
       { label: "Yüksek Eşzamanlı QR Yoklama Mimarisi: %98 Daha Düşük Gecikme ve 653 req/s Hız", href: "/blog/qr-attendance-system-architecture-scale" },
     ],
@@ -724,11 +724,11 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Yoklama raporlarını Excel'e aktarabilir miyim?",
-        a: "Evet. Yönetici paneli, verileri diğer araçlarda kullanabilmeniz için CSV veya Excel dışa aktarma (export) özellikleri içerir.",
+        a: "Evet. Yönetim paneli, verileri başka araçlarda kullanabilmeniz için CSV veya Excel olarak dışa aktarma özellikleri içerir.",
       },
       {
         q: "Aynı anda yüzlerce öğrencinin tarama yapmasını kaldırabilir mi?",
-        a: "Evet. Oluşturduğum sistem yüksek eşzamanlılığı (concurrency) işleyecek şekilde tasarlandı. Saniyede 653 istek ile test edildi, bu nedenle yüzlerce öğrenci aynı anda çökme olmadan tarama yapabilir.",
+        a: "Evet. Kurduğum sistem yüksek eşzamanlılık için tasarlandı ve saniyede 653 istekle test edildi; yüzlerce öğrenci aynı anda, çökme olmadan tarama yapabilir.",
       },
       {
         q: "Üniversitemize özel bir yoklama yazılımı geliştirir misiniz?",
@@ -761,20 +761,20 @@ export const servicesData: ServicePage[] = [
     title: "Özel İş Sistemleri Geliştirme",
     metaTitle: "Türkiye'deki Şirketler için Özel İş Sistemleri | Hamed Mohamed",
     metaDescription:
-      "İşletmeniz için özel bir sisteme mi ihtiyacınız var? Hamed Mohamed, envanter, rezervasyon ve yönetim için web tabanlı özel işletme sistemleri oluşturur.",
+      "İşletmeniz için özel bir sistem mi gerekiyor? Envanter, rezervasyon ve yönetim için, işinizin işleyişine göre web tabanlı özel sistemler kuruyorum.",
     h1: "Şirketler ve Organizasyonlar için Özel İş Sistemi Geliştiricisi",
     intro:
-      "İşletmenizin şu anda Excel tablolarında, kağıt üzerinde veya tam olarak uymayan hazır bir yazılımla yürüttüğü süreçleri varsa, Hamed Mohamed, işinizin işleyiş şekline özel olarak tasarlanmış web tabanlı bir sistem oluşturabilir. Hazır bir yazılım değil. Tamamen size özel geliştirilir. Özel sistemler 35.000 TL'den başlar; kapsam ve sabit fiyat, işe başlamadan önce yazılı olarak netleşir.",
+      "İşiniz bugün Excel tablolarıyla, kağıtla ya da tam uymayan hazır bir yazılımla yürüyorsa, işleyişinize göre tasarlanmış bir web sistemi kurabilirim. Hazır paket değil, size özel. Özel sistemler 35.000 TL'den başlar; kapsam ve sabit fiyat, işe başlamadan önce yazılı olarak netleşir.",
     forWho:
       "Excel tablolarına sığmayan şirketler, benzersiz iş akışlarına sahip işletmeler, mevcut yazılımların kapsamadığı bir sisteme ihtiyaç duyan organizasyonlar ve manuel işlemleri otomatikleştirmek isteyen ekipler.",
     whatIBuild: [
       "Envanter ve stok yönetim sistemleri",
       "Rezervasyon ve randevu planlama sistemleri",
-      "Çalışan yönetimi ve İK (HR) portalları",
+      "Çalışan yönetimi ve İK portalları",
       "Müşteri ilişkileri yönetimi (CRM) araçları",
       "Sipariş takibi ve karşılama sistemleri",
       "Finansal takip ve faturalandırma panelleri",
-      "Özel raporlama ve veri dışa aktarma (export) araçları",
+      "Özel raporlama ve veri dışa aktarma araçları",
       "Kullandığınız araç ve veritabanlarıyla entegrasyon",
       "Excel tablolarından ve eski sistemlerden yeni sisteme veri taşıma",
       "Yönetici, müdür ve personel için rol bazlı erişim",
@@ -809,11 +809,11 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Daha sonra özellikler ekleyebilir miyim?",
-        a: "Evet. Sistemleri temiz bir mimari (clean architecture) ile kuruyorum, bu da işiniz büyüdükçe ve gereksinimler geliştikçe yeni özellikler eklemeyi kolaylaştırır.",
+        a: "Evet. Sistemleri temiz bir mimariyle kuruyorum; işiniz büyüyüp ihtiyaçlar değiştikçe yeni özellik eklemek kolay kalır.",
       },
       {
         q: "Sistem tamamlandıktan sonra mülkiyeti kimde oluyor?",
-        a: "Sizde. Tüm kaynak kodunu (source code) teslim ediyorum, böylece sistemin ve verilerin mülkiyeti ve kontrolü tamamen size ait olur.",
+        a: "Sizde. Kaynak kodun tamamını teslim ederim; sistemin ve verilerin sahipliği ve kontrolü tamamen sizde olur.",
       },
       {
         q: "Özel bir sistem oluşturmak ne kadar sürer?",

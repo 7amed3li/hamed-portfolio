@@ -84,7 +84,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   en: {
     metaTitle: "WhatsApp Order Printing App | HamedPrint",
     metaDescription:
-      "HamedPrint prints order messages from WhatsApp and WhatsApp Business automatically on the kitchen thermal printer. No PC needed, no monthly fee. Android app for restaurants and shops.",
+      "HamedPrint automatically prints WhatsApp and WhatsApp Business order messages on the kitchen thermal printer. No PC needed, no monthly fee. Android app for restaurants and shops.",
     heroTitle: "HamedPrint",
     heroSubtitle: "WhatsApp orders print themselves in the kitchen",
     heroDescription:
@@ -104,7 +104,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
         icon: "dedupe",
         title: "No double prints",
         description:
-          "A fingerprint of the chat, the message and the time stops the same order printing twice, even when notifications pile up.",
+          "Each chat, message and time is fingerprinted, so the same order never prints twice, even when notifications pile up.",
       },
       {
         icon: "queue",
@@ -499,7 +499,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
         icon: "dedupe",
         title: "Çift yazdırma yok",
         description:
-          "Sohbet, mesaj ve zaman parmak izi, bildirimler birikse bile aynı siparişin iki kez yazdırılmasını engeller.",
+          "Sohbetin, mesajın ve zamanın parmak izi tutulur; bildirimler birikse bile aynı sipariş iki kez yazdırılmaz.",
       },
       {
         icon: "queue",
@@ -523,7 +523,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
         icon: "licence",
         title: "Tek kod, tek cihaz",
         description:
-          "Her dükkan kendi etkinleştirme kodunu alır, tek cihaza bağlıdır. İnternet kesilirse 14 günlük hoşgörü süresi mutfağın çalışmasını sürdürür.",
+          "Her dükkan kendi etkinleştirme kodunu alır, tek cihaza bağlıdır. İnternet kesilirse 14 günlük ek süre boyunca mutfak yazdırmaya devam eder.",
       },
     ],
     howLabel: "Kurulum",

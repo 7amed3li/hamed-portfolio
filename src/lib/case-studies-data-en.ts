@@ -12,7 +12,7 @@ export const caseStudies: CaseStudy[] = [
     tags: ["Node.js", "React.js", "PostgreSQL", "Redis", "Docker", "QR", "Admin Dashboard"],
     heroStat: { value: "1,713", label: "Users in Production" },
     problem:
-      "A university needed to track attendance for thousands of students across 6 different faculties. The existing process was manual, paper registers, spreadsheets, and a lot of wasted time for instructors. The system had to handle peak load when hundreds of students scan at the same time at the start of a lecture, work on any phone without an app, give admins a dashboard to view and export records, and stay up 100% of the time during working hours.",
+      "A university needed to track attendance for thousands of students across 6 different faculties. The existing process was manual, paper registers, spreadsheets, and a lot of wasted time for instructors. The system had to handle peak load when hundreds of students scan at the same time at the start of a lecture, work on any phone without an app, give admins a dashboard to view and export records, and never go down during working hours.",
     solution:
       "Hamed designed and built a complete QR-based attendance system. Students scan a QR code displayed in class, it opens in their browser, records attendance instantly, and closes. Each QR code is time-limited to prevent cheating. Instructors and faculty admins log into a dashboard to see records, generate reports, and manage the system. On the backend, Hamed built a hybrid verification pipeline: fast in-memory checks for speed, database confirmation for accuracy, and automatic fallback if any part fails. Redis caching was added to dramatically reduce database load during peak scanning times.",
     architectureDecisions: [
@@ -65,7 +65,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         metric: "38 test suites",
-        description: "Comprehensive test suite covering verification flows, failure scenarios, and edge cases.",
+        description: "Coverage is grouped into 38 suites spanning verification flows, failure scenarios, and edge cases.",
       },
       {
         metric: "18 security findings fixed",
@@ -94,7 +94,7 @@ export const caseStudies: CaseStudy[] = [
     year: "2026",
     tags: ["Next.js 16", "React 19", "Supabase", "Tailwind CSS v4", "Schema.org SEO", "11 Languages", "Live Currency", "WhatsApp Ordering"],
     heroStat: { value: "100+", label: "Daily Visitors in Production" },
-    problem: "Kardeşler Kebap & Cafe is a 28-year-old restaurant in Cihangir, Istanbul, one of the most touristic neighborhoods near Taksim. The restaurant was running an outdated WordPress site that was slow, not mobile-friendly, and only available in Turkish. The menu was a static PDF that tourists couldn't read, and the owner had no way to update prices without calling a developer. The site had zero structured data for Google, no multilingual support, and was invisible to international tourists searching for restaurants in the area.",
+    problem: "Kardeşler Kebap & Cafe is a 28-year-old restaurant in Cihangir, Istanbul, one of the busiest tourist neighborhoods near Taksim. The restaurant was running an outdated WordPress site that was slow, not mobile-friendly, and only available in Turkish. The menu was a static PDF that tourists couldn't read, and the owner had no way to update prices without calling a developer. The site had zero structured data for Google, no multilingual support, and was invisible to international tourists searching for restaurants in the area.",
     solution: "Built a complete digital restaurant platform from scratch using Next.js 16 (App Router), React 19, Tailwind CSS v4, and Supabase. Implemented dynamic routing for 11 languages (Turkish, English, Arabic, Russian, French, Persian, German, Italian, Spanish, Chinese, Korean) with full hreflang coverage. Built a live currency converter supporting 6 currencies (TRY, USD, EUR, GBP, RUB, SAR) via real-time exchange rate API. Built WhatsApp direct ordering with localized message templates in each visitor's language. Created a non-technical owner admin panel for real-time price and availability updates via Supabase. Executed a full WordPress migration with 25+ permanent 301 redirect rules preserving all Google rankings. Implemented comprehensive Local SEO: Schema.org structured data (Restaurant, Menu, ImageGallery, BreadcrumbList, WebSite), Open Graph tags, Twitter Cards, dynamic sitemap, and canonical URLs.",
     architectureDecisions: [
       {
@@ -263,7 +263,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     clientProof:
-      "DragonSploit demonstrates Hamed's ability to combine AI capabilities with practical security engineering, building systems that are not just technically impressive but actually more accurate and useful than traditional approaches.",
+      "DragonSploit shows how Hamed combines AI with practical security engineering to build systems that are more accurate and more useful in day-to-day work than traditional approaches.",
     cta: "If you need a security review of your application or want to discuss a custom security tool, contact Hamed.",
   },
   {
@@ -285,7 +285,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     heroStat: { value: "2 Divisions", label: "Corporate Holding Platform · 3 Languages" },
     problem:
-      "Genç Group operates two flagship commercial divisions in Istanbul. Genç Group İnşaat (architectural construction and urban renovation in Zeytinburnu) and AutoClub Merter (luxury bodywork restoration, optical color-matched painting, and PPF protection in Güngören). The company needed a unified corporate web presence that presents both divisions with luxury editorial authority, demonstrates real construction stages and automotive engineering precision interactively, supports Turkish, English, and RTL Arabic seamlessly, and captures qualified leads through validated contact workflows.",
+      "Genç Group operates two flagship commercial divisions in Istanbul. Genç Group İnşaat (architectural construction and urban renovation in Zeytinburnu) and AutoClub Merter (luxury bodywork restoration, optical color-matched painting, and PPF protection in Güngören). The company needed a unified corporate web presence that presents both divisions under one polished corporate identity, demonstrates real construction stages and automotive engineering precision interactively, supports Turkish, English, and RTL Arabic seamlessly, and captures qualified leads through validated contact workflows.",
     solution:
       "Designed and engineered a bespoke corporate holding platform with Next.js 16, React 19, Tailwind CSS v4, and Three.js + Draco 3D visualization. Built dedicated division experiences for Construction (/construction, including project transformation stages and before/after comparisons) and Automotive (/automotive, featuring a 4-stage interactive vehicle anatomy showcase and portfolio gallery). Engineered an interactive 3D & AI architectural spatial study studio (/case-study) allowing decision-makers to switch volumetric massing, facade materiality, and lighting scenarios in real time. Added full Turkish, English, and Arabic (RTL) localization, Zod-validated lead forms via React Hook Form, and Corporate Schema.org structured metadata.",
     architectureDecisions: [
@@ -541,7 +541,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Healix Medical, an Istanbul-based international patient coordination company, had no official website, causing prospective international patients to land on third-party marketplaces instead. They needed an authoritative, privacy-first platform across 5 languages (Arabic RTL, English, French, Russian, and Turkish) covering 12 medical coordination specialties, 11 guides, and a directory of 33 contracted healthcare facilities, each with its own page, without collecting sensitive medical files on-site or making clinical promises.",
     solution:
-      "I designed and engineered the platform end-to-end using Next.js 16.4 App Router, React 19 Server Components, and Tailwind CSS v4 logical properties. I built a zero-dependency prebuild i18n verification gate (validate-i18n.mjs) enforcing 100% key parity across all content keys in each of the 5 locales before compilation. For search and AI discovery, I implemented a full multilingual XML image sitemap with reciprocal hreflang tags, resolved www vs non-www canonical alignment, added an AI-crawler-aware Edge Proxy serving instant 200 OK SSR responses, and shipped a privacy-first enquiry API with honeypot and fill-duration anti-bot guards.",
+      "Hamed designed and built the platform end-to-end using Next.js 16.4 App Router, React 19 Server Components, and Tailwind CSS v4 logical properties. He built a zero-dependency prebuild i18n verification gate (validate-i18n.mjs) enforcing 100% key parity across all content keys in each of the 5 locales before compilation. For search and AI discovery, he implemented a full multilingual XML image sitemap with reciprocal hreflang tags, resolved www vs non-www canonical alignment, added an AI-crawler-aware Edge Proxy serving instant 200 OK SSR responses, and shipped a privacy-first enquiry API with honeypot and fill-duration anti-bot guards.",
     technologies: [
       "Next.js 16.4 (App Router & Static Site Generation)",
       "React 19 Server Components",

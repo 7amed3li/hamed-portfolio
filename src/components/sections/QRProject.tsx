@@ -118,7 +118,7 @@ function ProjectCard({ p, index, onInView }: { p: ProjectData, index: number, on
           href={`/${lang}/case-studies/${p.slug || (p.num === "1" ? "qr-attendance-system" : p.num === "2" ? "nodesecure-open-source" : "dragonsploit")}`}
           className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[6px] border border-accent/40 bg-accent/10 hover:border-accent text-accent hover:text-foreground transition-colors font-mono uppercase tracking-widest text-xs"
         >
-          <span>{lang === "ar" ? "اقرأ دراسة الحالة" : lang === "tr" ? "Örnek Olayı Oku" : "Read Case Study"}</span>
+          <span>{lang === "ar" ? "اقرأ دراسة الحالة" : lang === "tr" ? "Vaka Çalışmasını Oku" : "Read Case Study"}</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0 rtl:rotate-180">
             <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
@@ -133,7 +133,7 @@ export function Projects() {
   const { lang } = useLang();
   const tr = t[lang].projects;
   const eyebrow =
-    lang === "ar" ? "أعمال حية وإنتاجية" : lang === "tr" ? "Canlı Projeler" : "Selected Work";
+    lang === "ar" ? "أعمال منشورة وتعمل فعلياً" : lang === "tr" ? "Canlı Projeler" : "Selected Work";
   const heading =
     lang === "ar" ? "أبرز المشاريع" : lang === "tr" ? "Seçilmiş Projeler" : "Featured Projects";
 
