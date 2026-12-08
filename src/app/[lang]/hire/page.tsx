@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { servicesData } from "@/lib/services-data";
 import { hireData } from "@/lib/hire-data";
+import { comparisonData, storiesData } from "@/lib/hire-proof-data";
 import { cvPathForLang } from "@/lib/cv";
 import { BuyerCTA } from "@/components/ui/BuyerCTA";
 import { ClientTrustBar } from "@/components/ui/ClientTrustBar";
@@ -90,6 +91,8 @@ export default async function HirePage({
 }) {
   const { lang } = await params;
   const data = hireData[lang as keyof typeof hireData] || hireData.en;
+  const comparison = comparisonData[lang] || comparisonData.en;
+  const stories = storiesData[lang] || storiesData.en;
   const langServices = servicesData[lang as keyof typeof servicesData] || servicesData.en;
 
   const jsonLd = {
@@ -324,6 +327,131 @@ export default async function HirePage({
                   {data.learnMore}
                 </div>
               </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Freelancer vs Agency Comparison */}
+        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-b border-border">
+          <p className="section-label mb-4">
+            {comparison.label}
+          </p>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-6 sm:mb-8 text-foreground">
+            {comparison.h2}
+          </h2>
+          <p className="text-base text-muted-foreground leading-relaxed max-w-3xl mb-10 sm:mb-14">
+            {comparison.intro}
+          </p>
+          <div className="overflow-x-auto border border-border rounded-[6px]">
+            <table className="w-full min-w-[640px] text-sm border-collapse">
+              <thead>
+                <tr className="bg-surface">
+                  <th className="text-start font-mono text-xs uppercase tracking-widest text-muted-foreground font-medium p-4 sm:p-5 border-b border-border w-[18%]">
+                    {""}
+                  </th>
+                  <th className="text-start text-base font-bold text-foreground p-4 sm:p-5 border-b border-border w-[41%]">
+                    {comparison.colMe}
+                  </th>
+                  <th className="text-start text-base font-bold text-foreground p-4 sm:p-5 border-b border-border w-[41%]">
+                    {comparison.colAgency}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparison.rows.map((row) => (
+                  <tr key={row.label} className="border-b border-border last:border-b-0">
+                    <th className="text-start font-bold text-foreground p-4 sm:p-5 align-top">
+                      {row.label}
+                    </th>
+                    <td className="text-muted-foreground leading-relaxed p-4 sm:p-5 align-top">
+                      {row.me}
+                    </td>
+                    <td className="text-muted-foreground leading-relaxed p-4 sm:p-5 align-top">
+                      {row.agency}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-base text-foreground leading-relaxed max-w-3xl mt-8 sm:mt-10">
+            {comparison.note}
+          </p>
+        </section>
+
+        {/* Work Stories */}
+        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-b border-border">
+          <p className="section-label mb-4">
+            {stories.label}
+          </p>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-6 sm:mb-8 text-foreground">
+            {stories.h2}
+          </h2>
+          <p className="text-base text-muted-foreground leading-relaxed max-w-3xl mb-10 sm:mb-14">
+            {stories.intro}
+          </p>
+          <div className="space-y-6 sm:space-y-8 max-w-4xl">
+            {stories.stories.map((story) => (
+              <article
+                key={story.href}
+                className="p-5 sm:p-7 border border-border bg-surface rounded-[6px]"
+              >
+                <h3 className="text-lg font-bold text-foreground leading-snug mb-1.5">
+                  {story.name}
+                  <span className="block sm:inline text-xs font-mono uppercase tracking-widest text-muted-foreground font-medium mt-1 sm:mt-0 sm:ms-3">
+                    {story.period}
+                  </span>
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                  {story.text}
+                </p>
+                <p className="text-sm text-foreground leading-relaxed border-t border-border/50 pt-3 mb-4">
+                  {story.metrics}
+                </p>
+                <Link
+                  href={`/${lang}${story.href}`}
+                  className="text-xs font-mono uppercase tracking-widest text-accent hover:underline"
+                >
+                  {stories.readStory}
+                </Link>
+              </article>
+            ))}
+          </div>
+
+          <p className="section-label mb-4 mt-14 sm:mt-20">
+            {stories.appsLabel}
+          </p>
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight mb-6 text-foreground">
+            {stories.appsH2}
+          </h3>
+          <p className="text-base text-muted-foreground leading-relaxed max-w-3xl mb-10">
+            {stories.appsIntro}
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 max-w-4xl">
+            {stories.appStories.map((story) => (
+              <article
+                key={story.href}
+                className="p-5 sm:p-7 border border-border bg-surface rounded-[6px] flex flex-col"
+              >
+                <h4 className="text-base font-bold text-foreground leading-snug mb-1.5">
+                  {story.name}
+                  <span className="block text-xs font-mono uppercase tracking-widest text-muted-foreground font-medium mt-1">
+                    {story.period}
+                  </span>
+                </h4>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                  {story.text}
+                </p>
+                <p className="text-sm text-foreground leading-relaxed border-t border-border/50 pt-3 mb-4">
+                  {story.metrics}
+                </p>
+                <Link
+                  href={`/${lang}${story.href}`}
+                  className="mt-auto text-xs font-mono uppercase tracking-widest text-accent hover:underline"
+                >
+                  {story.linkLabel}
+                </Link>
+              </article>
             ))}
           </div>
         </section>

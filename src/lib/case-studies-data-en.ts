@@ -68,8 +68,16 @@ export const caseStudies: CaseStudy[] = [
         description: "Comprehensive test suite covering verification flows, failure scenarios, and edge cases.",
       },
       {
-        metric: "15+ vulnerabilities fixed",
-        description: "SAST/DAST security scanning caught and resolved 15+ issues before the system went live.",
+        metric: "18 security findings fixed",
+        description: "SAST/DAST security scanning caught and resolved 18 findings before the system went live.",
+      },
+      {
+        metric: "313 automated tests",
+        description: "A test suite of 313 tests covering verification flows, failure scenarios, and edge cases.",
+      },
+      {
+        metric: "25,019 records migrated",
+        description: "Existing student and attendance records were migrated into the new system as part of the rollout.",
       },
     ],
     clientProof:

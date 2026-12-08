@@ -112,6 +112,42 @@ export const hireData = {
         q: "What information do I need to start?",
         a: "Just describe what you want to build or fix. You don't need a technical spec, a plain-language description of the problem or goal is enough to start the conversation.",
       },
+      {
+        q: "What does the price of a website or system depend on?",
+        a: "The scope: how many pages or screens, how many languages, whether you need an admin panel, and which integrations are involved (payments, WhatsApp, maps, third-party APIs). The starting prices for the three packages are listed on this page. After a short conversation about what you need, you get the exact scope, a fixed price and the delivery time in writing, before any work starts. There are no hidden fees.",
+      },
+      {
+        q: "How long will my project take?",
+        a: "A starter site or landing page takes 5 to 7 business days. A corporate or multilingual website takes 1 to 3 weeks. A custom system is planned around its scope. Real examples: the 11-language Kardeşler restaurant platform was delivered in about two months (July to August 2026), and the three-branch Lucky Sushi platform in about one month (August to September 2026). Delivery dates assume your content is ready; if texts or photos arrive late, the launch date moves by the same amount.",
+      },
+      {
+        q: "What do you need from me during the project?",
+        a: "To keep the delivery date, Hamed needs your logo, texts, photos and contact details. You review the work through a live preview and approve it before anything goes live, so you are never surprised at launch.",
+      },
+      {
+        q: "How does payment work?",
+        a: "In three stages: 30% to start, 40% when you approve the live preview, and 30% at launch. The scope, the fixed price and the delivery time are agreed in writing before the first stage.",
+      },
+      {
+        q: "How do revisions and changes work?",
+        a: "You do not see the finished work for the first time at launch. Hamed builds in stages and shows you a live preview you can click through, so your feedback and change requests come while the work is still being built. If you ask for something outside the written scope, its effect on the price and the timeline is agreed with you before it is built, never added silently.",
+      },
+      {
+        q: "Who owns the code and the website when the project is done?",
+        a: "You do. The source code is 100% yours, and Hamed hands over the code and documentation at launch. You are free to keep working with Hamed or take the project to someone else.",
+      },
+      {
+        q: "What support do I get after launch?",
+        a: "Every project includes 30 days of free technical support after launch for anything that does not work as agreed. After that, you can keep Hamed on for maintenance and new features; custom-system projects include priority maintenance and feature support.",
+      },
+      {
+        q: "I am not in Istanbul. Can we still work together?",
+        a: "Yes. Hamed is based in Istanbul and works with clients across Turkey and remotely in other countries. The process is the same: a conversation on WhatsApp or email, a written quote, live previews you can open from anywhere, and a documented handover at launch.",
+      },
+      {
+        q: "Which languages can we work in?",
+        a: "Arabic is Hamed's native language and his Turkish is fluent, so calls and messages are easiest in those two. Written English works as well.",
+      },
     ],
   },
   ar: {
@@ -227,6 +263,42 @@ export const hireData = {
         q: "ما المعلومات اللازمة للبدء؟",
         a: "فقط اشرح ما تريد بناءه أو إصلاحه. لا تحتاج لمواصفات تقنية، وصف بسيط بلغتك للمشكلة أو الهدف يكفي لبدء المحادثة.",
       },
+      {
+        q: "ما الذي يحدد سعر الموقع أو النظام؟",
+        a: "النطاق: عدد الصفحات أو الشاشات، وعدد اللغات، وهل تحتاج لوحة تحكم، وما التكاملات المطلوبة (دفع، واتساب، خرائط، واجهات خارجية). أسعار بداية الباقات الثلاث مكتوبة في هذه الصفحة. وبعد محادثة قصيرة حول ما تحتاجه، يصلك النطاق الدقيق والسعر الثابت ومدة التسليم مكتوباً قبل بدء أي عمل. لا توجد رسوم خفية.",
+      },
+      {
+        q: "كم يستغرق مشروعي؟",
+        a: "موقع بداية أو صفحة هبوط: من 5 إلى 7 أيام عمل. موقع مؤسسي أو متعدد اللغات: من أسبوع إلى 3 أسابيع. والنظام الخاص يُخطط حسب نطاقه. أمثلة حقيقية: منصة مطعم كاردشلر بـ11 لغة سُلّمت في نحو شهرين (يوليو إلى أغسطس 2026)، ومنصة Lucky Sushi بثلاثة فروع في نحو شهر (أغسطس إلى سبتمبر 2026). مدد التسليم تفترض أن المحتوى جاهز؛ فإذا تأخرت النصوص أو الصور، تأجل الإطلاق بالمدة نفسها.",
+      },
+      {
+        q: "ما الذي تحتاجه مني أثناء المشروع؟",
+        a: "للحفاظ على موعد التسليم يحتاج حامد إلى شعارك ونصوصك وصورك وبيانات التواصل. وتراجع العمل عبر معاينة حية وتوافق عليه قبل أن يُنشر أي شيء، فلا مفاجآت عند الإطلاق.",
+      },
+      {
+        q: "كيف يتم الدفع؟",
+        a: "على ثلاث مراحل: 30% عند البدء، و40% عند موافقتك على المعاينة الحية، و30% عند الإطلاق. والنطاق والسعر الثابت ومدة التسليم تُكتب وتُتفق قبل المرحلة الأولى.",
+      },
+      {
+        q: "كيف تتم التعديلات والتغييرات؟",
+        a: "لن ترى العمل النهائي لأول مرة عند الإطلاق. حامد يبني على مراحل ويعرض عليك معاينة حية تتصفحها بنفسك، فتأتي ملاحظاتك وطلبات التعديل أثناء البناء لا بعده. وإذا طلبت شيئاً خارج النطاق المكتوب، يُتفق معك على أثره في السعر والمدة قبل تنفيذه، ولا يُضاف بصمت أبداً.",
+      },
+      {
+        q: "من يملك الكود والموقع بعد انتهاء المشروع؟",
+        a: "أنت. الكود المصدري ملكك بنسبة 100%، ويسلمك حامد الكود والتوثيق عند الإطلاق. ولك الحرية أن تكمل معه أو تنقل المشروع إلى غيره.",
+      },
+      {
+        q: "ما الدعم المتاح بعد الإطلاق؟",
+        a: "كل مشروع يشمل 30 يوماً من الدعم الفني المجاني بعد الإطلاق لأي شيء لا يعمل كما اتُّفق عليه. وبعد ذلك يمكنك الاستمرار مع حامد للصيانة والمزايا الجديدة؛ ومشاريع الأنظمة الخاصة تشمل أولوية في الصيانة ودعم التطوير.",
+      },
+      {
+        q: "لست في إسطنبول. هل يمكننا العمل معاً؟",
+        a: "نعم. حامد مقيم في إسطنبول ويعمل مع عملاء في كل تركيا وعن بُعد في دول أخرى. العملية نفسها: محادثة عبر واتساب أو البريد، وعرض مكتوب، ومعاينات حية تفتحها من أي مكان، وتسليم موثق عند الإطلاق.",
+      },
+      {
+        q: "بأي لغات يمكننا العمل؟",
+        a: "العربية هي لغة حامد الأم، وتركيته طلقة، فالمكالمات والرسائل أسهل بهاتين اللغتين. والإنجليزية المكتوبة ممكنة أيضاً.",
+      },
     ],
   },
   tr: {
@@ -341,6 +413,42 @@ export const hireData = {
       {
         q: "Başlamak için hangi bilgilere ihtiyacım var?",
         a: "Sadece ne yaptırmak veya düzeltmek istediğinizi anlatın. Teknik bir dokümana ihtiyacınız yok, sorunun veya hedefinizin sade bir dille açıklaması sohbeti başlatmak için yeterlidir.",
+      },
+      {
+        q: "Bir web sitesinin veya sistemin fiyatını ne belirler?",
+        a: "Kapsam belirler: sayfa veya ekran sayısı, kaç dil olacağı, yönetim paneli gerekip gerekmediği ve hangi entegrasyonların (ödeme, WhatsApp, harita, üçüncü taraf API'ler) istendiği. Üç paketin başlangıç fiyatları bu sayfada yazılı. Kısa bir görüşmeden sonra kesin kapsamı, sabit fiyatı ve teslim süresini, iş başlamadan önce yazılı olarak alırsınız. Gizli ücret yok.",
+      },
+      {
+        q: "Projem ne kadar sürer?",
+        a: "Başlangıç sitesi veya açılış sayfası 5 ila 7 iş günü sürer. Kurumsal veya çok dilli bir site 1 ila 3 hafta sürer. Özel bir sistem, kapsamına göre planlanır. Gerçek örnekler: 11 dilli Kardeşler restoran platformu yaklaşık iki ayda (Temmuz ila Ağustos 2026), üç şubeli Lucky Sushi platformu yaklaşık bir ayda (Ağustos ila Eylül 2026) teslim edildi. Teslim tarihleri içeriklerinizin hazır olduğunu varsayar; metin veya fotoğraflar gecikirse yayın tarihi aynı süre kadar kayar.",
+      },
+      {
+        q: "Proje sırasında benden ne gerekiyor?",
+        a: "Teslim tarihini korumak için Hamed'in logonuza, metinlerinize, fotoğraflarınıza ve iletişim bilgilerinize ihtiyacı olur. İşi canlı bir önizleme üzerinden incelersiniz ve hiçbir şey yayına girmeden önce onaylarsınız; yayında sürpriz olmaz.",
+      },
+      {
+        q: "Ödeme nasıl oluyor?",
+        a: "Üç aşamada: başlangıçta %30, canlı önizlemeyi onayladığınızda %40, yayında %30. Kapsam, sabit fiyat ve teslim süresi ilk aşamadan önce yazılı olarak netleşir.",
+      },
+      {
+        q: "Revizyonlar ve değişiklikler nasıl işliyor?",
+        a: "Bitmiş işi ilk kez yayında görmezsiniz. Hamed aşamalar hâlinde ilerler ve tıklayıp gezebileceğiniz canlı bir önizleme gösterir; böylece görüşleriniz ve değişiklik istekleriniz iş bittikten sonra değil, yapılırken gelir. Yazılı kapsamın dışında bir şey isterseniz, fiyata ve süreye etkisi yapılmadan önce sizinle netleşir; sessizce eklenmez.",
+      },
+      {
+        q: "Proje bitince kod ve site kimin oluyor?",
+        a: "Sizin. Kaynak kodun %100'ü sizindir; Hamed kodu ve dokümantasyonu yayında teslim eder. İsterseniz Hamed ile devam eder, isterseniz projeyi başka birine götürürsünüz.",
+      },
+      {
+        q: "Yayın sonrası destek var mı?",
+        a: "Her projede, anlaşılan şekilde çalışmayan her şey için yayın sonrası 30 gün ücretsiz teknik destek var. Sonrasında bakım ve yeni özellikler için Hamed ile çalışmaya devam edebilirsiniz; özel sistem projelerinde öncelikli bakım ve geliştirme desteği bulunur.",
+      },
+      {
+        q: "İstanbul'da değilim. Yine de çalışabilir miyiz?",
+        a: "Evet. Hamed İstanbul'da yaşıyor; Türkiye genelinde ve uzaktan yurt dışına da proje alıyor. Süreç aynı: WhatsApp veya e-posta ile görüşme, yazılı teklif, her yerden açabileceğiniz canlı önizlemeler ve yayında dokümantasyonlu teslim.",
+      },
+      {
+        q: "Hangi dillerde çalışabiliriz?",
+        a: "Hamed'in ana dili Arapça, Türkçesi akıcı; görüşmeler ve mesajlar bu iki dilde en rahatı olur. Yazılı İngilizce de mümkündür.",
       },
     ],
   }

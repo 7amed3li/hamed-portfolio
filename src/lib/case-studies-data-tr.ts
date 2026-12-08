@@ -68,8 +68,16 @@ export const caseStudies: CaseStudy[] = [
         description: "Doğrulama akışlarını, başarısızlık senaryolarını ve uç (edge) durumları kapsayan kapsamlı test paketi.",
       },
       {
-        metric: "15+ güvenlik açığı düzeltildi",
-        description: "SAST/DAST güvenlik taraması, sistem canlıya geçmeden önce 15'ten fazla sorunu yakaladı ve çözdü.",
+        metric: "18 güvenlik bulgusu düzeltildi",
+        description: "SAST/DAST güvenlik taraması, sistem canlıya geçmeden önce 18 bulguyu yakaladı ve çözdü.",
+      },
+      {
+        metric: "313 otomatik test",
+        description: "Doğrulama akışlarını, başarısızlık senaryolarını ve uç durumları kapsayan 313 testlik bir paket.",
+      },
+      {
+        metric: "25.019 kayıt taşındı",
+        description: "Mevcut öğrenci ve yoklama kayıtları, geçiş kapsamında yeni sisteme taşındı.",
       },
     ],
     clientProof:
