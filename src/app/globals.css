@@ -41,7 +41,7 @@
   html[lang="tr"] {
     --lang-font-display: var(--font-display-latin);
     --lang-font-sans: var(--font-sans-latin);
-    --lang-font-mono: var(--font-jetbrains-mono), var(--font-sans-ar);
+    --lang-font-mono: var(--font-jetbrains-mono), var(--font-sans-latin);
   }
 
   html[lang="ar"] {

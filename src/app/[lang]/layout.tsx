@@ -29,19 +29,27 @@ const inter = Inter({
   display: "swap",
 });
 
-// Arabic (RTL): IBM Plex Sans Arabic (unified geometric technical display + editorial body)
+// Arabic (RTL): IBM Plex Sans Arabic (unified geometric technical display + editorial body).
+// preload: false on purpose. next/font preloads are emitted per layout, not
+// per locale, so with preload on, its 10 files (5 weights x 2 subsets) were
+// preloaded on EN/TR pages that never render Arabic text. The @font-face
+// rules still ship everywhere; AR pages load the files on first use with
+// display: swap and next/font's size-adjusted fallback.
 const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-sans-ar",
   subsets: ["arabic", "latin"],
   weight: ["300", "400", "500", "600", "700"],
   display: "swap",
+  preload: false,
 });
 
-// Shared Technical Monospace (with Turkish latin-ext glyphs)
+// Shared Technical Monospace (with Turkish latin-ext glyphs).
+// Not preload-critical: mono is used for labels and code, never the LCP text.
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin", "latin-ext"],
   display: "swap",
+  preload: false,
 });
 
 const siteUrl = "https://www.hamedmohamed.dev";
@@ -314,12 +322,15 @@ export default async function LangLayout({
     ]
   };
 
-  const fontVars = [
-    spaceGrotesk.variable,
-    inter.variable,
-    ibmPlexArabic.variable,
-    jetbrainsMono.variable,
-  ].join(" ");
+  // Load only the font families this locale actually renders with (see
+  // globals.css --lang-font-* stacks). Applying every family's variable on
+  // every page made the browser preload all 16 font files everywhere,
+  // including the 5-weight Arabic family on Latin pages and vice versa.
+  const fontVars = (
+    lang === "ar"
+      ? [ibmPlexArabic.variable, jetbrainsMono.variable]
+      : [spaceGrotesk.variable, inter.variable, jetbrainsMono.variable]
+  ).join(" ");
 
   return (
     <html lang={lang} dir={isRTL ? "rtl" : "ltr"} data-scroll-behavior="smooth" suppressHydrationWarning className={`${fontVars} h-full antialiased dark`}>

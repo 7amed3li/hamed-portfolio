@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
@@ -455,17 +456,28 @@ export default async function CaseStudyPage({
                               : "aspect-video bg-muted/20"
                           }`}
                         >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={img.src}
-                            alt={img.alt}
-                            loading="lazy"
-                            className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.02] ${
-                              isMobile
-                                ? "object-contain max-h-[340px] drop-shadow-[0_12px_24px_rgba(0,0,0,0.85)] rounded-lg border border-white/10"
-                                : "object-cover object-top"
-                            }`}
-                          />
+                          {isMobile ? (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                              src={img.src}
+                              alt={img.alt}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full transition-transform duration-500 group-hover:scale-[1.02] object-contain max-h-[340px] drop-shadow-[0_12px_24px_rgba(0,0,0,0.85)] rounded-lg border border-white/10"
+                            />
+                          ) : (
+                            <Image
+                              src={img.src}
+                              alt={img.alt}
+                              fill
+                              sizes={
+                                idx === 0
+                                  ? "(max-width: 768px) 100vw, 1100px"
+                                  : "(max-width: 768px) 100vw, 540px"
+                              }
+                              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                            />
+                          )}
                         </div>
                         {img.caption && (
                           <div className="p-4 border-t border-border/60 bg-background/50">
