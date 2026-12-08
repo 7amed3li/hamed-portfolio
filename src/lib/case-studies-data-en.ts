@@ -6,7 +6,7 @@ export const caseStudies: CaseStudy[] = [
     title: "QR Attendance System",
     metaTitle: "QR Attendance System Case Study | Hamed Mohamed",
     metaDescription:
-      "QR attendance system built by Hamed Mohamed for 1,713 users (1,666 students, 40 academics, 7 admins) across 6 faculties: 98% latency reduction, 99.9% uptime.",
+      "QR attendance system built by Hamed Mohamed for 1,713 users (1,666 students, 40 academics, 7 admins) across 6 faculties: 98% latency reduction and circuit breaker resilience.",
     category: "Full-Stack System · Performance Engineering",
     year: "2025–2026",
     tags: ["Node.js", "React.js", "PostgreSQL", "Redis", "Docker", "QR", "Admin Dashboard"],
@@ -44,7 +44,7 @@ export const caseStudies: CaseStudy[] = [
       "Redis (caching layer for peak load)",
       "Docker (containerized deployment)",
       "JWT (secure time-limited QR tokens)",
-      "Opossum (Circuit Breaker for 99.9% uptime)",
+      "Opossum (Circuit Breaker with automatic fallback)",
     ],
     results: [
       {
@@ -60,11 +60,11 @@ export const caseStudies: CaseStudy[] = [
         description: "The system runs in production for students and faculty across 6 university faculties.",
       },
       {
-        metric: "99.9% uptime",
+        metric: "Circuit breaker and automatic fallback",
         description: "Circuit Breaker pattern (Opossum) ensures the system stays live even if a backend service experiences issues.",
       },
       {
-        metric: "~85% test coverage",
+        metric: "38 test suites",
         description: "Comprehensive test suite covering verification flows, failure scenarios, and edge cases.",
       },
       {
@@ -105,7 +105,7 @@ export const caseStudies: CaseStudy[] = [
       {
         decision: "Zero-Commission WhatsApp Ordering + Live Prices & Exchange Rate APIs",
         tradeOff: "Engineered /api/prices and /api/rates with localized WhatsApp order formatting instead of integrating a 25–35% commission delivery gateway.",
-        impact: "Keeps 106 menu items synced across 11 languages and 6 currencies while routing orders directly to the restaurant's WhatsApp.",
+        impact: "Keeps the full menu synced across 11 languages and 6 currencies while routing orders directly to the restaurant's WhatsApp.",
       },
       {
         decision: "Permanent 301 WordPress Redirects + Immutable Asset Caching",
@@ -228,11 +228,11 @@ export const caseStudies: CaseStudy[] = [
     title: "DragonSploit: AI-Powered Vulnerability Scanner",
     metaTitle: "DragonSploit AI Vulnerability Scanner | Hamed Mohamed",
     metaDescription:
-      "How Hamed Mohamed built DragonSploit: an AI vulnerability scanner with stack-aware scanning and deterministic checks, reducing false positives by 70%.",
+      "How Hamed Mohamed built DragonSploit: an AI vulnerability scanner with stack-aware scanning and deterministic checks across 6 attack vectors.",
     category: "AI · Security · Backend Engineering",
     year: "2025",
     tags: ["Node.js", "AI Orchestration", "Vulnerability Scanning", "Stack Detection", "Security"],
-    heroStat: { value: "70%", label: "Fewer False Positive Alerts" },
+    heroStat: { value: "6", label: "Attack Vectors Covered" },
     problem:
       "Traditional vulnerability scanners run the same checks on every target regardless of what technology it's running. This creates two problems: wasted time running irrelevant checks, and too many false positive alerts that developers learn to ignore. The challenge was to build a smarter scanner that understands what kind of system it's scanning and runs only the relevant security tests.",
     solution:
@@ -246,11 +246,11 @@ export const caseStudies: CaseStudy[] = [
     ],
     results: [
       {
-        metric: "+40% efficiency gain",
+        metric: "6 attack vectors",
         description: "By running only relevant checks for each target, the scanner completes faster than static queue-based approaches.",
       },
       {
-        metric: "70% fewer false positives",
+        metric: "Stack-aware detection",
         description: "Context-aware stack detection means the scanner doesn't flag issues that don't apply to the target's actual technology.",
       },
       {
@@ -365,7 +365,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Cihangir Ev Yemekleri & Pide: 10-Language Restaurant & Admin Platform",
     metaTitle: "Cihangir Ev Yemekleri Case Study | Hamed Mohamed",
     metaDescription:
-      "How Hamed Mohamed built cihangirevyemekler.com.tr: 970+ static pages in 10 languages (RTL), 6 live currencies, PostgreSQL + Prisma, Argon2 admin portal.",
+      "How Hamed Mohamed built cihangirevyemekler.com.tr: 960 static pages in 10 languages (RTL), 6 live currencies, PostgreSQL + Prisma, Argon2 admin portal.",
     category: "Full-Stack · Next.js 16 · Restaurant Platform & Admin Portal",
     year: "2026",
     tags: [
@@ -376,13 +376,13 @@ export const caseStudies: CaseStudy[] = [
       "Argon2 Auth",
       "10 Languages (RTL)",
       "6 Live Currencies",
-      "970+ SSG Pages",
+      "960 SSG Pages",
     ],
-    heroStat: { value: "970+", label: "Prerendered Static Pages (10 Languages)" },
+    heroStat: { value: "960", label: "Prerendered Static Pages (10 Languages)" },
     problem:
-      "Located in Cihangir, Beyoğlu, one of Istanbul's busiest tourist and residential districts, Cihangir Ev Yemekleri & Pide serves 85+ daily home-cooked stews and wood-fired pides to locals and international guests. They needed a flagship digital menu platform capable of serving 10 languages cleanly (including Arabic and Persian RTL), showing real-time prices across 6 currencies, managing changing Daily Menu specials and price history in PostgreSQL without engineering help, and delivering instant zero-FOUC mobile performance.",
+      "Located in Cihangir, Beyoğlu, one of Istanbul's busiest tourist and residential districts, Cihangir Ev Yemekleri & Pide serves 85 daily home-cooked stews and wood-fired pides to locals and international guests. They needed a flagship digital menu platform capable of serving 10 languages cleanly (including Arabic and Persian RTL), showing real-time prices across 6 currencies, managing changing Daily Menu specials and price history in PostgreSQL without engineering help, and delivering instant zero-FOUC mobile performance.",
     solution:
-      "Built a full-stack Next.js 16 (App Router + Turbopack) and PostgreSQL + Prisma 7 platform generating 970+ static locale/dish pages at build time. Designed a self-healing database layer with 12 relational models (Products, Categories, DailyMenu, Offers, PriceHistory, AuditLog, AdminUser) and multi-language translation tables. Built an authenticated Admin Portal protected with Argon2 password hashing, RBAC, and complete audit logging for real-time daily pot updates. Engineered a 318 KB 10-layer WebP Smart Splash entrance (0 ms FOUC) and live currency conversion via /api/rates.",
+      "Built a full-stack Next.js 16 (App Router + Turbopack) and PostgreSQL + Prisma 7 platform generating 960 static locale/dish pages at build time. Designed a self-healing database layer with 12 relational models (Products, Categories, DailyMenu, Offers, PriceHistory, AuditLog, AdminUser) and multi-language translation tables. Built an authenticated Admin Portal protected with Argon2 password hashing, RBAC, and complete audit logging for real-time daily pot updates. Engineered a layered WebP Smart Splash entrance (0 ms FOUC) and live currency conversion via /api/rates.",
     technologies: [
       "Next.js 16 (App Router & Turbopack SSG)",
       "React 19 & TypeScript",
@@ -395,7 +395,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     results: [
       {
-        metric: "970+ SSG Pages Across 10 Languages",
+        metric: "960 SSG Pages Across 10 Languages",
         description:
           "Dedicated localized routes for every dish, category, allergen notice, and legal page across TR, EN, AR, RU, FA, FR, DE, IT, ES, and ZH.",
       },
@@ -410,9 +410,9 @@ export const caseStudies: CaseStudy[] = [
           "Role-based dashboard enabling instant updates to daily hot pots, stock availability, and promotional offers.",
       },
       {
-        metric: "85+ Catalog Dishes · 6 Live Currencies",
+        metric: "85 Catalog Dishes · 6 Live Currencies",
         description:
-          "Instant currency switching across TRY, USD, EUR, GBP, RUB, and SAR with zero-FOUC 10-layer WebP splash craft.",
+          "Instant currency switching across TRY, USD, EUR, GBP, RUB, and SAR with zero-FOUC layered WebP splash craft.",
       },
     ],
     clientProof:
@@ -429,7 +429,7 @@ export const caseStudies: CaseStudy[] = [
       {
         src: "/case-studies/cihangir-ev-yemekleri/menu.png",
         alt: "Cihangir Ev Yemekleri Interactive Menu & Live Currencies",
-        caption: "85+ home-cooked stews and pide dishes with instant currency switching",
+        caption: "85 home-cooked stews and pide dishes with instant currency switching",
       },
       {
         src: "/case-studies/cihangir-ev-yemekleri/mobile.png",
@@ -541,13 +541,13 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Healix Medical, an Istanbul-based international patient coordination company, had no official website, causing prospective international patients to land on third-party marketplaces instead. They needed an authoritative, privacy-first platform across 5 languages (Arabic RTL, English, French, Russian, and Turkish) covering 12 medical coordination specialties, 11 guides, and a directory of 33 contracted healthcare facilities, each with its own page, without collecting sensitive medical files on-site or making clinical promises.",
     solution:
-      "I designed and engineered the platform end-to-end using Next.js 16.4 App Router, React 19 Server Components, and Tailwind CSS v4 logical properties. I built a zero-dependency prebuild i18n verification gate (validate-i18n.mjs) enforcing 100% key parity across 1,556 content keys in each of the 5 locales before compilation. For search and AI discovery, I implemented a full multilingual XML image sitemap with reciprocal hreflang tags, resolved www vs non-www canonical alignment, added an AI-crawler-aware Edge Proxy serving instant 200 OK SSR responses, and shipped a privacy-first enquiry API with honeypot and fill-duration anti-bot guards.",
+      "I designed and engineered the platform end-to-end using Next.js 16.4 App Router, React 19 Server Components, and Tailwind CSS v4 logical properties. I built a zero-dependency prebuild i18n verification gate (validate-i18n.mjs) enforcing 100% key parity across all content keys in each of the 5 locales before compilation. For search and AI discovery, I implemented a full multilingual XML image sitemap with reciprocal hreflang tags, resolved www vs non-www canonical alignment, added an AI-crawler-aware Edge Proxy serving instant 200 OK SSR responses, and shipped a privacy-first enquiry API with honeypot and fill-duration anti-bot guards.",
     technologies: [
       "Next.js 16.4 (App Router & Static Site Generation)",
       "React 19 Server Components",
       "TypeScript 5",
       "Tailwind CSS v4 Logical Properties (0.00 CLS Native Arabic RTL)",
-      "Build-Time i18n Schema Verifier (validate-i18n.mjs · 1,556 keys per locale)",
+      "Build-Time i18n Schema Verifier (validate-i18n.mjs · 100% key parity across 5 locales)",
       "Multilingual XML Image Sitemap & Reciprocal Hreflang",
       "AI-Crawler Edge Proxy + /llms.txt & /llms-full.txt (GEO)",
       "Privacy-First Webhook / Resend Enquiry API + Anti-Bot Guards",

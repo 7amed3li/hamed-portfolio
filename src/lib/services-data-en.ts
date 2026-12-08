@@ -25,7 +25,7 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "Instead of paying a platform commission on every order, you take orders from your own website and keep the difference. Your site loads fast, works perfectly on phones, and is delivered ready to be found on Google, so customers find you and order from you directly, commission-free.",
     proof:
-      "My work is live and you can inspect it yourself: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 languages, prices in 6 currencies, 106 products, commission-free WhatsApp ordering), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 languages, 970+ pages, daily menu), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 branches, 5 languages, 140+ products, admin panel), and Genç Group (gencgroupinsaat.com.tr, a dual-brand corporate site for construction and automotive, with a live 8-stage project diary).",
+      "My work is live and you can inspect it yourself: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 languages, prices in 6 currencies, commission-free WhatsApp ordering), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 languages, 960 pages, daily menu), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 branches, 5 languages, 142 products, admin panel), and Genç Group (gencgroupinsaat.com.tr, a dual-brand corporate site for construction and automotive, with a live 8-stage project diary).",
     faq: [
       {
         q: "Can you build a website for a small business?",
@@ -80,9 +80,9 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "A digital menu is cheaper to update than printing new menus, looks more professional, and customers can access it instantly by scanning a QR code. It also helps your restaurant appear in Google searches. And when orders run through your own website instead of a marketplace app, you pay no platform commission on direct orders through your own site.",
     proof:
-      "Built and deployed three live restaurant platforms in Istanbul: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 970+ SSG pages, 10 languages, 6 live currencies, PostgreSQL + Prisma 7 & Argon2 owner portal), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 Istanbul branches, 5 languages including RTL & Chinese, branch-aware WhatsApp ordering), and Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com, 11 languages, 6 currencies, 25+ WordPress 301 redirects).",
+      "Built and deployed three live restaurant platforms in Istanbul: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 960 SSG pages, 10 languages, 6 live currencies, PostgreSQL + Prisma 7 & Argon2 owner portal), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 Istanbul branches, 5 languages including RTL & Chinese, branch-aware WhatsApp ordering), and Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com, 11 languages, 6 currencies, 25+ WordPress 301 redirects).",
     relatedReading: [
-      { label: "Multi-Branch Restaurant Ordering Architecture: Branch Routing & 970+ SSG Pages", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
+      { label: "Multi-Branch Restaurant Ordering Architecture: Branch Routing & 960 SSG Pages", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
       { label: "Commission-Free QR Restaurant Menus: 11 Languages & WhatsApp Orders", href: "/blog/qr-restaurant-menu-without-commissions" },
       { label: "HamedPrint: Printing WhatsApp Orders Automatically on the Kitchen Printer", href: "/apps/hamedprint" },
     ],
@@ -342,7 +342,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "Identified and fixed 15+ security vulnerabilities and bugs before production deployment in a high-traffic system. Debugged complex performance bottlenecks that were causing 94ms response times and brought them down to 1.5ms.",
+      "Identified and fixed 18 security findings in a high-traffic production system. Debugged complex performance bottlenecks that were causing 94ms response times and brought them down to 1.5ms.",
     faq: [
       {
         q: "Can you fix bugs in code someone else wrote?",

@@ -21,9 +21,9 @@ const projects: Project[] = [
     image: "/ad-images/kardesler-191.jpg",
     caseStudySlug: "kardesler-restaurant-platform",
     fact: {
-      tr: "11 dil, 6 para biriminde fiyatlar, 106 ürün ve komisyonsuz WhatsApp siparişi.",
-      ar: "11 لغات، أسعار بـ 6 عملات، 106 منتجات، وطلب واتساب بدون عمولة.",
-      en: "11 languages, prices in 6 currencies, 106 items, and commission-free WhatsApp ordering.",
+      tr: "11 dil, 6 para biriminde fiyatlar ve komisyonsuz WhatsApp siparişi.",
+      ar: "11 لغات، أسعار بـ 6 عملات، وطلب واتساب بدون عمولة.",
+      en: "11 languages, prices in 6 currencies, and commission-free WhatsApp ordering.",
     },
   },
   {
@@ -33,9 +33,9 @@ const projects: Project[] = [
     image: "/ad-images/cihangir-191.jpg",
     caseStudySlug: "cihangir-ev-yemekleri-platform",
     fact: {
-      tr: "10 dil (tam RTL desteği), 970+ sayfa, günlük değişen menü ve online sipariş.",
-      ar: "10 لغات (دعم RTL كامل)، أكثر من 970 صفحة، قائمة يومية وطلب أونلاين.",
-      en: "10 languages (full RTL), 970+ pages, daily-changing menu and online ordering.",
+      tr: "10 dil (tam RTL desteği), 960 sayfa, günlük değişen menü ve online sipariş.",
+      ar: "10 لغات (دعم RTL كامل)، 960 صفحة، قائمة يومية وطلب أونلاين.",
+      en: "10 languages (full RTL), 960 pages, daily-changing menu and online ordering.",
     },
   },
   {
@@ -45,9 +45,9 @@ const projects: Project[] = [
     image: "/ad-images/lucky-191.jpg",
     caseStudySlug: "lucky-sushi-multi-branch-platform",
     fact: {
-      tr: "3 İstanbul şubesi, 5 dil, 140+ ürün, şubeye özel WhatsApp siparişi ve yönetim paneli.",
-      ar: "3 فروع في إسطنبول، 5 لغات، أكثر من 140 منتجاً، طلب واتساب حسب الفرع ولوحة تحكم.",
-      en: "3 Istanbul branches, 5 languages, 140+ items, branch-specific WhatsApp ordering and admin panel.",
+      tr: "3 İstanbul şubesi, 5 dil, 142 ürün, şubeye özel WhatsApp siparişi ve yönetim paneli.",
+      ar: "3 فروع في إسطنبول، 5 لغات، 142 منتجاً، طلب واتساب حسب الفرع ولوحة تحكم.",
+      en: "3 Istanbul branches, 5 languages, 142 items, branch-specific WhatsApp ordering and admin panel.",
     },
   },
   {

@@ -19,7 +19,7 @@ export const hireData = {
     p2_bold1: "1,713 users (1,666 students & 40 academics + 7 admins) across 6 university faculties",
     p2_2: ". He took the API response time from 94ms down to 1.5ms, a ",
     p2_bold2: "98% improvement",
-    p2_3: ", and kept the system at 99.9% uptime under heavy load.",
+    p2_3: ", with a circuit breaker and automatic fallback keeping it live under heavy load.",
     p3: "He also contributes to open-source security tools in the Node.js ecosystem, which means he stays sharp on security best practices and writes code that's safe, not just functional.",
     p4: "Hamed works with non-technical clients regularly. He explains what he's building in plain language, asks the right questions, and delivers working products, not excuses.",
     whatCanBuild: "What Hamed Can Build for You",
@@ -38,7 +38,7 @@ export const hireData = {
       },
       {
         title: "Security is built in, not added later",
-        desc: "Hamed integrates security practices from the start. He has contributed to open-source security tooling and has caught 15+ vulnerabilities before they reached production in his own systems.",
+        desc: "Hamed integrates security practices from the start. He has contributed to open-source security tooling and has fixed 18 security findings in his own production systems.",
       },
       {
         title: "He communicates clearly with non-technical clients",
@@ -170,7 +170,7 @@ export const hireData = {
     p2_bold1: "1,713 مستخدم (1,666 طالب و40 أكاديمي و7 مسؤولين) في 6 كليات جامعية",
     p2_2: ". نجح في تقليل زمن استجابة النظام من 94ms إلى 1.5ms، ",
     p2_bold2: "نسبة تحسن بلغت 98%",
-    p2_3: "، مع الحفاظ على استقرار النظام بنسبة 99.9% حتى تحت الضغط العالي.",
+    p2_3: "، مع قاطع دائرة ورجوع تلقائي يبقيان النظام حياً حتى تحت الضغط العالي.",
     p3: "إلى جانب ذلك، يساهم حامد في تطوير أدوات الحماية مفتوحة المصدر الخاصة ببيئة Node.js، مما يجعله مطلعاً دائماً على أحدث معايير الأمان، ليكتب أكواداً محمية بالكامل وليست مجرد أكواد تؤدي وظيفتها.",
     p4: "يتعامل حامد بانتظام مع عملاء غير تقنيين، حيث يمكنه تبسيط المفاهيم المعقدة، طرح الأسئلة المناسبة لفهم الفكرة، وتسليم مشاريع تعمل بكفاءة، بدون أي أعذار.",
     whatCanBuild: "ماذا يمكن لحامد أن يبني لك؟",
@@ -189,7 +189,7 @@ export const hireData = {
       },
       {
         title: "الأمان هو الأساس وليس مجرد إضافة",
-        desc: "يدمج حامد ممارسات الأمان منذ البداية. ساهم في أدوات أمنية مفتوحة المصدر واكتشف أكثر من 15 ثغرة قبل أن تصل للإنتاج في أنظمته الخاصة.",
+        desc: "يدمج حامد ممارسات الأمان منذ البداية. ساهم في أدوات أمنية مفتوحة المصدر وأصلح 18 نتيجة أمنية في أنظمته العاملة في الإنتاج.",
       },
       {
         title: "يتواصل بوضوح مع العملاء غير التقنيين",
@@ -325,7 +325,7 @@ export const hireData = {
     p2_bold1: "6 üniversite fakültesinden 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)nin",
     p2_2: " kullandığı QR tabanlı bir yoklama sistemidir. API yanıt süresini 94ms'den 1.5ms'ye indirmiş (",
     p2_bold2: "%98'lik bir iyileşme",
-    p2_3: ") ve ağır yük altında sistemi %99.9 çalışma süresinde (uptime) tutmuştur.",
+    p2_3: ") ve ağır yük altında devre kesici ile otomatik yedekleme sayesinde sistemi canlı tutmuştur.",
     p3: "Ayrıca Node.js ekosistemindeki açık kaynaklı güvenlik araçlarına katkıda bulunur, bu da güvenlik alanındaki en iyi uygulamaları yakından takip ettiği ve sadece işlevsel değil aynı zamanda güvenli kodlar yazdığı anlamına gelir.",
     p4: "Hamed sık sık teknik olmayan müşterilerle çalışır. Ne geliştirdiğini sade bir dille açıklar, doğru soruları sorar ve mazeret değil, çalışan ürünler teslim eder.",
     whatCanBuild: "Hamed Sizin İçin Ne Geliştirebilir?",
@@ -344,7 +344,7 @@ export const hireData = {
       },
       {
         title: "Güvenlik sonradan eklenmez, baştan inşa edilir",
-        desc: "Hamed güvenlik uygulamalarını baştan itibaren entegre eder. Açık kaynak güvenlik araçlarına katkıda bulunmuş ve kendi sistemlerinde üretim öncesi 15'ten fazla güvenlik açığını yakalamıştır.",
+        desc: "Hamed güvenlik uygulamalarını baştan itibaren entegre eder. Açık kaynak güvenlik araçlarına katkıda bulunmuş ve kendi sistemlerinde 18 güvenlik bulgusunu düzeltmiştir.",
       },
       {
         title: "Teknik olmayan müşterilerle net iletişim",

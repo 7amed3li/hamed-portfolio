@@ -1,6 +1,6 @@
 ---
-title: "Çok Şubeli Restoran Sipariş Mimarisi: Şube Yönlendirme ve 970+ SSG Sayfası"
-description: "Next.js 16 ile teslimat bölgesine göre şube WhatsApp yönlendirmesi, 10 dilde 970+ statik SEO sayfası ve PostgreSQL yönetim paneli nasıl kurulur."
+title: "Çok Şubeli Restoran Sipariş Mimarisi: Şube Yönlendirme ve 960 SSG Sayfası"
+description: "Next.js 16 ile teslimat bölgesine göre şube WhatsApp yönlendirmesi, 10 dilde 960 statik SEO sayfası ve PostgreSQL yönetim paneli nasıl kurulur."
 lang: "tr"
 translationKey: "multi-branch-restaurant-whatsapp-ordering-system"
 date: "2026-11-23"
@@ -9,10 +9,10 @@ tags: ["nextjs", "restaurant", "postgresql", "seo", "whatsapp"]
 coverImage: "/case-studies/lucky-sushi/hero.png"
 published: true
 featured: true
-summary: "Çok şubeli restoran zincirleri ve geniş menülü işletmeler için %30 komisyonu ortadan kaldıran şube bazlı WhatsApp yönlendirme ve 970+ statik SEO sayfası mimarisi."
+summary: "Çok şubeli restoran zincirleri ve geniş menülü işletmeler için %30 komisyonu ortadan kaldıran şube bazlı WhatsApp yönlendirme ve 960 statik SEO sayfası mimarisi."
 ---
 
-**Özet:** Bir restoran birden fazla şubeye ulaştığında veya uluslararası müşterilere 85'ten fazla günlük yemek sunduğunda tek sayfalık basit QR menüler yetersiz kalır. Müşteriler yanlış şubeye sipariş verir, gece çalışma saatleri karışır ve aracı platformlar cironun %30'una kadar komisyon alır. Teslimat bölgesine duyarlı şube yönlendirmesi, 5 ila 10 yerel dil desteği ve her yemek için statik SEO sayfaları üreten bir Next.js 16 platformu hem operasyonu hem de Google görünürlüğünü tek yapıda çözer.
+**Özet:** Bir restoran birden fazla şubeye ulaştığında veya uluslararası müşterilere günde 85 yemek sunduğunda tek sayfalık basit QR menüler yetersiz kalır. Müşteriler yanlış şubeye sipariş verir, gece çalışma saatleri karışır ve aracı platformlar cironun %30'una kadar komisyon alır. Teslimat bölgesine duyarlı şube yönlendirmesi, 5 ila 10 yerel dil desteği ve her yemek için statik SEO sayfaları üreten bir Next.js 16 platformu hem operasyonu hem de Google görünürlüğünü tek yapıda çözer.
 
 ---
 
@@ -21,7 +21,7 @@ summary: "Çok şubeli restoran zincirleri ve geniş menülü işletmeler için 
 İstanbul'da çok şubeli ve yüksek hacimli restoranlar için canlı platformlar geliştirirken geliri doğrudan etkileyen iki temel sorun öne çıkar:
 
 1. **Çok Şubeli Sipariş ve Bölge Karmaşası:** Marka farklı ilçelerde (örneğin Alibeyköy 04:00'e kadar, Zeytinburnu 03:00'e kadar ve Sarıyer) mutfak işletirken tüm siparişleri tek numaraya toplamak gece siparişlerinde gecikmeye yol açar.
-2. **Yemek Bazlı Google Aramalarında Görünmezlik:** 85+ çeşit yemeği tek bir PDF veya pop-up içine hapsetmek Google'ın yemekleri ayrı ayrı dizine eklemesini engeller. Her yemek × dil kombinasyonunu (`970+ statik SSG sayfası`) önceden üretmek menüyü organik trafik motoruna dönüştürür.
+2. **Yemek Bazlı Google Aramalarında Görünmezlik:** 85 çeşit yemeği tek bir PDF veya pop-up içine hapsetmek Google'ın yemekleri ayrı ayrı dizine eklemesini engeller. Her yemek × dil kombinasyonunu (`960 statik SSG sayfası`) önceden üretmek menüyü organik trafik motoruna dönüştürür.
 
 ---
 
@@ -31,7 +31,7 @@ summary: "Çok şubeli restoran zincirleri ve geniş menülü işletmeler için 
 | :--- | :--- | :--- | :--- |
 | **Sipariş Komisyonu** | **Sipariş başına %20 – %30** | %0 | **%0 (doğrudan şube mutfağına)** |
 | **Şube & Bölge Seçimi** | Uygulama yönetir | Tek WhatsApp hattı | **İlçe ve saate göre otomatik yönlendirme** |
-| **Google Yemek İndeksi** | Aracı siteyi sıralar | Yalnızca 1 sayfa | **10 dilde 970+ statik yemek sayfası** |
+| **Google Yemek İndeksi** | Aracı siteyi sıralar | Yalnızca 1 sayfa | **10 dilde 960 statik yemek sayfası** |
 | **Fiyat & Stok Yönetimi** | Yavaş dış panel | Sabit JSON dosyası | **PostgreSQL + Prisma 7 + Argon2 panel** |
 
 ---
@@ -68,12 +68,12 @@ export function resolveBranchOrderUrl(
 
 ---
 
-## Canlı Üretim Kanıtı: Lucky Sushi (3 Şube) & Cihangir Ev Yemekleri (970+ Sayfa)
+## Canlı Üretim Kanıtı: Lucky Sushi (3 Şube) & Cihangir Ev Yemekleri (960 Sayfa)
 
 Her iki mimariyi de İstanbul'da canlı üretim ortamında teslim ettim:
 
 1. **[Lucky Sushi & Chinese (3 İstanbul Şubesi)](https://www.luckysushichinese.com.tr):** **Alibeyköy (04:00'e kadar açık)**, **Zeytinburnu** ve **Reşitpaşa / Sarıyer** şubelerini **5 dilde** (`TR`, `EN`, `AR` RTL, `RU`, `中文`) şube bazlı teslimat bölgeleri ve doğrudan mutfak WhatsApp hattıyla koordine eder. **[Lucky Sushi Vaka Analizi](/tr/case-studies/lucky-sushi-multi-branch-platform)** sayfasını inceleyin.
-2. **[Cihangir Ev Yemekleri & Pide](https://www.cihangirevyemekler.com.tr):** **Next.js 16 + PostgreSQL + Prisma 7** altyapısıyla **10 dilde 970+ statik sayfa**, **6 canlı döviz kuru** ve **Argon2 korumalı yönetim paneli** sunar. **[Cihangir Ev Yemekleri Vaka Analizi](/tr/case-studies/cihangir-ev-yemekleri-platform)** sayfasını inceleyin.
+2. **[Cihangir Ev Yemekleri & Pide](https://www.cihangirevyemekler.com.tr):** **Next.js 16 + PostgreSQL + Prisma 7** altyapısıyla **10 dilde 960 statik sayfa**, **6 canlı döviz kuru** ve **Argon2 korumalı yönetim paneli** sunar. **[Cihangir Ev Yemekleri Vaka Analizi](/tr/case-studies/cihangir-ev-yemekleri-platform)** sayfasını inceleyin.
 
 <CTA
   serviceSlug="restaurant-menu-websites"

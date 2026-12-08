@@ -9,10 +9,10 @@ tags: ["node", "redis", "postgresql", "architecture", "qr-system"]
 coverImage: "/static/blog/qr-attendance-architecture-cover.png"
 published: true
 featured: false
-summary: "How we engineered a university QR attendance platform serving 1,713 active users (~300 daily check-ins) across 6 faculties with 1.53ms average response time and 99.9% uptime."
+summary: "How we engineered a university QR attendance platform serving 1,713 active users (~300 daily check-ins) across 6 faculties with 1.53ms average response time and a circuit breaker with automatic fallback."
 ---
 
-**TL;DR:** A classroom QR attendance system does not fail from average daily traffic: it fails at 09:00 AM when 200 students scan the projector screen in the exact same 10 seconds. By pairing **15-second rotating cryptographic QR tokens + geofencing** with a **Redis hot-path cache** and **Opossum Circuit Breaker** fallback, we cut API latency by **98%** (from `94.91ms` to `1.53ms`) and scaled throughput to **653 req/s** with **99.9% uptime**.
+**TL;DR:** A classroom QR attendance system does not fail from average daily traffic: it fails at 09:00 AM when 200 students scan the projector screen in the exact same 10 seconds. By pairing **15-second rotating cryptographic QR tokens + geofencing** with a **Redis hot-path cache** and **Opossum Circuit Breaker** fallback, we cut API latency by **98%** (from `94.91ms` to `1.53ms`) and scaled throughput to **653 req/s**, with a **circuit breaker and automatic fallback** keeping it live when a backend service fails.
 
 ---
 
@@ -33,7 +33,7 @@ At Tokat Gaziosmanpaşa University, our platform serves **1,713 active users** (
 | :--- | :--- | :--- | :--- |
 | **Average API Latency** | `94.91 ms` | **`1.53 ms`** | **98% faster** |
 | **Peak Throughput** | ~10 req/s | **`653 req/s`** | **+6,100% capacity** |
-| **Service Uptime** | Frequent peak timeouts | **`99.9%`** | Zero lecture disruptions |
+| **Service Resilience** | Frequent peak timeouts | **Circuit breaker + automatic fallback** | Zero lecture disruptions |
 | **Bulk Academic Import** | Manual / slow loops | **`25,019` records in `<1.5s`** | Automated onboarding |
 
 ---
@@ -71,7 +71,7 @@ async function verifyCheckIn(sessionToken, studentId) {
 If PostgreSQL experiences transient lock contention during a spike, the **Opossum Circuit Breaker** prevents cascading timeouts across the Express.js event loop and routes verified check-ins through an automated temporary fallback buffer until normal DB health resumes.
 
 <Callout type="info">
-**Security & Testing Rigor:** Core verification and session flows are covered by integration tests (~85% backend coverage), with SAST/DAST checks integrated into CI/CD: catching and fixing 15+ issues before production rollout.
+**Security & Testing Rigor:** Core verification and session flows are covered by integration tests (313 automated tests), with SAST/DAST checks integrated into CI/CD: 18 security findings fixed before production rollout.
 </Callout>
 
 ---

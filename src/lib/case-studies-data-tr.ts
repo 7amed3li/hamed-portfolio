@@ -44,7 +44,7 @@ export const caseStudies: CaseStudy[] = [
       "Redis (yoğun anlar için önbellek katmanı)",
       "Docker (konteynerli dağıtım)",
       "JWT (güvenli, süre sınırlı QR token'lar)",
-      "Opossum (%99.9 çalışma süresi için Devre Kesici - Circuit Breaker)",
+      "Opossum (Devre Kesici - Circuit Breaker, otomatik yedekleme ile)",
     ],
     results: [
       {
@@ -60,11 +60,11 @@ export const caseStudies: CaseStudy[] = [
         description: "Sistem, 6 üniversite fakültesindeki öğrenciler ve öğretim üyeleri tarafından canlı (production) olarak kullanılıyor.",
       },
       {
-        metric: "%99.9 çalışma süresi (uptime)",
+        metric: "Devre kesici ve otomatik yedekleme",
         description: "Devre Kesici (Circuit Breaker) deseni, bir arka uç (backend) hizmeti sorun yaşasa bile sistemin canlı kalmasını sağlar.",
       },
       {
-        metric: "~%85 test kapsamı",
+        metric: "38 test paketi",
         description: "Doğrulama akışlarını, başarısızlık senaryolarını ve uç (edge) durumları kapsayan kapsamlı test paketi.",
       },
       {
@@ -105,7 +105,7 @@ export const caseStudies: CaseStudy[] = [
       {
         decision: "Komisyonsuz WhatsApp Sipariş Akışı + Canlı Fiyat ve Döviz API'leri",
         tradeOff: "%25–35 komisyon alan aracı teslimat entegrasyonları yerine /api/prices, /api/rates ve çok dilli WhatsApp sipariş formatlama altyapısı kuruldu.",
-        impact: "106 menü ürünü 11 dil ve 6 para biriminde güncel kalırken siparişler doğrudan işletmenin WhatsApp hattına ulaşır.",
+        impact: "Tüm menü 11 dil ve 6 para biriminde güncel kalırken siparişler doğrudan işletmenin WhatsApp hattına ulaşır.",
       },
       {
         decision: "Kalıcı 301 WordPress Yönlendirmeleri ve Değişmez (Immutable) Varlık Önbellekleme",
@@ -228,11 +228,11 @@ export const caseStudies: CaseStudy[] = [
     title: "DragonSploit: Yapay Zeka Destekli Güvenlik Tarayıcısı",
     metaTitle: "DragonSploit Yapay Zeka Zafiyet Tarayıcısı | Hamed Mohamed",
     metaDescription:
-      "Hamed Mohamed'in, niyet tabanlı yönlendirme ile yanlış alarmları %70 oranında azaltan DragonSploit platformunu nasıl geliştirdiği.",
+      "Hamed Mohamed'in, niyet tabanlı yönlendirme ve teknoloji tespiti ile 6 saldırı vektörünü kapsayan DragonSploit platformunu nasıl geliştirdiği.",
     category: "Yapay Zeka (AI) · Güvenlik · Backend Mühendisliği",
     year: "2025",
     tags: ["Node.js", "AI Orkestrasyonu", "Güvenlik Açığı Taraması", "Yığın (Stack) Tespiti", "Güvenlik"],
-    heroStat: { value: "%70", label: "Daha Az Yanlış Alarm (False Positive)" },
+    heroStat: { value: "6", label: "Kapsanan Saldırı Vektörü" },
     problem:
       "Geleneksel güvenlik açığı tarayıcıları, hangi teknolojiyi çalıştırdığına bakılmaksızın her hedefte aynı kontrolleri çalıştırır. Bu iki sorun yaratır: Alakasız kontrolleri çalıştırarak kaybedilen zaman ve geliştiricilerin görmezden gelmeyi öğrendiği çok fazla yanlış alarm (false positive). Buradaki zorluk, taradığı sistemin ne tür bir sistem olduğunu anlayan ve yalnızca ilgili güvenlik testlerini çalıştıran daha akıllı bir tarayıcı (scanner) oluşturmaktı.",
     solution:
@@ -246,11 +246,11 @@ export const caseStudies: CaseStudy[] = [
     ],
     results: [
       {
-        metric: "+%40 verimlilik artışı",
+        metric: "6 saldırı vektörü",
         description: "Her hedef için yalnızca ilgili kontrolleri çalıştırarak, tarayıcı statik kuyruk tabanlı yaklaşımlardan daha hızlı tamamlanır.",
       },
       {
-        metric: "%70 daha az yanlış alarm",
+        metric: "Teknoloji (stack) tespiti",
         description: "Bağlama duyarlı yığın (stack) tespiti, tarayıcının hedefin gerçek teknolojisiyle alakalı olmayan sorunları işaretlemediği anlamına gelir.",
       },
       {
@@ -376,13 +376,13 @@ export const caseStudies: CaseStudy[] = [
       "Argon2 Güvenlik",
       "10 Dil (RTL)",
       "6 Canlı Döviz",
-      "970+ SSG Sayfa",
+      "960 SSG Sayfa",
     ],
-    heroStat: { value: "970+", label: "Önceden Derlenmiş Statik Sayfa (10 Dil)" },
+    heroStat: { value: "960", label: "Önceden Derlenmiş Statik Sayfa (10 Dil)" },
     problem:
-      "Beyoğlu Cihangir'in hem yerel müdavimlere hem de uluslararası turistlere hizmet veren geleneksel ev yemekleri ve taş fırın pide restoranı, her gün değişen 85+ tencere yemeği ve pide çeşidini 10 dilde (Arapça ve Farsça RTL dahil) ve 6 canlı para biriminde hızlıca sunmak, ayrıca günlük menüyü geliştirici olmadan PostgreSQL üzerinden yönetmek istiyordu.",
+      "Beyoğlu Cihangir'in hem yerel müdavimlere hem de uluslararası turistlere hizmet veren geleneksel ev yemekleri ve taş fırın pide restoranı, her gün değişen 85 tencere yemeği ve pide çeşidini 10 dilde (Arapça ve Farsça RTL dahil) ve 6 canlı para biriminde hızlıca sunmak, ayrıca günlük menüyü geliştirici olmadan PostgreSQL üzerinden yönetmek istiyordu.",
     solution:
-      "Next.js 16 (App Router + Turbopack) ve PostgreSQL + Prisma 7 ile 10 dil için 970'ten fazla statik (SSG) sayfa üreten tam kapsamlı bir platform inşa edildi. Ürünler, Kategoriler, DailyMenu, Offers, PriceHistory ve AuditLog dahil 12 ilişkisel modelden oluşan kendi kendini onaran veritabanı tasarlandı. Argon2 şifrelemeli güvenli yönetim paneli, 0 ms FOUC sunan 318 KB 10 katmanlı WebP Smart Splash ve canlı döviz dönüştürücü kuruldu.",
+      "Next.js 16 (App Router + Turbopack) ve PostgreSQL + Prisma 7 ile 10 dil için 960 statik (SSG) sayfa üreten tam kapsamlı bir platform inşa edildi. Ürünler, Kategoriler, DailyMenu, Offers, PriceHistory ve AuditLog dahil 12 ilişkisel modelden oluşan kendi kendini onaran veritabanı tasarlandı. Argon2 şifrelemeli güvenli yönetim paneli, 0 ms FOUC sunan katmanlı WebP Smart Splash ve canlı döviz dönüştürücü kuruldu.",
     technologies: [
       "Next.js 16 (App Router & Turbopack SSG)",
       "React 19 & TypeScript",
@@ -395,7 +395,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     results: [
       {
-        metric: "10 Dilde 970+ Statik (SSG) Sayfa",
+        metric: "10 Dilde 960 Statik (SSG) Sayfa",
         description:
           "TR, EN, AR, RU, FA, FR, DE, IT, ES ve ZH dillerinde her yemek ve kategori için önceden derlenmiş sayfalar.",
       },
@@ -410,7 +410,7 @@ export const caseStudies: CaseStudy[] = [
           "Restoran yönetiminin günlük menü ve stok durumunu tek tıkla güncellemesini sağlar.",
       },
       {
-        metric: "85+ Yemek Kataloğu · 6 Canlı Para Birimi",
+        metric: "85 Yemeklik Katalog · 6 Canlı Para Birimi",
         description:
           "TRY, USD, EUR, GBP, RUB ve SAR arasında anlık kur dönüşümü ve sıfır ekran parlamalı açılış animasyonu.",
       },
@@ -429,7 +429,7 @@ export const caseStudies: CaseStudy[] = [
       {
         src: "/case-studies/cihangir-ev-yemekleri/menu.png",
         alt: "Cihangir Ev Yemekleri Menü ve Canlı Döviz Dönüşümü",
-        caption: "6 para biriminde canlı fiyatlarla 85+ ev yemeği ve taş fırın pide çeşidi",
+        caption: "6 para biriminde canlı fiyatlarla 85 ev yemeği ve taş fırın pide çeşidi",
       },
       {
         src: "/case-studies/cihangir-ev-yemekleri/mobile.png",
@@ -541,13 +541,13 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "İstanbul merkezli uluslararası hasta koordinasyon şirketi Healix Medical'in resmi bir web sitesi yoktu ve yurt dışından araştırma yapan hastalar aracı pazar yerlerine yöneliyordu. Şirketin 5 dilde (Arapça RTL, İngilizce, Fransızca, Rusça ve Türkçe) 12 koordinasyon branşını, 11 rehberi ve her birine özel sayfası olan 33 anlaşmalı sağlık tesisini sunan; tıbbi vaat içermeyen ve hasta dosyası depolamayan güvenilir bir platforma ihtiyacı vardı.",
     solution:
-      "Platformu Next.js 16.4 App Router, React 19 Server Components ve Tailwind CSS v4 mantıksal özellikleri ile sıfırdan tasarlayıp geliştirdim. Derleme öncesinde 5 dilin her birindeki 1.556 içerik anahtarını doğrulayan sıfır bağımlılıklı bir i18n kontrol betiği (validate-i18n.mjs) kurdum. Karşılıklı hreflang etiketlerine sahip eksiksiz görsel site haritası, www kanonik hizalaması, yapay zeka botlarına 200 OK SSR yanıtı veren Edge Proxy, llms.txt dosyaları ve bot korumalı gizlilik-öncelikli iletişim API'si uyguladım.",
+      "Platformu Next.js 16.4 App Router, React 19 Server Components ve Tailwind CSS v4 mantıksal özellikleri ile sıfırdan tasarlayıp geliştirdim. Derleme öncesinde 5 dilin her birindeki içerik anahtarlarının %100 eşleşmesini doğrulayan sıfır bağımlılıklı bir i18n kontrol betiği (validate-i18n.mjs) kurdum. Karşılıklı hreflang etiketlerine sahip eksiksiz görsel site haritası, www kanonik hizalaması, yapay zeka botlarına 200 OK SSR yanıtı veren Edge Proxy, llms.txt dosyaları ve bot korumalı gizlilik-öncelikli iletişim API'si uyguladım.",
     technologies: [
       "Next.js 16.4 (App Router & Statik Sayfa Üretimi)",
       "React 19 Server Components",
       "TypeScript 5",
       "Tailwind CSS v4 Logical Properties (0.00 CLS Doğal Arapça RTL)",
-      "Derleme Zamanı i18n Doğrulayıcı (validate-i18n.mjs · 4.395 metin)",
+      "Derleme Zamanı i18n Doğrulayıcı (validate-i18n.mjs · %100 anahtar eşleşmesi, 5 dil)",
       "Görsel XML Site Haritası & Karşılıklı Hreflang",
       "AI Bot Edge Proxy + /llms.txt & /llms-full.txt (GEO)",
       "Gizlilik Öncelikli Webhook / Resend API + Anti-Bot Koruması",

@@ -25,7 +25,7 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "Hazır ve yavaş şablonlar yerine doğrudan işinize ve hedef müşterinize özel kodlanmış, hızlı açılan bir web sitesine sahip olursunuz. Her ziyaretçiyi WhatsApp mesajına veya telefon aramasına dönüştürecek net bir yapı ile reklam bütçenizden maksimum geri dönüş alırsınız.",
     proof:
-      "Yaptığım işler yayında ve incelenebilir durumda: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 dil, 6 para biriminde fiyat, 106 ürün, komisyonsuz WhatsApp siparişi), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 dil, 970+ sayfa, günlük menü), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 şube, 5 dil, 140+ ürün, yönetim paneli) ve Genç Group (gencgroupinsaat.com.tr, inşaat ve otomotiv için iki markalı kurumsal site, 8 aşamalı canlı proje günlüğü).",
+      "Yaptığım işler yayında ve incelenebilir durumda: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 dil, 6 para biriminde fiyat, komisyonsuz WhatsApp siparişi), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 dil, 960 sayfa, günlük menü), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 şube, 5 dil, 142 ürün, yönetim paneli) ve Genç Group (gencgroupinsaat.com.tr, inşaat ve otomotiv için iki markalı kurumsal site, 8 aşamalı canlı proje günlüğü).",
     faq: [
       {
         q: "Küçük bir işletme için web sitesi oluşturabilir misiniz?",
@@ -84,9 +84,9 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "Dijital bir menüyü güncellemek, yeni menüler yazdırmaktan daha ucuzdur, daha profesyonel görünür ve müşteriler QR kodu tarayarak anında erişebilir. Ayrıca, restoranınızın Google aramalarında görünmesine yardımcı olur. Siparişler bir pazar yeri uygulaması yerine kendi sitenizden aktığında, kendi sitenizden gelen doğrudan siparişlerde platform komisyonu ödemezsiniz.",
     proof:
-      "İstanbul'da üç canlı üretim restoran platformu geliştirdi: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 10 dilde 970+ SSG sayfası, 6 canlı döviz kuru ve PostgreSQL + Prisma 7 & Argon2 yönetici paneli), Lucky Sushi & Chinese (luckysushichinese.com.tr. Alibeyköy, Zeytinburnu ve Sarıyer şubeleri için 5 dilli ve şubeye özel WhatsApp sipariş akışı) ve Kardeşler Cihangir (kardeslercihangir.com, 11 dil, 6 para birimi ve 25+ 301 WordPress yönlendirmesi).",
+      "İstanbul'da üç canlı üretim restoran platformu geliştirdi: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 10 dilde 960 SSG sayfası, 6 canlı döviz kuru ve PostgreSQL + Prisma 7 & Argon2 yönetici paneli), Lucky Sushi & Chinese (luckysushichinese.com.tr. Alibeyköy, Zeytinburnu ve Sarıyer şubeleri için 5 dilli ve şubeye özel WhatsApp sipariş akışı) ve Kardeşler Cihangir (kardeslercihangir.com, 11 dil, 6 para birimi ve 25+ 301 WordPress yönlendirmesi).",
     relatedReading: [
-      { label: "Çok Şubeli Restoran Sipariş Mimarisi: Şube Yönlendirme ve 970+ SSG Sayfası", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
+      { label: "Çok Şubeli Restoran Sipariş Mimarisi: Şube Yönlendirme ve 960 SSG Sayfası", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
       { label: "Komisyonsuz QR Restoran Menüsü: 11 Dil, Canlı Kur ve WhatsApp Sipariş Mimarisi", href: "/blog/qr-restaurant-menu-without-commissions" },
       { label: "HamedPrint: WhatsApp Siparişlerini Mutfak Yazıcısından Otomatik Yazdırma", href: "/apps/hamedprint" },
     ],
@@ -346,7 +346,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "Yüksek trafiğe sahip bir sistemde üretime (canlıya) geçmeden önce 15'ten fazla güvenlik açığını ve hatayı tespit edip düzeltti. 94ms yanıt sürelerine neden olan karmaşık performans darboğazlarında hata ayıklama yaptı ve bu süreyi 1.5ms'ye düşürdü.",
+      "Yüksek trafiğe sahip bir sistemde 18 güvenlik bulgusunu tespit edip düzeltti. 94ms yanıt sürelerine neden olan karmaşık performans darboğazlarında hata ayıklama yaptı ve bu süreyi 1.5ms'ye düşürdü.",
     faq: [
       {
         q: "Başka birinin yazdığı koddaki hataları düzeltebilir misiniz?",
@@ -541,7 +541,7 @@ export const servicesData: ServicePage[] = [
     businessValue:
       "Manuel yoklama takibi zaman kaybettirir ve hile yapılması kolaydır. Bir QR sistemi size haftada saatlerce zaman kazandırır, doğru kayıtlar sunar ve otomatik olarak raporlar üretir. Ben 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)nin canlı (production) olarak kullandığı böyle bir sistem inşa ettim.",
     proof:
-      "Tokat Gaziosmanpaşa Üniversitesi'nde 6 fakültedeki 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)ye hizmet veren tam bir QR yoklama sistemi geliştirdi ve devreye aldı. Sistem, %98 gecikme azalması ve kesintilere karşı %99.9 çalışma süresi elde etti.",
+      "Tokat Gaziosmanpaşa Üniversitesi'nde 6 fakültedeki 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)ye hizmet veren tam bir QR yoklama sistemi geliştirdi ve devreye aldı. Sistem %98 gecikme azalması elde etti; devre kesici ve otomatik yedekleme, bir arka uç hizmeti sorun yaşasa bile sistemi canlı tutar.",
     relatedReading: [
       { label: "Yüksek Eşzamanlı QR Yoklama Mimarisi: %98 Daha Düşük Gecikme ve 653 req/s Hız", href: "/blog/qr-attendance-system-architecture-scale" },
     ],

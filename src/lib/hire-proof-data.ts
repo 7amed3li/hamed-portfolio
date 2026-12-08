@@ -225,7 +225,7 @@ export const storiesData: Record<
         period: "Oct 2026 · Beyoğlu, Istanbul",
         text: "A home-cooking restaurant needed its changing daily menu online in the languages its guests actually speak. Hamed built a 10-language platform backed by PostgreSQL, with an admin panel where the owner updates the daily menu, prices and offers herself.",
         metrics:
-          "10 languages · 970+ pages generated · Owner-run admin panel with price history",
+          "10 languages · 960 pages generated · Owner-run admin panel with price history",
         href: "/case-studies/cihangir-ev-yemekleri-platform",
       },
       {
@@ -296,7 +296,7 @@ export const storiesData: Record<
         period: "Ekim 2026 · Beyoğlu, İstanbul",
         text: "Bir ev yemekleri restoranının, her gün değişen menüsünü konuklarının gerçekten konuştuğu dillerde çevrimiçi sunması gerekiyordu. Hamed, PostgreSQL destekli, 10 dilli bir platform yaptı; günlük menüyü, fiyatları ve teklifleri sahibin kendisinin güncellediği bir yönetim paneliyle.",
         metrics:
-          "10 dil · 970'ten fazla üretilmiş sayfa · Fiyat geçmişi tutan, sahibin yönettiği panel",
+          "10 dil · 960 üretilmiş sayfa · Fiyat geçmişi tutan, sahibin yönettiği panel",
         href: "/case-studies/cihangir-ev-yemekleri-platform",
       },
       {
@@ -367,7 +367,7 @@ export const storiesData: Record<
         period: "أكتوبر 2026 · بيه أوغلو، إسطنبول",
         text: "مطعم أكلات منزلية احتاج أن يعرض قائمته اليومية المتغيرة باللغات التي يتحدثها ضيوفه فعلاً. بنى حامد منصة بـ10 لغات مدعومة بـPostgreSQL، مع لوحة تحكم يحدّث منها صاحب المطعم القائمة اليومية والأسعار والعروض بنفسه.",
         metrics:
-          "10 لغات · أكثر من 970 صفحة مولّدة · لوحة تحكم يديرها صاحب المطعم مع سجل أسعار",
+          "10 لغات · 960 صفحة مولّدة · لوحة تحكم يديرها صاحب المطعم مع سجل أسعار",
         href: "/case-studies/cihangir-ev-yemekleri-platform",
       },
       {

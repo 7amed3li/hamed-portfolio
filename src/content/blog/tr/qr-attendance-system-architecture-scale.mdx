@@ -9,7 +9,7 @@ tags: ["node", "redis", "postgresql", "architecture", "qr-system"]
 coverImage: "/static/blog/qr-attendance-architecture-cover.png"
 published: true
 featured: false
-summary: "6 fakültede 1.713 aktif kullanıcıya (günlük ~300 yoklama) hizmet veren üniversite QR yoklama sisteminin 1.53ms yanıt süresi ve %99.9 kesintisiz çalışma mimarisi."
+summary: "6 fakültede 1.713 aktif kullanıcıya (günlük ~300 yoklama) hizmet veren üniversite QR yoklama sisteminin 1.53ms yanıt süresi ve devre kesicili dayanıklılık mimarisi."
 ---
 
 **Özet:** Bir QR yoklama sistemi günlük ortalama trafikten değil, saat 09:00'da 200 öğrencinin aynı 10 saniye içinde projeksiyon ekranını taramasından çöker. **15 saniyede bir yenilenen kriptografik QR token'lar + konum doğrulama**, **Redis önbellekleme** ve **Opossum Circuit Breaker** mimarisiyle API gecikmesini **%98** düşürdük (`94.91ms → 1.53ms`) ve **653 req/s** hıza ulaştık.
@@ -31,7 +31,7 @@ Tokat Gaziosmanpaşa Üniversitesi'nde **6 fakülte, 13 bölüm ve 42 derste** *
 | :--- | :--- | :--- | :--- |
 | **Ortalama API Gecikmesi** | `94.91 ms` | **`1.53 ms`** | **%98 daha hızlı** |
 | **Maksimum İşlem Kapasitesi** | ~10 req/s | **`653 req/s`** | **+%6.100 kapasite** |
-| **Sistem Erişilebilirliği** | Yoğun saat kesintileri | **`%99.9`** | Derslerde sıfır kesinti |
+| **Sistem Dayanıklılığı** | Yoğun saat kesintileri | **Devre kesici + otomatik yedekleme** | Derslerde sıfır kesinti |
 | **Toplu Veri Aktarımı** | Yavaş döngüler | **`25.019` kayıt `<1.5s`** | Otomatik akademik aktarım |
 
 ---
@@ -67,7 +67,7 @@ async function verifyCheckIn(sessionToken, studentId) {
 Veritabanında anlık bir yavaşlama olduğunda **Opossum Circuit Breaker** devreye girer, Node.js Event Loop'un kilitlenmesini önler ve kayıtları güvenli bir yedek akışa yönlendirir.
 
 <Callout type="info">
-**Güvenlik ve Test Kalitesi:** Çekirdek yoklama ve oturum akışları entegrasyon testleriyle (%85 backend test kapsamı) korunur ve CI/CD hattındaki SAST/DAST taramalarıyla canlıya çıkmadan 15+ güvenlik açığı giderilmiştir.
+**Güvenlik ve Test Kalitesi:** Çekirdek yoklama ve oturum akışları entegrasyon testleriyle (313 otomatik test) korunur ve CI/CD hattındaki SAST/DAST taramalarıyla canlıya çıkmadan 18 güvenlik bulgusu giderilmiştir.
 </Callout>
 
 ---

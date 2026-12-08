@@ -33,7 +33,7 @@ const COPY: Record<
       },
     ],
     caption:
-      "Result: API latency 94.91 ms to 1.53 ms, 98% lower. Throughput 653 requests per second, uptime 99.9%.",
+      "Result: API latency 94.91 ms to 1.53 ms, 98% lower. Throughput 653 requests per second, circuit breaker with automatic fallback.",
   },
   tr: {
     heading: "Bir yoklama nasıl işliyor",
@@ -62,7 +62,7 @@ const COPY: Record<
       },
     ],
     caption:
-      "Sonuç: API gecikmesi 94,91 ms'den 1,53 ms'ye, %98 daha hızlı. 653 istek/saniye, %99,9 çalışma süresi.",
+      "Sonuç: API gecikmesi 94,91 ms'den 1,53 ms'ye, %98 daha hızlı. 653 istek/saniye, otomatik yedekli devre kesici.",
   },
   ar: {
     heading: "كيف تتم عملية تسجيل الحضور",
@@ -91,7 +91,7 @@ const COPY: Record<
       },
     ],
     caption:
-      "النتيجة: زمن الاستجابة من 94.91 إلى 1.53 مللي ثانية، أسرع بنسبة 98%. 653 طلباً في الثانية، واستقرار 99.9%.",
+      "النتيجة: زمن الاستجابة من 94.91 إلى 1.53 مللي ثانية، أسرع بنسبة 98%. 653 طلباً في الثانية، وقاطع دائرة برجوع تلقائي.",
   },
 };
 
