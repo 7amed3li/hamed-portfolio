@@ -45,7 +45,7 @@ export const faqData = {
           },
           {
             q: "Can Hamed Mohamed build a landing page?",
-            a: "Yes. Hamed builds clean, fast landing pages focused on converting visitors. A simple landing page can be ready in a few days.",
+            a: "Yes. Hamed builds clean, fast landing pages focused on converting visitors: you send the offer and the content, the page is built around the one action it exists for, you review it live, and it launches on your domain.",
           },
           {
             q: "Can Hamed Mohamed build a restaurant or cafe menu website?",
@@ -211,7 +211,7 @@ export const faqData = {
           },
           {
             q: "هل يمكن لحامد بناء صفحة هبوط (Landing Page)؟",
-            a: "نعم. يبني حامد صفحات هبوط نظيفة وسريعة تركز على تحويل الزوار إلى عملاء. قد تجهز صفحة الهبوط البسيطة في بضعة أيام.",
+            a: "نعم. يبني حامد صفحات هبوط نظيفة وسريعة تركز على تحويل الزوار إلى عملاء: ترسل العرض والمحتوى، وتُبنى الصفحة حول الفعل الواحد الذي وُجدت من أجله، وتراجعها حية، ثم تُطلق على نطاقك.",
           },
           {
             q: "هل يمكن لحامد بناء موقع قائمة طعام (Menu) لمطعم أو مقهى؟",

@@ -44,7 +44,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
         name: "Başlangıç Paketi",
         price: "₺9.500",
         priceNote: "'den başlayan",
-        turnaround: "5–7 İş Günü Teslim",
+        turnaround: "Önce içerik, canlı önizleme, sonra yayın",
         description:
           "Tek sayfa açılış sayfası (Landing Page), restoran QR menü veya hızlı WhatsApp sipariş sitesi için ideal.",
         features: [
@@ -64,7 +64,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
         badge: "En Popüler",
         price: "₺19.500",
         priceNote: "'den başlayan",
-        turnaround: "1–3 Hafta Teslim",
+        turnaround: "Aşamalı yapım, yayında panel teslimi",
         description:
           "Şirketler, klinikler, doktorlar ve büyüyen markalar için Google'dan düzenli müşteri getiren kurumsal web sitesi.",
         features: [
@@ -114,7 +114,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
         name: "باقة البداية",
         price: "$350",
         priceNote: "تبدأ من",
-        turnaround: "تسليم خلال 5–7 أيام",
+        turnaround: "المحتوى أولاً، ثم معاينة حية، ثم الإطلاق",
         description:
           "مثالية لصفحة هبوط إعلانية (Landing Page)، أو موقع مطعم مع منيو QR وطلب مباشر عبر واتساب.",
         features: [
@@ -134,7 +134,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
         badge: "الأكثر طلبًا",
         price: "$750",
         priceNote: "تبدأ من",
-        turnaround: "تسليم خلال 1–3 أسابيع",
+        turnaround: "بناء على مراحل، واللوحة تُسلَّم عند الإطلاق",
         description:
           "موقع مؤسسي متكامل للشركات والعيادات والعلامات التجارية لجلب عملاء مستمرين من جوجل والإعلانات.",
         features: [
@@ -184,7 +184,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
         name: "Starter Package",
         price: "$350",
         priceNote: "starting at",
-        turnaround: "5–7 Business Days",
+        turnaround: "Content first, previewed live, then launched",
         description:
           "Ideal for a high-converting ad landing page, restaurant QR menu, or commission-free WhatsApp ordering site.",
         features: [
@@ -204,7 +204,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
         badge: "Most Popular",
         price: "$750",
         priceNote: "starting at",
-        turnaround: "1–3 Weeks Delivery",
+        turnaround: "Built in stages, panel handed over at launch",
         description:
           "Built for companies, clinics, and growing brands that want steady Google Search and ad conversions.",
         features: [

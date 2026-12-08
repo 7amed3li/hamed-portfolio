@@ -91,9 +91,9 @@ const COPY: Record<
       "Yayın sonrası 30 gün ücretsiz teknik destek",
     ],
     types: {
-      landing: { label: "Landing Page / Restoran QR Menü", timeline: "5–7 İş Günü" },
-      corporate: { label: "Kurumsal / Klinik Web Sitesi", timeline: "1–3 Hafta" },
-      custom: { label: "Özel Yazılım / E-Ticaret", timeline: "3–6 Hafta" },
+      landing: { label: "Landing Page / Restoran QR Menü", timeline: "Önce içerik, aşamalı yapım, canlı önizleme" },
+      corporate: { label: "Kurumsal / Klinik Web Sitesi", timeline: "Yazılı kapsam, aşamalı önizleme, yayında panel" },
+      custom: { label: "Özel Yazılım / E-Ticaret", timeline: "Kapsama göre kilometre taşları, yazılı plan" },
     },
     langs: {
       single: "1 Dil",
@@ -130,9 +130,9 @@ const COPY: Record<
       "دعم فني مجاني لمدة 30 يومًا بعد الإطلاق",
     ],
     types: {
-      landing: { label: "صفحة هبوط / موقع مطعم QR", timeline: "5–7 أيام عمل" },
-      corporate: { label: "موقع شركات / عيادة", timeline: "1–3 أسابيع" },
-      custom: { label: "نظام خاص / متجر إلكتروني", timeline: "3–6 أسابيع" },
+      landing: { label: "صفحة هبوط / موقع مطعم QR", timeline: "المحتوى أولاً، بناء على مراحل، معاينة حية" },
+      corporate: { label: "موقع شركات / عيادة", timeline: "نطاق مكتوب، معاينات مرحلية، لوحة عند الإطلاق" },
+      custom: { label: "نظام خاص / متجر إلكتروني", timeline: "مراحل حسب النطاق، بخطة مكتوبة" },
     },
     langs: {
       single: "لغة واحدة",
@@ -169,9 +169,9 @@ const COPY: Record<
       "30 days of free post-launch technical support",
     ],
     types: {
-      landing: { label: "Landing Page / Restaurant QR Menu", timeline: "5–7 Business Days" },
-      corporate: { label: "Corporate / Clinic Website", timeline: "1–3 Weeks" },
-      custom: { label: "Custom System / E-Commerce", timeline: "3–6 Weeks" },
+      landing: { label: "Landing Page / Restaurant QR Menu", timeline: "Content first, staged build, live preview" },
+      corporate: { label: "Corporate / Clinic Website", timeline: "Written scope, staged previews, panel at launch" },
+      custom: { label: "Custom System / E-Commerce", timeline: "Milestones planned by scope, agreed in writing" },
     },
     langs: {
       single: "1 Language",

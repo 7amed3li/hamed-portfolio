@@ -119,7 +119,7 @@ export const hireData = {
       },
       {
         q: "How long will my project take?",
-        a: "A starter site or landing page takes 5 to 7 business days. A corporate or multilingual website takes 1 to 3 weeks. A custom system is planned around its scope. Real examples: the 11-language Kardeşler restaurant platform was delivered in about two months (July to August 2026), and the three-branch Lucky Sushi platform in about one month (August to September 2026). Delivery dates assume your content is ready; if texts or photos arrive late, the launch date moves by the same amount.",
+        a: "Every project runs in stages, and you approve a live preview before anything launches. For a starter site or landing page: your content (logo, texts, photos) is collected first, the page is built around the one action it exists for (an order, a booking, a call), you test that action from your own phone, and the site goes live on your domain. A corporate or multilingual website adds a written scope priced before the build, previews as pages and languages are completed, and an admin panel handed over at launch. A custom system is planned in milestones around its scope, each one agreed in writing before it starts. For the largest work, a full multilingual platform, the two deliveries on record are the 11-language Kardeşler restaurant platform, about two months (July to August 2026), and the three-branch Lucky Sushi platform, about one month (August to September 2026): on average about 6 weeks for a platform of that size. Before your project starts, its delivery time is fixed in writing. Dates assume your content is ready; if texts or photos arrive late, the launch moves by the same amount.",
       },
       {
         q: "What do you need from me during the project?",
@@ -275,7 +275,7 @@ export const hireData = {
       },
       {
         q: "كم يستغرق مشروعي؟",
-        a: "موقع بداية أو صفحة هبوط: من 5 إلى 7 أيام عمل. موقع مؤسسي أو متعدد اللغات: من أسبوع إلى 3 أسابيع. والنظام الخاص يُخطط حسب نطاقه. أمثلة حقيقية: منصة مطعم كاردشلر بـ11 لغة سُلّمت في نحو شهرين (يوليو إلى أغسطس 2026)، ومنصة Lucky Sushi بثلاثة فروع في نحو شهر (أغسطس إلى سبتمبر 2026). مدد التسليم تفترض أن المحتوى جاهز؛ فإذا تأخرت النصوص أو الصور، تأجل الإطلاق بالمدة نفسها.",
+        a: "كل مشروع يمشي على مراحل، وأنت تعتمد معاينة حية قبل أي إطلاق. في موقع البداية أو صفحة الهبوط: يُجمع محتواك أولاً (الشعار والنصوص والصور)، وتُبنى الصفحة حول الفعل الواحد الذي وُجدت من أجله (طلب أو حجز أو اتصال)، وتجرّب هذا الفعل من هاتفك بنفسك، ثم يُطلق الموقع على نطاقك. وفي موقع الشركات أو الموقع متعدد اللغات يُضاف إلى ذلك نطاق مكتوب ومُسعَّر قبل البناء، ومعاينات كلما اكتملت الصفحات واللغات، ولوحة تحكم تُسلَّم عند الإطلاق. أما النظام الخاص فيُخطَّط على مراحل حسب نطاقه، وتُثبَّت كل مرحلة كتابةً قبل بدئها. وفي أكبر الأعمال، المنصة الكاملة متعددة اللغات، التسليمان المسجلان هما منصة مطعم كاردشلر بـ11 لغة (نحو شهرين، يوليو إلى أغسطس 2026) ومنصة Lucky Sushi بثلاثة فروع (نحو شهر، أغسطس إلى سبتمبر 2026): أي بمتوسط نحو 6 أسابيع لمنصة بهذا الحجم. وقبل بدء مشروعك تُثبَّت مدة تسليمه كتابةً. والمدد تفترض أن المحتوى جاهز؛ فإذا تأخرت النصوص أو الصور، تأجل الإطلاق بالمدة نفسها.",
       },
       {
         q: "ما الذي تحتاجه مني أثناء المشروع؟",
@@ -431,7 +431,7 @@ export const hireData = {
       },
       {
         q: "Projem ne kadar sürer?",
-        a: "Başlangıç sitesi veya açılış sayfası 5 ila 7 iş günü sürer. Kurumsal veya çok dilli bir site 1 ila 3 hafta sürer. Özel bir sistem, kapsamına göre planlanır. Gerçek örnekler: 11 dilli Kardeşler restoran platformu yaklaşık iki ayda (Temmuz ila Ağustos 2026), üç şubeli Lucky Sushi platformu yaklaşık bir ayda (Ağustos ila Eylül 2026) teslim edildi. Teslim tarihleri içeriklerinizin hazır olduğunu varsayar; metin veya fotoğraflar gecikirse yayın tarihi aynı süre kadar kayar.",
+        a: "Her proje aşamalı ilerler ve yayından önce canlı önizlemeyi siz onaylarsınız. Başlangıç sitesi veya açılış sayfasında aşamalar şöyle: önce içerikleriniz (logo, metinler, fotoğraflar) toplanır, sayfa var olma nedeni olan tek eyleme (sipariş, rezervasyon, arama) göre kurulur, bu eylemi kendi telefonunuzdan test edersiniz ve site kendi alan adınızda yayına girer. Kurumsal veya çok dilli sitede bunlara, yapım öncesi yazılı ve fiyatlandırılmış kapsam, sayfalar ve diller tamamlandıkça aşamalı önizlemeler ve yayında teslim edilen yönetim paneli eklenir. Özel bir sistem, kapsamına göre kilometre taşlarına bölünür ve her taş başlamadan önce yazılı olarak netleşir. En büyük iş olan tam kapsamlı çok dilli platformda, kayıtlardaki iki teslimat 11 dilli Kardeşler restoran platformu (yaklaşık iki ay, Temmuz ila Ağustos 2026) ve üç şubeli Lucky Sushi platformudur (yaklaşık bir ay, Ağustos ila Eylül 2026): bu büyüklükte bir platform için ortalama yaklaşık 6 hafta. Projeniz başlamadan önce teslim süresi yazılı olarak netleşir. Tarihler içeriklerinizin hazır olduğunu varsayar; metin veya fotoğraflar gecikirse yayın aynı süre kadar kayar.",
       },
       {
         q: "Proje sırasında benden ne gerekiyor?",

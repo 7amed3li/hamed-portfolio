@@ -90,7 +90,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
         name: "Başlangıç Paketi",
         price: "₺9.500",
         priceNote: "'den başlayan",
-        turnaround: "5–7 İş Günü Teslim",
+        turnaround: "Aşamalı yapım, sipariş yolu canlı test edilir",
         desc: "Tek sayfa açılış sayfası, restoran QR menü veya hızlı WhatsApp sipariş sitesi için ideal.",
         features: [
           "Özel mobil uyumlu modern tasarım",
@@ -107,7 +107,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
         name: "Kurumsal & Çok Dilli",
         price: "₺19.500",
         priceNote: "'den başlayan",
-        turnaround: "1–3 Hafta Teslim",
+        turnaround: "Aşamalı önizlemeler, yayında yönetim paneli",
         desc: "Şirketler, klinikler, doktorlar ve büyüyen markalar için Google'dan düzenli müşteri getiren kurumsal web sitesi.",
         features: [
           "5–15 sayfa özel Next.js kurumsal mimari",
@@ -188,7 +188,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         q: "Web sitesi ne kadar sürede hazır olur?",
-        a: "Başlangıç paketi 5-7 iş günü, kurumsal ve çok dilli site 1-3 hafta sürer. Özel yazılım projelerinde süre kapsama göre planlanır ve başlamadan önce yazılı olarak verilir.",
+        a: "İş aşamalı ilerler, yayından önce canlı önizleme görürsünüz ve projenizin teslim süresi başlamadan önce yazılı olarak netleşir. Başlangıç paketi, içeriğinizden yola çıkıp sipariş veya iletişim yolunu kendi telefonunuzdan test ettiğiniz sayfaya kadar ilerler. Kurumsal ve çok dilli pakette yazılı kapsam, sayfalar ve diller tamamlandıkça aşamalı önizlemeler ve yayında yönetim paneli eklenir. Özel yazılım kapsama göre kilometre taşlarıyla planlanır. Süresi kayıtlı tamamlanmış teslimatlar yalnızca iki tam çok dilli platformdur: Kardeşler, 11 dil, yaklaşık iki ay (Temmuz ila Ağustos 2026) ve Lucky Sushi, üç şube, yaklaşık bir ay (Ağustos ila Eylül 2026); bu büyüklükte bir platform için ortalama yaklaşık 6 hafta.",
       },
       {
         q: "Kesin fiyatı nasıl öğrenirim?",
@@ -261,7 +261,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
         name: "Starter Package",
         price: "$350",
         priceNote: "starting at",
-        turnaround: "5–7 Business Days Delivery",
+        turnaround: "Staged build, order path tested live",
         desc: "Ideal for a one-page landing page, a restaurant QR menu, or a fast WhatsApp ordering site.",
         features: [
           "Custom mobile-friendly modern design",
@@ -278,7 +278,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
         name: "Corporate & Multi-Language",
         price: "$750",
         priceNote: "starting at",
-        turnaround: "1–3 Weeks Delivery",
+        turnaround: "Staged previews, admin panel at launch",
         desc: "A corporate website that brings regular customers from Google, for companies, clinics, doctors and growing brands.",
         features: [
           "5–15 page custom Next.js corporate architecture",
@@ -355,7 +355,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         q: "How long does a website take?",
-        a: "The starter package takes 5-7 business days, a corporate and multi-language site 1-3 weeks. For custom software, the timeline is planned by scope and given in writing before we start.",
+        a: "The work runs in stages with a live preview before launch, and the delivery time for your project is fixed in writing before we start. The starter package moves from your content to a built page whose order or contact path you test from your own phone. The corporate and multi-language package adds the written scope, previews as pages and languages are completed, and the admin panel at launch. Custom software is planned by scope in milestones. The only completed deliveries with a recorded duration are the two full multilingual platforms: Kardeşler, 11 languages, about two months (July to August 2026), and Lucky Sushi, three branches, about one month (August to September 2026), on average about 6 weeks for a platform of that size.",
       },
       {
         q: "How do I get an exact quote?",
@@ -428,7 +428,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
         name: "باقة البداية",
         price: "$350",
         priceNote: "تبدأ من",
-        turnaround: "التسليم خلال 5–7 أيام عمل",
+        turnaround: "بناء على مراحل، ومسار الطلب يُجرَّب حياً",
         desc: "مثالية لصفحة هبوط من صفحة واحدة، أو قائمة طعام QR لمطعم، أو موقع طلبات سريع عبر واتساب.",
         features: [
           "تصميم حديث مخصص ومتوافق مع الجوال",
@@ -445,7 +445,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
         name: "الشركات والعيادات",
         price: "$750",
         priceNote: "تبدأ من",
-        turnaround: "التسليم خلال 1–3 أسابيع",
+        turnaround: "معاينات مرحلية، ولوحة التحكم عند الإطلاق",
         desc: "موقع شركات يجلب عملاء منتظمين من جوجل، للشركات والعيادات والأطباء والعلامات النامية.",
         features: [
           "بنية شركات مخصصة من 5 إلى 15 صفحة بـ Next.js",
@@ -522,7 +522,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         q: "كم يستغرق إنجاز الموقع؟",
-        a: "باقة البداية من 5 إلى 7 أيام عمل، وموقع الشركات متعدد اللغات من أسبوع إلى 3 أسابيع. أما البرمجيات المخصصة فتُخطَّط مدتها حسب النطاق وتُعطى كتابةً قبل البدء.",
+        a: "العمل يمشي على مراحل بمعاينة حية قبل الإطلاق، ومدة تسليم مشروعك تُثبَّت كتابةً قبل البدء. باقة البداية تنطلق من محتواك وصولاً إلى صفحة مبنية تجرّب فيها مسار الطلب أو التواصل من هاتفك. وباقة الشركات متعددة اللغات تضيف النطاق المكتوب والمعاينات المرحلية كلما اكتملت الصفحات واللغات ولوحة التحكم عند الإطلاق. والبرمجيات المخصصة تُخطَّط حسب النطاق على مراحل. والتسليمات المكتملة ذات المدة المسجلة هي فقط المنصتان الكاملتان متعددتا اللغات: كاردشلر بـ11 لغة في نحو شهرين (يوليو إلى أغسطس 2026) وLucky Sushi بثلاثة فروع في نحو شهر (أغسطس إلى سبتمبر 2026)، أي بمتوسط نحو 6 أسابيع لمنصة بهذا الحجم.",
       },
       {
         q: "كيف أحصل على عرض سعر دقيق؟",
