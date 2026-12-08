@@ -598,7 +598,7 @@ export const caseStudies: CaseStudy[] = [
       {
         src: "/case-studies/healix-medical/tablet-facilities.png",
         alt: "Healix Medical Tablet Görünümü: 33 Anlaşmalı Sağlık Kurumu Rehberi",
-        caption: "Tablet (820×1080) görünümünde 13 şehirdeki 33 anlaşmalı sağlık tesisini filtreleyen etkileşimli rehber",
+        caption: "Tablet (820×1080) görünümünde Türkiye'deki 33 anlaşmalı sağlık tesisini filtreleyen etkileşimli rehber",
       },
       {
         src: "/case-studies/healix-medical/mobile-en.jpg",

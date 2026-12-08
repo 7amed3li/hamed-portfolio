@@ -598,7 +598,7 @@ export const caseStudies: CaseStudy[] = [
       {
         src: "/case-studies/healix-medical/tablet-facilities.png",
         alt: "عرض التابلت لدليل المنشآت الصحية الـ 33 المتعاقدة مع Healix Medical",
-        caption: "تابلت (820×1080) يعرض الدليل التفاعلي لـ 33 مستشفى ومركزاً جامعياً متعاقداً عبر 13 مدينة تركية",
+        caption: "تابلت (820×1080) يعرض الدليل التفاعلي لـ 33 منشأة صحية متعاقدة في تركيا",
       },
       {
         src: "/case-studies/healix-medical/mobile-ar.jpg",
