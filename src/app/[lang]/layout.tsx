@@ -183,10 +183,7 @@ export default async function LangLayout({
         alternateName: [
           "حامد محمد",
           "حامد محمد عبدالعليم كامل",
-          "حامد المصري",
-          "Hamed Mohamed",
-          "Hamed",
-          "حامد اللي درس في تركيا"
+          "Hamed Mohamed"
         ],
         url: siteUrl,
         image: `${siteUrl}/logo.png`,
@@ -194,10 +191,6 @@ export default async function LangLayout({
         nationality: {
           "@type": "Country",
           name: "Egypt"
-        },
-        worksFor: {
-          "@type": "Organization",
-          name: "AI & Digital Transformation Unit: Tokat Gaziosmanpaşa University"
         },
         alumniOf: {
           "@type": "CollegeOrUniversity",
@@ -268,52 +261,33 @@ export default async function LangLayout({
           ? "حامد محمد مهندس برمجيات متكامل (Full-Stack) وباحث أمني متخصص في Node.js وReact وبناء الأنظمة عالية الأداء. طوّر منصة حضور جامعية بالـ QR مع تقليل زمن الاستجابة بنسبة 98%، وساهم بـ 7 طلبات دمج في NodeSecure."
           : lang === "tr"
           ? "Hamed Mohamed; Node.js, React ve uygulama güvenliği alanında uzmanlaşmış Full-Stack yazılım mühendisidir. Bir üniversite için yüksek performanslı bir QR yoklama platformu geliştirdi (%98 gecikme azaltımı) ve NodeSecure açık kaynak ekosistemine 7 PR ile katkıda bulundu."
-          : "Hamed Mohamed is an Egyptian Full-Stack Engineer and Security Researcher who studied in Turkey. He specializes in Node.js, React, and building highly secure, scalable backend architectures. He shipped a high-throughput QR attendance platform for 6 university faculties with 98% latency reduction. He is an active open-source contributor to the NodeSecure ecosystem with 7 merged pull requests.",
+          : "Hamed Mohamed is an Egyptian Full-Stack Engineer and Security Researcher who studied in Turkey. He specializes in Node.js, React, and building highly secure, scalable backend architectures. He shipped a QR attendance platform used by 1,713 active users at a Turkish university, cutting latency by 98%. He is an active open-source contributor to the NodeSecure ecosystem with 7 merged pull requests.",
         makesOffer: [
-          { "@id": `${siteUrl}/#service-fullstack` },
-          { "@id": `${siteUrl}/#service-backend` },
-          { "@id": `${siteUrl}/#service-security` }
+          { "@id": `${siteUrl}/#service` }
         ]
       },
-      // Service: Full-Stack Web Development
+      // Service: the flagship offer. One canonical node for the whole site;
+      // each dedicated service page carries its own detailed Service node.
       {
         "@type": "Service",
-        "@id": `${siteUrl}/#service-fullstack`,
-        name: "Full-Stack Web Application Development",
-        description: "End-to-end web application development using Node.js, Express.js, React, Next.js, and TypeScript. From database design and REST API architecture to dynamic, responsive frontends. Proven track record building production systems for 6 university faculties.",
+        "@id": `${siteUrl}/#service`,
+        name: lang === "ar"
+          ? "حلول وأنظمة برمجية متكاملة"
+          : lang === "tr"
+          ? "Komple Yazılım Çözümleri ve Sistemler"
+          : "Complete Software Solutions and Systems",
+        description: lang === "ar"
+          ? "حلول وأنظمة برمجية متكاملة للشركات والعملاء: تطبيقات ويب وأنظمة خلفية ولوحات تحكم مبنية بـ Node.js وReact وNext.js وPostgreSQL، من تصميم قاعدة البيانات حتى التشغيل الفعلي."
+          : lang === "tr"
+          ? "Şirketler ve müşteriler için komple yazılım çözümleri ve sistemler: Node.js, React, Next.js ve PostgreSQL ile geliştirilen web uygulamaları, arka uç sistemleri ve yönetim panelleri; veritabanı tasarımından canlı kullanıma."
+          : "Complete software solutions and systems for companies and clients: web applications, backend systems and admin platforms built with Node.js, React, Next.js and PostgreSQL, from database design to production.",
         provider: { "@id": `${siteUrl}/#person` },
-        serviceType: "Web Development",
-        areaServed: "Worldwide",
-        availableChannel: {
-          "@type": "ServiceChannel",
-          serviceUrl: `${siteUrl}/${lang}#contact`,
-          servicePhone: "+905060453906"
-        }
-      },
-      // Service: Backend Engineering
-      {
-        "@type": "Service",
-        "@id": `${siteUrl}/#service-backend`,
-        name: "High-Performance Backend Engineering",
-        description: "Scalable backend architecture with Node.js, Express.js, PostgreSQL, Redis, and MongoDB. Performance engineering achieving 98% latency reduction and +6,100% throughput improvement. Circuit Breaker patterns for 99.9% uptime.",
-        provider: { "@id": `${siteUrl}/#person` },
-        serviceType: "Backend Development",
-        areaServed: "Worldwide",
-        availableChannel: {
-          "@type": "ServiceChannel",
-          serviceUrl: `${siteUrl}/${lang}#contact`,
-          servicePhone: "+905060453906"
-        }
-      },
-      // Service: Security
-      {
-        "@type": "Service",
-        "@id": `${siteUrl}/#service-security`,
-        name: "Application Security & Vulnerability Assessment",
-        description: "Security-first development with SAST/DAST integration, SSRF prevention, AST analysis, Circuit Breaker patterns, and threat modeling. Active contributor to NodeSecure open-source security ecosystem. Built DragonSploit AI-powered vulnerability scanner.",
-        provider: { "@id": `${siteUrl}/#person` },
-        serviceType: "Application Security",
-        areaServed: "Worldwide",
+        serviceType: "Software Development",
+        areaServed: [
+          { "@type": "City", name: "Istanbul" },
+          { "@type": "Country", name: "Türkiye" },
+          "Worldwide"
+        ],
         availableChannel: {
           "@type": "ServiceChannel",
           serviceUrl: `${siteUrl}/${lang}#contact`,

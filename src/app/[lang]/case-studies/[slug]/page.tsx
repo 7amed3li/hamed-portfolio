@@ -94,11 +94,13 @@ export default async function CaseStudyPage({
       {
         "@type": "Article",
         "@id": `${siteUrl}/${lang}/case-studies/${slug}/#article`,
-        name: cs.title,
+        headline: cs.title,
         description: cs.metaDescription,
         author: { "@id": `${siteUrl}/#person` },
+        publisher: { "@id": `${siteUrl}/#person` },
+        mainEntityOfPage: { "@id": `${siteUrl}/${lang}/case-studies/${slug}` },
+        inLanguage: lang,
         url: `${siteUrl}/${lang}/case-studies/${slug}`,
-        datePublished: cs.year,
         image: cs.images ? cs.images.map((img) => `${siteUrl}${img.src}`) : undefined,
       },
       {
@@ -114,7 +116,7 @@ export default async function CaseStudyPage({
           {
             "@type": "ListItem",
             position: 2,
-            name: lang === "ar" ? "دراسات الحالة" : lang === "tr" ? "Örnek Olaylar" : "Case Studies",
+            name: lang === "ar" ? "وظّفني" : lang === "tr" ? "Hizmetler" : "Hire",
             item: `${siteUrl}/${lang}/hire`,
           },
           {

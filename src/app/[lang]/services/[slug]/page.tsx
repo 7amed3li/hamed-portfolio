@@ -89,7 +89,11 @@ export default async function ServicePage({
         description: service.intro,
         provider: { "@id": `${siteUrl}/#person` },
         serviceType: service.title,
-        areaServed: "Worldwide",
+        areaServed: [
+          { "@type": "City", name: "Istanbul" },
+          { "@type": "Country", name: "Türkiye" },
+          "Worldwide",
+        ],
         url: `${siteUrl}/${lang}/services/${slug}`,
       },
       {

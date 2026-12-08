@@ -116,7 +116,7 @@ export default async function PostPage({ params }: PostPageProps) {
         publisher: { '@id': `${siteUrl}/#person` },
         datePublished: post.date,
         dateModified: post.updated || post.date,
-        image: post.coverImage ? [`${siteUrl}${post.coverImage}`] : [],
+        image: post.coverImage ? [`${siteUrl}${post.coverImage}`] : undefined,
       },
       {
         '@type': 'BreadcrumbList',
@@ -137,7 +137,19 @@ export default async function PostPage({ params }: PostPageProps) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        
+
+        <nav aria-label="Breadcrumb" className="mb-8 sm:mb-10 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground min-w-0">
+          <Link href={`/${post.lang}`} className="hover:text-accent transition-colors">
+            {homeLabel}
+          </Link>
+          <span>/</span>
+          <Link href={`/${post.lang}/blog`} className="hover:text-accent transition-colors">
+            {blogLabel}
+          </Link>
+          <span>/</span>
+          <span className="text-foreground break-words">{post.title}</span>
+        </nav>
+
         <div className="mb-8 sm:mb-12 text-center min-w-0">
           <div className="mb-4 flex flex-wrap justify-center items-center gap-2 text-xs sm:text-sm font-mono text-muted-foreground">
             <time dateTime={post.date}>

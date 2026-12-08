@@ -47,6 +47,8 @@ export default async function FAQPage({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": `${siteUrl}/${lang}/faq/#faq`,
+    inLanguage: lang,
     mainEntity: allQuestions.map((q: Question) => ({
       "@type": "Question",
       name: q.q,

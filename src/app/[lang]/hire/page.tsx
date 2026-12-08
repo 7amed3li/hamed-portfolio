@@ -100,24 +100,27 @@ export default async function HirePage({
     "@graph": [
       {
         "@type": "ProfilePage",
+        "@id": `${siteUrl}/${lang}/hire/#profilepage`,
         name: data.hireHamed,
         url: `${siteUrl}/${lang}/hire`,
+        inLanguage: lang,
         mainEntity: { "@id": `${siteUrl}/#person` },
       },
       {
         "@type": "BreadcrumbList",
+        "@id": `${siteUrl}/${lang}/hire/#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/${lang}` },
-          { "@type": "ListItem", position: 2, name: "Hire", item: `${siteUrl}/${lang}/hire` },
+          { "@type": "ListItem", position: 1, name: lang === "ar" ? "الرئيسية" : lang === "tr" ? "Ana Sayfa" : "Home", item: `${siteUrl}/${lang}` },
+          { "@type": "ListItem", position: 2, name: lang === "ar" ? "وظّفني" : lang === "tr" ? "Hizmetler" : "Hire", item: `${siteUrl}/${lang}/hire` },
         ],
       },
       {
         "@type": "ProfessionalService",
-        "@id": `${siteUrl}/${lang}/hire#professionalservice`,
+        "@id": `${siteUrl}/${lang}/hire/#professionalservice`,
         name: data.hireH1,
         description: data.metaDesc,
         url: `${siteUrl}/${lang}/hire`,
-        provider: { "@id": `${siteUrl}/#person` },
+        founder: { "@id": `${siteUrl}/#person` },
         email: "hamed.m.abdelalim@gmail.com",
         telephone: "+905060453906",
         address: {
@@ -133,7 +136,7 @@ export default async function HirePage({
       },
       {
         "@type": "FAQPage",
-        "@id": `${siteUrl}/${lang}/hire#faq`,
+        "@id": `${siteUrl}/${lang}/hire/#faq`,
         mainEntity: data.faqs.map((f: { q: string; a: string }) => ({
           "@type": "Question",
           name: f.q,
@@ -151,8 +154,16 @@ export default async function HirePage({
       />
 
       <main className="min-h-screen bg-background text-foreground" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="px-5 sm:px-6 md:px-20 lg:px-28 pt-24 sm:pt-28 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
+          <Link href={`/${lang}`} className="hover:text-accent transition-colors">
+            {lang === "ar" ? "الرئيسية" : lang === "tr" ? "Ana Sayfa" : "Home"}
+          </Link>
+          <span>/</span>
+          <span className="text-foreground">{lang === "ar" ? "وظّفني" : lang === "tr" ? "Hizmetler" : "Hire"}</span>
+        </nav>
         {/* Nav back link */}
-        <div className="px-5 sm:px-6 md:px-20 lg:px-28 pt-24 sm:pt-28">
+        <div className="px-5 sm:px-6 md:px-20 lg:px-28 pt-6">
           <Link
             href={`/${lang}`}
             className="text-xs font-mono uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors flex items-center gap-2"

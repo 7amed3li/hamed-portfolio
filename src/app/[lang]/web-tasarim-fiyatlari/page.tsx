@@ -46,6 +46,8 @@ export default async function PricingGuidePage({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": `${siteUrl}/${safeLang}/web-tasarim-fiyatlari/#faq`,
+    inLanguage: safeLang,
     mainEntity: data.faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

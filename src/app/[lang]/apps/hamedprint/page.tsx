@@ -135,7 +135,6 @@ export default async function HamedPrintAppPage({
         inLanguage: ["tr", "ar", "en"],
         author: { "@id": `${siteUrl}/#person` },
         creator: { "@id": `${siteUrl}/#person` },
-        screenshot: `/logo.png`,
         image: `${siteUrl}/logo.png`,
         featureList: data.features.map((f) => f.title),
         releaseNotes: `Version ${HAMEDPRINT_VERSION}`,
@@ -154,6 +153,11 @@ export default async function HamedPrintAppPage({
           {
             "@type": "ListItem",
             position: 2,
+            name: data.breadcrumbApps,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
             name: data.heroTitle,
             item: `${siteUrl}/${lang}/apps/hamedprint`,
           },
