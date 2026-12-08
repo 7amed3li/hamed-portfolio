@@ -59,13 +59,13 @@ export const servicesData: ServicePage[] = [
   },
   {
     slug: "restaurant-menu-websites",
-    title: "Restoran Menü Web Sitesi Geliştirme",
-    metaTitle: "İstanbul Restoran QR Menü Sistemi ve Web Sitesi Tasarımı | Hamed Mohamed",
+    title: "Restoran Web Sitesi ve QR Menü Geliştirme",
+    metaTitle: "Restoran Web Sitesi Yaptırmak | QR Menü, Sipariş Sistemi ve Fiyatlar | Hamed Mohamed",
     metaDescription:
-      "İstanbul ve Türkiye genelinde restoranlar için QR menü sistemleri ve web siteleri geliştiriyorum: Türkçe, İngilizce ve Arapça çok dilli menüler, kendi sitenizden komisyonsuz doğrudan sipariş ve WhatsApp sipariş sistemi.",
-    h1: "İstanbul Restoranları için QR Menü Sistemi ve Web Sitesi Tasarımı",
+      "Restoranınıza web sitesi yaptırmak mı istiyorsunuz? İstanbul ve Türkiye genelinde restoranlar için ₺9.500'den başlayan fiyatlarla QR menülü, çok dilli ve komisyonsuz sipariş alan web siteleri geliştiriyorum.",
+    h1: "Restoran Web Sitesi Yaptırmak: QR Menü ve Komisyonsuz Sipariş Sistemi",
     intro:
-      "İstanbul'da ve Türkiye genelinde restoranlar için QR menü sistemleri ve eksiksiz restoran web siteleri geliştiriyorum. Uygulama indirmeye gerek yok: müşterileriniz QR kodu tarar, menünüz kendi dillerinde anında ekranlarına gelir. Geliştirdiğim restoran sitelerinde siparişler kendi web sitenizden veya WhatsApp üzerinden doğrudan size ulaşır, siparişlerinizden platform komisyonu kesilmez.",
+      "Restoranınıza bir web sitesi yaptırmak istiyorsanız, ₺9.500'den başlayan fiyatlarla QR menülü, çok dilli ve kendi sitenizden komisyonsuz sipariş alan eksiksiz bir restoran web sitesi kuruyorum. İstanbul'da ve Türkiye genelinde çalışıyorum. Uygulama indirmeye gerek yok: müşterileriniz QR kodu tarar, menünüz kendi dillerinde anında ekranlarına gelir. Siparişler kendi web sitenizden veya WhatsApp üzerinden doğrudan size ulaşır, siparişlerinizden platform komisyonu kesilmez.",
     forWho:
       "Restoranlar, kafeler, yemek arabaları, fırınlar, meyve suyu barları ve profesyonel bir dijital menü isteyen her türlü gıda işletmesi.",
     whatIBuild: [
@@ -104,8 +104,12 @@ export const servicesData: ServicePage[] = [
         a: "Evet. Hem Arapça (sağdan sola) hem de İngilizce'de doğru görüntülenen iki dilli menüler oluşturabilirim.",
       },
       {
-        q: "Bir restoran menü web sitesinin maliyeti nedir?",
-        a: "İhtiyaçlarınızı görüşmek ve bir fiyat teklifi almak için hamed.m.abdelalim@gmail.com adresinden doğrudan benimle iletişime geçin.",
+        q: "Restoran web sitesi yaptırmak ne kadar tutar?",
+        a: "Restoran sitelerim ₺9.500'den başlıyor: Başlangıç Paketi QR menü, tek sayfalı tanıtım sitesi ve WhatsApp sipariş düzenini kapsar. Çok şubeli, çok dilli ve yönetim panelli kapsam ₺19.500'den başlayan Kurumsal & Çok Dilli pakete girer. Kesin fiyat, kapsam netleşince WhatsApp'tan 10 dakika içinde yazılı olarak verilir; sonradan ek ücret çıkmaz.",
+      },
+      {
+        q: "Restoran web sitesi ne kadar sürede hazır olur?",
+        a: "Başlangıç kapsamındaki bir restoran sitesi 5-7 iş gününde, kurumsal ve çok dilli kapsam 1-3 haftada yayına girer. Menünüz ve fotoğraflarınız hazırsa süreç kısalır; teslim tarihi başlamadan önce yazılı olarak netleşir.",
       },
       {
         q: "Restoranım için komisyonsuz online sipariş sistemi kurar mısınız?",

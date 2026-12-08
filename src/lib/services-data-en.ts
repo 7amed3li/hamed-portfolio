@@ -101,7 +101,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "How much does a restaurant menu website cost?",
-        a: "Contact Hamed directly at hamed.m.abdelalim@gmail.com to discuss your needs and get a quote.",
+        a: "Restaurant sites start at $350 with the Starter package: a QR menu, a one-page site and WhatsApp ordering. Multi-branch, multilingual sites with an admin panel fall in the Corporate & Multi-Language package from $750. The exact price is fixed in writing on WhatsApp within 10 minutes once the scope is clear, with no extra charges later.",
       },
       {
         q: "Do you build QR menu systems for restaurants in Turkey?",

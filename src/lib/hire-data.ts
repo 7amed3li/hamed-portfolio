@@ -302,7 +302,7 @@ export const hireData = {
     ],
   },
   tr: {
-    metaTitle: "İstanbul Freelance Full Stack Developer | Hamed Mohamed'i İşe Al",
+    metaTitle: "İstanbul Freelance Web Geliştirici | Hamed Mohamed",
     metaDesc: "Hamed Mohamed: React, Next.js, Node.js ve PostgreSQL ile web siteleri, yönetim panelleri ve güvenli arka uç sistemleri geliştiren Full-Stack Mühendis.",
     backToPortfolio: "← Portföye Dön",
     availableForHire: "İşe Alıma Açık",
@@ -409,6 +409,10 @@ export const hireData = {
       {
         q: "İstanbul'da freelance full stack developer olarak çalışıyor musunuz?",
         a: "Evet. İstanbul merkezli freelance full stack developer olarak çalışıyorum; Türkiye genelinde ve uzaktan yurt dışına da proje alıyorum. Beni eksiksiz bir web sitesi veya sistem için, ya da backend API, yönetim paneli veya güvenlik incelemesi gibi tanımlı bir iş için işe alabilirsiniz.",
+      },
+      {
+        q: "İstanbul'da web sitesi yaptırmak istiyorum. Süreç ve fiyat nasıl işliyor?",
+        a: "WhatsApp'tan işletmenizi kısaca anlatmanız yeterli; ajans veya aracı olmadan doğrudan benimle çalışırsınız. Başlangıç siteleri ₺9.500'den, kurumsal ve çok dilli siteler ₺19.500'den, özel yazılım projeleri ₺35.000'den başlar. Kapsam netleşince kesin fiyatı ve teslim süresini iş başlamadan önce yazılı olarak alırsınız. Süreç tamamen uzaktan da yürüyebilir; İstanbul dışına ve yurt dışına da çalışıyorum. Ayrıntılı aralıklar için web tasarım fiyatları sayfasına bakabilirsiniz.",
       },
       {
         q: "Başlamak için hangi bilgilere ihtiyacım var?",

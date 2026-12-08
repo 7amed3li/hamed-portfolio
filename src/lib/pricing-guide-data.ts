@@ -175,6 +175,10 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
         a: "2026 rehberlerine göre tek sayfa 5.000 TL'den, şablon tabanlı kurumsal site 15.000 TL'den, özel tasarımlı kurumsal site 50.000 TL'den başlıyor. Benim başlangıç fiyatlarım: tek sayfa ve restoran sitesi ₺9.500'den, kurumsal ve çok dilli site ₺19.500'den, özel yazılım ₺35.000+'dan başlıyor.",
       },
       {
+        q: "Web sitesi yaptırmak ne kadar tutar, fiyat neye göre değişir?",
+        a: "Yaptırmak istediğiniz sitenin türü fiyatı belirler: benim başlangıç fiyatlarım tek sayfa ve restoran sitesinde ₺9.500, kurumsal ve çok dilli sitede ₺19.500, özel yazılımda ₺35.000'dir. Fiyatı değiştiren kalemler sayfa sayısı, dil sayısı, yönetim paneli, entegrasyonlar ve teslim süresidir; yukarıdaki tabloda her birini tek tek açtım. Kesin fiyat, kapsam netleşince WhatsApp'tan 10 dakika içinde yazılı olarak verilir.",
+      },
+      {
         q: "Fiyat neden bu kadar değişiyor?",
         a: "Fiyatı sayfa sayısı, dil sayısı, yönetim paneli, entegrasyonlar ve teslim süresi belirliyor. İki sitenin görünüşü aynı olabilir ama arkadaki iş çok farklı olabilir. Bu yüzden net fiyat için kapsamın netleşmesi gerekiyor.",
       },
