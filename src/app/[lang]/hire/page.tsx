@@ -108,6 +108,33 @@ export default async function HirePage({
           { "@type": "ListItem", position: 2, name: "Hire", item: `${siteUrl}/${lang}/hire` },
         ],
       },
+      {
+        "@type": "ProfessionalService",
+        "@id": `${siteUrl}/${lang}/hire#professionalservice`,
+        name: data.hireH1,
+        description: data.metaDesc,
+        url: `${siteUrl}/${lang}/hire`,
+        provider: { "@id": `${siteUrl}/#person` },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Istanbul",
+          addressCountry: "TR",
+        },
+        areaServed: [
+          { "@type": "City", name: "Istanbul" },
+          { "@type": "Country", name: "Türkiye" },
+          "Worldwide",
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${siteUrl}/${lang}/hire#faq`,
+        mainEntity: data.faqs.map((f: { q: string; a: string }) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
     ],
   };
 
@@ -136,7 +163,7 @@ export default async function HirePage({
               {data.availableForHire}
             </p>
             <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-6 sm:mb-8 text-foreground">
-              {data.hireHamed}
+              {data.hireH1}
               <span>.</span>
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mb-8 sm:mb-10">
