@@ -24,6 +24,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Vercel / Nginx"],
     businessValue:
       "Hazır ve yavaş şablonlar yerine doğrudan işinize ve hedef müşterinize özel kodlanmış, hızlı açılan bir web sitesine sahip olursunuz. Her ziyaretçiyi WhatsApp mesajına veya telefon aramasına dönüştürecek net bir yapı ile reklam bütçenizden maksimum geri dönüş alırsınız.",
+    processSteps: [
+      {
+        title: "Nasıl sattığınızdan başlarız",
+        text: "Sipariş ve rezervasyonların bugün size nasıl ulaştığını gösterirsiniz: platform uygulamaları, telefon, kapıdan gelen müşteri. Sitenin hangilerini doğrudan üstleneceğine, bunun hangi sayfaları ve dilleri gerektirdiğine birlikte karar veririz.",
+      },
+      {
+        title: "İçerik tasarımdan önce toplanır",
+        text: "Menü, fiyatlar, fotoğraflar ve metinler; site hangi dillerde çıkacaksa hepsiyle, tasarım başlamadan önce toplanır. Eksik ne varsa size yazılı olarak listelenir; inşa, kimsenin haberinin olmadığı bir fotoğrafı beklemez.",
+      },
+      {
+        title: "Sipariş ve rezervasyon akışları canlı test edilir",
+        text: "Site aşama aşama, önce para getiren yollar etrafında kurulur: WhatsApp sipariş akışı, rezervasyon talebi ve iletişim yolları. Hiçbir şey yayına girmeden önce kendi telefonunuzdan test siparişleri verirsiniz.",
+      },
+      {
+        title: "Yayın, sonra panel sizindir",
+        text: "Site alan adınızda yayına girer; yönetim paneli girişinizi ve kaynak kodu alırsınız. Teslim edilen aşamalar iki revizyon turu içerir; site yayındayken görmek istediğiniz bir düzeltme olursa onları kullanırız.",
+      },
+    ],
     proof:
       "Yaptığım işler yayında ve incelenebilir durumda: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 dil, 6 para biriminde fiyat, komisyonsuz WhatsApp siparişi), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 dil, 960 sayfa, günlük menü), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 şube, 5 dil, 142 ürün, yönetim paneli) ve Genç Group (gencgroupinsaat.com.tr, inşaat ve otomotiv için iki markalı kurumsal site, 8 aşamalı canlı proje günlüğü).",
     faq: [
@@ -83,6 +101,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["React 19", "Next.js 16", "Supabase", "Node.js", "Tailwind CSS", "Schema.org Local SEO", "WhatsApp API", "Gerçek Zamanlı Döviz API"],
     businessValue:
       "Dijital bir menüyü güncellemek, yeni menüler yazdırmaktan daha ucuzdur, daha profesyonel görünür ve müşteriler QR kodu tarayarak anında erişebilir. Ayrıca, restoranınızın Google aramalarında görünmesine yardımcı olur. Siparişler bir pazar yeri uygulaması yerine kendi sitenizden aktığında, kendi sitenizden gelen doğrudan siparişlerde platform komisyonu ödemezsiniz.",
+    processSteps: [
+      {
+        title: "Menüyü bugünkü haliyle gönderin",
+        text: "Basılı menünün fotoğrafı ya da elinizdeki dosya yeterlidir; şubelerinizi ve misafirlerinizin konuştuğu dilleri de eklersiniz. Menüyü kategoriler, ürünler ve fiyatlar halinde yapılandırırım.",
+      },
+      {
+        title: "Kapsam yayınlanan paketlerden fiyatlanır",
+        text: "Sayfaları, dilleri, sipariş akışını ve yönetim panelini içeren yazılı kapsamı, yayınlanan restoran paketlerinden fiyatlanmış olarak inşa başlamadan önce alırsınız; rakam, iş hâlâ kâğıt üzerindeyken sabitlenir.",
+      },
+      {
+        title: "Misafirden önce siz tarar, siz sipariş verirsiniz",
+        text: "QR menü ve site, canlı önizlemelerle aşama aşama kurulur. Masa kodunu kendi telefonunuzla tarar, WhatsApp üzerinden test siparişleri verirsiniz; teslim edilen aşamalar iki revizyon turu içerir.",
+      },
+      {
+        title: "Masalar yayında, menü sizin elinizde",
+        text: "Yayında QR kodlar, alan adınızdaki menünüze gider; yönetim paneli girişinizi ve kaynak kodu alırsınız. O günden sonra bir fiyat değişikliği, geliştiriciye telefon değil, panelinizde bir dakikalık iştir.",
+      },
+    ],
     proof:
       "İstanbul'da üç canlı üretim restoran platformu geliştirdi: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 10 dilde 960 SSG sayfası, 6 canlı döviz kuru ve PostgreSQL + Prisma 7 & Argon2 yönetici paneli), Lucky Sushi & Chinese (luckysushichinese.com.tr. Alibeyköy, Zeytinburnu ve Sarıyer şubeleri için 5 dilli ve şubeye özel WhatsApp sipariş akışı) ve Kardeşler Cihangir (kardeslercihangir.com, 11 dil, 6 para birimi ve 25+ 301 WordPress yönlendirmesi).",
     relatedReading: [
@@ -223,6 +259,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Node.js", "Express.js", "PostgreSQL", "Redis", "MongoDB", "MySQL", "Prisma ORM", "JWT", "Docker"],
     businessValue:
       "İyi oluşturulmuş bir arka yüz, uygulamanızı güvenilir, hızlı ve güvenli yapan şeydir. Trafik arttığında bile uygulamanızın duyarlı (responsive) kalması için yanıt sürelerini düşük tutmaya ve veritabanını verimli çalıştırmaya odaklanıyorum.",
+    processSteps: [
+      {
+        title: "Önce API sözleşmesi",
+        text: "Ön yüzünüzün ya da mobil uygulamanızın sunucudan ne istediğini listeleriz: uç noktalar, veriler, girişler, ödemeler ve dosyalar. Mevcut bir backend varsa, değişiklik önermeden önce onu okur ve yavaş kısımlarını ölçerim.",
+      },
+      {
+        title: "Şema ve kapsam yazılı",
+        text: "Veritabanı şemasını tasarlarım; API yüzeyini, kimlik doğrulamayı, entegrasyonları ve yayını içeren kapsamı, fiyatı belirlenmiş olarak inşa başlamadan önce yazılı hâle getiririm.",
+      },
+      {
+        title: "Uç noktalar tek tek iner",
+        text: "Backend aşama aşama kurulur ve biten her uç nokta, indiği anda belgelenir. Böylece ön yüz ekibiniz tek bir büyük finali beklemeden gerçek yanıtlar üzerinde çalışmaya başlar.",
+      },
+      {
+        title: "Sizin altyapınızda yayın",
+        text: "Backend, taşıma işlemleri çalıştırılmış ve gizli bilgiler yerli yerinde, sizin sunucunuzda ya da bulut hesabınızda yayına girer. Kaynak kodu ve sistemin nasıl yapılandırılıp çalıştırıldığını anlatan belgeli teslimi alırsınız.",
+      },
+    ],
     proof:
       "Bir QR yoklama sistemi için geliştirdiği Node.js API'sinin yanıt süresini %98'lik bir iyileştirmeyle 94.91ms'den 1.53ms'ye düşürdü ve aynı anda saniyede 653 isteği (req/s) başarıyla işleyebilmesini sağladı.",
     faq: [
@@ -275,6 +329,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["React.js", "Next.js", "Node.js", "PostgreSQL", "Redis", "TypeScript", "Chart.js / Recharts"],
     businessValue:
       "İyi bir kontrol paneli (dashboard), saatler süren manuel çalışmayı kurtarır. Elektronik tabloları (Excel) dışa aktarmak veya veri çekmesi için bir programcıdan yardım istemek yerine, işinizde neler olup bittiğini gerçek zamanlı olarak gösteren görsel bir arayüz elde edersiniz.",
+    processSteps: [
+      {
+        title: "Önce kim neyi yönetiyor çıkarılır",
+        text: "Panelin hangi veriyi kontrol edeceğini ve ekibinizden kimin her bölümü göreceğini, düzenleyeceğini ya da sadece izleyeceğini listeleriz. Bu liste, tek bir ekran tasarlanmadan önce rol yapısına dönüşür.",
+      },
+      {
+        title: "Ekranlar ve fiyat yazılı sabitlenir",
+        text: "Ekranlar, roller, grafikler ve dışa aktarımlar; panelin yapmayacakları da dahil, fiyatı sabit bir kapsama inşa başlamadan önce yazılır.",
+      },
+      {
+        title: "Sizinkine benzeyen veriyle inşa",
+        text: "Paneli, gerçek verinize benzeyen kayıtlarla ve canlı önizlemelerle aşama aşama kurarım. Ekibiniz tabloları, filtreleri ve raporları, günlük işine benzeyen bir şey üzerinde değerlendirir.",
+      },
+      {
+        title: "Ekibinizin girişleri, sizin kodunuz",
+        text: "Yayında panel sizin hesaplarınızda çalışır; ekibinizin girişleri rolleriyle oluşturulur ve kaynak kodu belgeli bir teslimle alırsınız.",
+      },
+    ],
     proof:
       "6 fakültedeki üniversite personeli tarafından kullanılan bir QR yoklama sistemi için tam bir yönetici paneli (admin dashboard) geliştirdi. Panel, sadece bir tarayıcı üzerinden öğrencileri yönetmeye, yoklama kayıtlarını görmeye ve sistem sağlığını izlemeye olanak tanır.",
     faq: [
@@ -404,6 +476,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Node.js", "Redis", "PostgreSQL", "Next.js", "React.js", "Nginx", "Docker"],
     businessValue:
       "Sayfanızın yüklenmesi için geçen her saniye, ziyaretçilerinizin bir kısmının ayrılmasına neden olur. Google ayrıca hızlı web sitelerini arama sonuçlarında daha üst sıralarda gösterir. Performansı iyileştirmek, gelirinizi ve SEO sıralamanızı doğrudan etkiler.",
+    processSteps: [
+      {
+        title: "Hiçbir şeye dokunmadan ölçüm",
+        text: "Önce gerçek sayfalarınızı ve uç noktalarınızı ölçerim: yükleme süreleri, en yavaş veritabanı sorguları, önbellek davranışı ve trafiğiniz altında sunucu yanıtı. Tahminle öneri çıkmaz.",
+      },
+      {
+        title: "Etkiye göre sıralı rapor ve yazılı fiyat",
+        text: "Darboğazları, her birinin ihtiyacı olan düzeltmeyle birlikte etkiye göre sıralanmış olarak alırsınız; uygulama fiyatı da yazılı ve sabittir. Dilerseniz raporu kendi geliştiricinize de götürebilirsiniz.",
+      },
+      {
+        title: "Düzeltmeler ölçüm sırasıyla",
+        text: "Önbellek, sorgu, paket ve dosya işleri, rakamların haklı çıkardığı sırayla uygulanır. Her değişiklik, bir sonraki başlamadan önce yeniden ölçülür; sayıyı oynatmayan düzeltme yerinde kalmaz.",
+      },
+      {
+        title: "Öncesi ve sonrası rakamlarıyla teslim",
+        text: "Teslim kısa ve yazılıdır: hedeflenen sayfaların ve uç noktaların öncesi ve sonrası süreleri. Ödediğiniz iyileşme, yeniden kontrol edebileceğiniz bir ölçümdür; bir iddia değil.",
+      },
+    ],
     proof:
       "Önbellekleme, sorgu optimizasyonu ve mimari değişiklikleri aracılığıyla bir API yanıt süresini 94.91ms'den 1.53ms'ye düşürdü (%98 iyileşme) ve saniyede işlenen isteği (throughput) 653'e çıkardı (+%6.100).",
     faq: [
@@ -540,6 +630,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Node.js", "React.js", "PostgreSQL", "Redis", "JWT", "Docker", "QR Kod kütüphaneleri"],
     businessValue:
       "Manuel yoklama takibi zaman kaybettirir ve hile yapılması kolaydır. Bir QR sistemi size haftada saatlerce zaman kazandırır, doğru kayıtlar sunar ve otomatik olarak raporlar üretir. Ben 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)nin canlı (production) olarak kullandığı böyle bir sistem inşa ettim.",
+    processSteps: [
+      {
+        title: "Önce kurumunuzun yapısı çıkarılır",
+        text: "Fakültelerinizi, bölümlerinizi, derslerinizi ve yönetici rollerinizi, yoklamanın bugün nasıl alındığıyla birlikte listeleriz. Giriş kuralları ve raporlar, genel bir okul şablonuna göre değil, bu yapıya göre tasarlanır.",
+      },
+      {
+        title: "Kapsam ve fiyat yazılı",
+        text: "Yazılı kapsam; giriş akışını, panoları, rapor biçimlerini ve mevcut öğrenci veritabanınızla bir bağlantı varsa onu kapsar; fiyat inşa başlamadan önce sabitlenir.",
+      },
+      {
+        title: "Tam yayından önce pilot",
+        text: "Sistem aşama aşama kurulur ve önce az sayıda dersle çalışır; hocalar taramayı, kod süresi kurallarını ve raporları, bütün fakülteler sisteme dayanmadan önce gerçek derslerde dener.",
+      },
+      {
+        title: "Kayıtlarınız içinde taşınmış olarak yayın",
+        text: "Yayında sistem sizin sunucularınızda çalışır; mevcut öğrenci ve ders kayıtlarınız içine taşınır, yöneticileriniz panel erişimlerini belgeli bir teslimle alır.",
+      },
+    ],
     proof:
       "Tokat Gaziosmanpaşa Üniversitesi'nde 6 fakültedeki 1.713 aktif kullanıcı (1.666 öğrenci ve 40 akademisyen ve 7 yönetici)ye hizmet veren tam bir QR yoklama sistemi geliştirdi ve devreye aldı. Sistem %98 gecikme azalması elde etti; devre kesici ve otomatik yedekleme, bir arka uç hizmeti sorun yaşasa bile sistemi canlı tutar.",
     relatedReading: [
@@ -680,6 +788,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Next.js", "React.js", "Node.js", "Vercel", "WordPress", "301 Yönlendirmeleri"],
     businessValue:
       "WordPress siteleri eklentiler biriktikçe yavaşlar ve her yeniden tasarım, müşterilerinizi getiren sıralamaları riske atar. Planlı bir geçiş trafiği korur, eklenti bakım yükünü kaldırır ve size daha hızlı, işletmesi ucuz ve genişletmesi kolay bir site verir.",
+    processSteps: [
+      {
+        title: "Her URL envantere girer",
+        text: "WordPress sitenizi tarar; her sayfayı, yazıyı, görseli ve URL'yi güncel başlık ve metalarıyla kaydederim. Envanter, bütün geçişin ona göre denetleneceği listedir.",
+      },
+      {
+        title: "Yönlendirme haritası yeniden yapımdan önce gelir",
+        text: "301 haritasını (her eski URL ve yeni adresi), yeniden yapım kapsamını ve sabit yazılı fiyat ile süreyi, canlı sitede hiçbir şey değişmeden önce alırsınız.",
+      },
+      {
+        title: "WordPress çalışırken yeniden yapım",
+        text: "Next.js sitesi, WordPress siteniz ziyaretçilere hizmet vermeyi sürdürürken bir önizleme adresinde kurulur. İçerik, formlar ve entegrasyonlar envantere karşı sayfa sayfa kontrol edilir.",
+      },
+      {
+        title: "Geçiş ve sonrası denetimler",
+        text: "Yayında yönlendirme haritası yeni siteyle birlikte devreye girer. Sonrasında eski URL'lerin doğru adrese indiğini ve Google'ın yeni sayfaları dizine aldığını doğrular, düzeltme isteyen her şeyi raporlarım.",
+      },
+    ],
     proof:
       "Kardeşler restoran platformunu WordPress'ten Next.js'e, 25'ten fazla kalıcı yönlendirmeyle taşıdım ve indekslenmiş sayfalarının 11 dilde çalışmaya devam etmesini sağladım. Kendi portföyüm ve teslim ettiğim müşteri platformları üretimde Next.js 16 ile çalışıyor; blogumdaki geçiş makalesi, izlediğim kontrol listesini aynen belgeler.",
     relatedReading: [
@@ -727,6 +853,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Next.js", "React.js", "Node.js", "TypeScript", "Tailwind CSS"],
     businessValue:
       "Yurt dışı hastalar, İstanbul'a gelmeden çok önce klinikleri telefonlarından, Arapça veya Rusça karşılaştırır. Net branş sayfaları ve kolay bir ilk temas içeren hızlı, çok dilli bir site bu araştırmayı başvuruya çevirir; hastayı yavaş bir rakibe kaptırmaz.",
+    processSteps: [
+      {
+        title: "Önce uzmanlıklar ve hasta ülkeleri",
+        text: "Koordine ettiğiniz tedavileri, hastalarınızın geldiği ülkeleri ve arama yaptıkları dilleri listeleriz. Sayfa planı hastaları izler; bugün size başvuru getiren uzmanlıklardan başlar.",
+      },
+      {
+        title: "Kapsam ve fiyat yazılı sabit",
+        text: "Dil başına sayfalar, tesis rehberi ve başvuru akışı; hangi içeriği sizin vereceğiniz, hangisini benim yapılandıracağım da dahil, fiyatı sabit bir kapsama inşa başlamadan önce yazılır.",
+      },
+      {
+        title: "Dil dil inşa",
+        text: "Platform aşama aşama kurulur ve her dil, indiği anda kendi dilinde önizlenir; Arapça, doğal sağdan sola düzeniyle birlikte. Her dil, yayınlanmadan önce diğerleriyle karşılaştırılarak kontrol edilir.",
+      },
+      {
+        title: "Dil başına dizin denetimiyle yayın",
+        text: "Her dil kendi URL'leriyle yayına girer, site haritası kaydedilir ve yayın sonrası dizine eklenme dil dil doğrulanır. Ekibiniz siteyi belgeli bir teslimle alır.",
+      },
+    ],
     proof:
       "Beş dilde canlı bir medikal turizm platformu olan Healix Medical'i geliştirdim: dil başına 12 branş koordinasyon sayfası ve 11 hasta rehberi, Türkiye'de 33 anlaşmalı sağlık kurumunu içeren aranabilir bir rehber ve gizlilik öncelikli bir iletişim formu. Healix vaka analizi ve blogumdaki çok dilli mimari makalesi bu yapıyı belgeler.",
     relatedReading: [
@@ -774,6 +918,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Next.js", "React.js", "Three.js", "Node.js", "TypeScript"],
     businessValue:
       "İnşaat alıcıları aylarca araştırır ve projelerini gerçekten görebildikleri şirketleri kısa listeye alır. Teslim ettiğiniz projeleri düzgün gösteren, şantiye ziyaretinde telefonda hızlı açılan ve ilk aramayı kolaylaştıran bir site, broşür sitenin kaybettiği işleri kazandırır.",
+    processSteps: [
+      {
+        title: "Tasarımdan önce proje malzemesi",
+        text: "Sitenin satması gereken projeleri gönderirsiniz: fotoğraflar, konumlar, tamamlanma durumu ve grubunuzun altındaki markalar. Hangi projelerin ana sayfayı taşıyacağına, hangilerinin galeride duracağına birlikte karar veririz.",
+      },
+      {
+        title: "Kapsam ve fiyat yazılı sabit",
+        text: "Galeriler, varsa 3D sunum, teklif akışları ve dil sürümleri, fiyatı sabit bir kapsama inşa başlamadan önce yazılır.",
+      },
+      {
+        title: "Sahada açabileceğiniz önizlemeler",
+        text: "Sayfalar ve 3D sunum, telefonda açılan canlı önizlemelerle aşama aşama kurulur; bir proje sayfasını, projenin önünde dururken kontrol edebilirsiniz. Teslim edilen aşamalar iki revizyon turu içerir.",
+      },
+      {
+        title: "Talepler doğrudan size ulaşır",
+        text: "Yayında platform alan adınızda ve hesaplarınızda çalışır; teklif talepleri arada bir platform olmadan WhatsApp'ınıza ve e-postanıza gelir, kaynak kodu belgeli bir teslimle alırsınız.",
+      },
+    ],
     proof:
       "Genç Group kurumsal platformunu geliştirdim: ziyaretçilerin bina kütlesini, cephe malzemelerini ve aydınlatmayı gerçek zamanlı değiştirdiği etkileşimli bir 3D mimari tasarım laboratuvarı ve etkileşimli bir otomotiv mühendisliği sunumu içeren çift markalı bir inşaat sitesi. Vaka analizi ve blogumdaki 3D platform makalesi bu işi belgeler.",
     relatedReading: [
@@ -820,6 +982,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Three.js", "React Three Fiber", "Next.js", "React.js", "TypeScript"],
     businessValue:
       "Bir yapılandırıcı, ziyaretçinin gerçek sorusunu, benimki nasıl görünür sorusunu, saniyeler içinde yanıtlar. İşletmeler etkileşimli 3D'yi maketten satış öncesi projeler için, mühendisliği görsel anlatmak için ve ziyaretçiyi başvuru gönderecek kadar sayfada tutmak için kullanır.",
+    processSteps: [
+      {
+        title: "Etkileşimler satış konuşmanızdan alınır",
+        text: "Ziyaretçinin neyi deneyebilmesi gerektiğini tanımlarız: kütle, cephe malzemeleri, renkler, seçenekler ya da bir mekanizmanın aşamaları; alıcılarınızın size zaten sorduğu sorular üzerinden.",
+      },
+      {
+        title: "Güzellikten önce bütçe",
+        text: "Sahne kapsamı ve orta sınıf telefonlar için bir performans bütçesi, inşa başlamadan önce fiyatla birlikte yazılı kapsama sabitlenir. Sahnenin ne kadar ağır olabileceğine bütçe karar verir, tersi değil.",
+      },
+      {
+        title: "Gerçek sayfanın içinde inşa",
+        text: "Sahneyi, asıl Next.js sayfasının içinde, canlı önizlemelerle aşama aşama kurarım; 3D'yi kopuk bir demo olarak değil, gerçek başlıklar, metinler ve başvuru düğmeleriyle çevrili olarak değerlendirirsiniz.",
+      },
+      {
+        title: "Yedek doğrulanmış olarak yayın",
+        text: "Sayfa, içeriği önce, 3D kodu sonra yüklenerek yayına girer. WebGL çalıştıramayan cihazlar görsel yedeğini alır; bu yedek yayın öncesi kontrol edilir ve bütün site tek kod tabanı olarak teslim edilir.",
+      },
+    ],
     proof:
       "Genç Group platformu, kütle, cephe malzemesi ve aydınlatmanın gerçek zamanlı değiştiği etkileşimli 3D mimari tasarım laboratuvarımı ve 4 aşamalı etkileşimli bir otomotiv anatomisini taşır. Blogumdaki 3D platform makalesi mimariyi açıklar; Three.js eğitimim bir sahnenin adım adım nasıl kurulduğunu gösterir.",
     relatedReading: [

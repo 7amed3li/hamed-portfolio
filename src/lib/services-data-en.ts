@@ -24,6 +24,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Vercel / Nginx"],
     businessValue:
       "Instead of paying a platform commission on every order, you take orders from your own website and keep the difference. Your site loads fast, works perfectly on phones, and is delivered ready to be found on Google, so customers find you and order from you directly, commission-free.",
+    processSteps: [
+      {
+        title: "We start from how you sell",
+        text: "You show me how orders and bookings reach you today: platform apps, phone calls, walk-ins. We decide which of those the website takes over directly, and which pages and languages that requires.",
+      },
+      {
+        title: "Your content goes in first",
+        text: "Menu, prices, photos and texts are collected before design starts, in every language the site will speak. Anything missing is listed for you in writing, so the build never waits on a photo nobody knew about.",
+      },
+      {
+        title: "Ordering and booking flows get tested live",
+        text: "The site is built in stages around the money paths first: the WhatsApp order flow, the booking request and the contact routes. You place test orders from your own phone before anything launches.",
+      },
+      {
+        title: "Launch, then the panel is yours",
+        text: "The site goes live on your domain, and you receive your admin login and the source code. The delivered stages carry two included revision rounds if you want anything adjusted after seeing it live.",
+      },
+    ],
     proof:
       "My work is live and you can inspect it yourself: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 languages, prices in 6 currencies, commission-free WhatsApp ordering), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 languages, 960 pages, daily menu), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 branches, 5 languages, 142 products, admin panel), and Genç Group (gencgroupinsaat.com.tr, a dual-brand corporate site for construction and automotive, with a live 8-stage project diary).",
     faq: [
@@ -79,6 +97,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["React 19", "Next.js 16", "Supabase", "Node.js", "Tailwind CSS", "Schema.org Local SEO", "WhatsApp API", "Real-time Currency API"],
     businessValue:
       "A digital menu is cheaper to update than printing new menus, looks more professional, and customers can access it instantly by scanning a QR code. It also helps your restaurant appear in Google searches. And when orders run through your own website instead of a marketplace app, you pay no platform commission on direct orders through your own site.",
+    processSteps: [
+      {
+        title: "Send the menu as it exists today",
+        text: "A photo of the printed menu or the file you already have is enough, plus your branches and the languages your guests speak. I structure it into categories, items and prices.",
+      },
+      {
+        title: "Scope priced from the published tiers",
+        text: "You receive the written scope (pages, languages, ordering flow, admin panel) priced from the published restaurant packages before building starts, so the figure is fixed while the work is still on paper.",
+      },
+      {
+        title: "You scan and order before your guests do",
+        text: "The QR menu and the site are built in stages with live previews. You scan the real table code with your own phone and place test WhatsApp orders, and the delivered stages include two revision rounds.",
+      },
+      {
+        title: "Tables live, menu in your hands",
+        text: "At launch the QR codes point at your menu on your domain, and your admin login is handed over with the source code. From then on, a price change is a minute in your panel, not a call to a developer.",
+      },
+    ],
     proof:
       "Built and deployed three live restaurant platforms in Istanbul: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 960 SSG pages, 10 languages, 6 live currencies, PostgreSQL + Prisma 7 & Argon2 owner portal), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 Istanbul branches, 5 languages including RTL & Chinese, branch-aware WhatsApp ordering), and Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com, 11 languages, 6 currencies, 25+ WordPress 301 redirects).",
     relatedReading: [
@@ -219,6 +255,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Node.js", "Express.js", "PostgreSQL", "Redis", "MongoDB", "MySQL", "Prisma ORM", "JWT", "Docker"],
     businessValue:
       "A well-built backend is what makes your app reliable, fast, and secure. Hamed focuses on keeping response times low and the database efficient so your app stays responsive even when traffic grows.",
+    processSteps: [
+      {
+        title: "The API contract comes first",
+        text: "We list what your frontend or mobile app needs from the server: endpoints, data, logins, payments and files. If a backend already exists, I read it and profile the slow parts before proposing any change.",
+      },
+      {
+        title: "Schema and scope in writing",
+        text: "I design the database schema and fix the scope in writing: the API surface, authentication, integrations and deployment, with the price set before building starts.",
+      },
+      {
+        title: "Endpoints land one by one",
+        text: "The backend is built in stages, and each finished endpoint is documented as it lands, so your frontend work can start against real responses instead of waiting for one big reveal.",
+      },
+      {
+        title: "Deployed on your infrastructure",
+        text: "The backend goes live on your server or cloud account, with migrations run and secrets in place. You receive the source code and a documented handover covering how the system is configured and run.",
+      },
+    ],
     proof:
       "Built the Node.js backend for a QR attendance system that went from 94.91ms response time down to 1.53ms, a 98% improvement, while handling 653 requests per second at peak load.",
     faq: [
@@ -271,6 +325,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["React.js", "Next.js", "Node.js", "PostgreSQL", "Redis", "TypeScript", "Chart.js / Recharts"],
     businessValue:
       "A good dashboard saves hours of manual work. Instead of exporting spreadsheets or asking a developer to pull data, you get a visual interface that shows you exactly what's happening in your business in real time.",
+    processSteps: [
+      {
+        title: "Who manages what, mapped first",
+        text: "We list the data the panel controls and who on your team may see, edit or only view each part. That list becomes the role structure before a single screen is designed.",
+      },
+      {
+        title: "Screens and price fixed in writing",
+        text: "The screens, roles, charts and exports are written into a scope with a fixed price before building starts, including what the panel will not do.",
+      },
+      {
+        title: "Built against data shaped like yours",
+        text: "I build the panel in stages with live previews, using records shaped like your real data, so your team judges tables, filters and reports on something that behaves like their daily work.",
+      },
+      {
+        title: "Your team's logins, your code",
+        text: "At launch the panel runs on your accounts, your team's logins are created with their roles, and you receive the source code with a documented handover.",
+      },
+    ],
     proof:
       "Built a full admin dashboard for a QR attendance system used by university staff across 42 courses, 13 departments & 6 faculties. The panel allows managing students, viewing attendance records, and monitoring system health, all from a browser.",
     faq: [
@@ -400,6 +472,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Node.js", "Redis", "PostgreSQL", "Next.js", "React.js", "Nginx", "Docker"],
     businessValue:
       "Every second your page takes to load, a portion of your visitors leaves. Google also ranks faster websites higher in search results. Improving performance directly impacts your revenue and your SEO ranking.",
+    processSteps: [
+      {
+        title: "Measurement before any change",
+        text: "I profile your real pages and endpoints first: load timings, the slowest database queries, cache behaviour and server response under your traffic. Nothing is recommended from a hunch.",
+      },
+      {
+        title: "A ranked report, then a written quote",
+        text: "You receive the bottlenecks ranked by impact, with the fix each one needs, and a fixed written price for applying them. The report is yours to take to another developer if you prefer.",
+      },
+      {
+        title: "Fixes applied in measurement order",
+        text: "Caching, query, bundle and asset work is applied in the order the numbers justify. Each change is re-measured before the next one starts, so a fix that does not move the number does not stay.",
+      },
+      {
+        title: "Before-and-after numbers in writing",
+        text: "The handover is a short written record: the targeted pages and endpoints with their timings before and after. The improvement you paid for is a measurement you can recheck, not a claim.",
+      },
+    ],
     proof:
       "Reduced API response time from 94.91ms to 1.53ms, a 98% improvement, and increased throughput from slow baseline to 653 requests per second (+6,100%) through caching, query optimization, and architecture changes.",
     faq: [
@@ -536,6 +626,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Node.js", "React.js", "PostgreSQL", "Redis", "JWT", "Docker", "QR Code libraries"],
     businessValue:
       "Manual attendance tracking wastes time and is easy to cheat. A QR system saves hours per week, gives you accurate records, and generates reports automatically. Hamed built one that runs in production for 1,713 active users (1,666 students & 40 academics + 7 admins) daily.",
+    processSteps: [
+      {
+        title: "Your structure mapped first",
+        text: "We list your faculties, departments, courses and admin roles, and how attendance is recorded today. The check-in rules and reports are designed around that structure, not around a generic school template.",
+      },
+      {
+        title: "Scope and quote in writing",
+        text: "The written scope covers the check-in flow, dashboards, report formats and any link to your existing student database, with the price fixed before building starts.",
+      },
+      {
+        title: "A pilot before the full rollout",
+        text: "The system is built in stages and first runs with a small set of courses, so lecturers test scanning, code expiry and reports with real classes before every faculty depends on it.",
+      },
+      {
+        title: "Rollout with your records inside",
+        text: "At launch the system runs on your servers, existing student and course records are migrated in, and your admins receive their dashboard access with a documented handover.",
+      },
+    ],
     proof:
       "Built a complete QR attendance system deployed at Tokat Gaziosmanpaşa University serving 1,713 active users (1,666 students & 40 academics + 7 admins) across 42 courses, 13 departments & 6 faculties (Apr 2025 – Jun 2026). The system achieved 98% latency reduction (94.91ms → 1.53ms) and remediated 18 security findings.",
     relatedReading: [
@@ -676,6 +784,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Next.js", "React.js", "Node.js", "Vercel", "WordPress", "301 Redirects"],
     businessValue:
       "WordPress sites slow down as plugins pile up, and every redesign risks the rankings that bring your customers. A planned migration keeps the traffic, removes the plugin maintenance burden, and gives you a faster site that is cheaper to run and easier to extend.",
+    processSteps: [
+      {
+        title: "Every URL inventoried",
+        text: "I crawl your WordPress site and record every page, post, image and URL, with current titles and meta. The inventory is the checklist the whole migration is judged against.",
+      },
+      {
+        title: "The redirect map comes before the rebuild",
+        text: "You receive the 301 map (each old URL and its new home), the rebuild scope and a fixed written price and timeline before anything on the live site changes.",
+      },
+      {
+        title: "Rebuilt while WordPress keeps running",
+        text: "The Next.js site is built and previewed on a staging address while your WordPress site serves visitors as usual. Content, forms and integrations are checked page by page against the inventory.",
+      },
+      {
+        title: "Switch-over and aftercare checks",
+        text: "At launch the redirect map goes live with the new site. Afterwards I verify that old URLs land correctly and that Google is indexing the new pages, and report anything that needs a fix.",
+      },
+    ],
     proof:
       "I migrated the Kardeşler restaurant platform from WordPress to Next.js with more than 25 permanent redirects, keeping its indexed pages working across 11 languages. My own portfolio and the client platforms I ship run on Next.js 16 in production; the migration article on my blog documents the exact checklist I follow.",
     relatedReading: [
@@ -723,6 +849,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Next.js", "React.js", "Node.js", "TypeScript", "Tailwind CSS"],
     businessValue:
       "International patients compare clinics on their phones, in Arabic or Russian, long before they land in Istanbul. A fast multilingual site with clear specialty pages and an easy first contact turns that research into inquiries, instead of losing the patient to a slower competitor.",
+    processSteps: [
+      {
+        title: "Specialties and patient countries first",
+        text: "We list the treatments you coordinate, the countries your patients come from and the languages they search in. The page plan follows the patients, starting with the specialties that bring your inquiries today.",
+      },
+      {
+        title: "Scope and price fixed in writing",
+        text: "Pages per language, the facility directory and the inquiry flow are written into a scope with a fixed price before building starts, including which content you supply and which I structure.",
+      },
+      {
+        title: "Built language by language",
+        text: "The platform is built in stages and previewed in each language as it lands, Arabic with native right-to-left layout included. Each language is checked against the others before it is published.",
+      },
+      {
+        title: "Launch with per-language indexing checks",
+        text: "Every language goes live on its own URLs with its sitemap registered, and indexing is verified per language after launch. Your team receives the site with a documented handover.",
+      },
+    ],
     proof:
       "I built Healix Medical, a live medical tourism platform in 5 languages with 12 specialty coordination pages and 11 patient guides per language, a searchable directory of 33 contracted healthcare facilities in Türkiye, and a privacy-first contact form. The Healix case study and the multilingual architecture article on my blog document the build.",
     relatedReading: [
@@ -770,6 +914,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Next.js", "React.js", "Three.js", "Node.js", "TypeScript"],
     businessValue:
       "Construction buyers research for months and shortlist the companies whose projects they can actually see. A website that shows your delivered projects properly, loads fast on a phone during a site visit, and makes the first call easy wins work that a brochure site loses.",
+    processSteps: [
+      {
+        title: "Project material before design",
+        text: "You send the projects the site must sell: photos, locations, completion status and the brands under your group. We agree which projects lead the homepage and which sit in the gallery.",
+      },
+      {
+        title: "Scope and price fixed in writing",
+        text: "Galleries, any 3D showcase, quote flows and the language versions are written into a scope with a fixed price before building starts.",
+      },
+      {
+        title: "Previews you can open on site",
+        text: "Pages and the 3D showcase are built in stages with live previews that open on a phone, so you can check a project page standing in front of the project. Delivered stages include two revision rounds.",
+      },
+      {
+        title: "Requests land with you directly",
+        text: "At launch the platform runs on your domain and accounts, quote requests arrive in your WhatsApp and inbox with no platform in between, and you receive the source code with a documented handover.",
+      },
+    ],
     proof:
       "I built the Genç Group corporate platform: a dual-brand construction site with an interactive 3D architectural design lab where visitors switch building massing, facade materials and lighting in real time, plus an interactive automotive engineering showcase. The case study and the 3D platform article on my blog document the work.",
     relatedReading: [
@@ -816,6 +978,24 @@ export const servicesData: ServicePage[] = [
     technologies: ["Three.js", "React Three Fiber", "Next.js", "React.js", "TypeScript"],
     businessValue:
       "A configurator answers the visitor's real question, what would mine look like, in seconds. Businesses use interactive 3D to pre-sell off-plan projects, explain engineering visually, and keep visitors on the page long enough to send an inquiry.",
+    processSteps: [
+      {
+        title: "Interactions taken from your sales talk",
+        text: "We define what the visitor must be able to try: massing, facade materials, colours, options or the stages of a mechanism, based on the questions your buyers already ask you.",
+      },
+      {
+        title: "Budget set before beauty",
+        text: "The scene scope and a performance budget for mid-range phones are fixed in the written scope with the price, before building starts. The budget decides what the scene may weigh, not the other way round.",
+      },
+      {
+        title: "Built inside the real page",
+        text: "I build the scene inside the actual Next.js page in stages, with live previews, so you judge the 3D with the real headings, copy and inquiry buttons around it, never as a detached demo.",
+      },
+      {
+        title: "Launch with the fallback verified",
+        text: "The page goes live with content first and the 3D code loading after it. Devices that cannot run WebGL get the image fallback, which is checked before launch, and the whole site is handed over as one codebase.",
+      },
+    ],
     proof:
       "The Genç Group platform carries my interactive 3D architectural design lab, where massing, facade materials and lighting switch in real time, and a 4-stage interactive automotive anatomy. The 3D platform article on my blog explains the architecture, and my Three.js tutorial walks through building a scene step by step.",
     relatedReading: [
