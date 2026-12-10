@@ -89,8 +89,10 @@ export const HAMEDPRINT_VIDEO_WATCH_URL =
   "https://youtube.com/shorts/cdCDd6D3IwE";
 export const HAMEDPRINT_VIDEO_EMBED_URL =
   "https://www.youtube.com/embed/cdCDd6D3IwE";
+export const HAMEDPRINT_VIDEO_POSTER_PATH =
+  "/apps/hamedprint/video-poster.jpg";
 export const HAMEDPRINT_VIDEO_THUMBNAIL_URL =
-  "https://i.ytimg.com/vi/cdCDd6D3IwE/hqdefault.jpg";
+  "https://www.hamedmohamed.dev/apps/hamedprint/video-poster.jpg";
 export const HAMEDPRINT_VIDEO_TITLE =
   "WhatsApp Siparişi Otomatik Yazdıran Uygulama | HamedPrint";
 export const HAMEDPRINT_VIDEO_DESCRIPTION = `WhatsApp'tan gelen sipariş, kimse telefona bakmadan termal yazıcıdan otomatik çıkar. HamedPrint, yoğun saatte sipariş kaçıran restoran ve kafeler için geliştirildi.

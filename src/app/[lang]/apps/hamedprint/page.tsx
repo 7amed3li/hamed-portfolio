@@ -18,6 +18,7 @@ import {
   HAMEDPRINT_VERSION,
   HAMEDPRINT_LANGUAGES,
   HAMEDPRINT_VIDEO_ID,
+  HAMEDPRINT_VIDEO_POSTER_PATH,
   HAMEDPRINT_VIDEO_WATCH_URL,
   HAMEDPRINT_VIDEO_EMBED_URL,
   HAMEDPRINT_VIDEO_THUMBNAIL_URL,
@@ -329,6 +330,7 @@ export default async function HamedPrintAppPage({
                   videoId={HAMEDPRINT_VIDEO_ID}
                   title={HAMEDPRINT_VIDEO_TITLE}
                   playLabel={data.videoPlayLabel}
+                  posterUrl={HAMEDPRINT_VIDEO_POSTER_PATH}
                 />
               </div>
               <figcaption className="mt-3 text-center text-xs font-mono text-muted-foreground">

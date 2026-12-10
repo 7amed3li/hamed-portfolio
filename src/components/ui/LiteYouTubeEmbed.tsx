@@ -7,12 +7,14 @@ type LiteYouTubeEmbedProps = {
   videoId: string;
   title: string;
   playLabel: string;
+  posterUrl: string;
 };
 
 export default function LiteYouTubeEmbed({
   videoId,
   title,
   playLabel,
+  posterUrl,
 }: LiteYouTubeEmbedProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isWarm, setIsWarm] = useState(false);
@@ -50,10 +52,10 @@ export default function LiteYouTubeEmbed({
         {/* The thumbnail is only a facade. YouTube itself loads after a click. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+          src={posterUrl}
           alt=""
-          width={480}
-          height={360}
+          width={720}
+          height={1280}
           loading="lazy"
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-90 transition duration-300 group-hover:scale-[1.02] group-hover:opacity-100"
