@@ -719,9 +719,9 @@ export const caseStudies: CaseStudy[] = [
         caption: "Sea-themed renovated interior at the Cihangir branch",
       },
       {
-        src: "/case-studies/ulas-balikcilik/storefront.jpg",
-        alt: "Ulaş Balıkçılık Cihangir sign and green awning",
-        caption: "The Cihangir branch sign facing the street",
+        src: "/case-studies/ulas-balikcilik/storefront-evening.jpg",
+        alt: "Ulaş Balıkçılık Cihangir branch in the evening, on the corner of Liva Street",
+        caption: "The Cihangir branch in the evening, Liva Sk. No: 15/A",
       },
     ],
   },

@@ -719,9 +719,9 @@ export const caseStudies: CaseStudy[] = [
         caption: "Cihangir şubesinde deniz temalı yenilenen iç mekân",
       },
       {
-        src: "/case-studies/ulas-balikcilik/storefront.jpg",
-        alt: "Ulaş Balıkçılık Cihangir tabela ve yeşil tente",
-        caption: "Cihangir şubesi tabelası ve sokağa bakan cephesi",
+        src: "/case-studies/ulas-balikcilik/storefront-evening.jpg",
+        alt: "Ulaş Balıkçılık Cihangir şubesi, Liva Sokağı köşesinde akşam görünümü",
+        caption: "Cihangir şubesi akşam görünümü, Liva Sk. No: 15/A",
       },
     ],
   },

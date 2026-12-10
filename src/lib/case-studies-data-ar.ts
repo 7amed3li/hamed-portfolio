@@ -719,9 +719,9 @@ export const caseStudies: CaseStudy[] = [
         caption: "الداخلية البحرية بعد التجديد في فرع جيهانغير",
       },
       {
-        src: "/case-studies/ulas-balikcilik/storefront.jpg",
-        alt: "لافتة Ulaş Balıkçılık في جيهانغير والمظلة الخضراء",
-        caption: "لافتة فرع جيهانغير المطلة على الشارع",
+        src: "/case-studies/ulas-balikcilik/storefront-evening.jpg",
+        alt: "فرع أولاش باليكتشيليك في جيهانغير مساءً عند ناصية شارع ليفا",
+        caption: "فرع جيهانغير مساءً، Liva Sk. No: 15/A",
       },
     ],
   },
