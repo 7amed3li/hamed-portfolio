@@ -8,6 +8,7 @@ import {
   KeyRound,
   ListOrdered,
   MessageSquare,
+  Play,
   Printer,
   ShieldCheck,
   Sparkles,
@@ -16,11 +17,19 @@ import {
   getHamedPrintAppData,
   HAMEDPRINT_VERSION,
   HAMEDPRINT_LANGUAGES,
+  HAMEDPRINT_VIDEO_ID,
+  HAMEDPRINT_VIDEO_WATCH_URL,
+  HAMEDPRINT_VIDEO_EMBED_URL,
+  HAMEDPRINT_VIDEO_THUMBNAIL_URL,
+  HAMEDPRINT_VIDEO_TITLE,
+  HAMEDPRINT_VIDEO_DESCRIPTION,
+  HAMEDPRINT_VIDEO_UPLOAD_DATE,
 } from "@/lib/hamedprint-app-data";
 import {
   tactileButtonClasses,
   TactileIconBadge,
 } from "@/components/ui/TactilePrimitives";
+import LiteYouTubeEmbed from "@/components/ui/LiteYouTubeEmbed";
 
 const HAMEDPRINT_FEATURE_ICONS = {
   print: Printer,
@@ -163,7 +172,22 @@ export default async function HamedPrintAppPage({
           },
         ],
       },
-      // 3. FAQPage: the owner questions, in the words owners search with
+      // 3. VideoObject: the public HamedPrint product video
+      {
+        "@type": "VideoObject",
+        "@id": `${siteUrl}/${lang}/apps/hamedprint/#video`,
+        name: HAMEDPRINT_VIDEO_TITLE,
+        description: HAMEDPRINT_VIDEO_DESCRIPTION,
+        thumbnailUrl: HAMEDPRINT_VIDEO_THUMBNAIL_URL,
+        uploadDate: HAMEDPRINT_VIDEO_UPLOAD_DATE,
+        duration: "PT41S",
+        contentUrl: HAMEDPRINT_VIDEO_WATCH_URL,
+        embedUrl: HAMEDPRINT_VIDEO_EMBED_URL,
+        inLanguage: "tr",
+        publisher: { "@id": `${siteUrl}/#person` },
+        about: { "@id": `${siteUrl}/${lang}/apps/hamedprint/#app` },
+      },
+      // 4. FAQPage: the owner questions, in the words owners search with
       {
         "@type": "FAQPage",
         "@id": `${siteUrl}/${lang}/apps/hamedprint/#faq`,
@@ -282,6 +306,35 @@ export default async function HamedPrintAppPage({
                 </span>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ───── PRODUCT VIDEO ───── */}
+        <section
+          id="video"
+          className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border"
+        >
+          <div className="max-w-5xl grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-10 md:gap-16">
+            <div>
+              <h2 className="section-label mb-4">{data.videoLabel}</h2>
+              <p className="flex items-start gap-3 font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-6">
+                <Play className="mt-1 h-8 w-8 shrink-0 text-foreground" aria-hidden="true" />
+                <span>{data.videoHeading}</span>
+              </p>
+            </div>
+
+            <figure className="w-full max-w-[360px] justify-self-center md:justify-self-end">
+              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl border border-border bg-black shadow-2xl shadow-black/30">
+                <LiteYouTubeEmbed
+                  videoId={HAMEDPRINT_VIDEO_ID}
+                  title={HAMEDPRINT_VIDEO_TITLE}
+                  playLabel={data.videoPlayLabel}
+                />
+              </div>
+              <figcaption className="mt-3 text-center text-xs font-mono text-muted-foreground">
+                {data.videoCaption}
+              </figcaption>
+            </figure>
           </div>
         </section>
 

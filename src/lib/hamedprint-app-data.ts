@@ -38,6 +38,10 @@ export type HamedPrintAppData = {
   heroDescription: string;
   versionLabel: string;
   languagesLabel: string;
+  videoLabel: string;
+  videoHeading: string;
+  videoCaption: string;
+  videoPlayLabel: string;
   featuresLabel: string;
   featuresHeading: string;
   features: HamedPrintFeature[];
@@ -80,6 +84,22 @@ export const HAMEDPRINT_VERSION = "1.1.0";
 
 export const HAMEDPRINT_LANGUAGES = ["Türkçe", "العربية", "English"];
 
+export const HAMEDPRINT_VIDEO_ID = "cdCDd6D3IwE";
+export const HAMEDPRINT_VIDEO_WATCH_URL =
+  "https://youtube.com/shorts/cdCDd6D3IwE";
+export const HAMEDPRINT_VIDEO_EMBED_URL =
+  "https://www.youtube.com/embed/cdCDd6D3IwE";
+export const HAMEDPRINT_VIDEO_THUMBNAIL_URL =
+  "https://i.ytimg.com/vi/cdCDd6D3IwE/hqdefault.jpg";
+export const HAMEDPRINT_VIDEO_TITLE =
+  "WhatsApp Siparişi Otomatik Yazdıran Uygulama | HamedPrint";
+export const HAMEDPRINT_VIDEO_DESCRIPTION = `WhatsApp'tan gelen sipariş, kimse telefona bakmadan termal yazıcıdan otomatik çıkar. HamedPrint, yoğun saatte sipariş kaçıran restoran ve kafeler için geliştirildi.
+
+Nasıl çalışır: Telefonunuza gelen WhatsApp siparişi anında yazıcıya gider, fiş mutfağa düşer. Ekstra personel yok, pahalı POS sistemi yok; sadece telefonunuz ve yazıcınız.
+
+Detaylar ve iletişim: https://www.hamedmohamed.dev/tr/apps/hamedprint`;
+export const HAMEDPRINT_VIDEO_UPLOAD_DATE = "2026-12-10";
+
 export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   en: {
     metaTitle: "WhatsApp Order Printing App | HamedPrint",
@@ -91,6 +111,11 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       "An Android app for restaurants and shops that take orders on WhatsApp and WhatsApp Business. Install it once on the shop phone, connect the thermal printer, and every order message prints automatically in the kitchen, without anyone touching the phone.",
     versionLabel: "Version",
     languagesLabel: "Languages",
+    videoLabel: "Watch it work",
+    videoHeading: "The order prints before anyone reaches for the phone",
+    videoCaption:
+      "A 41 second look at a WhatsApp order landing on the kitchen printer while the phone stays untouched.",
+    videoPlayLabel: "Play the HamedPrint video",
     featuresLabel: "What it does",
     featuresHeading: "One job, done properly",
     features: [
@@ -289,6 +314,11 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       "تطبيق أندرويد للمطاعم والمحلات اللي بتستقبل طلباتها على واتساب وواتساب للأعمال. ثبته مرة واحدة على موبايل المحل، ووصله بالطابعة الحرارية، وكل رسالة طلب توصل تتطبع أوتوماتيك في المطبخ من غير ما حد يلمس الموبايل.",
     versionLabel: "الإصدار",
     languagesLabel: "اللغات",
+    videoLabel: "شوفه شغال",
+    videoHeading: "الطلب بيطبع قبل ما حد يمد إيده للتليفون",
+    videoCaption:
+      "فيديو 41 ثانية بيوريك طلب واتساب وهو بيطلع من طابعة المطبخ والتليفون محدش لمسه.",
+    videoPlayLabel: "شغل فيديو HamedPrint",
     featuresLabel: "بيعمل إيه",
     featuresHeading: "شغلانة واحدة، معمولة صح",
     features: [
@@ -486,6 +516,11 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       "WhatsApp ve WhatsApp Business üzerinden sipariş alan restoranlar ve dükkanlar için bir Android uygulaması. Dükkan telefonuna bir kez kurun, termal yazıcıya bağlayın; gelen her sipariş mesajı, kimse telefona dokunmadan mutfakta otomatik yazdırılır.",
     versionLabel: "Sürüm",
     languagesLabel: "Diller",
+    videoLabel: "Çalışırken izleyin",
+    videoHeading: "Sipariş, telefona uzanmadan yazıcıdan çıkıyor",
+    videoCaption:
+      "41 saniyelik videoda WhatsApp siparişinin, telefona kimse dokunmadan mutfak yazıcısından çıkışını izleyin.",
+    videoPlayLabel: "HamedPrint videosunu oynat",
     featuresLabel: "Ne yapar",
     featuresHeading: "Tek iş, düzgün yapılır",
     features: [
