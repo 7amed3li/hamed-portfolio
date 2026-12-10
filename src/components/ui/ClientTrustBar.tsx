@@ -25,6 +25,10 @@ const CLIENTS: ClientItem[] = [
     liveUrl: "https://www.gencgroupinsaat.com.tr",
   },
   {
+    name: "Ulaş Balıkçılık",
+    liveUrl: "https://ulasbalikcilik.com",
+  },
+  {
     name: "Healix Medical",
     liveUrl: "https://www.healixistanbul.com.tr",
   },

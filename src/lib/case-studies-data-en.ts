@@ -612,4 +612,72 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+  {
+    slug: "ulas-balikcilik-platform",
+    title: "Ulaş Balıkçılık: Two-Branch Fish Restaurant Platform",
+    metaTitle: "Ulaş Balıkçılık Case Study | Hamed Mohamed",
+    metaDescription:
+      "How Hamed Mohamed built ulasbalikcilik.com: a two-branch Istanbul fish restaurant platform with a 138-item menu, WhatsApp ordering and table reservations.",
+    category: "Full-Stack · Next.js · Restaurant Platform",
+    year: "2026",
+    tags: ["Next.js", "React", "2 Branches", "138-Item Menu", "WhatsApp Ordering", "Reservations", "JSON-LD SEO"],
+    heroStat: { value: "2 Branches", label: "Cihangir 4.8 · Maslak 1453 4.9 on Google" },
+    problem:
+      "Ulaş Balıkçılık runs two alcohol-free family fish restaurants in Istanbul, one in Cihangir and a newer one in Maslak 1453, both open until midnight. Guests needed one place to see the full menu, pick the right branch, reserve a table, and order without going through a marketplace that takes a commission on every order.",
+    solution:
+      "Hamed built the complete platform with Next.js: a 138-item menu with photos and prices, branch pages for Cihangir (Liva Sk. No: 15/A) and Maslak 1453 with addresses, hours, and directions, WhatsApp ordering and table reservations routed to the chosen branch, and Restaurant structured data so Google shows each branch with its own rating and hours.",
+    technologies: [
+      "Next.js App Router",
+      "React",
+      "138-Item Menu with Photos and Prices",
+      "Branch Pages with Directions",
+      "WhatsApp Ordering and Reservations",
+      "JSON-LD Restaurant Schema",
+      "Vercel",
+    ],
+    results: [
+      {
+        metric: "Two Branches, One Menu",
+        description:
+          "Cihangir and Maslak 1453 share the same 138-item menu on the site, and every order or reservation goes to the branch the guest picked.",
+      },
+      {
+        metric: "4.8 and 4.9 on Google",
+        description:
+          "Cihangir holds 4.8 stars from 603 Google reviews and Maslak 1453 holds 4.9 from 363 reviews, verified on 10 December 2026.",
+      },
+      {
+        metric: "Zero-Commission WhatsApp Orders",
+        description:
+          "Guests order and reserve directly on WhatsApp with the branch, so no marketplace commission comes out of the restaurant's revenue.",
+      },
+      {
+        metric: "Open Until Midnight, Clearly Stated",
+        description:
+          "Both branches are alcohol-free family restaurants open until midnight, and the site states the hours and addresses plainly on every branch page.",
+      },
+    ],
+    clientProof:
+      "This is a live commercial website serving guests in Cihangir and Maslak at ulasbalikcilik.com, with the full menu, branch details, and WhatsApp ordering and reservations.",
+    cta: "Running a restaurant with more than one branch? Let Hamed build your ordering and reservation platform.",
+    liveUrl: "https://ulasbalikcilik.com",
+    statusBadge: "Live in Production",
+    images: [
+      {
+        src: "/case-studies/ulas-balikcilik/hero.jpg",
+        alt: "Ulaş Balıkçılık grilled fish served at the restaurant",
+        caption: "Fresh fish at Ulaş Balıkçılık, Cihangir and Maslak 1453",
+      },
+      {
+        src: "/case-studies/ulas-balikcilik/menu.jpg",
+        alt: "Ulaş Balıkçılık Maslak 1453 branch",
+        caption: "The Maslak 1453 branch, rated 4.9 on Google",
+      },
+      {
+        src: "/case-studies/ulas-balikcilik/mobile.jpg",
+        alt: "Ulaş Balıkçılık Cihangir branch",
+        caption: "The Cihangir branch on Liva Sk. No: 15/A, rated 4.8 on Google",
+      },
+    ],
+  },
 ];

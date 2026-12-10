@@ -113,7 +113,7 @@ export const t = {
         },
         {
           title: "Freelance Full-Stack Developer",
-          company: "Istanbul Hospitality Platforms (Cihangir Ev Yemekleri, Lucky Sushi & Kardeşler)",
+          company: "Istanbul Hospitality Platforms (Cihangir Ev Yemekleri, Lucky Sushi, Kardeşler & Ulaş Balıkçılık)",
           location: "Istanbul, Turkey",
           period: "2026",
           type: "Freelance",
@@ -121,6 +121,7 @@ export const t = {
             "Shipped Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr): Next.js 16 + PostgreSQL + Prisma 7 generating 960 static pages across 10 languages (RTL), 6 live currencies, and an Argon2-secured owner portal",
             "Delivered Lucky Sushi & Chinese (luckysushichinese.com.tr): 3-branch late-night ordering platform across Alibeyköy, Zeytinburnu, and Sarıyer in 5 languages (TR/EN/AR/RU/中文) with branch-aware WhatsApp checkout",
             "Built Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com) replacing legacy WordPress with 11 languages, 25+ 301 redirects, and Schema.org Local SEO",
+            "Built Ulaş Balıkçılık (ulasbalikcilik.com): two-branch fish restaurant platform with a 138-item menu, WhatsApp ordering and table reservations for Cihangir and Maslak 1453",
           ],
         },
         {
@@ -470,6 +471,7 @@ export const t = {
             "إطلاق منصة Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr): بـ Next.js 16 و PostgreSQL + Prisma 7 مع 960 صفحة ثابتة بـ 10 لغات (RTL)، 6 عملات حية، ولوحة تحكم محمية بـ Argon2",
             "بناء منصة Lucky Sushi & Chinese (luckysushichinese.com.tr) لـ 3 فروع في إسطنبول بـ 5 لغات (TR/EN/AR/RU/中文) مع توجيه الطلبات بالواتساب حسب الفرع ونطاق التوصيل",
             "تطوير منصة كاردشلر جيهانغير (kardeslercihangir.com) وترحيلها من WordPress بـ 11 لغة و25+ قاعدة تحويل 301 وسيو محلي شامل",
+            "بناء منصة Ulaş Balıkçılık (ulasbalikcilik.com): مطعم سمك بفرعين في جيهانغير وماسلاك 1453، قائمة من 138 صنفاً وطلب وحجز طاولات عبر واتساب",
           ],
         },
         {
@@ -819,6 +821,7 @@ export const t = {
             "Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr): Next.js 16 + PostgreSQL + Prisma 7 ile 10 dilde 960 statik sayfa, 6 canlı döviz ve Argon2 korumalı yönetici paneli",
             "Lucky Sushi & Chinese (luckysushichinese.com.tr): Alibeyköy, Zeytinburnu ve Sarıyer şubeleri için 5 dilde (TR/EN/AR/RU/中文) şubeye duyarlı WhatsApp sipariş platformu",
             "Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com): WordPress'ten 25+ 301 yönlendirmesiyle taşıma, 11 dil, canlı döviz ve Schema.org Yerel SEO",
+            "Ulaş Balıkçılık (ulasbalikcilik.com): Cihangir ve Maslak 1453 için 138 çeşit menü, WhatsApp siparişi ve masa rezervasyonuyla iki şubeli balık restoranı platformu",
           ],
         },
         {

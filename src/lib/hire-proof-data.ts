@@ -245,6 +245,14 @@ export const storiesData: Record<
         href: "/case-studies/healix-medical-platform",
       },
       {
+        name: "Ulaş Balıkçılık",
+        period: "2026 · Cihangir and Maslak, Istanbul",
+        text: "Two alcohol-free family fish restaurants, in Cihangir and Maslak 1453, needed one home online: the full menu, both branch addresses and hours, table reservations, and ordering that does not pay a marketplace commission. Hamed built the complete Next.js platform, with WhatsApp ordering and reservations routed to the branch each guest picks.",
+        metrics:
+          "2 branches on one platform · 138-item menu · Cihangir 4.8 (603 Google reviews), Maslak 1453 4.9 (363 reviews)",
+        href: "/case-studies/ulas-balikcilik-platform",
+      },
+      {
         name: "CRM Package for Small Businesses",
         period: "In productisation · 2026",
         text: "Most small businesses in Türkiye run their sales across WhatsApp chats and spreadsheets, and leads get lost between the two. Hamed is turning that problem into a packaged system. He ran the open-source Twenty CRM locally from start to finish, checked its Turkish interface screen by screen, tested the Arabic right-to-left layout, then finished designing the package he is now building on top of it. The design has sales pipelines by sector, for restaurants, clinics and tourism, with follow-up that starts from the customer record itself. The finished system is delivered as the client's own, with their data in their hands. His own instance is planned at crm.hamedmohamed.dev, set up to receive the leads that come through this site's contact and cost calculator forms.",
@@ -331,6 +339,14 @@ export const storiesData: Record<
         href: "/case-studies/healix-medical-platform",
       },
       {
+        name: "Ulaş Balıkçılık",
+        period: "2026 · Cihangir ve Maslak, İstanbul",
+        text: "Cihangir ve Maslak 1453'teki alkolsüz iki aile balık restoranının internette tek bir eve ihtiyacı vardı: menünün tamamı, iki şubenin adres ve saatleri, masa rezervasyonu ve aracı platform komisyonu ödemeyen sipariş. Hamed, WhatsApp sipariş ve rezervasyonunu misafirin seçtiği şubeye yönlendiren Next.js platformunun tamamını yaptı.",
+        metrics:
+          "Tek platformda 2 şube · 138 çeşit menü · Cihangir 4.8 (603 Google yorumu), Maslak 1453 4.9 (363 yorum)",
+        href: "/case-studies/ulas-balikcilik-platform",
+      },
+      {
         name: "Küçük İşletmeler için CRM Paketi",
         period: "Ürünleştirme aşamasında · 2026",
         text: "Türkiye'de küçük işletmelerin çoğu satışını WhatsApp yazışmaları ile Excel tabloları arasında yürütüyor ve potansiyel müşteriler bu ikisinin arasında kayboluyor. Hamed bu sorunu paket bir sisteme dönüştürüyor. Açık kaynak Twenty CRM'i yerel ortamda uçtan uca çalıştırdı, Türkçe arayüzünü ekran ekran denetledi, Arapça sağdan sola düzeni prova etti ve şimdi üzerine ürünleştirdiği paketin tasarımını tamamladı. Tasarımda restoran, klinik ve turizm gibi sektörlere göre satış hatları var; takip, müşteri kaydının kendisinden başlıyor. Biten sistem, verileriyle birlikte müşterinin kendi sistemi olarak teslim ediliyor. Kendi örneği crm.hamedmohamed.dev adresinde planlı; bu sitedeki iletişim ve maliyet hesaplayıcı formlarından gelen talepleri karşılayacak şekilde kurulacak.",
@@ -415,6 +431,14 @@ export const storiesData: Record<
         metrics:
           "5 لغات مع عربية أصلية باتجاه RTL · 12 تخصصاً · 33 منشأة رعاية صحية متعاقداً معها في تركيا",
         href: "/case-studies/healix-medical-platform",
+      },
+      {
+        name: "Ulaş Balıkçılık",
+        period: "2026 · جيهانغير وماسلاك، إسطنبول",
+        text: "مطعما سمك عائليان بلا كحول في جيهانغير وماسلاك 1453 احتاجا بيتاً واحداً على الإنترنت: القائمة كاملة، وعنوانا الفرعين وساعاتهما، وحجز الطاولات، وطلباً لا يدفع عمولة لمنصة وسيطة. بنى حامد منصة Next.js كاملة توجّه طلب وحجز واتساب إلى الفرع الذي يختاره كل ضيف.",
+        metrics:
+          "فرعان على منصة واحدة · قائمة من 138 صنفاً · جيهانغير 4.8 (603 تقييمات على جوجل)، ماسلاك 1453 عند 4.9 (363 تقييماً)",
+        href: "/case-studies/ulas-balikcilik-platform",
       },
       {
         name: "حزمة CRM للشركات الصغيرة",

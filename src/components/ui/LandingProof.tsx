@@ -63,6 +63,18 @@ const projects: Project[] = [
     },
   },
   {
+    name: "Ulaş Balıkçılık",
+    domain: "ulasbalikcilik.com",
+    liveUrl: "https://ulasbalikcilik.com",
+    image: "/ad-images/ulas-191.jpg",
+    caseStudySlug: "ulas-balikcilik-platform",
+    fact: {
+      tr: "2 şube, 138 çeşit menü, WhatsApp siparişi ve masa rezervasyonu. Cihangir 4.8, Maslak 1453 4.9 Google puanı.",
+      ar: "فرعان، قائمة من 138 صنفاً، طلب وحجز طاولات عبر واتساب. جيهانغير 4.8 وماسلاك 1453 عند 4.9 على جوجل.",
+      en: "2 branches, a 138-item menu, WhatsApp ordering and table reservations. Cihangir 4.8, Maslak 1453 4.9 on Google.",
+    },
+  },
+  {
     name: "Healix Medical",
     domain: "healixistanbul.com.tr",
     liveUrl: "https://www.healixistanbul.com.tr",
@@ -81,7 +93,7 @@ const copy = {
     proofLabel: "Canlıdaki İşlerim",
     proofTitle: "Söylediklerimi değil, yayındaki siteleri inceleyin",
     proofDesc:
-      "Aşağıdaki beş site de şu an yayında. Bağlantılara tıklayıp kendiniz gezebilir, menülere bakabilir, hatta sipariş akışını deneyebilirsiniz.",
+      "Aşağıdaki altı site de şu an yayında. Bağlantılara tıklayıp kendiniz gezebilir, menülere bakabilir, hatta sipariş akışını deneyebilirsiniz.",
     visitSite: "Canlı Site",
     caseStudy: "Vaka Analizi",
     stepsLabel: "Nasıl Çalışırız?",
@@ -105,7 +117,7 @@ const copy = {
     proofLabel: "أعمالي المنشورة",
     proofTitle: "لا تكتفِ بكلامي، عاين المواقع الحية بنفسك",
     proofDesc:
-      "المواقع الخمسة التالية منشورة الآن. اضغط على الروابط وتصفحها بنفسك، واطّلع على القوائم، وجرّب مسار الطلب.",
+      "المواقع الستة التالية منشورة الآن. اضغط على الروابط وتصفحها بنفسك، واطّلع على القوائم، وجرّب مسار الطلب.",
     visitSite: "الموقع الحي",
     caseStudy: "دراسة الحالة",
     stepsLabel: "كيف نعمل؟",
@@ -129,7 +141,7 @@ const copy = {
     proofLabel: "My Live Work",
     proofTitle: "Don't take my word for it. Inspect the live sites.",
     proofDesc:
-      "All five sites below are live right now. Click through, browse the menus, and try the ordering flow yourself.",
+      "All six sites below are live right now. Click through, browse the menus, and try the ordering flow yourself.",
     visitSite: "Live Site",
     caseStudy: "Case Study",
     stepsLabel: "How It Works",

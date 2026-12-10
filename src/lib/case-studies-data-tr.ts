@@ -612,4 +612,72 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+  {
+    slug: "ulas-balikcilik-platform",
+    title: "Ulaş Balıkçılık: İki Şubeli Balık Restoranı Platformu",
+    metaTitle: "Ulaş Balıkçılık Vaka Analizi | Hamed Mohamed",
+    metaDescription:
+      "Hamed Mohamed, ulasbalikcilik.com'u nasıl yaptı: 138 çeşit menü, WhatsApp siparişi ve masa rezervasyonuyla iki şubeli İstanbul balık restoranı platformu.",
+    category: "Full-Stack · Next.js · Restoran Platformu",
+    year: "2026",
+    tags: ["Next.js", "React", "2 Şube", "138 Çeşit Menü", "WhatsApp Siparişi", "Rezervasyon", "JSON-LD SEO"],
+    heroStat: { value: "2 Şube", label: "Cihangir 4.8 · Maslak 1453 4.9 Google puanı" },
+    problem:
+      "Ulaş Balıkçılık, İstanbul'da ikisi de gece yarısına kadar açık, alkolsüz iki aile balık restoranı işletiyor: biri Cihangir'de, yenisi Maslak 1453'te. Misafirlerin menünün tamamını görebileceği, doğru şubeyi seçebileceği, masa ayırtabileceği ve her siparişten komisyon alan aracı platformlara girmeden sipariş verebileceği tek bir yere ihtiyacı vardı.",
+    solution:
+      "Hamed platformun tamamını Next.js ile yaptı: fotoğraflı ve fiyatlı 138 çeşit menü, adres, saat ve yol tarifiyle Cihangir (Liva Sk. No: 15/A) ve Maslak 1453 şube sayfaları, seçilen şubeye giden WhatsApp siparişi ve masa rezervasyonu, ayrıca Google'ın her şubeyi kendi puanı ve saatiyle göstermesi için Restaurant yapılandırılmış verisi.",
+    technologies: [
+      "Next.js App Router",
+      "React",
+      "Fotoğraflı ve Fiyatlı 138 Çeşit Menü",
+      "Yol Tarifli Şube Sayfaları",
+      "WhatsApp Siparişi ve Rezervasyon",
+      "JSON-LD Restaurant Şeması",
+      "Vercel",
+    ],
+    results: [
+      {
+        metric: "İki Şube, Tek Menü",
+        description:
+          "Cihangir ve Maslak 1453, sitede aynı 138 çeşit menüyü paylaşıyor; her sipariş ve rezervasyon, misafirin seçtiği şubeye gidiyor.",
+      },
+      {
+        metric: "Google'da 4.8 ve 4.9",
+        description:
+          "Cihangir 603 Google yorumuyla 4.8, Maslak 1453 ise 363 yorumla 4.9 puana sahip; 10 Aralık 2026'da doğrulandı.",
+      },
+      {
+        metric: "Komisyonsuz WhatsApp Siparişi",
+        description:
+          "Misafirler sipariş ve rezervasyonu doğrudan şubeyle WhatsApp üzerinden yapıyor; restoranın gelirinden aracı komisyonu kesilmiyor.",
+      },
+      {
+        metric: "Gece Yarısına Kadar Açık, Net Yazılı",
+        description:
+          "İki şube de gece yarısına kadar açık alkolsüz aile restoranı; site saatleri ve adresleri her şube sayfasında açıkça yazıyor.",
+      },
+    ],
+    clientProof:
+      "Bu, Cihangir ve Maslak'taki misafirlere ulasbalikcilik.com üzerinden hizmet veren canlı bir ticari site: menünün tamamı, şube bilgileri, WhatsApp siparişi ve rezervasyon yayında.",
+    cta: "Birden fazla şubesi olan bir restoran mı işletiyorsunuz? Sipariş ve rezervasyon platformunuzu Hamed yapsın.",
+    liveUrl: "https://ulasbalikcilik.com",
+    statusBadge: "Yayında",
+    images: [
+      {
+        src: "/case-studies/ulas-balikcilik/hero.jpg",
+        alt: "Ulaş Balıkçılık'ta servis edilen ızgara balık",
+        caption: "Ulaş Balıkçılık'ta taze balık, Cihangir ve Maslak 1453",
+      },
+      {
+        src: "/case-studies/ulas-balikcilik/menu.jpg",
+        alt: "Ulaş Balıkçılık Maslak 1453 şubesi",
+        caption: "Google'da 4.9 puanlı Maslak 1453 şubesi",
+      },
+      {
+        src: "/case-studies/ulas-balikcilik/mobile.jpg",
+        alt: "Ulaş Balıkçılık Cihangir şubesi",
+        caption: "Liva Sk. No: 15/A'daki Cihangir şubesi, Google'da 4.8 puanlı",
+      },
+    ],
+  },
 ];
