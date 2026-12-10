@@ -46,6 +46,14 @@ export const servicesData: ServicePage[] = [
       "Yaptığım işler yayında ve incelenebilir durumda: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 dil, 6 para biriminde fiyat, komisyonsuz WhatsApp siparişi), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 dil, 960 sayfa, günlük menü), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 şube, 5 dil, 142 ürün, yönetim paneli) ve Genç Group (gencgroupinsaat.com.tr, inşaat ve otomotiv için iki markalı kurumsal site, 8 aşamalı canlı proje günlüğü).",
     faq: [
       {
+        q: "Küçük bir otel kendi sitesinden doğrudan rezervasyon alabilir mi?",
+        a: "Evet. Misafir odaları, fotoğrafları ve fiyatları sitenizde görür ve rezervasyon talebini doğrudan size gönderir, talep platform komisyonu olmadan ulaşır. Tarih, kişi sayısı ve iletişim tek mesajda gelir.",
+      },
+      {
+        q: "Turizm ve transfer şirketleri için web sitesi yapıyor musunuz?",
+        a: "Evet. Buluşma noktası ve süreleriyle tur sayfaları, alış detaylarıyla transfer rezervasyonu ve gerçekten hizmet verdiğiniz misafirler için çok dilli içerik. Site önce mobil uyumludur, çünkü gezgin telefondan rezervasyon yapar.",
+      },
+      {
         q: "Fiyat nasıl belirleniyor?",
         a: "Başlangıç fiyatları açıktır: tek sayfalık site veya açılış sayfası 9.500 TL'den, çok sayfalı ve çok dilli kurumsal site 19.500 TL'den, özel yazılım 35.000 TL'den başlar. Bu aralıkların içinde fiyatı belirleyen; sayfa ve dil sayısı ile sipariş, rezervasyon veya ödeme gibi özelliklerdir. Kesin fiyat, kapsam netleşince WhatsApp üzerinden 10 dakika içinde yazılı olarak sabitlenir; gizli ücret yoktur.",
       },
@@ -123,6 +131,14 @@ export const servicesData: ServicePage[] = [
       { label: "HamedPrint: WhatsApp Siparişlerini Mutfak Yazıcısından Otomatik Yazdırma", href: "/apps/hamedprint" },
     ],
     faq: [
+      {
+        q: "Site teslimat bölgelerini gösterip şube bazlı sipariş alabilir mi?",
+        a: "Evet. Teslimat bölgeleri şube şube tanımlanır, misafir sipariş vermeden önce mahallesine servis olup olmadığını görür ve WhatsApp siparişi ürünler, adetler ve toplam hazır yazılmış halde doğru şubeye düşer.",
+      },
+      {
+        q: "Kebapçı, suşi restoranı, balık restoranı ve kafe siteleri yapıyor musunuz?",
+        a: "Evet, bugün platformlarımda çalışan işletmeler tam olarak bunlar: Cihangir'de Kardeşler Kebap, 3 şubeli Lucky Sushi & Chinese, balıkta Ulaş Balıkçılık ve kategori ile ürün fotoğraflı kafe menüleri. Her menü o mutfağın gerçek satış düzenine göre kurulur.",
+      },
       {
         q: "Müşterilerin menüyü görmek için bir uygulama indirmesi gerekiyor mu?",
         a: "Hayır. Müşteriler sadece telefonlarının kamerasıyla bir QR kodunu tarar ve menü anında tarayıcılarında açılır. Hiçbir uygulama indirmeye gerek yoktur.",
@@ -715,6 +731,10 @@ export const servicesData: ServicePage[] = [
     ],
     faq: [
       {
+        q: "Bir üniversite fakülteler genelinde QR kodla dijital yoklama takibi yapabilir mi?",
+        a: "Evet. Bir Türk üniversitesi için kurduğum sistem 1.713 aktif kullanıcıyla canlıda çalışıyor: 1.666 öğrenci, 40 akademisyen ve 7 yönetici. Öğrenci ders kodunu okutur, yoklama anında veritabanına düşer, personel kağıt liste saymak yerine rapor çıkarır.",
+      },
+      {
         q: "QR yoklama sistemi nasıl çalışır?",
         a: "Eğitmen veya yönetici her oturum için bir QR kod oluşturur. Öğrenciler telefonlarının kamerasıyla bu kodu tarar ve katılımları kaydedilir. Yönetici, sonuç raporlarını yönetici panelinden görüntüleyebilir.",
       },
@@ -969,6 +989,14 @@ export const servicesData: ServicePage[] = [
       { label: "5 Dilli Sağlık Turizmi Platformu Mimarisi: Arapça RTL ve Gizlilik", href: "/blog/multilingual-medical-tourism-website-architecture" },
     ],
     faq: [
+      {
+        q: "Türkiye'de diş klinikleri için web sitesi yapıyor musunuz?",
+        a: "Evet. Diş kliniği sitesi tedavi tedavi ve dil dil kurulur, Arapça, İngilizce veya Fransızca arayan hasta kendisi için yazılmış sayfaya iner ve talep aracı platforma değil doğrudan size ulaşır.",
+      },
+      {
+        q: "Türkiye'deki bir sağlık turizmi acentesi hasta taleplerini kendi sitesinden yönetebilir mi?",
+        a: "Evet. Site uzmanlık alanlarınızı ve anlaşmalı tesislerinizi belgeli tam ifadeyle sunar, hasta talepleri kendi formlarınız ve WhatsApp'ınızdan gelir, konuşmayı hiçbir platform tutmaz. Sitede belgelenemeyen sertifika veya fiyat iddiası yer almaz.",
+      },
       {
         q: "Yurt dışından hasta kabul eden klinikler için site yapıyor musunuz?",
         a: "Evet, bu hizmet tam olarak bu: hastaları Körfez'den, Avrupa'dan ve ötesinden gelen klinikler ve koordinatörler için, branş sayfaları hastaların arama şekline göre yazılmış çok dilli siteler.",

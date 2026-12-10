@@ -90,6 +90,10 @@ export const hireData = {
     ],
     faqs: [
       {
+        q: "Can I hire a freelance developer in Istanbul who works remotely?",
+        a: "Yes. Hamed is based in Istanbul, Türkiye and works remotely with clients in Turkey and abroad in Arabic, Turkish and basic English. React, Next.js and Node.js are the core stack, with PostgreSQL behind the data.",
+      },
+      {
         q: "Can you work with non-technical clients?",
         a: "Absolutely. Hamed regularly explains technical decisions in plain language so you understand what's being built and why. You don't need to know how to code to work with him.",
       },
@@ -241,6 +245,10 @@ export const hireData = {
       { value: "3", label: "لغات: العربية، الإنجليزية، التركية" },
     ],
     faqs: [
+      {
+        q: "هل أستطيع توظيف مطور مستقل في إسطنبول يعمل عن بعد؟",
+        a: "نعم. حامد مقيم في إسطنبول بتركيا ويعمل عن بعد مع عملاء في تركيا وخارجها بالعربية والتركية وإنجليزية بسيطة. React وNext.js وNode.js هي الحزمة الأساسية، وPostgreSQL خلف البيانات.",
+      },
       {
         q: "هل يمكنك العمل مع عملاء غير تقنيين؟",
         a: "بالتأكيد. يشرح حامد القرارات التقنية بلغة بسيطة حتى تفهم ما يتم بناؤه ولماذا. لا تحتاج لمعرفة البرمجة للعمل معه.",
@@ -397,6 +405,10 @@ export const hireData = {
       { value: "3", label: "Diller: Arapça, İngilizce, Türkçe" },
     ],
     faqs: [
+      {
+        q: "İstanbul'da uzaktan çalışan freelance yazılımcı tutabilir miyim?",
+        a: "Evet. Hamed İstanbul'da yaşıyor, Türkiye'de ve yurt dışında müşterilerle uzaktan çalışıyor; Arapça, Türkçe ve temel İngilizce iletişim kuruyor. React, Next.js ve Node.js ana yığını, veride PostgreSQL kullanıyor.",
+      },
       {
         q: "Teknik olmayan müşterilerle çalışabilir misiniz?",
         a: "Kesinlikle. Hamed teknik kararları sade bir dille açıklar, böylece neyin inşa edildiğini ve nedenini anlarsınız. Onunla çalışmak için kod bilmenize gerek yoktur.",

@@ -261,6 +261,10 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     faqHeading: "What shop owners ask",
     faq: [
       {
+        q: "Does HamedPrint print WhatsApp orders automatically on a thermal printer?",
+        a: "Yes. When an order message arrives on the shop WhatsApp, HamedPrint sends it to the kitchen thermal printer by itself, so the ticket is on the counter before anyone picks up the phone. It works with LAN, Bluetooth and USB thermal printers.",
+      },
+      {
         q: "Does it work with my printer?",
         a: "It works with thermal printers that support the ESC/POS command language, which covers most printers sold for restaurant and shop use. A network printer connects over LAN; otherwise Bluetooth or USB is used. Before any install we check your printer model together; if it is not suitable, we do not install.",
       },
@@ -469,6 +473,10 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     faqLabel: "أسئلة",
     faqHeading: "اللي أصحاب المحلات بيسألوه",
     faq: [
+      {
+        q: "هل يطبع HamedPrint طلبات واتساب تلقائيا على طابعة حرارية؟",
+        a: "نعم. عند وصول رسالة طلب على واتساب المحل يرسلها HamedPrint بنفسه إلى طابعة المطبخ الحرارية، فيكون الإيصال على الطاولة قبل أن يمسك أحد الهاتف. يعمل مع طابعات حرارية عبر الشبكة والبلوتوث وUSB.",
+      },
       {
         q: "هيشتغل مع الطابعة بتاعتي؟",
         a: "بيشتغل مع الطابعات الحرارية اللي بتدعم لغة أوامر ESC/POS، ودي أغلب الطابعات اللي بتتباع للمطاعم والمحلات. الطابعة الشبكية بتتوصل عبر LAN، وغير كده بلوتوث أو USB. قبل أي تركيب بنتأكد من موديل طابعتك مع بعض؛ لو مش مناسبة مش بنركب.",
@@ -679,6 +687,10 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     faqLabel: "Sorular",
     faqHeading: "Dükkan sahiplerinin sordukları",
     faq: [
+      {
+        q: "HamedPrint WhatsApp siparişlerini termal yazıcıda otomatik yazdırır mı?",
+        a: "Evet. Dükkanın WhatsApp'ına sipariş mesajı geldiğinde HamedPrint fişi kendiliğinden mutfak termal yazıcısına gönderir, fiş kimse telefonu eline almadan tezgaha çıkar. LAN, Bluetooth ve USB termal yazıcılarla çalışır.",
+      },
       {
         q: "Yazıcımla çalışır mı?",
         a: "ESC/POS komut dilini destekleyen termal yazıcılarla çalışır; restoran ve dükkanlar için satılan yazıcıların çoğu bu dili destekler. Ağ yazıcısı LAN üzerinden bağlanır, değilse Bluetooth ya da USB kullanılır. Kurulumdan önce yazıcınızın modelini birlikte kontrol ederiz; uygun değilse kurulum yapmayız.",

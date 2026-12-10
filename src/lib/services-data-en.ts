@@ -46,6 +46,14 @@ export const servicesData: ServicePage[] = [
       "My work is live and you can inspect it yourself: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 languages, prices in 6 currencies, commission-free WhatsApp ordering), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 languages, 960 pages, daily menu), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 branches, 5 languages, 142 products, admin panel), and Genç Group (gencgroupinsaat.com.tr, a dual-brand corporate site for construction and automotive, with a live 8-stage project diary).",
     faq: [
       {
+        q: "Can a small hotel take direct bookings from its own website?",
+        a: "Yes. Guests see rooms, photos and prices on your site and send a booking request straight to you, so the reservation arrives without a platform commission. The request carries dates, guests and contact details in one message.",
+      },
+      {
+        q: "Do you build websites for tourism and transfer companies?",
+        a: "Yes. Tour pages with meeting points and durations, transfer booking with pickup details, and multilingual content for the guests you actually serve. The site is mobile friendly first, because travellers book from their phones.",
+      },
+      {
         q: "How is the price determined?",
         a: "Starting prices are published: from $350 for a landing page or one-page website, from $750 for a multi-page, multilingual company website with an admin panel, and from $1,400 for custom systems. What moves the price inside those ranges is the number of pages and languages and features like ordering, booking or payments. The exact price is fixed in writing on WhatsApp within 10 minutes once the scope is clear, with no hidden fees.",
       },
@@ -123,6 +131,14 @@ export const servicesData: ServicePage[] = [
       { label: "HamedPrint: Printing WhatsApp Orders Automatically on the Kitchen Printer", href: "/apps/hamedprint" },
     ],
     faq: [
+      {
+        q: "Can the site show delivery zones and take orders per branch?",
+        a: "Yes. Delivery areas are defined per branch, so a guest sees whether their neighbourhood is served before ordering, and the WhatsApp order lands at the right branch with the items, quantities and total already written out.",
+      },
+      {
+        q: "Do you build websites for kebab shops, sushi restaurants, fish restaurants and cafes?",
+        a: "Yes, those are exactly the businesses running on my platforms today: Kardeşler Kebap in Cihangir, Lucky Sushi & Chinese across 3 branches, Ulaş Balıkçılık for fish, and cafe menus with categories and item photos. Each menu is structured around how that kitchen actually sells.",
+      },
       {
         q: "Do customers need to download an app to see the menu?",
         a: "No. Customers just scan a QR code with their phone camera and the menu opens in their browser instantly. No app download needed.",
@@ -719,6 +735,10 @@ export const servicesData: ServicePage[] = [
     ],
     faq: [
       {
+        q: "Can a university run digital attendance tracking with QR codes across faculties?",
+        a: "Yes. The system I built for a Turkish university runs in production for 1,713 active users: 1,666 students, 40 academics and 7 admins. Students scan the session code, attendance lands in the database instantly, and staff export reports instead of counting paper lists.",
+      },
+      {
         q: "How does a QR attendance system work?",
         a: "An instructor generates a QR code for each session. Students scan it with their phone camera and their attendance is recorded. The instructor and admin can view reports from the admin dashboard.",
       },
@@ -973,6 +993,14 @@ export const servicesData: ServicePage[] = [
       { label: "5-Language Medical Tourism Website Architecture: Arabic RTL & Privacy", href: "/blog/multilingual-medical-tourism-website-architecture" },
     ],
     faq: [
+      {
+        q: "Do you build websites for dental clinics in Turkey?",
+        a: "Yes. A dental clinic site is built treatment by treatment and language by language, so a patient searching in Arabic, English or French lands on a page written for them, with the inquiry reaching you directly instead of through an intermediary platform.",
+      },
+      {
+        q: "Can a medical tourism agency in Turkey run its patient inquiries through its own site?",
+        a: "Yes. The site presents your specialties and contracted facilities in exact documented wording, and patient inquiries arrive through your own forms and WhatsApp, with no platform holding the conversation. Nothing on the site claims a certificate or a price that cannot be documented.",
+      },
       {
         q: "Do you build websites for clinics that receive patients from abroad?",
         a: "Yes, that is exactly what this service is: multilingual websites for clinics and coordinators whose patients come from the Gulf, Europe and beyond, with specialty pages written for how patients search.",

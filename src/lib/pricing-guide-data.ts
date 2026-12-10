@@ -171,6 +171,34 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     faqTitle: "Sık sorulan sorular",
     faqs: [
       {
+        q: "Küçük işletme web sitesi fiyatı ne kadar?",
+        a: "Küçük işletmeler için tek sayfalık site veya QR menü başlangıç paketimden, çok sayfalı ve çok dilli kurumsal site kurumsal paketimden fiyatlanır. Kesin rakam sayfa sayısı, dil sayısı ve sipariş ya da rezervasyon gibi özelliklere göre kapsam netleşince WhatsApp'tan yazılı verilir.",
+      },
+      {
+        q: "Açılış sayfası (landing page) fiyatı ne kadar?",
+        a: "Tek ürün veya tek hizmet için hazırlanan açılış sayfası başlangıç paketinin kapsamındadır. Sayfaya çok dil, ödeme veya randevu akışı eklenirse fiyat kapsama göre yazılı netleşir.",
+      },
+      {
+        q: "Restoran web sitesi fiyatı ne kadar?",
+        a: "QR menü, tek sayfa site ve WhatsApp siparişi başlangıç paketindedir. Çok şubeli, çok dilli ve yönetim panelli restoran platformu kurumsal pakete girer. Canlı örneklerim Kardeşler Kebap, Lucky Sushi ve Ulaş Balıkçılık siteleridir.",
+      },
+      {
+        q: "Web sitesi yenileme fiyatı ne kadar?",
+        a: "Yenilemede fiyatı belirleyen, eski sitenin içeriğinin ne kadarının taşınacağı, sayfa ve dil sayısı ve sipariş gibi akışların eklenip eklenmeyeceğidir. Eski adresleriniz yönlendirmeyle korunur, böylece Google'daki yeriniz kaybolmaz.",
+      },
+      {
+        q: "Web sitesi bakım ücreti ne kadar?",
+        a: "Bakım ücreti sitenin büyüklüğüne ve güncelleme sıklığına göre değişir. Yönetim paneli olan sitelerde fiyat ve menü güncellemelerini kendiniz yaparsınız, bu yüzden çoğu işletme için düzenli bakım ücreti gerekmez. Teknik destek yayın sonrası 30 gün ücretsizdir.",
+      },
+      {
+        q: "2026 e-ticaret sitesi fiyatı ne kadar?",
+        a: "2026 fiyat rehberlerinde e-ticaret siteleri ödeme altyapısı, ürün yönetimi ve kargo entegrasyonu nedeniyle kurumsal sitelerin belirgin üstünde fiyatlanır. Ürün sayısı ve ödeme akışı netleşince kesin fiyat yazılı verilir.",
+      },
+      {
+        q: "Ankara web tasarım fiyatları İstanbul'dan farklı mı?",
+        a: "Ben İstanbul'da çalışıyorum ve Ankara dahil Türkiye'nin her yerine uzaktan site yapıyorum. Fiyat şehre göre değil kapsama göre değişir, bu yüzden Ankara'daki bir işletme de aynı başlangıç paketlerinden fiyat alır.",
+      },
+      {
         q: "Türkiye'de bir web sitesi ne kadar?",
         a: "2026 rehberlerine göre tek sayfa 5.000 TL'den, şablon tabanlı kurumsal site 15.000 TL'den, özel tasarımlı kurumsal site 50.000 TL'den başlıyor. Benim başlangıç fiyatlarım: tek sayfa ve restoran sitesi ₺9.500'den, kurumsal ve çok dilli site ₺19.500'den, özel yazılım ₺35.000+'dan başlıyor.",
       },
@@ -342,6 +370,34 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     faqTitle: "Frequently asked questions",
     faqs: [
       {
+        q: "How much does a small business website cost in Turkey?",
+        a: "For a small business, a one-page site or QR menu falls in my Starter package, and a multi-page multilingual company site falls in the Corporate package. The exact figure is fixed in writing on WhatsApp once pages, languages and features like ordering or booking are clear.",
+      },
+      {
+        q: "How much does a landing page cost in Turkey?",
+        a: "A landing page for one product or one service sits inside the Starter package. Adding several languages, payments or an appointment flow moves the price with the scope, always quoted in writing first.",
+      },
+      {
+        q: "How much does a restaurant website cost in Turkey?",
+        a: "A QR menu, one-page site and WhatsApp ordering are the Starter package. A multi-branch, multilingual restaurant platform with an admin panel is the Corporate package. Kardeşler Kebap, Lucky Sushi and Ulaş Balıkçılık run live on platforms I built.",
+      },
+      {
+        q: "How much does a website redesign cost in Turkey?",
+        a: "Redesign cost depends on how much content moves over, how many pages and languages the new site speaks, and whether ordering or booking flows are added. Your old addresses are kept with redirects so your Google presence survives the move.",
+      },
+      {
+        q: "How much does website maintenance cost in Turkey?",
+        a: "Maintenance cost follows the size of the site and how often it changes. With an admin panel you update prices and menus yourself, so most small businesses need no monthly maintenance fee at all. Technical support is free for 30 days after launch.",
+      },
+      {
+        q: "How much does an ecommerce website cost in 2026?",
+        a: "Published 2026 price guides put ecommerce sites clearly above corporate sites because payment infrastructure, product management and shipping integration are added. Once product count and the payment flow are clear, the exact price is quoted in writing.",
+      },
+      {
+        q: "What are web design prices in Ankara?",
+        a: "I work from Istanbul and build sites remotely for businesses across Turkey, Ankara included. Price follows scope, not city, so an Ankara business is quoted from the same published packages.",
+      },
+      {
         q: "How much does a website cost in Turkey?",
         a: "According to the 2026 guides, a one-page site starts at 5,000 TL, a template-based corporate site at 15,000 TL, and a custom-designed corporate site at 50,000 TL. My starting prices: one-page and restaurant sites from $350, corporate and multi-language sites from $750, custom software from $1,400+.",
       },
@@ -508,6 +564,34 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     ],
     faqTitle: "أسئلة شائعة",
     faqs: [
+      {
+        q: "كم تكلفة موقع شركة صغيرة في تركيا؟",
+        a: "للمشروع الصغير، الموقع من صفحة واحدة أو قائمة QR يدخل في باقة البداية، والموقع متعدد الصفحات واللغات يدخل في باقة الشركات. الرقم الدقيق يثبت كتابة على واتساب بعد وضوح الصفحات واللغات ومزايا مثل الطلب أو الحجز.",
+      },
+      {
+        q: "كم تكلفة صفحة هبوط في تركيا؟",
+        a: "صفحة الهبوط لمنتج واحد أو خدمة واحدة داخل باقة البداية. إضافة لغات متعددة أو دفع أو حجز مواعيد تحرك السعر مع النطاق، ويعرض دائما كتابة أولا.",
+      },
+      {
+        q: "كم تكلفة موقع مطعم في تركيا؟",
+        a: "قائمة QR وموقع صفحة واحدة وطلب واتساب هي باقة البداية. منصة مطعم متعددة الفروع واللغات مع لوحة تحكم هي باقة الشركات. مطاعم Kardeşler Kebap وLucky Sushi وUlaş Balıkçılık تعمل مباشرة على منصات بنيتها.",
+      },
+      {
+        q: "كم تكلفة تجديد موقع إلكتروني في تركيا؟",
+        a: "سعر التجديد يعتمد على حجم المحتوى المنقول وعدد الصفحات واللغات وإضافة تدفقات طلب أو حجز. عناوينك القديمة تحفظ بإعادة توجيه حتى لا يضيع حضورك في جوجل.",
+      },
+      {
+        q: "كم تكلفة صيانة موقع إلكتروني في تركيا؟",
+        a: "تكلفة الصيانة تتبع حجم الموقع وعدد مرات تغييره. مع لوحة تحكم تحدث الأسعار والقوائم بنفسك، فأغلب المشاريع الصغيرة لا تحتاج رسم صيانة شهري أصلا. الدعم الفني مجاني 30 يوما بعد الإطلاق.",
+      },
+      {
+        q: "كم تكلفة موقع تجارة إلكترونية في 2026؟",
+        a: "أدلة أسعار 2026 المنشورة تضع مواقع التجارة الإلكترونية فوق مواقع الشركات بوضوح لأن الدفع وإدارة المنتجات والشحن تضاف. بعد وضوح عدد المنتجات وتدفق الدفع يعرض السعر الدقيق كتابة.",
+      },
+      {
+        q: "ما أسعار تصميم المواقع في أنقرة؟",
+        a: "أعمل من إسطنبول وأبني مواقع عن بعد لمشاريع في كل تركيا، وأنقرة منها. السعر يتبع النطاق لا المدينة، فمشروع أنقرة يسعر من نفس الباقات المنشورة.",
+      },
       {
         q: "كم تكلفة موقع إلكتروني في تركيا؟",
         a: "وفق أدلة 2026، تبدأ الصفحة الواحدة من 5,000 ليرة، وموقع الشركات المبني على قالب من 15,000 ليرة، وموقع الشركات بتصميم مخصص من 50,000 ليرة. أسعاري: الصفحة الواحدة ومواقع المطاعم من 350 دولاراً، ومواقع الشركات متعددة اللغات من 750 دولاراً، والبرمجيات المخصصة من 1,400 دولار فأكثر.",
