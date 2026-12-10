@@ -262,7 +262,7 @@ export default async function PrStoryPage({
         {/* Breadcrumb */}
         <nav
           aria-label="breadcrumb"
-          className="px-5 md:px-20 lg:px-28 pt-24 md:pt-28 flex flex-wrap items-center gap-2 text-xs font-mono text-muted-foreground"
+          className="px-5 md:px-10 lg:px-12 pt-24 md:pt-28 flex flex-wrap items-center gap-2 text-xs font-mono text-muted-foreground"
         >
           <Link href={`/${safeLang}`} className="hover:text-accent transition-colors">
             {t.home}
@@ -281,7 +281,7 @@ export default async function PrStoryPage({
           </span>
         </nav>
 
-        <article className="longform px-5 md:px-20 lg:px-28 py-8 sm:py-12 max-w-4xl">
+        <article className="longform px-5 md:px-10 lg:px-12 py-8 sm:py-12 max-w-6xl mx-auto w-full">
           <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight text-foreground">
             {content.title}
           </h1>
@@ -473,7 +473,7 @@ export default async function PrStoryPage({
           </p>
         </article>
 
-        <div className="px-5 md:px-20 lg:px-28 pb-16 max-w-4xl">
+        <div className="px-5 md:px-10 lg:px-12 pb-16 max-w-6xl mx-auto w-full">
           <BuyerCTA lang={safeLang} page="case-study" slug={HUB_SLUG} contextTitle={content.title} />
         </div>
       </main>

@@ -68,7 +68,7 @@ export default async function FAQPage({
 
       <main className="min-h-screen bg-background text-foreground" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
         {/* Nav back link */}
-        <div className="px-5 sm:px-6 md:px-20 lg:px-28 pt-24 sm:pt-28">
+        <div className="px-5 sm:px-6 md:px-10 lg:px-12 pt-24 sm:pt-28">
           <Link
             href={`/${lang}`}
             className="text-xs font-mono uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors flex items-center gap-2"
@@ -78,7 +78,7 @@ export default async function FAQPage({
         </div>
 
         {/* Header */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
           <p className="text-xs font-mono uppercase tracking-widest text-accent mb-4 sm:mb-6">{data.faqHead}</p>
           <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight mb-5 sm:mb-6 text-foreground">
             {data.h1}
@@ -95,8 +95,8 @@ export default async function FAQPage({
         </section>
 
         {/* FAQ Groups */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20">
-          <div className="max-w-4xl space-y-12 sm:space-y-16">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20">
+          <div className="max-w-6xl mx-auto w-full space-y-12 sm:space-y-16">
             {data.groups.map((group: Group) => (
               <div key={group.category}>
                 <h2 className="section-label mb-6 sm:mb-8">
@@ -119,7 +119,7 @@ export default async function FAQPage({
         </section>
 
         {/* CTA */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-t border-border">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 border-t border-border">
           <div className="max-w-2xl">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-foreground">
               {data.stillQuestion}

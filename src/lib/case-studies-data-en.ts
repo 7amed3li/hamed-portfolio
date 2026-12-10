@@ -674,9 +674,9 @@ export const caseStudies: CaseStudy[] = [
         caption: "The Maslak 1453 branch, rated 4.9 on Google",
       },
       {
-        src: "/case-studies/ulas-balikcilik/mobile.jpg",
-        alt: "Ulaş Balıkçılık Cihangir branch",
-        caption: "The Cihangir branch on Liva Sk. No: 15/A, rated 4.8 on Google",
+        src: "/case-studies/ulas-balikcilik/cihangir.jpg",
+        alt: "Renovated interior of the Ulaş Balıkçılık Cihangir branch",
+        caption: "The renovated Cihangir branch on Liva Sk. No: 15/A, rated 4.8 on Google",
       },
     ],
   },

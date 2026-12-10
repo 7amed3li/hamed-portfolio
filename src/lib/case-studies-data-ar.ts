@@ -674,9 +674,9 @@ export const caseStudies: CaseStudy[] = [
         caption: "فرع ماسلاك 1453، تقييمه 4.9 على جوجل",
       },
       {
-        src: "/case-studies/ulas-balikcilik/mobile.jpg",
-        alt: "فرع Ulaş Balıkçılık في جيهانغير",
-        caption: "فرع جيهانغير في Liva Sk. No: 15/A، تقييمه 4.8 على جوجل",
+        src: "/case-studies/ulas-balikcilik/cihangir.jpg",
+        alt: "الداخلية المجددّة لفرع Ulaş Balıkçılık في جيهانغير",
+        caption: "فرع جيهانغير بعد التجديد في Liva Sk. No: 15/A، تقييمه 4.8 على جوجل",
       },
     ],
   },

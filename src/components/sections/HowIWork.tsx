@@ -13,9 +13,9 @@ export function HowIWork() {
   return (
     <section
       id="how-i-work"
-      className="py-16 md:py-24 lg:py-28 px-5 sm:px-8 md:px-20 lg:px-28 border-t border-border overflow-x-clip"
+      className="py-16 md:py-24 lg:py-28 px-5 sm:px-8 md:px-10 lg:px-12 border-t border-border overflow-x-clip"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto w-full">
         <div className="mb-8 md:mb-12">
           <div className="mb-4">
             <span className="section-label">{ui.eyebrow}</span>

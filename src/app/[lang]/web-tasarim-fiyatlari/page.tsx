@@ -74,7 +74,7 @@ export default async function PricingGuidePage({
         dir={safeLang === "ar" ? "rtl" : "ltr"}
       >
         {/* Nav back link */}
-        <div className="px-5 sm:px-6 md:px-20 lg:px-28 pt-24 sm:pt-28">
+        <div className="px-5 sm:px-6 md:px-10 lg:px-12 pt-24 sm:pt-28">
           <Link
             href={`/${safeLang}`}
             className="text-xs font-mono uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors flex items-center gap-2"
@@ -84,7 +84,7 @@ export default async function PricingGuidePage({
         </div>
 
         {/* Header */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
           <p className="text-xs font-mono uppercase tracking-widest text-accent mb-4 sm:mb-6">
             {data.eyebrow}
           </p>
@@ -121,8 +121,8 @@ export default async function PricingGuidePage({
         </section>
 
         {/* Market bands */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-4xl">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full">
             <h2 className="section-label mb-6 sm:mb-8">{data.marketTitle}</h2>
             <p className="text-base text-muted-foreground leading-relaxed mb-8">
               {data.marketIntro}
@@ -153,8 +153,8 @@ export default async function PricingGuidePage({
         </section>
 
         {/* My prices */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-4xl">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full">
             <h2 className="section-label mb-6 sm:mb-8">{data.myPricesTitle}</h2>
             <p className="text-base text-muted-foreground leading-relaxed mb-10">
               {data.myPricesIntro}
@@ -214,8 +214,8 @@ export default async function PricingGuidePage({
         </section>
 
         {/* Price factors */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-4xl">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full">
             <h2 className="section-label mb-6 sm:mb-8">{data.factorsTitle}</h2>
             <p className="text-base text-muted-foreground leading-relaxed mb-10">
               {data.factorsIntro}
@@ -236,8 +236,8 @@ export default async function PricingGuidePage({
         </section>
 
         {/* FAQ */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-4xl">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full">
             <h2 className="section-label mb-6 sm:mb-8">{data.faqTitle}</h2>
             <div className="space-y-6">
               {data.faqs.map((f) => (
@@ -255,7 +255,7 @@ export default async function PricingGuidePage({
         </section>
 
         {/* CTA */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20">
           <div className="max-w-2xl">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-foreground">
               {data.ctaTitle}

@@ -258,9 +258,9 @@ export function ProjectCostCalculator({
     <section
       id="calculator"
       dir={isRTL ? "rtl" : "ltr"}
-      className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-b border-border"
+      className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 border-b border-border"
     >
-      <div className="max-w-6xl space-y-10">
+      <div className="max-w-7xl mx-auto w-full space-y-10">
         <div>
           <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-secondary mb-3">
             <Calculator className="w-4 h-4 shrink-0" />

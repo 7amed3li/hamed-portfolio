@@ -224,7 +224,7 @@ export default async function ServicePage({
 
       <main className="min-h-screen bg-background text-foreground pb-20 md:pb-0" dir={isRTL ? "rtl" : "ltr"}>
         {/* Breadcrumb */}
-        <div className="px-5 sm:px-6 md:px-20 lg:px-28 pt-24 sm:pt-28 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
+        <div className="px-5 sm:px-6 md:px-10 lg:px-12 pt-24 sm:pt-28 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
           <Link href={`/${lang}`} className="hover:text-accent transition-colors">
             {ui.home}
           </Link>
@@ -237,8 +237,8 @@ export default async function ServicePage({
         </div>
 
         {/* Hero */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-4xl">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full">
             <p className="text-xs font-mono uppercase tracking-widest text-accent mb-4 sm:mb-6">
               {ui.serviceLabel}
             </p>
@@ -291,8 +291,8 @@ export default async function ServicePage({
         )}
 
         {/* Main Content */}
-        <div className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20">
-          <div className="max-w-6xl grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16">
+        <div className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20">
+          <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16">
             {/* Left: main info */}
             <div className="lg:col-span-2 space-y-12 sm:space-y-16">
               {/* For who */}
@@ -624,7 +624,7 @@ export default async function ServicePage({
         <FreeAuditOffer lang={lang} page="service" slug={slug} />
 
         {/* Bottom CTA */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-t border-border">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 border-t border-border">
           <div className="max-w-3xl">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-5 sm:mb-6 text-foreground">
               {ui.readyTitle}

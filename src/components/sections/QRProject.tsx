@@ -138,8 +138,8 @@ export function Projects() {
     lang === "ar" ? "أبرز المشاريع" : lang === "tr" ? "Seçilmiş Projeler" : "Featured Projects";
 
   return (
-    <section id="projects" className="px-5 sm:px-8 md:px-20 lg:px-28 border-t border-border relative pt-16 md:pt-24 lg:pt-28 pb-16 lg:pb-28">
-      <div className="max-w-6xl mx-auto mb-6 lg:mb-10 relative z-10">
+    <section id="projects" className="px-5 sm:px-8 md:px-10 lg:px-12 border-t border-border relative pt-16 md:pt-24 lg:pt-28 pb-16 lg:pb-28">
+      <div className="max-w-7xl mx-auto w-full mb-6 lg:mb-10 relative z-10">
         <p className="section-label mb-4">{eyebrow}</p>
         <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight uppercase text-foreground">
           {heading}

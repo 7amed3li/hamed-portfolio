@@ -674,9 +674,9 @@ export const caseStudies: CaseStudy[] = [
         caption: "Google'da 4.9 puanlı Maslak 1453 şubesi",
       },
       {
-        src: "/case-studies/ulas-balikcilik/mobile.jpg",
-        alt: "Ulaş Balıkçılık Cihangir şubesi",
-        caption: "Liva Sk. No: 15/A'daki Cihangir şubesi, Google'da 4.8 puanlı",
+        src: "/case-studies/ulas-balikcilik/cihangir.jpg",
+        alt: "Ulaş Balıkçılık yenilenen Cihangir şubesi iç mekânı",
+        caption: "Yenilenen Cihangir şubesi, Liva Sk. No: 15/A, Google'da 4.8 puanlı",
       },
     ],
   },

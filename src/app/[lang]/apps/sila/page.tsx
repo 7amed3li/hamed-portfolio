@@ -210,7 +210,7 @@ export default async function SilaAppPage({
 
       <main className="min-h-screen bg-background text-foreground" dir={isRTL ? "rtl" : "ltr"}>
         {/* ───── Breadcrumb ───── */}
-        <div className="px-5 sm:px-6 md:px-20 lg:px-28 pt-24 sm:pt-28 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
+        <div className="px-5 sm:px-6 md:px-10 lg:px-12 pt-24 sm:pt-28 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
           <Link
             href={`/${lang}`}
             className="hover:text-accent transition-colors"
@@ -224,8 +224,8 @@ export default async function SilaAppPage({
         </div>
 
         {/* ───── HERO SECTION ───── */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-5xl flex flex-col md:flex-row items-start gap-8 md:gap-16">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full flex flex-col md:flex-row items-start gap-8 md:gap-16">
             {/* App Icon */}
             <div className="flex-shrink-0">
               <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-[24px] sm:rounded-[32px] overflow-hidden border border-border/50 bg-white flex items-center justify-center p-2.5 sm:p-3 shadow-2xl shadow-accent/10">
@@ -311,8 +311,8 @@ export default async function SilaAppPage({
         </section>
 
         {/* ───── FEATURES GRID ───── */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-5xl">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full">
             <h2 className="section-label mb-4">
               {data.featuresLabel}
             </h2>
@@ -352,9 +352,9 @@ export default async function SilaAppPage({
         {/* ───── VIDEOS SECTION ───── */}
         <section
           id="videos"
-          className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border"
+          className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border"
         >
-          <div className="max-w-5xl">
+          <div className="max-w-6xl mx-auto w-full">
             <h2 className="section-label mb-4">
               {data.videosLabel}
             </h2>
@@ -401,8 +401,8 @@ export default async function SilaAppPage({
         </section>
 
         {/* ───── TECH STACK ───── */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-5xl">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full">
             <h2 className="section-label mb-4">
               {data.techLabel}
             </h2>
@@ -424,7 +424,7 @@ export default async function SilaAppPage({
         </section>
 
         {/* ───── BOTTOM CTA ───── */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 md:py-24">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 md:py-24">
           <div className="max-w-3xl">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-5 sm:mb-6 text-foreground">
               {data.ctaTitle}

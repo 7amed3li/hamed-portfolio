@@ -273,7 +273,7 @@ export function PricingTiers({
     <section
       id="pricing"
       dir={isRTL ? "rtl" : "ltr"}
-      className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-b border-border bg-surface/40"
+      className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 border-b border-border bg-surface/40"
     >
       <div className="max-w-6xl">
         <p className="section-label mb-4">{copy.label}</p>

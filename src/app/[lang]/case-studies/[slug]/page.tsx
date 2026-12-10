@@ -241,7 +241,7 @@ export default async function CaseStudyPage({
 
       <main className="min-h-screen bg-background text-foreground" dir={isRTL ? "rtl" : "ltr"}>
         {/* Breadcrumb */}
-        <div className="px-5 md:px-20 lg:px-28 pt-24 md:pt-28 flex flex-wrap items-center gap-2 text-xs font-mono text-muted-foreground">
+        <div className="px-5 md:px-10 lg:px-12 pt-24 md:pt-28 flex flex-wrap items-center gap-2 text-xs font-mono text-muted-foreground">
           <Link href={`/${lang}`} className="hover:text-accent transition-colors">
             {ui.home}
           </Link>
@@ -254,8 +254,8 @@ export default async function CaseStudyPage({
         </div>
 
         {/* Hero */}
-        <section className="px-5 md:px-20 lg:px-28 py-8 sm:py-12 md:py-20 border-b border-border">
-          <div className="max-w-4xl">
+        <section className="px-5 md:px-10 lg:px-12 py-8 sm:py-12 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full">
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <p className="text-xs font-mono uppercase tracking-widest text-accent">
                 {ui.caseStudyLabel} · {cs.year}
@@ -313,8 +313,8 @@ export default async function CaseStudyPage({
         </section>
 
         {/* Content */}
-        <div className="px-5 md:px-20 lg:px-28 py-12 md:py-20">
-          <div className="longform max-w-4xl space-y-12 md:space-y-16">
+        <div className="px-5 md:px-10 lg:px-12 py-12 md:py-20">
+          <div className="longform max-w-6xl mx-auto w-full space-y-12 md:space-y-16">
             {/* Problem */}
             <div>
               <h2 className="section-label mb-5">
@@ -445,15 +445,19 @@ export default async function CaseStudyPage({
                     return (
                       <div
                         key={img.src}
-                        className={`border border-border bg-surface overflow-hidden group hover:border-accent/50 transition-colors flex flex-col justify-between ${
+                        className={`border border-border bg-surface overflow-hidden group hover:border-accent/50 transition-colors flex flex-col ${
                           idx === 0 ? "md:col-span-2" : ""
                         }`}
                       >
                         <div
-                          className={`relative w-full overflow-hidden flex items-center justify-center ${
+                          className={`relative w-full overflow-hidden flex-1 ${
+                            idx === 0
+                              ? "aspect-video"
+                              : "aspect-[4/3] md:aspect-auto md:min-h-[360px]"
+                          } ${
                             isMobile
-                              ? "aspect-[4/3] md:aspect-auto md:min-h-[380px] p-4 bg-gradient-to-b from-[#141414] to-[#0a0a0a]"
-                              : "aspect-video bg-muted/20"
+                              ? "bg-gradient-to-b from-[#141414] to-[#0a0a0a]"
+                              : "bg-muted/20"
                           }`}
                         >
                           {isMobile ? (
@@ -463,7 +467,7 @@ export default async function CaseStudyPage({
                               alt={img.alt}
                               loading="lazy"
                               decoding="async"
-                              className="w-full h-full transition-transform duration-500 group-hover:scale-[1.02] object-contain max-h-[340px] drop-shadow-[0_12px_24px_rgba(0,0,0,0.85)] rounded-lg border border-white/10"
+                              className="absolute inset-0 m-auto w-auto h-auto max-w-[calc(100%-2rem)] max-h-[calc(100%-2rem)] transition-transform duration-500 group-hover:scale-[1.02] object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.85)] rounded-lg border border-white/10"
                             />
                           ) : (
                             <Image
@@ -475,7 +479,7 @@ export default async function CaseStudyPage({
                                   ? "(max-width: 768px) 100vw, 1100px"
                                   : "(max-width: 768px) 100vw, 540px"
                               }
-                              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                              className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
                             />
                           )}
                         </div>

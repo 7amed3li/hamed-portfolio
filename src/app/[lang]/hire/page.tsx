@@ -155,7 +155,7 @@ export default async function HirePage({
 
       <main className="min-h-screen bg-background text-foreground" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="px-5 sm:px-6 md:px-20 lg:px-28 pt-24 sm:pt-28 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
+        <nav aria-label="Breadcrumb" className="px-5 sm:px-6 md:px-10 lg:px-12 pt-24 sm:pt-28 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
           <Link href={`/${lang}`} className="hover:text-accent transition-colors">
             {lang === "ar" ? "الرئيسية" : lang === "tr" ? "Ana Sayfa" : "Home"}
           </Link>
@@ -163,7 +163,7 @@ export default async function HirePage({
           <span className="text-foreground">{lang === "ar" ? "وظّفني" : lang === "tr" ? "Hizmetler" : "Hire"}</span>
         </nav>
         {/* Nav back link */}
-        <div className="px-5 sm:px-6 md:px-20 lg:px-28 pt-6">
+        <div className="px-5 sm:px-6 md:px-10 lg:px-12 pt-6">
           <Link
             href={`/${lang}`}
             className="text-xs font-mono uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors flex items-center gap-2"
@@ -173,8 +173,8 @@ export default async function HirePage({
         </div>
 
         {/* Hero */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 md:py-28 border-b border-border">
-          <div className="max-w-4xl">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 md:py-28 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full">
             <p className="text-xs font-mono uppercase tracking-widest text-accent mb-4 sm:mb-6">
               {data.availableForHire}
             </p>
@@ -211,7 +211,7 @@ export default async function HirePage({
         {/* Stats */}
         <ClientTrustBar lang={lang} />
 
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 border-b border-border">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 border-b border-border">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-10">
             {data.stats.map((s: { value: string; label: string }) => (
               <div key={s.label}>
@@ -225,7 +225,7 @@ export default async function HirePage({
         </section>
 
         {/* Who is Hamed */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-b border-border">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 border-b border-border">
           <div className="max-w-3xl">
             <p className="section-label mb-6">
               {data.whoIs}
@@ -250,7 +250,7 @@ export default async function HirePage({
         </section>
 
         {/* Services Grid */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-b border-border">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 border-b border-border">
           <p className="section-label mb-4">
             {data.whatCanBuild}
           </p>
@@ -287,7 +287,7 @@ export default async function HirePage({
         </section>
 
         {/* Why Hire Hamed */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-b border-border">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 border-b border-border">
           <div className="max-w-3xl">
             <p className="section-label mb-6">
               {data.whyHire}
@@ -310,7 +310,7 @@ export default async function HirePage({
         </section>
 
         {/* Local Proof: Istanbul Clients */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-b border-border">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 border-b border-border">
           <p className="section-label mb-4">
             {data.localProof}
           </p>
@@ -344,7 +344,7 @@ export default async function HirePage({
         </section>
 
         {/* Freelancer vs Agency Comparison */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-b border-border">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 border-b border-border">
           <p className="section-label mb-4">
             {comparison.label}
           </p>
@@ -392,7 +392,7 @@ export default async function HirePage({
         </section>
 
         {/* Work Stories */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-b border-border">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 border-b border-border">
           <p className="section-label mb-4">
             {stories.label}
           </p>
@@ -402,7 +402,7 @@ export default async function HirePage({
           <p className="text-base text-muted-foreground leading-relaxed max-w-3xl mb-10 sm:mb-14">
             {stories.intro}
           </p>
-          <div className="space-y-6 sm:space-y-8 max-w-4xl">
+          <div className="space-y-6 sm:space-y-8 max-w-6xl mx-auto w-full">
             {stories.stories.map((story) => (
               <article
                 key={story.href ?? story.name}
@@ -441,7 +441,7 @@ export default async function HirePage({
           <p className="text-base text-muted-foreground leading-relaxed max-w-3xl mb-10">
             {stories.appsIntro}
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 max-w-4xl">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 max-w-6xl mx-auto w-full">
             {stories.appStories.map((story) => (
               <article
                 key={story.href}
@@ -471,7 +471,7 @@ export default async function HirePage({
         </section>
 
         {/* FAQ */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 border-b border-border">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 border-b border-border">
           <p className="section-label mb-6">
             {data.commonQuestions}
           </p>
@@ -522,7 +522,7 @@ export default async function HirePage({
 
         <FreeAuditOffer lang={lang} page="hire" />
 
-        <p className="px-5 sm:px-6 md:px-20 lg:px-28 pb-14 sm:pb-20 text-sm sm:text-base text-muted-foreground leading-relaxed">
+        <p className="px-5 sm:px-6 md:px-10 lg:px-12 pb-14 sm:pb-20 text-sm sm:text-base text-muted-foreground leading-relaxed">
           {lang === 'ar' ? (
             <>
               تحب ترى الأرقام أولاً؟ اقرأ دليل{' '}
@@ -550,7 +550,7 @@ export default async function HirePage({
           )}
         </p>
 
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-16 sm:py-24">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-16 sm:py-24">
           <div className="max-w-3xl">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-5 sm:mb-6 text-foreground">
               {data.readyToStart}

@@ -213,7 +213,7 @@ export default async function HamedPrintAppPage({
 
       <main className="min-h-screen bg-background text-foreground" dir={isRTL ? "rtl" : "ltr"}>
         {/* ───── Breadcrumb ───── */}
-        <div className="px-5 sm:px-6 md:px-20 lg:px-28 pt-24 sm:pt-28 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
+        <div className="px-5 sm:px-6 md:px-10 lg:px-12 pt-24 sm:pt-28 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
           <Link
             href={`/${lang}`}
             className="hover:text-accent transition-colors"
@@ -227,8 +227,8 @@ export default async function HamedPrintAppPage({
         </div>
 
         {/* ───── HERO SECTION ───── */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-5xl flex flex-col md:flex-row items-start gap-8 md:gap-16">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full flex flex-col md:flex-row items-start gap-8 md:gap-16">
             {/* App Icon */}
             <div className="flex-shrink-0">
               <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-[24px] sm:rounded-[32px] overflow-hidden border border-border/50 bg-white flex items-center justify-center p-2.5 sm:p-3 shadow-2xl shadow-accent/10">
@@ -313,9 +313,9 @@ export default async function HamedPrintAppPage({
         {/* ───── PRODUCT VIDEO ───── */}
         <section
           id="video"
-          className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border"
+          className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border"
         >
-          <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 md:grid-cols-[1fr_auto] md:gap-14 lg:gap-20">
+          <div className="mx-auto grid max-w-6xl w-full grid-cols-1 items-center gap-10 md:grid-cols-[1fr_auto] md:gap-14 lg:gap-20">
             <div className="max-w-xl">
               <h2 className="section-label mb-4">{data.videoLabel}</h2>
               <p className="flex items-start gap-3 font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-5">
@@ -352,8 +352,8 @@ export default async function HamedPrintAppPage({
         </section>
 
         {/* ───── FEATURES GRID ───── */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-5xl">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full">
             <h2 className="section-label mb-4">
               {data.featuresLabel}
             </h2>
@@ -393,9 +393,9 @@ export default async function HamedPrintAppPage({
         {/* ───── SETUP STEPS ───── */}
         <section
           id="setup"
-          className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border"
+          className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border"
         >
-          <div className="max-w-5xl">
+          <div className="max-w-6xl mx-auto w-full">
             <h2 className="section-label mb-4">
               {data.howLabel}
             </h2>
@@ -430,8 +430,8 @@ export default async function HamedPrintAppPage({
         </section>
 
         {/* ───── SAMPLE TICKET ───── */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-5xl flex flex-col md:flex-row items-start gap-10 md:gap-16">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full flex flex-col md:flex-row items-start gap-10 md:gap-16">
             <div className="flex-1">
               <h2 className="section-label mb-4">
                 {data.ticketLabel}
@@ -473,8 +473,8 @@ export default async function HamedPrintAppPage({
         </section>
 
         {/* ───── COMPARISON ───── */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-5xl">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full">
             <h2 className="section-label mb-4">
               {data.compareLabel}
             </h2>
@@ -516,8 +516,8 @@ export default async function HamedPrintAppPage({
         </section>
 
         {/* ───── WHAT IS NEW ───── */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-5xl">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full">
             <h2 className="section-label mb-4">
               {data.newsLabel}
             </h2>
@@ -539,8 +539,8 @@ export default async function HamedPrintAppPage({
         </section>
 
         {/* ───── FAQ ───── */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-5xl">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full">
             <h2 className="section-label mb-4">
               {data.faqLabel}
             </h2>
@@ -548,7 +548,7 @@ export default async function HamedPrintAppPage({
               {data.faqHeading}
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 max-w-5xl">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 max-w-6xl">
               {data.faq.map((item, i) => (
                 <div key={i}>
                   <h3 className="text-base font-bold text-foreground mb-2">
@@ -564,8 +564,8 @@ export default async function HamedPrintAppPage({
         </section>
 
         {/* ───── TECH STACK ───── */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border">
-          <div className="max-w-5xl">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full">
             <h2 className="section-label mb-4">
               {data.techLabel}
             </h2>
@@ -587,7 +587,7 @@ export default async function HamedPrintAppPage({
         </section>
 
         {/* ───── BOTTOM CTA ───── */}
-        <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-14 sm:py-20 md:py-24">
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 md:py-24">
           <div className="max-w-3xl">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-5 sm:mb-6 text-foreground">
               {data.ctaTitle}

@@ -51,7 +51,7 @@ export function ClientTrustBar({ lang }: { lang: string }) {
       dir={isRTL ? "rtl" : "ltr"}
       className="px-5 sm:px-6 md:px-14 lg:px-24 py-6 sm:py-7 border-b border-border/60 bg-background"
     >
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3.5 md:gap-8">
+      <div className="max-w-7xl mx-auto w-full flex flex-col md:flex-row md:items-center md:justify-between gap-3.5 md:gap-8">
         <p className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground/70 shrink-0">
           {label}
         </p>

@@ -160,9 +160,9 @@ export function Hero() {
   return (
     <section
       ref={heroRef}
-      className="flex flex-col justify-center px-5 sm:px-6 md:px-14 lg:px-24 pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 relative overflow-hidden"
+      className="flex flex-col justify-center px-5 sm:px-6 md:px-10 lg:px-12 pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 relative overflow-hidden"
     >
-      <div className="relative z-10 max-w-6xl mx-auto w-full">
+      <div className="relative z-10 max-w-7xl mx-auto w-full">
         {/* Dual-Audience Positioning Line (Recruiters + B2B Clients) */}
         <div className="hero-copy inline-flex items-center gap-2.5 ps-3 py-0.5 mb-5 sm:mb-6 border-s-2 border-accent text-[11px] sm:text-xs font-mono text-muted-foreground max-w-full">
           <span className="leading-snug">

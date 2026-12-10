@@ -173,7 +173,7 @@ export function ProjectProofStrip({ lang }: { lang: string }) {
   const isRTL = l === "ar";
 
   return (
-    <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 border-b border-border">
+    <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 border-b border-border">
       <div className="max-w-6xl">
         <p className="text-xs font-mono uppercase tracking-widest text-accent mb-4">
           {t.proofLabel}
@@ -233,7 +233,7 @@ export function HowItWorks({ lang }: { lang: string }) {
   const t = copy[l];
 
   return (
-    <section className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 border-b border-border">
+    <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 border-b border-border">
       <div className="max-w-6xl">
         <p className="text-xs font-mono uppercase tracking-widest text-accent mb-4">
           {t.stepsLabel}
