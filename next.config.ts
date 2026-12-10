@@ -39,6 +39,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  images: {
+    // Keep optimized variants cached for 30 days so repeat views do not
+    // re-run image transformations.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+  },
   turbopack: {
     root: __dirname,
   },
@@ -48,6 +53,19 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      // Long CDN/browser cache for public static asset folders. These
+      // files change rarely and a redeploy refreshes the CDN copy.
+      ...["/apps/:path*", "/case-studies/:path*", "/ad-images/:path*", "/static/:path*"].map(
+        (source) => ({
+          source,
+          headers: [
+            {
+              key: "Cache-Control",
+              value: "public, max-age=2592000, stale-while-revalidate=86400",
+            },
+          ],
+        })
+      ),
     ];
   },
   async redirects() {

@@ -1,6 +1,9 @@
 import { posts } from '#site/content';
 import { sortPosts } from '@/lib/blog';
 
+// Feed content only changes on deploy, so prerender it statically.
+export const dynamic = 'force-static';
+
 export async function GET() {
   // Get language from the URL if possible, default to en
   // But standard RSS is usually per language. Let's do a unified one or language specific.

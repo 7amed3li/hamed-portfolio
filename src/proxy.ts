@@ -53,7 +53,9 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
+  // CPU saving: only page-like paths need the locale redirect. Any path
+  // with a file extension is a static asset served by the CDN.
   matcher: [
-    "/((?!_next|static|api|apps|case-studies|ad-images|\\.well-known|icon\\.png|logo\\.png|robots\\.txt|sitemap\\.xml|rss\\.xml|llms\\.txt|llms-full\\.txt|google25a857f9c98e0560\\.html|BingSiteAuth\\.xml|8f4c2e19a7b64d309e51c8a2f7b4d6e3\\.txt|favicon\\.ico|Hamed_Mohamed_CV_EN\\.pdf|Hamed_Mohamed_CV_TR\\.pdf).*)",
+    "/((?!_next|static|api|apps|case-studies|ad-images|\\.well-known|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|txt|xml|json|pdf|html|woff|woff2|css|js|map)$).*)",
   ],
 };
