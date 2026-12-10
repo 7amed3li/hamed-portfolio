@@ -315,16 +315,27 @@ export default async function HamedPrintAppPage({
           id="video"
           className="px-5 sm:px-6 md:px-20 lg:px-28 py-12 sm:py-16 md:py-20 border-b border-border"
         >
-          <div className="max-w-5xl grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-10 md:gap-16">
-            <div>
+          <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 md:grid-cols-[1fr_auto] md:gap-14 lg:gap-20">
+            <div className="max-w-xl">
               <h2 className="section-label mb-4">{data.videoLabel}</h2>
-              <p className="flex items-start gap-3 font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-6">
+              <p className="flex items-start gap-3 font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-5">
                 <Play className="mt-1 h-8 w-8 shrink-0 text-foreground" aria-hidden="true" />
                 <span>{data.videoHeading}</span>
               </p>
+              <p className="text-base leading-relaxed text-muted-foreground mb-7">
+                {data.videoIntro}
+              </p>
+              <ul className="space-y-3">
+                {data.videoBullets.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-3 text-foreground">
+                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-foreground" aria-hidden="true" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <figure className="w-full max-w-[360px] justify-self-center md:justify-self-end">
+            <figure className="w-full max-w-[360px] justify-self-center md:w-[315px] md:max-w-none lg:w-[340px]">
               <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl border border-border bg-black shadow-2xl shadow-black/30">
                 <LiteYouTubeEmbed
                   videoId={HAMEDPRINT_VIDEO_ID}

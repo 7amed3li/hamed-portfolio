@@ -42,6 +42,8 @@ export type HamedPrintAppData = {
   videoHeading: string;
   videoCaption: string;
   videoPlayLabel: string;
+  videoIntro: string;
+  videoBullets: string[];
   featuresLabel: string;
   featuresHeading: string;
   features: HamedPrintFeature[];
@@ -118,6 +120,13 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     videoCaption:
       "A 41 second look at a WhatsApp order landing on the kitchen printer while the phone stays untouched.",
     videoPlayLabel: "Play the HamedPrint video",
+    videoIntro:
+      "Peak hour is exactly when orders get missed: the phone buzzes, everyone is busy, and the kitchen never sees the order. This short video shows the whole flow, from the WhatsApp message landing to the ticket coming out of the printer.",
+    videoBullets: [
+      "No one has to watch the phone during the rush",
+      "Works with the thermal printer already in your kitchen",
+      "No expensive POS system, just the shop phone and the app",
+    ],
     featuresLabel: "What it does",
     featuresHeading: "One job, done properly",
     features: [
@@ -321,6 +330,13 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     videoCaption:
       "فيديو 41 ثانية بيوريك طلب واتساب وهو بيطلع من طابعة المطبخ والتليفون محدش لمسه.",
     videoPlayLabel: "شغل فيديو HamedPrint",
+    videoIntro:
+      "ساعة الذروة هي بالظبط الوقت اللي الطلبات بتضيع فيه: التليفون بيرن، وكل الناس مشغولة، والمطبخ مبيشوفش الطلب أصلاً. الفيديو القصير ده بيوريك الرحلة كلها، من وصول رسالة الواتساب لحد خروج الفاتورة من الطابعة.",
+    videoBullets: [
+      "محدش محتاج يراقب التليفون وقت الزحمة",
+      "بيشتغل على الطابعة الحرارية اللي عندك في المطبخ",
+      "من غير نظام POS غالي، بس موبايل المحل والتطبيق",
+    ],
     featuresLabel: "بيعمل إيه",
     featuresHeading: "شغلانة واحدة، معمولة صح",
     features: [
@@ -523,6 +539,13 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     videoCaption:
       "41 saniyelik videoda WhatsApp siparişinin, telefona kimse dokunmadan mutfak yazıcısından çıkışını izleyin.",
     videoPlayLabel: "HamedPrint videosunu oynat",
+    videoIntro:
+      "Siparişlerin kaçtığı an tam da yoğun saattir: telefon çalar, herkes meşguldür ve mutfak siparişi hiç görmez. Bu kısa video, WhatsApp mesajının gelişinden fişin yazıcıdan çıkışına kadar tüm akışı gösteriyor.",
+    videoBullets: [
+      "Yoğun saatte kimse telefonu gözetlemek zorunda değil",
+      "Mutfağınızdaki termal yazıcıyla çalışır",
+      "Pahalı POS sistemi yok, sadece dükkan telefonu ve uygulama",
+    ],
     featuresLabel: "Ne yapar",
     featuresHeading: "Tek iş, düzgün yapılır",
     features: [
