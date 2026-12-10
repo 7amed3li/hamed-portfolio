@@ -116,10 +116,10 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "بنيت وأطلقت ثلاث منصات مطاعم عاملة في إسطنبول: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr، 960 صفحة ثابتة بـ 10 لغات، 6 عملات حية، وقاعدة PostgreSQL + Prisma 7 مع لوحة إدارة بـ Argon2)، و Lucky Sushi & Chinese (luckysushichinese.com.tr، 3 فروع في إسطنبول بـ 5 لغات مع توجيه الطلبات بالواتساب حسب الفرع)، و Kardeşler Cihangir (kardeslercihangir.com، 11 لغات، 6 عملات، وترحيل كامل من WordPress).",
+      "بنيت وأطلقت ثلاث منصات مطاعم عاملة في إسطنبول: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr، 960 صفحة ثابتة بـ 10 لغات، 6 عملات حية، وقاعدة PostgreSQL + Prisma 7 مع لوحة إدارة بـ Argon2)، و Lucky Sushi & Chinese (luckysushichinese.com.tr، 3 فروع في إسطنبول بـ 5 لغات مع توجيه الطلبات بالواتساب حسب الفرع)، و Kardeşler Cihangir (kardeslercihangir.com، 11 لغة، 6 عملات، وترحيل كامل من WordPress).",
     relatedReading: [
       { label: "هندسة منصات المطاعم متعددة الفروع: توجيه الطلبات بالفرع و960 صفحة سيو", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
-      { label: "منيو إلكتروني QR للمطاعم بدون عمولة تطبيقات: 11 لغات وطلب مباشر عبر واتساب", href: "/blog/qr-restaurant-menu-without-commissions" },
+      { label: "منيو إلكتروني QR للمطاعم بدون عمولة تطبيقات: 11 لغة وطلب مباشر عبر واتساب", href: "/blog/qr-restaurant-menu-without-commissions" },
       { label: "HamedPrint: طباعة طلبات واتساب أوتوماتيك على طابعة المطبخ", href: "/apps/hamedprint" },
     ],
     faq: [

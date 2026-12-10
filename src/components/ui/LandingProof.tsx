@@ -22,7 +22,7 @@ const projects: Project[] = [
     caseStudySlug: "kardesler-restaurant-platform",
     fact: {
       tr: "11 dil, 6 para biriminde fiyatlar ve komisyonsuz WhatsApp siparişi.",
-      ar: "11 لغات، أسعار بـ 6 عملات، وطلب واتساب بدون عمولة.",
+      ar: "11 لغة، أسعار بـ 6 عملات، وطلب واتساب بدون عمولة.",
       en: "11 languages, prices in 6 currencies, and commission-free WhatsApp ordering.",
     },
   },
