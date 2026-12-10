@@ -615,58 +615,98 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "ulas-balikcilik-platform",
     title: "Ulaş Balıkçılık: Two-Branch Fish Restaurant Platform",
-    metaTitle: "Ulaş Balıkçılık Case Study | Hamed Mohamed",
+    metaTitle: "Ulaş Balıkçılık Two-Branch Restaurant Platform Case Study | Hamed Mohamed",
     metaDescription:
-      "How Hamed Mohamed built ulasbalikcilik.com: a two-branch Istanbul fish restaurant platform with a 138-item menu, WhatsApp ordering and table reservations.",
-    category: "Full-Stack · Next.js · Restaurant Platform",
+      "How Hamed Mohamed built ulasbalikcilik.com: a two-branch Istanbul fish restaurant platform with a 138-item menu, WhatsApp ordering and table reservations direct to each branch, 10 languages and Restaurant JSON-LD local SEO.",
+    category: "Full-Stack · Next.js · Two-Branch Restaurant Platform",
     year: "2026",
-    tags: ["Next.js", "React", "2 Branches", "138-Item Menu", "WhatsApp Ordering", "Reservations", "JSON-LD SEO"],
+    tags: ["Next.js", "React", "2-Branch Routing", "138-Item Menu", "10 Languages", "WhatsApp Ordering", "Table Reservations", "JSON-LD Local SEO"],
     heroStat: { value: "2 Branches", label: "Cihangir 4.8 · Maslak 1453 4.9 on Google" },
     problem:
-      "Ulaş Balıkçılık runs two alcohol-free family fish restaurants in Istanbul, one in Cihangir and a newer one in Maslak 1453, both open until midnight. Guests needed one place to see the full menu, pick the right branch, reserve a table, and order without going through a marketplace that takes a commission on every order.",
+      "Ulaş Balıkçılık runs two alcohol-free family fish restaurants in Istanbul, both open until midnight: the established branch at Liva Sk. No: 15/A in Cihangir, Beyoğlu, and the new one at Ağaoğlu Maslak 1453. The branches share one kitchen concept but not an address, a phone line, directions, or a Google rating, so an order sent to the wrong branch lands in the wrong kitchen. The menu runs to 138 items and had to stay readable with photos and prices on a phone. Cihangir draws visitors from everywhere, so one language was never going to be enough. Routing orders through marketplace apps would have meant commission on every order and the guest relationship living inside someone else's platform. What the restaurant needed was one place that shows the full menu, sends each guest to the right branch, books tables, and delivers orders straight to the branch with no commission in between.",
     solution:
-      "Hamed built the complete platform with Next.js: a 138-item menu with photos and prices, branch pages for Cihangir (Liva Sk. No: 15/A) and Maslak 1453 with addresses, hours, and directions, WhatsApp ordering and table reservations routed to the chosen branch, and Restaurant structured data so Google shows each branch with its own rating and hours.",
+      "Hamed built the whole platform with Next.js. Branch data lives in one central configuration: address, phone, coordinates, opening hours and Google rating all read from a single source, so pages never contradict each other. The 138-item menu is live with categories, photos and prices, and every dish has its own page. Ordering starts with branch selection; the guest builds a basket and the order goes as a ready-made message to that branch's WhatsApp line. Table reservations travel the same way, with date and party size included. No app download, no account. The site runs in 10 languages, with Arabic and Persian fully right to left. On the Google side, each branch carries its own Restaurant structured data with its rating, hours and coordinates; the menu is marked up with Menu and MenuItem schema and common questions with FAQ schema. A guest opens the menu on their phone, picks a branch, and sends an order or a reservation to the right kitchen in one tap.",
+    architectureDecisions: [
+      {
+        decision: "Single-Source Branch Configuration",
+        tradeOff: "Instead of writing addresses, phone numbers and hours into every page, both branches' data lives in one configuration module; pages, schema and WhatsApp links all read from it.",
+        impact: "When a number or an opening hour changes, one place updates and no stale detail survives anywhere on the site.",
+      },
+      {
+        decision: "WhatsApp Ordering and Reservations Direct to Each Branch",
+        tradeOff: "Instead of commission-taking marketplace integrations and account-based checkout, the flow starts with branch selection and sends the order as a ready-made message to that branch's WhatsApp line.",
+        impact: "The restaurant pays no commission, guests order without installing an app, and orders never land in the wrong branch.",
+      },
+      {
+        decision: "Per-Branch Restaurant Schema and 10-Language Local SEO",
+        tradeOff: "Instead of one generic business record, each branch carries its own Restaurant data with its rating, hours and coordinates; the menu uses Menu schema and pages ship in 10 language routes.",
+        impact: "Google can show each branch with its own rating and location, and visiting guests read the menu and order in their own language.",
+      },
+    ],
     technologies: [
       "Next.js App Router",
       "React",
+      "Single-Source Branch Configuration",
       "138-Item Menu with Photos and Prices",
-      "Branch Pages with Directions",
-      "WhatsApp Ordering and Reservations",
-      "JSON-LD Restaurant Schema",
+      "Per-Dish Pages",
+      "WhatsApp Ordering Direct to Branch",
+      "WhatsApp Table Reservations",
+      "10 Languages (Arabic and Persian RTL)",
+      "JSON-LD Restaurant, Menu and FAQ Schema",
       "Vercel",
     ],
     results: [
       {
-        metric: "Two Branches, One Menu",
+        metric: "Two Branches, One Menu, Right Kitchen",
         description:
-          "Cihangir and Maslak 1453 share the same 138-item menu on the site, and every order or reservation goes to the branch the guest picked.",
+          "Cihangir and Maslak 1453 share the same 138-item menu; every order and reservation goes to the line of the branch the guest picked.",
       },
       {
         metric: "4.8 and 4.9 on Google",
         description:
-          "Cihangir holds 4.8 stars from 603 Google reviews and Maslak 1453 holds 4.9 from 363 reviews, verified on 10 December 2026.",
+          "Cihangir holds 4.8 from 603 Google reviews and Maslak 1453 holds 4.9 from 363, verified on 10 December 2026 and shown per branch on the site.",
       },
       {
-        metric: "Zero-Commission WhatsApp Orders",
+        metric: "Commission-Free WhatsApp Ordering",
         description:
-          "Guests order and reserve directly on WhatsApp with the branch, so no marketplace commission comes out of the restaurant's revenue.",
+          "Orders reach the branch without a marketplace in between, so no commission comes out of the restaurant's revenue and the guest relationship stays with the restaurant.",
       },
       {
-        metric: "Open Until Midnight, Clearly Stated",
+        metric: "Table Reservations Without an App",
         description:
-          "Both branches are alcohol-free family restaurants open until midnight, and the site states the hours and addresses plainly on every branch page.",
+          "The guest picks a date and party size and the reservation lands as a ready-made message on the branch's WhatsApp line; no account, no download.",
+      },
+      {
+        metric: "Menu and Ordering in 10 Languages",
+        description:
+          "Turkish, English, Arabic, Russian, Persian, French, German, Italian, Spanish and Chinese, with Arabic and Persian in a full right-to-left interface.",
+      },
+      {
+        metric: "Every Dish on Its Own Page",
+        description:
+          "Each of the 138 items has its own page with photo and price, and the menu is defined for Google with Menu and MenuItem schema.",
+      },
+      {
+        metric: "Open Until Midnight, Stated Plainly",
+        description:
+          "Both branches are alcohol-free family restaurants open until midnight; hours and addresses are written clearly on every branch page and in the structured data.",
       },
     ],
     clientProof:
-      "This is a live commercial website serving guests in Cihangir and Maslak at ulasbalikcilik.com, with the full menu, branch details, and WhatsApp ordering and reservations.",
-    cta: "Running a restaurant with more than one branch? Let Hamed build your ordering and reservation platform.",
+      "This is not a demo; it is a live commercial site serving guests in Cihangir and Maslak every day at ulasbalikcilik.com. The full menu, branch pages, WhatsApp ordering and table reservations are all in production, and the developer page is documented at ulasbalikcilik.com/tasarim-gelistirme.",
+    cta: "Running a restaurant with more than one branch? Let Hamed build your commission-free ordering and reservation platform.",
     liveUrl: "https://ulasbalikcilik.com",
-    statusBadge: "Live in Production",
+    statusBadge: "Live",
     images: [
       {
         src: "/case-studies/ulas-balikcilik/hero.jpg",
-        alt: "Ulaş Balıkçılık grilled fish served at the restaurant",
+        alt: "Grilled fish served at Ulaş Balıkçılık",
         caption: "Fresh fish at Ulaş Balıkçılık, Cihangir and Maslak 1453",
+      },
+      {
+        src: "/case-studies/ulas-balikcilik/cihangir.jpg",
+        alt: "Renovated dining hall at the Cihangir branch of Ulaş Balıkçılık",
+        caption: "The renovated Cihangir hall, Liva Sk. No: 15/A, rated 4.8 on Google",
       },
       {
         src: "/case-studies/ulas-balikcilik/menu.jpg",
@@ -674,9 +714,14 @@ export const caseStudies: CaseStudy[] = [
         caption: "The Maslak 1453 branch, rated 4.9 on Google",
       },
       {
-        src: "/case-studies/ulas-balikcilik/cihangir.jpg",
-        alt: "Renovated interior of the Ulaş Balıkçılık Cihangir branch",
-        caption: "The renovated Cihangir branch on Liva Sk. No: 15/A, rated 4.8 on Google",
+        src: "/case-studies/ulas-balikcilik/interior.jpg",
+        alt: "Window table inside the Cihangir branch of Ulaş Balıkçılık",
+        caption: "Sea-themed renovated interior at the Cihangir branch",
+      },
+      {
+        src: "/case-studies/ulas-balikcilik/storefront.jpg",
+        alt: "Ulaş Balıkçılık Cihangir sign and green awning",
+        caption: "The Cihangir branch sign facing the street",
       },
     ],
   },

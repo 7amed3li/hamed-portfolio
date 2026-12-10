@@ -615,51 +615,86 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "ulas-balikcilik-platform",
     title: "Ulaş Balıkçılık: İki Şubeli Balık Restoranı Platformu",
-    metaTitle: "Ulaş Balıkçılık Vaka Analizi | Hamed Mohamed",
+    metaTitle: "Ulaş Balıkçılık İki Şubeli Restoran Platformu Vaka Analizi | Hamed Mohamed",
     metaDescription:
-      "Hamed Mohamed, ulasbalikcilik.com'u nasıl yaptı: 138 çeşit menü, WhatsApp siparişi ve masa rezervasyonuyla iki şubeli İstanbul balık restoranı platformu.",
-    category: "Full-Stack · Next.js · Restoran Platformu",
+      "Hamed Mohamed'in ulasbalikcilik.com için geliştirdiği iki şubeli restoran platformu: 138 çeşit menü, şubeye doğrudan WhatsApp siparişi ve masa rezervasyonu, 10 dil ve Restaurant JSON-LD yerel SEO.",
+    category: "Full-Stack · Next.js · İki Şubeli Restoran Platformu",
     year: "2026",
-    tags: ["Next.js", "React", "2 Şube", "138 Çeşit Menü", "WhatsApp Siparişi", "Rezervasyon", "JSON-LD SEO"],
+    tags: ["Next.js", "React", "2 Şube Yönlendirme", "138 Çeşit Menü", "10 Dil", "WhatsApp Siparişi", "Masa Rezervasyonu", "JSON-LD Yerel SEO"],
     heroStat: { value: "2 Şube", label: "Cihangir 4.8 · Maslak 1453 4.9 Google puanı" },
     problem:
-      "Ulaş Balıkçılık, İstanbul'da ikisi de gece yarısına kadar açık, alkolsüz iki aile balık restoranı işletiyor: biri Cihangir'de, yenisi Maslak 1453'te. Misafirlerin menünün tamamını görebileceği, doğru şubeyi seçebileceği, masa ayırtabileceği ve her siparişten komisyon alan aracı platformlara girmeden sipariş verebileceği tek bir yere ihtiyacı vardı.",
+      "Ulaş Balıkçılık, İstanbul'da ikisi de gece yarısına kadar açık, alkolsüz iki aile balık restoranı işletiyor: köklü şube Beyoğlu Cihangir'de Liva Sk. No: 15/A adresinde, yeni şube Ağaoğlu Maslak 1453'te. İki şube aynı mutfağı paylaşsa da adresi, telefonu, yol tarifi ve Google puanı ayrı; misafir yanlış şubeye sipariş verirse yemek yanlış mutfağa düşer. Menü 138 çeşit ve fotoğraflı fiyatlarıyla telefonda okunabilir olmalıydı. Cihangir turistlerin yoğun olduğu bir semt, bu yüzden site tek dille sınırlı kalamazdı. Bir de siparişin aracı platformlara girmesi demek, her siparişten komisyon kesilmesi ve misafirle ilişkinin platformda kalması demekti. Restoranın ihtiyacı netti: menünün tamamını gösteren, misafiri doğru şubeye yönlendiren, masa ayırtan ve siparişi komisyonsuz doğrudan şubeye ulaştıran tek bir yer.",
     solution:
-      "Hamed platformun tamamını Next.js ile yaptı: fotoğraflı ve fiyatlı 138 çeşit menü, adres, saat ve yol tarifiyle Cihangir (Liva Sk. No: 15/A) ve Maslak 1453 şube sayfaları, seçilen şubeye giden WhatsApp siparişi ve masa rezervasyonu, ayrıca Google'ın her şubeyi kendi puanı ve saatiyle göstermesi için Restaurant yapılandırılmış verisi.",
+      "Hamed platformun tamamını Next.js ile yaptı. Şube bilgileri tek merkezî yapılandırma dosyasında toplandı: adres, telefon, koordinat, çalışma saatleri ve Google puanı tek kaynaktan besleniyor, sayfalar arasında çelişki çıkmıyor. 138 çeşit menü kategorileri, fotoğrafları ve fiyatlarıyla yayında; her yemeğin kendi sayfası var. Sipariş akışı şube seçimiyle başlıyor, misafir sepetini kuruyor ve sipariş hazır mesaj olarak seçtiği şubenin WhatsApp hattına gidiyor; masa rezervasyonu da aynı yolla, tarih ve kişi sayısıyla şubeye ulaşıyor. Uygulama indirmek yok, hesap açmak yok. Site 10 dilde çalışıyor, Arapça ve Farsça sağdan sola. Google tarafında her şube kendi Restaurant yapılandırılmış verisiyle, puanı, saati ve koordinatıyla tanımlı; menü Menu ve MenuItem şemasıyla işaretli, sık sorulan sorular FAQ şemasında. Sonuç: misafir telefondan menüyü açıyor, şubesini seçiyor, siparişini ya da rezervasyonunu tek dokunuşla doğru mutfağa gönderiyor.",
+    architectureDecisions: [
+      {
+        decision: "Tek Kaynaklı Şube Yapılandırması",
+        tradeOff: "Adres, telefon ve saatlerin her sayfaya ayrı yazılması yerine iki şubenin bütün verisi tek yapılandırma modülünde toplandı; sayfalar, şema ve WhatsApp bağlantıları aynı kaynaktan okuyor.",
+        impact: "Bir numara ya da saat değiştiğinde tek yer güncelleniyor; sitede eski numara ya da çelişen saat kalmıyor.",
+      },
+      {
+        decision: "Şubeye Doğrudan WhatsApp Sipariş ve Rezervasyon Akışı",
+        tradeOff: "Komisyon alan aracı platform entegrasyonu ve üyelikli sepet yerine şube seçimiyle başlayan, siparişi hazır mesaj olarak doğru şubenin WhatsApp hattına gönderen akış kuruldu.",
+        impact: "Restoran komisyon ödemiyor, misafir uygulama indirmeden sipariş veriyor, sipariş yanlış şubeye düşmüyor.",
+      },
+      {
+        decision: "Şube Bazlı Restaurant Şeması ve 10 Dilli Yerel SEO",
+        tradeOff: "Tek genel işletme kaydı yerine her şube kendi puanı, saati ve koordinatıyla ayrı Restaurant verisi taşıyor; menü Menu şemasıyla, sayfalar 10 dilde dil rotalarıyla sunuluyor.",
+        impact: "Google her şubeyi kendi puanı ve konumuyla gösterebiliyor; turist misafir menüyü kendi dilinde okuyup sipariş verebiliyor.",
+      },
+    ],
     technologies: [
       "Next.js App Router",
       "React",
+      "Tek Kaynaklı Şube Yapılandırması",
       "Fotoğraflı ve Fiyatlı 138 Çeşit Menü",
-      "Yol Tarifli Şube Sayfaları",
-      "WhatsApp Siparişi ve Rezervasyon",
-      "JSON-LD Restaurant Şeması",
+      "Yemek Bazlı Sayfalar",
+      "Şubeye Doğrudan WhatsApp Siparişi",
+      "WhatsApp Masa Rezervasyonu",
+      "10 Dil (Arapça ve Farsça RTL)",
+      "JSON-LD Restaurant, Menu ve FAQ Şeması",
       "Vercel",
     ],
     results: [
       {
-        metric: "İki Şube, Tek Menü",
+        metric: "İki Şube, Tek Menü, Doğru Mutfak",
         description:
-          "Cihangir ve Maslak 1453, sitede aynı 138 çeşit menüyü paylaşıyor; her sipariş ve rezervasyon, misafirin seçtiği şubeye gidiyor.",
+          "Cihangir ve Maslak 1453 aynı 138 çeşit menüyü paylaşıyor; sipariş ve rezervasyon, misafirin seçtiği şubenin hattına gidiyor.",
       },
       {
         metric: "Google'da 4.8 ve 4.9",
         description:
-          "Cihangir 603 Google yorumuyla 4.8, Maslak 1453 ise 363 yorumla 4.9 puana sahip; 10 Aralık 2026'da doğrulandı.",
+          "Cihangir 603 Google yorumuyla 4.8, Maslak 1453 ise 363 yorumla 4.9 puana sahip; 10 Aralık 2026'da doğrulandı ve sitede şube bazlı işleniyor.",
       },
       {
         metric: "Komisyonsuz WhatsApp Siparişi",
         description:
-          "Misafirler sipariş ve rezervasyonu doğrudan şubeyle WhatsApp üzerinden yapıyor; restoranın gelirinden aracı komisyonu kesilmiyor.",
+          "Sipariş aracı platformdan geçmeden doğrudan şubeye ulaşıyor; restoranın gelirinden komisyon kesilmiyor, misafir ilişkisi restoranda kalıyor.",
+      },
+      {
+        metric: "Uygulamasız Masa Rezervasyonu",
+        description:
+          "Misafir tarih ve kişi sayısını seçiyor, rezervasyon hazır mesaj olarak şubenin WhatsApp hattına düşüyor; hesap açmak ve uygulama indirmek yok.",
+      },
+      {
+        metric: "10 Dilde Menü ve Sipariş",
+        description:
+          "Türkçe, İngilizce, Arapça, Rusça, Farsça, Fransızca, Almanca, İtalyanca, İspanyolca ve Çince; Arapça ve Farsça tam sağdan sola arayüzle.",
+      },
+      {
+        metric: "Her Yemek Kendi Sayfasında",
+        description:
+          "138 çeşidin her biri fotoğrafı ve fiyatıyla kendi sayfasında; menü Google'da Menu ve MenuItem şemasıyla tanımlı.",
       },
       {
         metric: "Gece Yarısına Kadar Açık, Net Yazılı",
         description:
-          "İki şube de gece yarısına kadar açık alkolsüz aile restoranı; site saatleri ve adresleri her şube sayfasında açıkça yazıyor.",
+          "İki şube de gece yarısına kadar açık alkolsüz aile restoranı; saatler ve adresler her şube sayfasında ve yapılandırılmış veride açıkça yazıyor.",
       },
     ],
     clientProof:
-      "Bu, Cihangir ve Maslak'taki misafirlere ulasbalikcilik.com üzerinden hizmet veren canlı bir ticari site: menünün tamamı, şube bilgileri, WhatsApp siparişi ve rezervasyon yayında.",
-    cta: "Birden fazla şubesi olan bir restoran mı işletiyorsunuz? Sipariş ve rezervasyon platformunuzu Hamed yapsın.",
+      "Bu bir demo değil; Cihangir ve Maslak'taki misafirlere ulasbalikcilik.com üzerinden her gün hizmet veren canlı ticari site. Menünün tamamı, şube sayfaları, WhatsApp siparişi ve masa rezervasyonu yayında; geliştirici sayfası ulasbalikcilik.com/tasarim-gelistirme adresinde belgeli.",
+    cta: "Birden fazla şubesi olan bir restoran mı işletiyorsunuz? Komisyonsuz sipariş ve rezervasyon platformunuzu Hamed yapsın.",
     liveUrl: "https://ulasbalikcilik.com",
     statusBadge: "Yayında",
     images: [
@@ -669,14 +704,24 @@ export const caseStudies: CaseStudy[] = [
         caption: "Ulaş Balıkçılık'ta taze balık, Cihangir ve Maslak 1453",
       },
       {
+        src: "/case-studies/ulas-balikcilik/cihangir.jpg",
+        alt: "Ulaş Balıkçılık yenilenen Cihangir şubesi salonu",
+        caption: "Yenilenen Cihangir salonu, Liva Sk. No: 15/A, Google'da 4.8 puanlı",
+      },
+      {
         src: "/case-studies/ulas-balikcilik/menu.jpg",
         alt: "Ulaş Balıkçılık Maslak 1453 şubesi",
         caption: "Google'da 4.9 puanlı Maslak 1453 şubesi",
       },
       {
-        src: "/case-studies/ulas-balikcilik/cihangir.jpg",
-        alt: "Ulaş Balıkçılık yenilenen Cihangir şubesi iç mekânı",
-        caption: "Yenilenen Cihangir şubesi, Liva Sk. No: 15/A, Google'da 4.8 puanlı",
+        src: "/case-studies/ulas-balikcilik/interior.jpg",
+        alt: "Ulaş Balıkçılık Cihangir şubesi pencere kenarı masa",
+        caption: "Cihangir şubesinde deniz temalı yenilenen iç mekân",
+      },
+      {
+        src: "/case-studies/ulas-balikcilik/storefront.jpg",
+        alt: "Ulaş Balıkçılık Cihangir tabela ve yeşil tente",
+        caption: "Cihangir şubesi tabelası ve sokağa bakan cephesi",
       },
     ],
   },
