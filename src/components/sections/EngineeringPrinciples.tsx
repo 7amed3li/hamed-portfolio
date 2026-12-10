@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -14,7 +12,6 @@ import {
   ShieldCheck,
   UtensilsCrossed,
 } from "lucide-react";
-import { useLang } from "@/contexts/LanguageContext";
 import { servicesData } from "@/lib/services-data";
 
 const SERVICE_ICONS = [
@@ -30,8 +27,7 @@ const SERVICE_ICONS = [
   Building2,
 ];
 
-export function EngineeringPrinciples() {
-  const { lang } = useLang();
+export function EngineeringPrinciples({ lang }: { lang: "en" | "ar" | "tr" }) {
   const langServices = servicesData[lang] || servicesData.en;
 
   const ui = {
@@ -83,7 +79,7 @@ export function EngineeringPrinciples() {
           {langServices.map((s, index) => {
             const Icon = SERVICE_ICONS[index % SERVICE_ICONS.length];
             return (
-              <Link
+              <Link prefetch={false}
                 key={s.slug}
                 href={`/${lang}/services/${s.slug}`}
                 className="group p-5 sm:p-6 border border-border hover:border-secondary/70 transition-all duration-200 bg-surface rounded-[6px] flex flex-col justify-between"
@@ -110,7 +106,7 @@ export function EngineeringPrinciples() {
         </div>
 
         <div className="mt-10 md:mt-12 pt-6 border-t border-border/60 flex justify-start">
-          <Link
+          <Link prefetch={false}
             href={`/${lang}/hire`}
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider text-muted-foreground hover:text-accent transition-colors group"
           >

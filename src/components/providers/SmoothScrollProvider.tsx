@@ -1,45 +1,62 @@
 "use client";
 
-import { ReactNode, useEffect } from "react";
-import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect } from "react";
 
-gsap.registerPlugin(ScrollTrigger);
-
-export default function SmoothScrollProvider({
-  children,
-}: {
-  children: ReactNode;
-}) {
+/**
+ * Lenis smooth scrolling, desktop only, loaded on first wheel / pointer /
+ * key interaction. Lenis + GSAP are pure enhancement: importing them
+ * statically put both libraries in the home page's initial bundle and on
+ * the main thread during load, which was a measured TBT driver.
+ */
+export default function SmoothScrollProvider() {
   useEffect(() => {
-    // Disable Lenis on mobile devices to save battery, CPU, and hit 100/100 performance
     if (window.innerWidth < 768) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 2,
-    });
+    let destroyed = false;
+    let cleanup: (() => void) | undefined;
+    const events = ["wheel", "pointerdown", "keydown"] as const;
 
-    lenis.on("scroll", ScrollTrigger.update);
+    const start = async () => {
+      events.forEach((e) => window.removeEventListener(e, start));
+      const [{ default: Lenis }, { default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import("lenis"),
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
+      if (destroyed) return;
+      gsap.registerPlugin(ScrollTrigger);
 
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
+      const lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: "vertical",
+        gestureOrientation: "vertical",
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 2,
+      });
+
+      lenis.on("scroll", ScrollTrigger.update);
+      const tick = (time: number) => {
+        lenis.raf(time * 1000);
+      };
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+
+      cleanup = () => {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+      };
     };
 
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
+    events.forEach((e) => window.addEventListener(e, start, { passive: true, once: true }));
     return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      destroyed = true;
+      events.forEach((e) => window.removeEventListener(e, start));
+      cleanup?.();
     };
   }, []);
 
-  return <>{children}</>;
+  return null;
 }

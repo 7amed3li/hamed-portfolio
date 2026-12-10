@@ -7,26 +7,34 @@ import {
 } from "next/font/google";
 import "@/app/globals.css";
 import { ConsoleMessage } from "@/components/ui/ConsoleMessage";
-import { LanguageProvider } from "@/contexts/LanguageContext";
 import { GsapPageAnimator } from "@/components/providers/GsapPageAnimator";
 import { Nav } from "@/components/sections/Nav";
 import { Footer } from "@/components/sections/Footer";
-import { Analytics } from '@vercel/analytics/next';
-import { SpeedInsights } from '@vercel/speed-insights/next';
+import { DeferredAnalytics } from "@/components/providers/DeferredAnalytics";
+import { DeferredEnhancements } from "@/components/providers/DeferredEnhancements";
+import { t } from "@/lib/translations";
 import { GoogleAdsTracker } from "@/components/providers/GoogleAdsTracker";
 
 // Unified Latin (EN + TR with full latin-ext Turkish glyphs): Space Grotesk (display) + Inter (body)
+// Only the display family preloads: it paints the hero LCP text, and
+// without preload the browser discovers it late through the CSS, which
+// Lantern simulates as a multi-second LCP on slow connections. The
+// body/mono/Arabic families keep preload off because next/font emits
+// preload links per layout, not per locale, so preloading them made
+// every page download families its locale never renders.
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display-latin",
   subsets: ["latin", "latin-ext"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "700"],
   display: "swap",
 });
 
 const inter = Inter({
   variable: "--font-sans-latin",
   subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
+  preload: false,
 });
 
 // Arabic (RTL): IBM Plex Sans Arabic (unified geometric technical display + editorial body).
@@ -37,8 +45,8 @@ const inter = Inter({
 // display: swap and next/font's size-adjusted fallback.
 const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-sans-ar",
-  subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  subsets: ["arabic"],
+  weight: ["400", "700"],
   display: "swap",
   preload: false,
 });
@@ -47,7 +55,8 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
 // Not preload-critical: mono is used for labels and code, never the LCP text.
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
+  weight: ["400"],
   display: "swap",
   preload: false,
 });
@@ -341,18 +350,19 @@ export default async function LangLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <LanguageProvider>
-          <GsapPageAnimator />
-          <ConsoleMessage />
-          <Nav />
-          <div className="flex-1 flex flex-col">
-            {children}
-          </div>
-          <Footer lang={lang} />
-          <Analytics />
-          <SpeedInsights />
-          <GoogleAdsTracker />
-        </LanguageProvider>
+        <GsapPageAnimator />
+        <ConsoleMessage />
+        <Nav
+          lang={lang === "ar" || lang === "tr" ? lang : "en"}
+          labels={t[lang === "ar" || lang === "tr" ? lang : "en"].nav}
+        />
+        <div className="flex-1 flex flex-col">
+          {children}
+        </div>
+        <Footer lang={lang} />
+        <DeferredAnalytics />
+        <DeferredEnhancements />
+        <GoogleAdsTracker />
       </body>
     </html>
   );

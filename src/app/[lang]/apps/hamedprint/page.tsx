@@ -409,7 +409,7 @@ export default async function HamedPrintAppPage({
                   key={i}
                   className="p-6 border border-border bg-surface rounded-[6px]"
                 >
-                  <div className="text-3xl font-bold tracking-tight text-foreground/20 tabular-nums mb-4">
+                  <div className="text-3xl font-bold tracking-tight text-foreground/50 tabular-nums mb-4">
                     0{i + 1}
                   </div>
                   <h3 className="text-base font-bold text-foreground mb-3">

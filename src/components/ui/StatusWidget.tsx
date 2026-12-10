@@ -1,8 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useLang } from "@/contexts/LanguageContext";
 
-export function StatusWidget() {
+export function StatusWidget({ lang }: { lang: "en" | "ar" | "tr" }) {
   const [time, setTime] = useState<string>("");
 
   useEffect(() => {
@@ -24,7 +23,7 @@ export function StatusWidget() {
     return () => clearInterval(interval);
   }, []);
 
-  const { isRTL, lang } = useLang();
+  const isRTL = lang === "ar";
 
   return (
     <div className={`fixed bottom-5 ${isRTL ? "left-6" : "right-6"} z-40 hidden 2xl:flex items-center gap-3.5 bg-surface border border-border py-2 px-3.5 shadow-xl`}>

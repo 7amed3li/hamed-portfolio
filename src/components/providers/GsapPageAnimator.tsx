@@ -24,7 +24,17 @@ export function GsapPageAnimator() {
     let ctx: { revert: () => void } | undefined;
     let refreshId: number | undefined;
 
-    (async () => {
+    // Reveal animations only matter once the visitor scrolls, so GSAP
+    // loads on first scroll / pointer / key interaction instead of
+    // during page load (measured TBT driver on every page).
+    const start = () => {
+      events.forEach((e) => window.removeEventListener(e, start));
+      void run();
+    };
+    const events = ["scroll", "pointerdown", "keydown", "touchstart"] as const;
+    events.forEach((e) => window.addEventListener(e, start, { passive: true, once: true }));
+
+    const run = async () => {
       const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
         import("gsap"),
         import("gsap/ScrollTrigger"),
@@ -101,10 +111,11 @@ export function GsapPageAnimator() {
       refreshId = window.setTimeout(() => {
         ScrollTrigger.refresh();
       }, 150);
-    })();
+    };
 
     return () => {
       cancelled = true;
+      events.forEach((e) => window.removeEventListener(e, start));
       if (refreshId !== undefined) window.clearTimeout(refreshId);
       ctx?.revert();
     };

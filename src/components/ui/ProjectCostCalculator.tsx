@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { track } from "@vercel/analytics";
 import { Calculator, Check, MessageCircle, ShieldCheck } from "lucide-react";
 import { tactileButtonClasses } from "./TactilePrimitives";
 
@@ -242,13 +241,13 @@ export function ProjectCostCalculator({
 
   const handleSendPlan = () => {
     try {
-      track("cta_whatsapp_click", {
+      void import("@vercel/analytics").then(({ track }) => track("cta_whatsapp_click", {
         lang: safeLang,
         page,
         slug: slug || "hire",
         source: "cost_calculator",
         projectType,
-      });
+      }));
     } catch {
       // Analytics must never block navigation
     }

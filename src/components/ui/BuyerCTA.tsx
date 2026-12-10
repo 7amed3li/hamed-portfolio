@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { track } from "@vercel/analytics";
 import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { tactileButtonClasses } from "./TactilePrimitives";
 
@@ -64,13 +61,13 @@ export function BuyerCTA({
     slug: slug || "index",
   };
 
-  const handleTrack = (eventName: "cta_whatsapp_click" | "cta_email_click" | "cta_call_click") => {
-    try {
-      track(eventName, eventProps);
-    } catch {
-      // Analytics must never block navigation
-    }
-  };
+  // Tracking is delegated: DeferredEnhancements listens for
+  // [data-track-event] clicks and loads the analytics tracker then,
+  // so this CTA ships no client JavaScript of its own.
+  const trackAttrs = (eventName: string) => ({
+    "data-track-event": eventName,
+    "data-track-props": JSON.stringify(eventProps),
+  });
 
   if (variant === "sticky") {
     return (
@@ -84,7 +81,7 @@ export function BuyerCTA({
             target="_blank"
             rel="noopener noreferrer"
             data-cta="whatsapp"
-            onClick={() => handleTrack("cta_whatsapp_click")}
+            {...trackAttrs("cta_whatsapp_click")}
             className={tactileButtonClasses(
               "primary",
               "flex items-center justify-center gap-1.5 py-3 px-2.5 text-xs tracking-wide text-center whitespace-nowrap"
@@ -96,7 +93,7 @@ export function BuyerCTA({
           <a
             href={`tel:${PHONE_NUMBER}`}
             data-cta="call"
-            onClick={() => handleTrack("cta_call_click")}
+            {...trackAttrs("cta_call_click")}
             className={tactileButtonClasses(
               "outline",
               "flex items-center justify-center gap-1.5 py-3 px-3 text-xs tracking-wide text-center"
@@ -118,7 +115,7 @@ export function BuyerCTA({
           target="_blank"
           rel="noopener noreferrer"
           data-cta="whatsapp"
-          onClick={() => handleTrack("cta_whatsapp_click")}
+          {...trackAttrs("cta_whatsapp_click")}
           className={tactileButtonClasses(
             "primary",
             "flex items-center justify-center gap-2 w-full text-center py-3 px-4 tracking-widest text-xs"
@@ -130,7 +127,7 @@ export function BuyerCTA({
         <a
           href={mailtoHref}
           data-cta="email"
-          onClick={() => handleTrack("cta_email_click")}
+          {...trackAttrs("cta_email_click")}
           className={tactileButtonClasses(
             "outline",
             "flex items-center justify-center gap-2 w-full text-center py-3 px-4 tracking-widest text-xs"
@@ -155,7 +152,7 @@ export function BuyerCTA({
         target="_blank"
         rel="noopener noreferrer"
         data-cta="whatsapp"
-        onClick={() => handleTrack("cta_whatsapp_click")}
+        {...trackAttrs("cta_whatsapp_click")}
         className={tactileButtonClasses(
           "primary",
           `${paddingClass} tracking-wide sm:tracking-widest text-[11px] sm:text-sm flex sm:inline-flex items-center justify-center text-center leading-tight min-h-[46px] gap-1.5 sm:gap-2`
@@ -168,7 +165,7 @@ export function BuyerCTA({
         <a
           href={`tel:${PHONE_NUMBER}`}
           data-cta="call"
-          onClick={() => handleTrack("cta_call_click")}
+          {...trackAttrs("cta_call_click")}
           className={tactileButtonClasses(
             "outline",
             `${paddingClass} tracking-wide sm:tracking-widest text-[11px] sm:text-sm flex sm:inline-flex items-center justify-center text-center leading-tight min-h-[46px] gap-1.5 sm:gap-2`
@@ -181,7 +178,7 @@ export function BuyerCTA({
       <a
         href={mailtoHref}
         data-cta="email"
-        onClick={() => handleTrack("cta_email_click")}
+        {...trackAttrs("cta_email_click")}
         className={tactileButtonClasses(
           "outline",
           `${paddingClass} tracking-wide sm:tracking-widest text-[11px] sm:text-sm flex sm:inline-flex items-center justify-center text-center leading-tight min-h-[46px] gap-1.5 sm:gap-2`

@@ -1,8 +1,4 @@
-"use client";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
 import Link from "next/link";
-import { useLang } from "@/contexts/LanguageContext";
 import { t } from "@/lib/translations";
 import { Post } from "#site/content";
 import Image from "next/image";
@@ -12,21 +8,14 @@ interface BlogProps {
   lang?: 'en' | 'ar' | 'tr';
 }
 
-export function Blog({ initialPosts = [] }: BlogProps) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const { lang } = useLang();
+export function Blog({ initialPosts = [], lang = "en" }: BlogProps) {
   const tr = t[lang].blog;
 
   return (
     <section id="blog" className="py-16 md:py-24 lg:py-28 px-5 sm:px-8 md:px-10 lg:px-12 border-t border-border overflow-x-clip">
       <div className="max-w-7xl mx-auto w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+        <div data-gsap="reveal"
           className="mb-8 md:mb-12 flex justify-between items-end"
-          ref={ref}
         >
           <div>
             <p className="section-label mb-4">
@@ -38,7 +27,7 @@ export function Blog({ initialPosts = [] }: BlogProps) {
               <span>{tr.heading2}</span>
             </h2>
           </div>
-          <Link
+          <Link prefetch={false}
             href={`/${lang}/blog`}
             className="hidden md:flex items-center gap-2 text-sm font-mono uppercase tracking-widest hover:text-accent transition-colors"
           >
@@ -47,7 +36,7 @@ export function Blog({ initialPosts = [] }: BlogProps) {
               <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </Link>
-        </motion.div>
+        </div>
 
         {initialPosts.length === 0 ? (
           <div className="py-20 text-center border border-border border-dashed rounded-xl">
@@ -55,15 +44,12 @@ export function Blog({ initialPosts = [] }: BlogProps) {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {initialPosts.map((post, i) => (
-              <motion.div
+            {initialPosts.map((post) => (
+              <div data-gsap="reveal"
                 key={post.slug}
-                initial={{ opacity: 0, y: 20 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
                 className="group flex flex-col border border-border rounded-xl overflow-hidden hover:border-accent transition-colors bg-surface-2"
               >
-                <Link href={post.permalink!} className="flex flex-col h-full">
+                <Link prefetch={false} href={post.permalink!} className="flex flex-col h-full">
                   {post.coverImage ? (
                     <div className="h-48 w-full overflow-hidden border-b border-border relative">
                       <Image
@@ -120,13 +106,13 @@ export function Blog({ initialPosts = [] }: BlogProps) {
                     </div>
                   </div>
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
         )}
 
         <div className="mt-10 sm:mt-12 text-center md:hidden">
-          <Link
+          <Link prefetch={false}
             href={`/${lang}/blog`}
             className="inline-flex items-center gap-2 text-sm font-mono uppercase tracking-widest hover:text-accent transition-colors"
           >

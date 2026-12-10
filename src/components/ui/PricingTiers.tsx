@@ -1,6 +1,3 @@
-"use client";
-
-import { track } from "@vercel/analytics";
 import { Check, MessageCircle, ShieldCheck } from "lucide-react";
 import { tactileButtonClasses } from "./TactilePrimitives";
 
@@ -256,18 +253,6 @@ export function PricingTiers({
   const isRTL = safeLang === "ar";
   const copy = PRICING_COPY[safeLang];
 
-  const handleSelectTier = (tierId: string) => {
-    try {
-      track("cta_whatsapp_click", {
-        lang: safeLang,
-        page,
-        slug: slug || "hire",
-        tier: tierId,
-      });
-    } catch {
-      // Analytics must never block navigation
-    }
-  };
 
   return (
     <section
@@ -373,7 +358,7 @@ export function PricingTiers({
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta="whatsapp"
-                  onClick={() => handleSelectTier(tier.id)}
+                  data-track-event="cta_whatsapp_click" data-track-props={JSON.stringify({ lang: safeLang, page, slug: slug || "hire", tier: tier.id })}
                   className={tactileButtonClasses(
                     tier.featured ? "primary" : "outline",
                     "w-full flex items-center justify-center gap-2 py-3.5 px-4 text-xs sm:text-sm tracking-wide text-center min-h-[46px]"

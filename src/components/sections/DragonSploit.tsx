@@ -1,27 +1,16 @@
-"use client";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
 import { Download, Mail } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import { useLang } from "@/contexts/LanguageContext";
 import { t } from "@/lib/translations";
 import { cvPathForLang } from "@/lib/cv";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
 
-export function About() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const { lang } = useLang();
+export function About({ lang }: { lang: "en" | "ar" | "tr" }) {
   const tr = t[lang].about;
 
   return (
     <section id="about" className="py-16 md:py-24 lg:py-28 px-5 sm:px-8 md:px-10 lg:px-12 border-t border-border overflow-x-clip">
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+        <div data-gsap="reveal"
         >
           <p className="section-label mb-4">
             <span className="section-line" />
@@ -69,7 +58,7 @@ export function About() {
                 "flex items-center justify-center text-center gap-1.5 text-[11px] sm:text-xs tracking-wider sm:tracking-widest px-3 py-3 sm:px-6 sm:py-3 min-h-[44px]"
               )}
             >
-              <FaGithub className="w-3.5 h-3.5 shrink-0" />
+              <FaGithub className="w-3.5 h-3.5 shrink-0" aria-hidden="true" focusable="false" />
               <span>{tr.cta_github}</span>
             </a>
             <a
@@ -85,12 +74,9 @@ export function About() {
               <Download className="w-3.5 h-3.5 shrink-0" />
             </a>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          animate={inView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
+        <div data-gsap="reveal"
           className="space-y-10 sm:space-y-12"
         >
           {/* Quick Info */}
@@ -117,7 +103,7 @@ export function About() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

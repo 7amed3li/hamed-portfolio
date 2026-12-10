@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Post } from '#site/content';
 import Image from 'next/image';
 
@@ -67,18 +66,10 @@ export function BlogList({ posts, lang, allTags }: BlogListProps) {
       </div>
 
       {/* Post List */}
-      <motion.div layout className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {filteredPosts.map((post) => (
-            <motion.div
-              layout
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.2 }}
-              key={post.slug}
-            >
-              <Link 
+            <div key={post.slug} className="blog-card-in">
+              <Link prefetch={false}
                 href={post.permalink!}
                 className="group flex flex-col h-full rounded-xl border border-border bg-surface-2 overflow-hidden hover:border-accent transition-colors"
               >
@@ -126,15 +117,11 @@ export function BlogList({ posts, lang, allTags }: BlogListProps) {
                   </div>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
-        </AnimatePresence>
         
         {filteredPosts.length === 0 && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="col-span-full py-20 text-center border border-dashed border-border rounded-xl"
+          <div className="blog-card-in col-span-full py-20 text-center border border-dashed border-border rounded-xl"
           >
             <p className="text-muted-foreground">
               {lang === 'ar' ? 'لم يتم العثور على مقالات تطابق بحثك.' : lang === 'tr' ? 'Aramanızla eşleşen makale bulunamadı.' : 'No articles found matching your criteria.'}
@@ -145,9 +132,9 @@ export function BlogList({ posts, lang, allTags }: BlogListProps) {
             >
               {lang === 'ar' ? 'مسح الفلاتر' : lang === 'tr' ? 'Filtreleri Temizle' : 'Clear Filters'}
             </button>
-          </motion.div>
+          </div>
         )}
-      </motion.div>
+      </div>
     </div>
   );
 }

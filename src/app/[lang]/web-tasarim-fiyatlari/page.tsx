@@ -75,7 +75,7 @@ export default async function PricingGuidePage({
       >
         {/* Nav back link */}
         <div className="px-5 sm:px-6 md:px-10 lg:px-12 pt-24 sm:pt-28">
-          <Link
+          <Link prefetch={false}
             href={`/${safeLang}`}
             className="text-xs font-mono uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors flex items-center gap-2"
           >
@@ -107,7 +107,7 @@ export default async function PricingGuidePage({
               <MessageCircle className="w-4 h-4 shrink-0" />
               <span>{data.ctaWhatsapp}</span>
             </a>
-            <Link
+            <Link prefetch={false}
               href={`/${safeLang}/hire`}
               className={tactileButtonClasses(
                 "outline",
@@ -276,7 +276,7 @@ export default async function PricingGuidePage({
                 <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>{data.ctaWhatsapp}</span>
               </a>
-              <Link
+              <Link prefetch={false}
                 href={`/${safeLang}/hire`}
                 className={tactileButtonClasses(
                   "outline",

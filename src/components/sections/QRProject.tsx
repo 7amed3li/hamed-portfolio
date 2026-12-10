@@ -1,7 +1,3 @@
-"use client";
-import { motion, useInView } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
-import { useLang } from "@/contexts/LanguageContext";
 import { t } from "@/lib/translations";
 
 type ProjectData = {
@@ -18,20 +14,11 @@ type ProjectData = {
   link?: string | null;
 };
 
-function ProjectCard({ p, index, onInView }: { p: ProjectData, index: number, onInView: (i: number) => void }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { margin: "-50% 0px -50% 0px" });
-  const { lang } = useLang();
+function ProjectCard({ p, index, lang }: { p: ProjectData, index: number, lang: "en" | "ar" | "tr" }) {
   const tr = t[lang].projects;
 
-  useEffect(() => {
-    if (isInView) {
-      onInView(index);
-    }
-  }, [isInView, index, onInView]);
-
   return (
-    <div ref={ref} className="project-card flex flex-col justify-center py-10 lg:min-h-[52vh] lg:py-14 border-b border-border/50 last:border-b-0 lg:border-b-0">
+    <div data-project-card={index} className="project-card flex flex-col justify-center py-10 lg:min-h-[52vh] lg:py-14 border-b border-border/50 last:border-b-0 lg:border-b-0">
       {p.num && (
         <div className="lg:hidden text-xs font-mono text-accent font-bold tracking-widest mb-2">
           0{p.num}
@@ -93,7 +80,7 @@ function ProjectCard({ p, index, onInView }: { p: ProjectData, index: number, on
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[6px] border border-border bg-surface hover:border-accent text-accent hover:text-foreground transition-colors font-mono uppercase tracking-widest text-xs"
           >
             <span>{l.label}</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0 rtl:-scale-x-100">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0 rtl:-scale-x-100" aria-hidden="true">
               <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </a>
@@ -107,7 +94,7 @@ function ProjectCard({ p, index, onInView }: { p: ProjectData, index: number, on
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[6px] border border-border bg-surface hover:border-accent text-accent hover:text-foreground transition-colors font-mono uppercase tracking-widest text-xs"
           >
             <span>{tr.viewRepo}</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0 rtl:-scale-x-100">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0 rtl:-scale-x-100" aria-hidden="true">
               <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </a>
@@ -119,7 +106,7 @@ function ProjectCard({ p, index, onInView }: { p: ProjectData, index: number, on
           className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[6px] border border-accent/40 bg-accent/10 hover:border-accent text-accent hover:text-foreground transition-colors font-mono uppercase tracking-widest text-xs"
         >
           <span>{lang === "ar" ? "اقرأ دراسة الحالة" : lang === "tr" ? "Vaka Çalışmasını Oku" : "Read Case Study"}</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0 rtl:rotate-180">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0 rtl:rotate-180" aria-hidden="true">
             <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </a>
@@ -128,9 +115,7 @@ function ProjectCard({ p, index, onInView }: { p: ProjectData, index: number, on
   );
 }
 
-export function Projects() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const { lang } = useLang();
+export function Projects({ lang }: { lang: "en" | "ar" | "tr" }) {
   const tr = t[lang].projects;
   const eyebrow =
     lang === "ar" ? "أعمال منشورة وتعمل فعلياً" : lang === "tr" ? "Canlı Projeler" : "Selected Work";
@@ -166,11 +151,7 @@ export function Projects() {
                   className="relative overflow-hidden" 
                   style={{ height: "clamp(10rem, 20vw, 20rem)", width: "clamp(6rem, 12vw, 12rem)" }}
                 >
-                  <motion.div
-                    className="absolute left-0 top-0 flex flex-col w-full h-full"
-                    animate={{ y: `-${activeIndex * 100}%` }}
-                    transition={{ type: "spring", stiffness: 100, damping: 20 }}
-                  >
+                  <div data-project-digit-roller className="absolute left-0 top-0 flex flex-col w-full h-full transition-transform duration-500 ease-out">
                     {tr.items.map((p) => (
                       <span 
                         key={p.num}
@@ -181,7 +162,7 @@ export function Projects() {
                         {p.num}
                       </span>
                     ))}
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Subtle background glow */}
@@ -197,11 +178,11 @@ export function Projects() {
         <div className="hidden lg:block lg:w-1/3 flex-shrink-0" /> {/* Spacer for left column */}
         <div className="w-full lg:w-2/3 pt-4 lg:pt-16">
           {tr.items.map((p, i) => (
-            <ProjectCard 
-              key={p.num} 
-              p={p} 
-              index={i} 
-              onInView={setActiveIndex} 
+            <ProjectCard
+              key={p.num}
+              p={p}
+              index={i}
+              lang={lang}
             />
           ))}
         </div>

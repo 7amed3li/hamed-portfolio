@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import Script from "next/script";
 
 const GOOGLE_ADS_ID = "AW-18422246734";
 
@@ -45,8 +44,43 @@ function fireConversion(key: ConversionKey) {
   }
 }
 
+let gtagLoadStarted = false;
+
+function loadGtag() {
+  if (gtagLoadStarted || typeof window === "undefined") return;
+  gtagLoadStarted = true;
+  const w = window as unknown as {
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+  };
+  w.dataLayer = w.dataLayer || [];
+  if (typeof w.gtag !== "function") {
+    w.gtag = (...args: unknown[]) => {
+      w.dataLayer?.push(args);
+    };
+  }
+  w.gtag("js", new Date());
+  w.gtag("config", GOOGLE_ADS_ID);
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`;
+  document.head.appendChild(script);
+}
+
 export function GoogleAdsTracker() {
   useEffect(() => {
+    // gtag.js is ad telemetry, not content: load it on first interaction
+    // so it stays off the critical path. Conversion clicks queue into
+    // dataLayer (see fireConversion) and are processed once it loads;
+    // pointerdown fires before click, so the load starts in time.
+    const events = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
+    const onFirstInteraction = () => {
+      events.forEach((e) => window.removeEventListener(e, onFirstInteraction));
+      loadGtag();
+    };
+    events.forEach((e) => window.addEventListener(e, onFirstInteraction, { passive: true, once: true }));
+
+
     const handleClick = (e: MouseEvent) => {
       const target = e.target as Element | null;
       const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
@@ -63,22 +97,11 @@ export function GoogleAdsTracker() {
     };
 
     document.addEventListener("click", handleClick, { capture: true });
-    return () => document.removeEventListener("click", handleClick, { capture: true });
+    return () => {
+      document.removeEventListener("click", handleClick, { capture: true });
+      events.forEach((e) => window.removeEventListener(e, onFirstInteraction));
+    };
   }, []);
 
-  return (
-    <>
-      <Script
-        strategy="afterInteractive"
-        src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
-      />
-      <Script
-        id="google-ads-gtag-init"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GOOGLE_ADS_ID}');`,
-        }}
-      />
-    </>
-  );
+  return null;
 }

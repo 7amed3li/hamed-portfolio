@@ -1,13 +1,9 @@
-"use client";
-
 import { Eye, FileText, MessageCircle, Rocket } from "lucide-react";
-import { useLang } from "@/contexts/LanguageContext";
 import { t } from "@/lib/translations";
 
 const STEP_ICONS = [MessageCircle, FileText, Eye, Rocket];
 
-export function HowIWork() {
-  const { lang } = useLang();
+export function HowIWork({ lang }: { lang: "en" | "ar" | "tr" }) {
   const ui = t[lang].howIWork;
 
   return (
@@ -37,10 +33,10 @@ export function HowIWork() {
                 className="group p-6 border border-border bg-surface hover:border-accent/50 transition-all duration-300 rounded-[6px]"
               >
                 <div className="flex items-center justify-between mb-5">
-                  <span className="text-3xl font-bold tracking-tight text-foreground/20 tabular-nums">
+                  <span className="text-3xl font-bold tracking-tight text-foreground/50 tabular-nums">
                     0{i + 1}
                   </span>
-                  <Icon className="w-5 h-5 text-accent" />
+                  <Icon className="w-5 h-5 text-accent" aria-hidden="true" />
                 </div>
                 <h3 className="text-base font-bold text-foreground mb-3">
                   {step.title}

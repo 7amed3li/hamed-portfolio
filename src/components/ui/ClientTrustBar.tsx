@@ -52,7 +52,7 @@ export function ClientTrustBar({ lang }: { lang: string }) {
       className="px-5 sm:px-6 md:px-14 lg:px-24 py-6 sm:py-7 border-b border-border/60 bg-background"
     >
       <div className="max-w-7xl mx-auto w-full flex flex-col md:flex-row md:items-center md:justify-between gap-3.5 md:gap-8">
-        <p className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground/70 shrink-0">
+        <p className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground shrink-0">
           {label}
         </p>
 
@@ -63,10 +63,10 @@ export function ClientTrustBar({ lang }: { lang: string }) {
               href={client.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground/75 hover:text-foreground transition-colors"
+              className="group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               <span>{client.name}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground/45 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
             </a>
           ))}
         </div>

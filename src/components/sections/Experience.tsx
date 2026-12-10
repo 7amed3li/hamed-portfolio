@@ -1,13 +1,7 @@
-"use client";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { useLang } from "@/contexts/LanguageContext";
 import { t } from "@/lib/translations";
 
-export function Experience() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const { lang, isRTL } = useLang();
+export function Experience({ lang }: { lang: "en" | "ar" | "tr" }) {
+  const isRTL = lang === "ar";
   const tr = t[lang].experience;
 
   return (
@@ -23,17 +17,14 @@ export function Experience() {
           </h2>
         </div>
 
-        <div ref={ref} className="relative">
+        <div className="relative">
           {/* Vertical line */}
           <div className={`absolute ${isRTL ? "right-1 md:right-[200px]" : "left-1 md:left-[200px]"} top-0 bottom-0 w-px bg-border`} />
 
           <div className="space-y-10 md:space-y-16">
             {tr.jobs.map((exp, i) => (
-              <motion.div
+              <div data-gsap="reveal"
                 key={i}
-                initial={{ opacity: 0, x: isRTL ? 20 : -20 }}
-                animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? 20 : -20 }}
-                transition={{ duration: 0.6, delay: i * 0.15, ease: [0.16, 1, 0.3, 1] }}
                 className="flex flex-col md:flex-row gap-3 md:gap-0"
               >
                 {/* Date column */}
@@ -63,16 +54,13 @@ export function Experience() {
                     ))}
                   </ul>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
 
         {/* Education */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+        <div data-gsap="reveal"
           className="mt-12 md:mt-16 pt-8 md:pt-10 border-t border-border flex flex-col md:flex-row md:items-center justify-between gap-5 md:gap-8"
         >
           <div>
@@ -83,7 +71,7 @@ export function Experience() {
           <div className="border border-accent/30 px-6 py-3 text-sm font-mono text-accent self-start md:self-auto">
             {tr.educationBadge}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

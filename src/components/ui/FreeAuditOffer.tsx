@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { track } from "@vercel/analytics";
 import { CheckCircle2, MessageCircle, SearchCheck } from "lucide-react";
 import { tactileButtonClasses } from "./TactilePrimitives";
 
@@ -91,12 +90,12 @@ export function FreeAuditOffer({
 
   const handleClick = () => {
     try {
-      track("cta_whatsapp_click", {
+      void import("@vercel/analytics").then(({ track }) => track("cta_whatsapp_click", {
         lang: safeLang,
         page,
         slug: slug || "hire",
         offer: "free_audit",
-      });
+      }));
     } catch {
       // Analytics must never block navigation
     }

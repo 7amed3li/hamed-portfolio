@@ -1,63 +1,67 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 
+/**
+ * Decorative cursor ring, desktop hover devices only. Plain DOM writes
+ * through a ref: the framer-motion version shipped the animation library
+ * and re-rendered React state on every mousemove.
+ */
 export function CustomCursor() {
-  const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
-  const [isVisible, setIsVisible] = useState(false);
-  const [isHovering, setIsHovering] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Disable on touch / mobile devices
+    const el = ref.current;
+    if (!el) return;
     if (window.innerWidth < 768 || window.matchMedia("(hover: none)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const updateMousePosition = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-      setIsVisible(true);
+    let raf = 0;
+    let x = -100;
+    let y = -100;
+    let hovering = false;
+
+    const render = () => {
+      raf = 0;
+      el.style.opacity = "1";
+      el.style.transform = `translate(${x - 18}px, ${y - 18}px) scale(${hovering ? 1.45 : 1})`;
+      el.style.borderColor = hovering ? "rgba(201, 253, 116, 0.75)" : "rgba(201, 253, 116, 0.3)";
+    };
+    const schedule = () => {
+      if (!raf) raf = window.requestAnimationFrame(render);
     };
 
-    const handleMouseLeave = () => setIsVisible(false);
-
-    const handleMouseOver = (e: MouseEvent) => {
+    const onMove = (e: MouseEvent) => {
+      x = e.clientX;
+      y = e.clientY;
+      schedule();
+    };
+    const onOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      if (
-        target.tagName.toLowerCase() === "button" ||
-        target.tagName.toLowerCase() === "a" ||
-        target.closest("button") ||
-        target.closest("a") ||
-        window.getComputedStyle(target).cursor === "pointer"
-      ) {
-        setIsHovering(true);
-      } else {
-        setIsHovering(false);
-      }
+      hovering = Boolean(target.closest("button, a")) || window.getComputedStyle(target).cursor === "pointer";
+      schedule();
+    };
+    const onLeave = () => {
+      el.style.opacity = "0";
     };
 
-    window.addEventListener("mousemove", updateMousePosition);
-    window.addEventListener("mouseover", handleMouseOver);
-    document.addEventListener("mouseleave", handleMouseLeave);
-
+    window.addEventListener("mousemove", onMove, { passive: true });
+    window.addEventListener("mouseover", onOver, { passive: true });
+    document.addEventListener("mouseleave", onLeave);
     return () => {
-      window.removeEventListener("mousemove", updateMousePosition);
-      window.removeEventListener("mouseover", handleMouseOver);
-      document.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseover", onOver);
+      document.removeEventListener("mouseleave", onLeave);
+      if (raf) window.cancelAnimationFrame(raf);
     };
   }, []);
 
-  if (!isVisible) return null;
-
   return (
-    <motion.div
+    <div
+      ref={ref}
       aria-hidden="true"
-      className="fixed top-0 left-0 w-9 h-9 border border-accent/40 rounded-full pointer-events-none z-[100] hidden md:block"
-      animate={{
-        x: mousePosition.x - 18,
-        y: mousePosition.y - 18,
-        scale: isHovering ? 1.45 : 1,
-        borderColor: isHovering ? "rgba(201, 253, 116, 0.75)" : "rgba(201, 253, 116, 0.3)",
-      }}
-      transition={{ type: "spring", stiffness: 420, damping: 32, mass: 0.45 }}
+      className="fixed top-0 left-0 w-9 h-9 border border-accent/40 rounded-full pointer-events-none z-[100] hidden md:block opacity-0 transition-[border-color] duration-150"
+      style={{ transform: "translate(-100px, -100px)" }}
     />
   );
 }

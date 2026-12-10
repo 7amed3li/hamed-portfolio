@@ -288,3 +288,142 @@ html[lang="ar"] :is(.prose, .longform) :is(p, li) {
 html[lang="tr"] :is(.prose, .longform) :is(p, li) {
   hyphens: auto;
 }
+/* Hero entrance (CSS, compositor-only): replaces the GSAP timeline that
+   used to run on load. Transform/opacity only, so no layout shift. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-title-line {
+  animation: hero-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-copy,
+.hero-cta-item,
+.hero-stat-item {
+  animation: hero-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-copy:nth-of-type(2) {
+  animation-delay: 0.08s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title-line,
+  .hero-copy,
+  .hero-cta-item,
+  .hero-stat-item {
+    animation: none;
+  }
+}
+
+/* Mobile menu (CSS): replaces framer-motion AnimatePresence. */
+@keyframes nav-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nav-panel-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes nav-panel-in-rtl {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes nav-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-menu-backdrop {
+  animation: nav-backdrop-in 0.25s ease-out both;
+}
+
+.nav-menu-panel {
+  animation: nav-panel-in 0.4s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+html[dir="rtl"] .nav-menu-panel {
+  animation-name: nav-panel-in-rtl;
+}
+
+.nav-menu-item {
+  animation: nav-item-in 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-menu-backdrop,
+  .nav-menu-panel,
+  .nav-menu-item {
+    animation: none;
+  }
+}
+
+/* Header blur is desktop-only: backdrop-filter over a fixed header forces
+   expensive repaints on mobile GPUs during scroll and load. */
+@media (min-width: 1024px) {
+  .nav-header {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+/* Below-the-fold sections skip rendering work until they approach the
+   viewport. Projects, blog and contact are excluded: their sticky
+   column, cards and form need real layout for anchors and tap targets.
+   The `auto` keyword remembers each section's rendered size after it
+   first appears, so the scrollbar stabilises as the visitor scrolls. */
+main > section:not(:first-of-type):not(#projects):not(#blog):not(#contact) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Blog filter cards (CSS): replaces framer-motion layout animation. */
+@keyframes blog-card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.blog-card-in {
+  animation: blog-card-in 0.2s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-card-in {
+    animation: none;
+  }
+}
