@@ -57,6 +57,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     });
 
+    entries.push({
+      url: `${baseUrl}/${locale}/services`,
+      lastModified: new Date(CONTENT_LAST_MODIFIED.services),
+      alternates: {
+        languages: {
+          "x-default": `${baseUrl}/en/services`,
+          ...Object.fromEntries(locales.map((l) => [l, `${baseUrl}/${l}/services`])),
+        },
+      },
+    });
+
     // Service pages for all locales
     const currentServices = servicesData[locale] || servicesData.en;
     for (const service of currentServices) {

@@ -8,7 +8,7 @@ export const CONTENT_LAST_MODIFIED = {
   hire: "2026-12-10",
   faq: "2026-12-08",
   pricingGuide: "2026-12-08",
-  services: "2026-12-08",
+  services: "2026-12-12",
   caseStudies: "2026-12-10",
   sila: "2026-12-04",
   hamedprint: "2026-12-10",
