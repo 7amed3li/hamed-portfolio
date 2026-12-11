@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FaqAccordion from "@/components/FaqAccordion";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
@@ -520,14 +521,7 @@ export default async function ServicePage({
                 <h2 className="section-label mb-8">
                   {ui.commonQuestions}
                 </h2>
-                <div className="space-y-6">
-                  {service.faq.map((f) => (
-                    <div key={f.q} className="border-b border-border pb-6">
-                      <h3 className="text-base font-bold text-foreground mb-3">{f.q}</h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{f.a}</p>
-                    </div>
-                  ))}
-                </div>
+                <FaqAccordion items={service.faq} />
               </div>
             </div>
 

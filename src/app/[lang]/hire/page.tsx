@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FaqAccordion from "@/components/FaqAccordion";
 import Link from "next/link";
 import {
   Bug,
@@ -478,14 +479,7 @@ export default async function HirePage({
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-8 sm:mb-12 text-foreground">
             {data.faqH2}
           </h2>
-          <div className="max-w-3xl space-y-6 sm:space-y-8">
-            {data.faqs.map((f: { q: string; a: string }) => (
-              <div key={f.q} className="border-b border-border pb-6 sm:pb-8">
-                <h3 className="text-base font-bold text-foreground mb-3">{f.q}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{f.a}</p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion items={data.faqs} className="max-w-3xl" />
           <p className="mt-8 text-sm text-muted-foreground leading-relaxed">
             {lang === 'ar' ? (
               <>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import { faqData } from "@/lib/faq-data";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
+import FaqAccordion from "@/components/FaqAccordion";
 
 const siteUrl = "https://www.hamedmohamed.dev";
 
@@ -102,17 +103,7 @@ export default async function FAQPage({
                 <h2 className="section-label mb-6 sm:mb-8">
                   {group.category}
                 </h2>
-                <div className="space-y-6">
-                  {group.questions.map((item: Question) => (
-                    <div
-                      key={item.q}
-                      className="border-b border-border pb-6"
-                    >
-                      <h3 className="text-base font-bold text-foreground mb-3">{item.q}</h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{item.a}</p>
-                    </div>
-                  ))}
-                </div>
+                <FaqAccordion items={group.questions} />
               </div>
             ))}
           </div>

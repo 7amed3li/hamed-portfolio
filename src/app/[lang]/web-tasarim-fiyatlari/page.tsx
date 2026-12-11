@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FaqAccordion from "@/components/FaqAccordion";
 import Link from "next/link";
 import { MessageCircle, Calculator } from "lucide-react";
 import { pricingGuideData } from "@/lib/pricing-guide-data";
@@ -239,18 +240,7 @@ export default async function PricingGuidePage({
         <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
           <div className="max-w-6xl mx-auto w-full">
             <h2 className="section-label mb-6 sm:mb-8">{data.faqTitle}</h2>
-            <div className="space-y-6">
-              {data.faqs.map((f) => (
-                <div key={f.q} className="border-b border-border pb-6">
-                  <h3 className="text-base font-bold text-foreground mb-3">
-                    {f.q}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {f.a}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <FaqAccordion items={data.faqs} />
           </div>
         </section>
 

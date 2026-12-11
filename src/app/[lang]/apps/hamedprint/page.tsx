@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import FaqAccordion from "@/components/FaqAccordion";
 import Image from "next/image";
 import {
   Bell,
@@ -548,18 +549,7 @@ export default async function HamedPrintAppPage({
               {data.faqHeading}
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 max-w-6xl">
-              {data.faq.map((item, i) => (
-                <div key={i}>
-                  <h3 className="text-base font-bold text-foreground mb-2">
-                    {item.q}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {item.a}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <FaqAccordion items={data.faq} className="max-w-6xl" />
           </div>
         </section>
 
