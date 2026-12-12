@@ -61,6 +61,7 @@ export function generateLlmsTxt(): string {
     `- [Hire Hamed Mohamed (English)](${SITE_URL}/en/hire): Full-stack engineering services, production metrics, and project inquiry details`,
     `- [وظّف حامد محمد (العربية)](${SITE_URL}/ar/hire): خدمات تطوير الويب والأنظمة الخلفية والأمن السيبراني باللغة العربية`,
     `- [Hamed Mohamed ile Çalışın (Türkçe)](${SITE_URL}/tr/hire): Full-Stack yazılım geliştirme, performans ve güvenlik hizmetleri`,
+    `- [Services (EN)](${SITE_URL}/en/services) / [(AR)](${SITE_URL}/ar/services) / [(TR)](${SITE_URL}/tr/services): Index of all 14 services, from restaurant and hotel websites to backend systems and admin panels`,
     `- [Portfolio Home (EN)](${SITE_URL}/en) / [(AR)](${SITE_URL}/ar) / [(TR)](${SITE_URL}/tr): Engineering background, principles, and live systems`,
     `- [FAQ (EN)](${SITE_URL}/en/faq) / [(AR)](${SITE_URL}/ar/faq) / [(TR)](${SITE_URL}/tr/faq): Answers on hiring, the delivery process, multilingual builds, and pricing scope`,
     `- [Web Tasarım Fiyatları (TR)](${SITE_URL}/tr/web-tasarim-fiyatlari) / [(EN)](${SITE_URL}/en/web-tasarim-fiyatlari) / [(AR)](${SITE_URL}/ar/web-tasarim-fiyatlari): 2026 Turkey website price bands by project type, the 6 factors that change the price, and Hamed's starting prices (from ₺9,500 / $350)`,
