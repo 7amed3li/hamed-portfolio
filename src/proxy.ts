@@ -26,6 +26,7 @@ export function proxy(request: NextRequest) {
     "/Hamed_Mohamed_CV_TR.pdf",
     "/icon.png",
     "/rss.xml",
+    "/manifest.webmanifest",
   ];
 
   if (skipPaths.some((p) => pathname === p)) return;
@@ -56,6 +57,6 @@ export const config = {
   // CPU saving: only page-like paths need the locale redirect. Any path
   // with a file extension is a static asset served by the CDN.
   matcher: [
-    "/((?!_next|static|api|apps|case-studies|ad-images|\\.well-known|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|txt|xml|json|pdf|html|woff|woff2|css|js|map)$).*)",
+    "/((?!_next|static|api|apps|case-studies|ad-images|\\.well-known|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|txt|xml|json|pdf|html|woff|woff2|css|js|map|webmanifest)$).*)",
   ],
 };
