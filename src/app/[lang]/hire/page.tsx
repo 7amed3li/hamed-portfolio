@@ -156,7 +156,7 @@ export default async function HirePage({
 
       <main className="min-h-screen bg-background text-foreground" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="px-5 sm:px-6 md:px-10 lg:px-12 pt-24 sm:pt-28 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
+        <nav aria-label={lang === "ar" ? "مسار التنقل" : lang === "tr" ? "Sayfa yolu" : "Breadcrumb"} className="px-5 sm:px-6 md:px-10 lg:px-12 pt-24 sm:pt-28 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
           <Link href={`/${lang}`} className="hover:text-accent transition-colors">
             {lang === "ar" ? "الرئيسية" : lang === "tr" ? "Ana Sayfa" : "Home"}
           </Link>

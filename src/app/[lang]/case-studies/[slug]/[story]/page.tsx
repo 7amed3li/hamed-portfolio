@@ -261,7 +261,7 @@ export default async function PrStoryPage({
       <main className="min-h-screen bg-background text-foreground" dir={isRTL ? "rtl" : "ltr"}>
         {/* Breadcrumb */}
         <nav
-          aria-label="breadcrumb"
+          aria-label={safeLang === "ar" ? "مسار التنقل" : safeLang === "tr" ? "Sayfa yolu" : "Breadcrumb"}
           className="px-5 md:px-10 lg:px-12 pt-24 md:pt-28 flex flex-wrap items-center gap-2 text-xs font-mono text-muted-foreground"
         >
           <Link href={`/${safeLang}`} className="hover:text-accent transition-colors">

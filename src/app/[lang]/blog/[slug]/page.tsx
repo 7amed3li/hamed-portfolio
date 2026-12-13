@@ -139,7 +139,7 @@ export default async function PostPage({ params }: PostPageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
-        <nav aria-label="Breadcrumb" className="mb-8 sm:mb-10 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground min-w-0">
+        <nav aria-label={post.lang === 'ar' ? 'مسار التنقل' : post.lang === 'tr' ? 'Sayfa yolu' : 'Breadcrumb'} className="mb-8 sm:mb-10 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground min-w-0">
           <Link href={`/${post.lang}`} className="hover:text-accent transition-colors">
             {homeLabel}
           </Link>

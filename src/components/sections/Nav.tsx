@@ -99,7 +99,7 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
         <Link prefetch={false}
           href={`/${lang}`}
           className="block rounded-md overflow-hidden"
-          aria-label="Hamed Mohamed - Home"
+          aria-label={lang === "ar" ? "حامد محمد - الرئيسية" : lang === "tr" ? "Hamed Mohamed - Ana Sayfa" : "Hamed Mohamed - Home"}
         >
           <div>
             <Image
