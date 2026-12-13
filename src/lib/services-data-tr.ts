@@ -44,6 +44,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "Yaptığım işler yayında ve incelenebilir durumda: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 dil, 6 para biriminde fiyat, komisyonsuz WhatsApp siparişi), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 dil, 960 sayfa, günlük menü), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 şube, 5 dil, 142 ürün, yönetim paneli) ve Genç Group (gencgroupinsaat.com.tr, inşaat ve otomotiv için iki markalı kurumsal site, 8 aşamalı canlı proje günlüğü).",
+    relatedReading: [
+      { label: "Web Tasarım Fiyatları 2026: Türkiye’de Web Sitesi Kaça Mal Olur?", href: "/web-tasarim-fiyatlari" },
+      { label: "Kardeşler Kebap Platformu: 11 Dil, Komisyonsuz Sipariş", href: "/case-studies/kardesler-restaurant-platform" },
+      { label: "İstanbul’da Web Geliştirici ile Doğrudan Çalışmak", href: "/hire" },
+    ],
     faq: [
       {
         q: "Küçük bir otel kendi sitesinden doğrudan rezervasyon alabilir mi?",
@@ -226,6 +231,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "React ön yüz, Node.js arka yüz, PostgreSQL veritabanı ve yönetim paneliyle eksiksiz bir QR yoklama sistemi kurdum ve yayına aldım; sistem 1.713 aktif kullanıcıya (1.666 öğrenci, 40 akademisyen, 7 yönetici) hizmet veriyor ve yanıt süresinde %98 iyileşme sağladı. Aynı düzen müşteri işlerimde de çalışıyor: aranabilir tesis rehberi ve gizlilik öncelikli başvuru formlarıyla 5 dilde yayında olan Healix Medical ile etkileşimli 3D sunumlarıyla Genç Group kurumsal platformu.",
+    relatedReading: [
+      { label: "QR Yoklama Sistemi: 1.713 Kullanıcı, 1,53 ms", href: "/case-studies/qr-attendance-system" },
+      { label: "Üretim Backend’ini Yeniden Düzenlemekten Dersler", href: "/blog/refactoring-production-backend-lessons" },
+      { label: "Node.js Backend Geliştirme Hizmeti", href: "/services/nodejs-backend-development" },
+    ],
     faq: [
       {
         q: "Sıfırdan bir web uygulaması yapabilir misiniz?",
@@ -311,6 +321,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "QR yoklama sistemi için kurduğum Node.js arka yüzünde yanıt süresini 94,91 ms'den 1,53 ms'ye indirdim; %98'lik bu iyileşme, yoğun anda saniyede 653 isteğin karşılanmasıyla birlikte geldi.",
+    relatedReading: [
+      { label: "Node.js’in Donmasını Nasıl Durdurdum?", href: "/blog/how-i-stopped-nodejs-from-freezing" },
+      { label: "QR Yoklama Sistemi Mimarisi ve Ölçek", href: "/case-studies/qr-attendance-system" },
+      { label: "Web Sitesi ve Backend Hızlandırma Hizmeti", href: "/services/performance-optimization" },
+    ],
     faq: [
       {
         q: "Node.js backend geliştirme ne kadara mal olur?",
@@ -385,6 +400,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "6 fakültede üniversite personelinin kullandığı QR yoklama sistemi için eksiksiz bir yönetim paneli kurdum. Panelden öğrenciler yönetiliyor, yoklama kayıtları görülüyor ve sistemin durumu tarayıcıdan izleniyor.",
+    relatedReading: [
+      { label: "Lucky Sushi: 3 Şube, Yönetim Paneli, WhatsApp Siparişi", href: "/case-studies/lucky-sushi-multi-branch-platform" },
+      { label: "Cihangir Ev Yemekleri: Günlük Menü Paneli", href: "/case-studies/cihangir-ev-yemekleri-platform" },
+      { label: "Özel İş Yazılımı ve CRM Geliştirme", href: "/services/custom-business-systems" },
+    ],
     faq: [
       {
         q: "Özel bir yönetim paneli ne kadara mal olur?",
@@ -463,6 +483,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "Yüksek trafik alan bir üretim sisteminde 18 güvenlik bulgusunu buldum ve kapattım. 94,91 ms yanıt sürelerine yol açan karmaşık performans darboğazlarını da ayıklayıp süreyi 1,53 ms'ye indirdim.",
+    relatedReading: [
+      { label: "Node.js Donma Sorununu Bulmak ve Çözmek", href: "/blog/how-i-stopped-nodejs-from-freezing" },
+      { label: "Yavaş Site ve API Hızlandırma", href: "/services/performance-optimization" },
+      { label: "Web Uygulama Güvenlik İncelemesi", href: "/services/application-security-review" },
+    ],
     faq: [
       {
         q: "Başka birinin yazdığı koddaki hataları düzeltebilir misiniz?",
@@ -548,6 +573,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "Önbellek, sorgu iyileştirmesi ve mimari değişikliklerle bir API'nin yanıt süresini 94,91 ms'den 1,53 ms'ye indirdim (%98 iyileşme) ve saniyede karşılanan isteği 653'e çıkardım (+%6.100).",
+    relatedReading: [
+      { label: "94,91 ms’den 1,53 ms’ye: QR Sistemi Ölçümleri", href: "/case-studies/qr-attendance-system" },
+      { label: "Node.js Performans Sorununu Nasıl Çözdüm?", href: "/blog/how-i-stopped-nodejs-from-freezing" },
+      { label: "Node.js Backend Geliştirme", href: "/services/nodejs-backend-development" },
+    ],
     faq: [
       {
         q: "Bir web sitesini nasıl hızlandırırsınız?",
@@ -640,6 +670,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "NodeSecure açık kaynak güvenlik ekosistemine 16 kabul edilmiş pull request ile katkıda bulunuyorum. Güvenli olmayan kod kalıplarını yakalayan özel güvenlik araçları yazdım. Yayında olan bir üniversite sisteminde, 18 güvenlik bulgusunu yayına çıkmadan önce bulup kapattım.",
+    relatedReading: [
+      { label: "NodeSecure: 16 Birleştirilmiş PR ile Güvenlik Katkıları", href: "/case-studies/nodesecure-open-source" },
+      { label: "DragonSploit: Yapay Zekâ Destekli Güvenlik Tarayıcısı", href: "/case-studies/dragonsploit" },
+      { label: "Web Sitesi Hata Düzeltme Hizmeti", href: "/services/bug-fixing-and-debugging" },
+    ],
     faq: [
       {
         q: "Güvenlik incelemesi neleri kapsar?",
@@ -822,6 +857,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "Referans işim, Tokat Gaziosmanpaşa Üniversitesi'nde 3 kişilik ekipte ana geliştirici olarak (Nis 2025 - Haz 2026) teslim ettiğim QR yoklama sistemidir: 1.713 aktif kullanıcı (1.666 öğrenci, 40 akademisyen, 7 yönetici), 94,91 ms'den 1,53 ms'ye inen yanıt süresi, 313 otomatik test, kapatılan 18 güvenlik bulgusu ve eski düzenden taşınan 25.019 kayıt. Aynı yaklaşımla, Türkiye'de 33 anlaşmalı sağlık kuruluşuyla çalışan 5 dilli Healix Medical platformunu ve çift markalı Genç Group kurumsal platformunu da kurdum. Her işin vaka analizi bu sitede belgeli. Aynı yaklaşımın güncel bir örneği: açık kaynak Twenty CRM üzerinde, uygulamalı tam bir denemenin ardından tasarladığım küçük işletme CRM paketi; sektörlere göre satış hatları ve takibin müşteri kaydından başladığı bir düzenle. Şu an ürünleştirme aşamasında; önce Türkçe, ardından sağdan sola düzenli Arapça sürüm geliyor.",
+    relatedReading: [
+      { label: "Çok Şubeli Restoran Sistemi: Lucky Sushi", href: "/case-studies/lucky-sushi-multi-branch-platform" },
+      { label: "HamedPrint: WhatsApp Siparişini Otomatik Yazdırma", href: "/apps/hamedprint" },
+      { label: "Admin Panel ve Dashboard Geliştirme", href: "/services/dashboard-and-admin-panel-development" },
+    ],
     faq: [
       {
         q: "Özel bir sisteme ihtiyacım olup olmadığını nasıl anlarım?",

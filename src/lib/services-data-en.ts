@@ -44,6 +44,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "My work is live and you can inspect it yourself: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 languages, prices in 6 currencies, commission-free WhatsApp ordering), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 languages, 960 pages, daily menu), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 branches, 5 languages, 142 products, admin panel), and Genç Group (gencgroupinsaat.com.tr, a dual-brand corporate site for construction and automotive, with a live 8-stage project diary).",
+    relatedReading: [
+      { label: "Web Design Prices in Turkey 2026", href: "/web-tasarim-fiyatlari" },
+      { label: "Kardeşler Kebap Platform Case Study", href: "/case-studies/kardesler-restaurant-platform" },
+      { label: "Hire a Web Developer in Istanbul", href: "/hire" },
+    ],
     faq: [
       {
         q: "Can a small hotel take direct bookings from its own website?",
@@ -230,6 +235,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "Built a complete QR attendance web system, React frontend, Node.js backend, PostgreSQL database, admin dashboard, and deployed to production, serving 1,713 active users (1,666 students & 40 academics + 7 admins) across 6 faculties with 98% latency improvement. The same full-stack pattern runs through my client platforms: Healix Medical, a live 5-language platform with a searchable facility directory and privacy-first inquiry forms, and the Genç Group corporate platform with interactive 3D showcases.",
+    relatedReading: [
+      { label: "QR Attendance System Case Study", href: "/case-studies/qr-attendance-system" },
+      { label: "Refactoring a Production Backend: Lessons", href: "/blog/refactoring-production-backend-lessons" },
+      { label: "Node.js Backend Development Service", href: "/services/nodejs-backend-development" },
+    ],
     faq: [
       {
         q: "Can you build a web app from scratch?",
@@ -315,6 +325,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "Built the Node.js backend for a QR attendance system that went from 94.91ms response time down to 1.53ms, a 98% improvement, while handling 653 requests per second at peak load.",
+    relatedReading: [
+      { label: "How I Stopped Node.js from Freezing", href: "/blog/how-i-stopped-nodejs-from-freezing" },
+      { label: "QR Attendance System Architecture", href: "/case-studies/qr-attendance-system" },
+      { label: "Website and Backend Performance Optimization", href: "/services/performance-optimization" },
+    ],
     faq: [
       {
         q: "How much does a Node.js backend cost?",
@@ -389,6 +404,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "Built a full admin dashboard for a QR attendance system used by university staff across 42 courses, 13 departments & 6 faculties. The panel allows managing students, viewing attendance records, and monitoring system health, all from a browser.",
+    relatedReading: [
+      { label: "Lucky Sushi Multi-Branch Platform", href: "/case-studies/lucky-sushi-multi-branch-platform" },
+      { label: "Cihangir Ev Yemekleri Platform", href: "/case-studies/cihangir-ev-yemekleri-platform" },
+      { label: "Custom Business Systems Development", href: "/services/custom-business-systems" },
+    ],
     faq: [
       {
         q: "How much does a custom admin panel cost?",
@@ -467,6 +487,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "Identified and fixed 18 security findings in a high-traffic production system. Debugged complex performance bottlenecks that were causing 94.91ms response times and brought them down to 1.53ms.",
+    relatedReading: [
+      { label: "Finding and Fixing a Node.js Freeze", href: "/blog/how-i-stopped-nodejs-from-freezing" },
+      { label: "Slow Website and API Optimization", href: "/services/performance-optimization" },
+      { label: "Application Security Review", href: "/services/application-security-review" },
+    ],
     faq: [
       {
         q: "Can you fix bugs in code someone else wrote?",
@@ -552,6 +577,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "Reduced API response time from 94.91ms to 1.53ms, a 98% improvement, and increased throughput from slow baseline to 653 requests per second (+6,100%) through caching, query optimization, and architecture changes.",
+    relatedReading: [
+      { label: "From 94.91ms to 1.53ms: QR System", href: "/case-studies/qr-attendance-system" },
+      { label: "How I Fixed a Node.js Performance Freeze", href: "/blog/how-i-stopped-nodejs-from-freezing" },
+      { label: "Node.js Backend Development", href: "/services/nodejs-backend-development" },
+    ],
     faq: [
       {
         q: "How do you make a website faster?",
@@ -644,6 +674,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "Active contributor to the NodeSecure open-source security ecosystem with 16 merged pull requests. Built custom security probes that detect unsafe code patterns. Caught and fixed 18 security findings before production in a live university system.",
+    relatedReading: [
+      { label: "NodeSecure Open Source Security Work", href: "/case-studies/nodesecure-open-source" },
+      { label: "DragonSploit Security Scanner", href: "/case-studies/dragonsploit" },
+      { label: "Website Bug Fixing Service", href: "/services/bug-fixing-and-debugging" },
+    ],
     faq: [
       {
         q: "What does a security review include?",
@@ -826,6 +861,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "The reference build is the QR attendance system I delivered as primary developer in a 3-engineer team at Tokat Gaziosmanpaşa University (Apr 2025 to Jun 2026): 1,713 active users (1,666 students, 40 academics, 7 admins), response time cut from 94.91ms to 1.53ms, 313 automated tests, 18 security findings fixed, and 25,019 records migrated from the old setup. The same approach produced Healix Medical, a live 5-language platform coordinating patients across 33 contracted healthcare facilities in Türkiye, and the Genç Group dual-brand corporate platform. The case studies on this site document each build. A current example of the same approach: a CRM package for small businesses, designed on the open-source Twenty CRM after a full hands-on trial, with sector sales pipelines and follow-up that starts from the customer record. It is in productisation now, Turkish first and the Arabic right-to-left version next.",
+    relatedReading: [
+      { label: "Multi-Branch Restaurant System", href: "/case-studies/lucky-sushi-multi-branch-platform" },
+      { label: "HamedPrint WhatsApp Order Printing", href: "/apps/hamedprint" },
+      { label: "Dashboard and Admin Panel Development", href: "/services/dashboard-and-admin-panel-development" },
+    ],
     faq: [
       {
         q: "How do I know if I need a custom system?",

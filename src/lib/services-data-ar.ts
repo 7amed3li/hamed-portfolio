@@ -44,6 +44,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "أعمالي منشورة ويمكنك معاينتها بنفسك: Kardeşler Kebap في جيهانغير (kardeslercihangir.com، 11 لغة، أسعار بـ 6 عملات، طلب واتساب بدون عمولة)، وCihangir Ev Yemekleri (cihangirevyemekler.com.tr، 10 لغات، 960 صفحة، قائمة يومية)، وLucky Sushi & Chinese (luckysushichinese.com.tr، 3 فروع، 5 لغات، 142 منتجاً، لوحة تحكم)، وGenç Group (gencgroupinsaat.com.tr، موقع مؤسسي لعلامتين: الإنشاءات والسيارات، مع سجل مشاريع حي من 8 مراحل).",
+    relatedReading: [
+      { label: "أسعار تصميم المواقع في تركيا 2026", href: "/web-tasarim-fiyatlari" },
+      { label: "دراسة حالة منصة مطعم Kardeşler", href: "/case-studies/kardesler-restaurant-platform" },
+      { label: "توظيف مطور مواقع في إسطنبول", href: "/hire" },
+    ],
     faq: [
       {
         q: "هل يستقبل فندق صغير حجوزات مباشرة من موقعه؟",
@@ -226,6 +231,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "بنيت نظام حضور بالرمز QR متكاملاً: واجهة React وخادم Node.js وقاعدة بيانات PostgreSQL ولوحة تحكم، ونشرته للعمل الفعلي. يخدم النظام 1,713 مستخدم نشط (1,666 طالباً و40 أكاديمياً و7 مسؤولين) في 6 كليات، مع تحسين زمن الاستجابة بنسبة 98%. ويعمل الأسلوب نفسه في منصات عملائي: منصة Healix Medical الحية بخمس لغات مع دليل منشآت قابل للبحث ونماذج استفسار تراعي الخصوصية، ومنصة Genç Group المؤسسية بعروض ثلاثية الأبعاد تفاعلية.",
+    relatedReading: [
+      { label: "دراسة حالة نظام الحضور QR", href: "/case-studies/qr-attendance-system" },
+      { label: "دروس إعادة هيكلة باك إند في الإنتاج", href: "/blog/refactoring-production-backend-lessons" },
+      { label: "خدمة تطوير باك إند Node.js", href: "/services/nodejs-backend-development" },
+    ],
     faq: [
       {
         q: "هل يمكنك بناء تطبيق ويب من الصفر؟",
@@ -311,6 +321,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "بنيت الخادم الخلفي لنظام الحضور بالرمز QR وخفّضت زمن استجابته من 94.91ms إلى 1.53ms، أي تحسناً بنسبة 98%، مع معالجة 653 طلباً في الثانية وقت الذروة.",
+    relatedReading: [
+      { label: "كيف أوقفت تجميد Node.js؟", href: "/blog/how-i-stopped-nodejs-from-freezing" },
+      { label: "معمارية نظام الحضور QR", href: "/case-studies/qr-attendance-system" },
+      { label: "خدمة تسريع المواقع والباك إند", href: "/services/performance-optimization" },
+    ],
     faq: [
       {
         q: "كم تكلفة بناء نظام خلفي بـ Node.js؟",
@@ -385,6 +400,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "بنيت لوحة تحكم متكاملة لنظام حضور جامعي يستخدمها العاملون في 6 كليات: إدارة الطلاب وعرض سجلات الحضور ومتابعة حالة النظام، كل ذلك من المتصفح.",
+    relatedReading: [
+      { label: "منصة Lucky Sushi متعددة الفروع", href: "/case-studies/lucky-sushi-multi-branch-platform" },
+      { label: "منصة Cihangir Ev Yemekleri", href: "/case-studies/cihangir-ev-yemekleri-platform" },
+      { label: "تطوير أنظمة أعمال مخصصة", href: "/services/custom-business-systems" },
+    ],
     faq: [
       {
         q: "كم تكلفة لوحة تحكم إدارية مخصصة؟",
@@ -463,6 +483,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "قمت باكتشاف وإصلاح 18 نتيجة أمنية في نظام إنتاجي ذي زيارات عالية. وحللت مشاكل بطء الأداء المعقدة التي كانت تسبب تأخير 94.91ms وقلصتها إلى 1.53ms.",
+    relatedReading: [
+      { label: "اكتشاف وإصلاح تجميد Node.js", href: "/blog/how-i-stopped-nodejs-from-freezing" },
+      { label: "تسريع المواقع وواجهات API البطيئة", href: "/services/performance-optimization" },
+      { label: "مراجعة أمان تطبيقات الويب", href: "/services/application-security-review" },
+    ],
     faq: [
       {
         q: "هل يمكنك إصلاح أخطاء في كود كتبه مبرمج آخر؟",
@@ -548,6 +573,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "خفّضت زمن استجابة واجهة برمجية من 94.91ms إلى 1.53ms، تحسناً بنسبة 98%، ورفعت معدل معالجة الطلبات إلى 653 طلباً في الثانية (+6100%)، عبر التخزين المؤقت وتحسين الاستعلامات وتعديلات في بنية النظام.",
+    relatedReading: [
+      { label: "من 94.91 إلى 1.53 مللي ثانية", href: "/case-studies/qr-attendance-system" },
+      { label: "كيف أصلحت مشكلة أداء Node.js؟", href: "/blog/how-i-stopped-nodejs-from-freezing" },
+      { label: "تطوير باك إند Node.js", href: "/services/nodejs-backend-development" },
+    ],
     faq: [
       {
         q: "كيف تقوم بتسريع موقع الويب؟",
@@ -640,6 +670,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "مساهم نشط في مشروع NodeSecure لأمان تطبيقات Node.js المفتوح المصدر بـ 16 طلب سحب مقبول. قمت ببناء مجسات أمنية مخصصة لاكتشاف أنماط الأكواد الخطرة. واكتشفت وعالجت 18 نتيجة أمنية قبل إطلاق نظام جامعي حقيقي.",
+    relatedReading: [
+      { label: "عمل أمان NodeSecure مفتوح المصدر", href: "/case-studies/nodesecure-open-source" },
+      { label: "ماسح أمان DragonSploit", href: "/case-studies/dragonsploit" },
+      { label: "خدمة إصلاح أخطاء المواقع", href: "/services/bug-fixing-and-debugging" },
+    ],
     faq: [
       {
         q: "ماذا تشمل مراجعة الأمان؟",
@@ -826,6 +861,11 @@ export const servicesData: ServicePage[] = [
     ],
     proof:
       "العمل المرجعي هو نظام الحضور بـ QR الذي سلّمته مطوّراً رئيسياً في فريق من ثلاثة مهندسين بجامعة طوكات غازي عثمان باشا (نيسان 2025 إلى حزيران 2026): 1,713 مستخدم نشط (1,666 طالباً و40 أكاديمياً و7 مسؤولين)، وزمن استجابة انخفض من 94.91ms إلى 1.53ms، و313 اختباراً آلياً، و18 نتيجة أمنية عولجت، و25,019 سجلاً نُقل من النظام القديم. وبالأسلوب نفسه بنيت منصة Healix Medical بخمس لغات تنسّق المرضى لدى 33 منشأة صحية متعاقدة في تركيا، ومنصة Genç Group المؤسسية بعلامتين. ودراسات الحالة في هذا الموقع توثّق كل عمل. ومثال حديث على الأسلوب نفسه: حزمة CRM للشركات الصغيرة صممتها فوق نظام Twenty CRM مفتوح المصدر بعد تجربة عملية كاملة، بخطوط مبيعات قطاعية ومتابعة تنطلق من سجل العميل. الحزمة الآن في مرحلة التحويل إلى منتج؛ التركية أولاً ثم العربية بتخطيط من اليمين إلى اليسار.",
+    relatedReading: [
+      { label: "نظام مطعم متعدد الفروع", href: "/case-studies/lucky-sushi-multi-branch-platform" },
+      { label: "HamedPrint لطباعة طلبات واتساب", href: "/apps/hamedprint" },
+      { label: "تطوير لوحات التحكم والإدارة", href: "/services/dashboard-and-admin-panel-development" },
+    ],
     faq: [
       {
         q: "كيف أعرف إن كنت بحاجة لنظام مخصص؟",

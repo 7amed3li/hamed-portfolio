@@ -96,6 +96,14 @@ export default async function ServicePage({
           "Worldwide",
         ],
         url: `${siteUrl}/${lang}/services/${slug}`,
+        inLanguage: lang,
+        offers: {
+          "@type": "Offer",
+          priceCurrency: lang === "tr" ? "TRY" : "USD",
+          price: lang === "tr" ? "9500" : "350",
+          availability: "https://schema.org/InStock",
+          url: `${siteUrl}/${lang}/services/${slug}`,
+        },
       },
       {
         "@type": "BreadcrumbList",
