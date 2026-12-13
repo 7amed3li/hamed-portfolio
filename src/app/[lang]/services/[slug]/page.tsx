@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { getServiceBySlug, servicesData } from "@/lib/services-data";
+import { serviceLocalContent } from "@/lib/service-local-content";
 import { BuyerCTA } from "@/components/ui/BuyerCTA";
 import { ClientTrustBar } from "@/components/ui/ClientTrustBar";
 import { FreeAuditOffer } from "@/components/ui/FreeAuditOffer";
@@ -92,6 +93,7 @@ export default async function ServicePage({
         serviceType: service.title,
         areaServed: [
           { "@type": "City", name: "Istanbul" },
+          ...["Beyoğlu","Fatih","Beşiktaş","Şişli","Kadıköy","Üsküdar","Bakırköy","Zeytinburnu","Sarıyer","Ataşehir","Ümraniye"].map((name)=>({ "@type": "AdministrativeArea", name, containedInPlace: { "@type": "City", name: "Istanbul" } })),
           { "@type": "Country", name: "Türkiye" },
           "Worldwide",
         ],
@@ -142,6 +144,7 @@ export default async function ServicePage({
   };
 
   const safeLang = lang === "ar" || lang === "tr" ? lang : "en";
+  const local = serviceLocalContent[safeLang];
   const isRTL = safeLang === "ar";
   const ui = {
     en: {
@@ -502,6 +505,76 @@ export default async function ServicePage({
               {slug === "qr-attendance-systems" && (
                 <QrArchitectureDiagram lang={lang} />
               )}
+
+              {/* Istanbul districts, price table, comparison */}
+              <div>
+                <h2 className="section-label mb-5">{local.localTitle}</h2>
+                <p className="text-base text-muted-foreground leading-relaxed mb-6">{local.localIntro}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {local.districts.map((d) => (
+                    <div key={d.name} className="p-5 border border-border bg-surface">
+                      <h3 className="text-sm font-bold text-foreground mb-2">{d.name}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{d.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h2 className="section-label mb-5">{local.priceTitle}</h2>
+                <p className="text-base text-muted-foreground leading-relaxed mb-6">{local.priceIntro}</p>
+                <div className="overflow-x-auto border border-border">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="bg-surface text-start">
+                        {local.priceCols.map((c) => (
+                          <th key={c} className="p-4 text-start font-bold text-foreground border-b border-border">{c}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {local.priceRows.map((row) => (
+                        <tr key={row[0]} className="border-b border-border last:border-0">
+                          <td className="p-4 font-bold text-foreground">{row[0]}</td>
+                          <td className="p-4 text-accent font-bold whitespace-nowrap">{row[1]}</td>
+                          <td className="p-4 text-muted-foreground">{row[2]}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed mt-4">
+                  {local.priceNote}{" "}
+                  <Link href={`/${lang}/web-tasarim-fiyatlari`} className="text-accent font-bold hover:underline">
+                    {lang === "ar" ? "دليل أسعار تصميم المواقع 2026" : lang === "tr" ? "İstanbul Web Tasarım Fiyatları 2026 Rehberi" : "Website Design Prices Guide 2026"}
+                  </Link>
+                </p>
+              </div>
+
+              <div>
+                <h2 className="section-label mb-5">{local.compareTitle}</h2>
+                <div className="overflow-x-auto border border-border">
+                  <table className="w-full text-sm min-w-[560px]">
+                    <thead>
+                      <tr className="bg-surface">
+                        {local.compareCols.map((c) => (
+                          <th key={c} className="p-4 text-start font-bold text-foreground border-b border-border">{c}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {local.compareRows.map((row) => (
+                        <tr key={row[0]} className="border-b border-border last:border-0">
+                          <td className="p-4 font-bold text-foreground">{row[0]}</td>
+                          <td className="p-4 text-muted-foreground">{row[1]}</td>
+                          <td className="p-4 text-muted-foreground">{row[2]}</td>
+                          <td className="p-4 text-muted-foreground">{row[3]}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
 
               {/* Related Reading */}
               {service.relatedReading && service.relatedReading.length > 0 && (
