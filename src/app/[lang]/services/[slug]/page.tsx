@@ -148,7 +148,7 @@ export default async function ServicePage({
   const local = serviceLocalContent[safeLang];
   const isMoneyPage = slug === "restaurant-menu-websites" || slug === "website-and-landing-page-development";
   const moneyDistricts = isMoneyPage
-    ? (slug === "restaurant-menu-websites" ? [0, 3, 4, 5] : [0, 1, 2, 7]).map((i) => local.districts[i])
+    ? (slug === "restaurant-menu-websites" ? [0, 4, 5] : [0, 1, 2, 7]).map((i) => local.districts[i])
     : local.districts;
   const moneyCompareRows = isMoneyPage ? local.compareRows.slice(0, 3) : local.compareRows;
   const proofShots = [
@@ -161,6 +161,11 @@ export default async function ServicePage({
     tr: { title: "Canlı restoran siteleri: kendiniz açıp bakın", live: "Canlı site", study: "Vaka analizi", priceNote: slug === "restaurant-menu-websites" ? "Restoran kapsamı: QR menü ve tek sayfa ₺9.500 ($350) başlangıç, çok şubeli ve çok dilli panel ₺19.500 ($750), özel sipariş sistemi ₺35.000 ($1.400). Kesin fiyat kapsamla yazılı sabitlenir." : "Site kapsamı: tek sayfa ₺9.500 ($350) başlangıç, çok sayfalı ve çok dilli kurumsal site ₺19.500 ($750), özel sistem ₺35.000 ($1.400). Kesin fiyat kapsamla yazılı sabitlenir." },
     en: { title: "Live restaurant websites: open them and check", live: "Live site", study: "Case study", priceNote: slug === "restaurant-menu-websites" ? "Restaurant scope: QR menu and one page from $350 (₺9,500), multi-branch multilingual panel from $750 (₺19,500), custom ordering system from $1,400 (₺35,000). Exact price fixed in writing with scope." : "Website scope: one page from $350 (₺9,500), multi-page multilingual company site from $750 (₺19,500), custom system from $1,400 (₺35,000). Exact price fixed in writing with scope." },
     ar: { title: "مواقع مطاعم حية: افتحها وعاينها بنفسك", live: "الموقع الحي", study: "دراسة الحالة", priceNote: slug === "restaurant-menu-websites" ? "نطاق المطعم: منيو QR وصفحة واحدة من 350 دولاراً (9,500 ليرة)، وفروع متعددة ولغات متعددة مع لوحة من 750 دولاراً (19,500 ليرة)، ونظام طلب خاص من 1,400 دولار (35,000 ليرة). السعر النهائي يثبت كتابة مع النطاق." : "نطاق الموقع: صفحة واحدة من 350 دولاراً (9,500 ليرة)، وموقع شركة متعدد الصفحات واللغات من 750 دولاراً (19,500 ليرة)، ونظام خاص من 1,400 دولار (35,000 ليرة). السعر النهائي يثبت كتابة مع النطاق." },
+  }[safeLang];
+  const conversionUi = {
+    tr: { title: "Nasıl başlıyoruz?", steps: ["WhatsApp'tan işletmenizi ve ihtiyacınızı birkaç cümleyle anlatın", "Kapsam ve kesin fiyat yazılı sabitlenir, önizlemeler canlı linkle paylaşılır", "Teslimde kod, alan adı ve panel girişi sizindir"], cta: "WhatsApp'tan yazın", msg: slug === "restaurant-menu-websites" ? "Merhaba, restoranım için web sitesi ve QR menü hakkında bilgi almak istiyorum." : "Merhaba, işletmem için web sitesi hakkında bilgi almak istiyorum." },
+    en: { title: "How we start", steps: ["Describe your business and what you need in a few lines on WhatsApp", "Scope and exact price are fixed in writing, previews shared as live links", "At delivery the code, domain and panel login are yours"], cta: "Message on WhatsApp", msg: slug === "restaurant-menu-websites" ? "Hello, I want a website and QR menu for my restaurant." : "Hello, I want a website for my business." },
+    ar: { title: "كيف نبدأ؟", steps: ["اشرح نشاطك وما تحتاجه في سطور قليلة على واتساب", "يثبت نطاق العمل والسعر النهائي كتابة، وتصلك المعاينات بروابط حية", "عند التسليم يكون الكود والنطاق وبيانات لوحة التحكم لك"], cta: "راسلني على واتساب", msg: slug === "restaurant-menu-websites" ? "مرحباً، أريد موقعاً ومنيو QR لمطعمي." : "مرحباً، أريد موقعاً لنشاطي التجاري." },
   }[safeLang];
   const isRTL = safeLang === "ar";
   const ui = {
@@ -182,9 +187,9 @@ export default async function ServicePage({
       viewAllServices: "View all services →",
       readyTitle: "Ready to get started?",
       readyDesc:
-        "Describe your project in plain language, Hamed will respond within 24 hours and let you know exactly what he can build, how long it will take, and what it involves.",
-      quickResponseLabel: "Response Time",
-      quickResponseValue: "< 24 Hours",
+        "Describe your project in plain language on WhatsApp. You get a written scope, the exact price for that scope, and what the build involves before any work starts.",
+      quickResponseLabel: "Contact",
+      quickResponseValue: "WhatsApp, direct",
       quickWorkflowLabel: "Execution",
       quickWorkflowValue: "Direct Engineer · No Middlemen",
       quickLanguagesLabel: "Communication",
@@ -208,9 +213,9 @@ export default async function ServicePage({
       viewAllServices: "عرض جميع الخدمات ←",
       readyTitle: "جاهز لبدء مشروعك؟",
       readyDesc:
-        "اشرح فكرتك أو مشكلتك ببساطة، وسيرد عليك حامد خلال 24 ساعة ليوضح لك خطة التنفيذ والمدة والتفاصيل بوضوح تام.",
-      quickResponseLabel: "سرعة الرد",
-      quickResponseValue: "خلال 24 ساعة",
+        "اشرح فكرتك أو مشكلتك ببساطة على واتساب. يصلك نطاق العمل مكتوباً والسعر النهائي لهذا النطاق وما يشمله التنفيذ قبل بدء أي عمل.",
+      quickResponseLabel: "التواصل",
+      quickResponseValue: "واتساب مباشر",
       quickWorkflowLabel: "آلية العمل",
       quickWorkflowValue: "تواصل مباشر مع المهندس",
       quickLanguagesLabel: "لغات التواصل",
@@ -234,9 +239,9 @@ export default async function ServicePage({
       viewAllServices: "Tüm hizmetleri gör →",
       readyTitle: "Başlamaya hazır mısınız?",
       readyDesc:
-        "Projenizi sade bir dille anlatın, Hamed 24 saat içinde yanıt vererek tam olarak ne geliştirebileceğini, süreyi ve kapsamı netleştirsin.",
-      quickResponseLabel: "Yanıt Süresi",
-      quickResponseValue: "24 Saat İçinde",
+        "Projenizi sade bir dille WhatsApp'tan anlatın. Kapsamı, o kapsamın kesin fiyatını ve işin içinde ne olduğunu iş başlamadan önce yazılı alırsınız.",
+      quickResponseLabel: "İletişim",
+      quickResponseValue: "WhatsApp, doğrudan",
       quickWorkflowLabel: "Çalışma Modeli",
       quickWorkflowValue: "Doğrudan Mühendis · Aracısız",
       quickLanguagesLabel: "İletişim Dilleri",
@@ -539,6 +544,18 @@ export default async function ServicePage({
                     ))}
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed mt-4">{proofUi.priceNote}</p>
+                  <div className="mt-8 border border-border bg-surface p-5">
+                    <h3 className="text-sm font-bold text-foreground mb-4">{conversionUi.title}</h3>
+                    <ol className="space-y-3">
+                      {conversionUi.steps.map((step, i) => (
+                        <li key={step} className="flex items-start gap-3 text-sm text-muted-foreground leading-relaxed">
+                          <span className="font-mono font-bold text-accent">{i + 1}.</span>
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ol>
+                    <a href={`https://wa.me/905060453906?text=${encodeURIComponent(conversionUi.msg)}`} target="_blank" rel="noopener noreferrer" className="inline-flex mt-5 px-5 py-3 bg-accent text-background text-sm font-bold hover:opacity-90 transition-opacity">{conversionUi.cta}</a>
+                  </div>
                 </div>
               )}
 

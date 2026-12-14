@@ -101,7 +101,7 @@ const copy = {
     steps: [
       {
         title: "WhatsApp'tan yazın",
-        desc: "İşletmenizi ve ihtiyacınızı birkaç cümleyle anlatın. 24 saat içinde size net bir kapsam, süre ve teklifle dönerim.",
+        desc: "İşletmenizi ve ihtiyacınızı birkaç cümleyle anlatın. Size net bir kapsam, süre ve teklif yazılı olarak döner.",
       },
       {
         title: "Kapsamı netleştirip başlarız",
@@ -125,7 +125,7 @@ const copy = {
     steps: [
       {
         title: "راسلني على واتساب",
-        desc: "اشرح نشاطك وما تحتاجه في سطور قليلة. أرد عليك خلال 24 ساعة بنطاق عمل واضح ومدة وسعر محدد.",
+        desc: "اشرح نشاطك وما تحتاجه في سطور قليلة. يصلك نطاق عمل واضح ومدة وسعر محدد كتابة.",
       },
       {
         title: "نثبّت النطاق ونبدأ",
@@ -149,7 +149,7 @@ const copy = {
     steps: [
       {
         title: "Message me on WhatsApp",
-        desc: "Describe your business and what you need in a few lines. I reply within 24 hours with a clear scope, timeline, and quote.",
+        desc: "Describe your business and what you need in a few lines. You get a clear scope, timeline, and quote in writing.",
       },
       {
         title: "We lock the scope and start",
