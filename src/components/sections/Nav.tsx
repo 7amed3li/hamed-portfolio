@@ -161,7 +161,7 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
             className="group flex items-center gap-2 w-[4.5rem] justify-center px-0 py-2 text-xs font-mono uppercase tracking-widest border border-border text-muted-foreground hover:border-accent hover:text-accent transition-all duration-300"
             aria-label={lang === "en" ? "EN - Switch language" : lang === "tr" ? "TR - Dili değiştir" : "ع - تبديل اللغة"}
 
-            title="Switch Language"
+            title={lang === "en" ? "Switch language" : lang === "tr" ? "Dili değiştir" : "تبديل اللغة"}
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-70 group-hover:rotate-180 transition-transform duration-500">
               <circle cx="12" cy="12" r="10"></circle>
