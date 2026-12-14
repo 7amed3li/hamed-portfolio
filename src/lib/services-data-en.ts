@@ -9,7 +9,7 @@ export const servicesData: ServicePage[] = [
       "Multilingual websites for restaurants, hotels and small businesses that take orders and bookings directly, with no platform commission and no agency in between.",
     h1: "Take Orders and Bookings From Your Own Website, With No Platform Commission",
     intro:
-      "I'm Hamed Mohamed, a full-stack developer in Istanbul building websites for restaurants, hotels, and small businesses. On the sites I build, orders and bookings come straight to you instead of to middleman platforms: the customer sees your menu and orders via WhatsApp, and you pay no commission. You work directly with me, not an agency, and I reply within 24 hours.",
+      "I'm Hamed Mohamed, a full-stack developer in Istanbul building websites for restaurants, hotels, and small businesses. On the sites I build, orders and bookings come straight to you instead of to middleman platforms: the customer sees your menu and orders via WhatsApp, and you pay no commission. You work directly with me, not an agency, on WhatsApp.",
     forWho:
       "Restaurant and cafe owners, small hotels and apart-hotels, and any small business that doesn't want to give a cut of every order and booking to platform middlemen.",
     whatIBuild: [
