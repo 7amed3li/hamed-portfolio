@@ -94,7 +94,8 @@ export default async function HirePage({
   const data = hireData[lang as keyof typeof hireData] || hireData.en;
   const comparison = comparisonData[lang] || comparisonData.en;
   const stories = storiesData[lang] || storiesData.en;
-  const langServices = servicesData[lang as keyof typeof servicesData] || servicesData.en;
+  const moneyFirst = ["restaurant-menu-websites", "website-and-landing-page-development"];
+  const langServices = [...(servicesData[lang as keyof typeof servicesData] || servicesData.en)].sort((a, b) => { const ai = moneyFirst.indexOf(a.slug); const bi = moneyFirst.indexOf(b.slug); return (ai === -1 ? 9 : ai) - (bi === -1 ? 9 : bi); });
 
   const jsonLd = {
     "@context": "https://schema.org",

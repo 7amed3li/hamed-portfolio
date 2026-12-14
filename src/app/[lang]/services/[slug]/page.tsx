@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FaqAccordion from "@/components/FaqAccordion";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
@@ -145,6 +146,22 @@ export default async function ServicePage({
 
   const safeLang = lang === "ar" || lang === "tr" ? lang : "en";
   const local = serviceLocalContent[safeLang];
+  const isMoneyPage = slug === "restaurant-menu-websites" || slug === "website-and-landing-page-development";
+  const moneyDistricts = isMoneyPage
+    ? (slug === "restaurant-menu-websites" ? [0, 3, 4, 5] : [0, 1, 2, 7]).map((i) => local.districts[i])
+    : local.districts;
+  const moneyCompareRows = isMoneyPage ? local.compareRows.slice(0, 3) : local.compareRows;
+  const proofShots = [
+    { name: "Kardeşler Kebap", img: "/case-studies/kardesler/hero.png", live: "https://www.kardeslercihangir.com", cs: "kardesler-restaurant-platform", cap: { tr: "Cihangir kebapçısı, 11 dil ve WhatsApp siparişi", en: "Cihangir kebab restaurant, 11 languages and WhatsApp ordering", ar: "مطعم كباب في جيهانغير، 11 لغة وطلب واتساب" } },
+    { name: "Lucky Sushi & Chinese", img: "/case-studies/lucky-sushi/hero.png", live: "https://www.luckysushichinese.com.tr", cs: "lucky-sushi-multi-branch-platform", cap: { tr: "3 şube, şubeye giden WhatsApp siparişi ve yönetim paneli", en: "3 branches, branch-routed WhatsApp ordering and an admin panel", ar: "3 فروع وطلب واتساب يصل للفرع الصحيح ولوحة تحكم" } },
+    { name: "Cihangir Ev Yemekleri", img: "/case-studies/cihangir-ev-yemekleri/hero.png", live: "https://www.cihangirevyemekler.com.tr", cs: "cihangir-ev-yemekleri-platform", cap: { tr: "Ev yemekleri, 10 dil ve günlük menü", en: "Home cooking restaurant, 10 languages and a daily menu", ar: "مطعم أكلات منزلية، 10 لغات وقائمة يومية" } },
+    { name: "Ulaş Balıkçılık", img: "/case-studies/ulas-balikcilik/hero.jpg", live: "https://ulasbalikcilik.com", cs: "ulas-balikcilik-platform", cap: { tr: "Cihangir ve Maslak balık restoranı, 10 dil, şubeye WhatsApp siparişi ve rezervasyon", en: "Fish restaurant in Cihangir and Maslak, 10 languages, branch WhatsApp ordering and reservations", ar: "مطعم سمك في جيهانغير ومسلك، 10 لغات وطلب وحجز واتساب لكل فرع" } },
+  ];
+  const proofUi = {
+    tr: { title: "Canlı restoran siteleri: kendiniz açıp bakın", live: "Canlı site", study: "Vaka analizi", priceNote: slug === "restaurant-menu-websites" ? "Restoran kapsamı: QR menü ve tek sayfa ₺9.500 ($350) başlangıç, çok şubeli ve çok dilli panel ₺19.500 ($750), özel sipariş sistemi ₺35.000 ($1.400). Kesin fiyat kapsamla yazılı sabitlenir." : "Site kapsamı: tek sayfa ₺9.500 ($350) başlangıç, çok sayfalı ve çok dilli kurumsal site ₺19.500 ($750), özel sistem ₺35.000 ($1.400). Kesin fiyat kapsamla yazılı sabitlenir." },
+    en: { title: "Live restaurant websites: open them and check", live: "Live site", study: "Case study", priceNote: slug === "restaurant-menu-websites" ? "Restaurant scope: QR menu and one page from $350 (₺9,500), multi-branch multilingual panel from $750 (₺19,500), custom ordering system from $1,400 (₺35,000). Exact price fixed in writing with scope." : "Website scope: one page from $350 (₺9,500), multi-page multilingual company site from $750 (₺19,500), custom system from $1,400 (₺35,000). Exact price fixed in writing with scope." },
+    ar: { title: "مواقع مطاعم حية: افتحها وعاينها بنفسك", live: "الموقع الحي", study: "دراسة الحالة", priceNote: slug === "restaurant-menu-websites" ? "نطاق المطعم: منيو QR وصفحة واحدة من 350 دولاراً (9,500 ليرة)، وفروع متعددة ولغات متعددة مع لوحة من 750 دولاراً (19,500 ليرة)، ونظام طلب خاص من 1,400 دولار (35,000 ليرة). السعر النهائي يثبت كتابة مع النطاق." : "نطاق الموقع: صفحة واحدة من 350 دولاراً (9,500 ليرة)، وموقع شركة متعدد الصفحات واللغات من 750 دولاراً (19,500 ليرة)، ونظام خاص من 1,400 دولار (35,000 ليرة). السعر النهائي يثبت كتابة مع النطاق." },
+  }[safeLang];
   const isRTL = safeLang === "ar";
   const ui = {
     en: {
@@ -501,6 +518,30 @@ export default async function ServicePage({
                 )}
               </div>
 
+              {isMoneyPage && (
+                <div>
+                  <h2 className="section-label mb-6">{proofUi.title}</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {proofShots.map((s) => (
+                      <figure key={s.name} className="border border-border bg-surface overflow-hidden">
+                        <a href={s.live} target="_blank" rel="noopener noreferrer">
+                          <Image src={s.img} alt={s.name} width={800} height={500} className="w-full h-44 object-cover" />
+                        </a>
+                        <figcaption className="p-4">
+                          <p className="text-sm font-bold text-foreground">{s.name}</p>
+                          <p className="text-sm text-muted-foreground leading-relaxed mt-1">{s.cap[safeLang]}</p>
+                          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono uppercase tracking-wider">
+                            <a href={s.live} target="_blank" rel="noopener noreferrer" className="text-accent font-bold hover:underline">{proofUi.live}</a>
+                            <Link href={`/${lang}/case-studies/${s.cs}`} className="text-accent font-bold hover:underline">{proofUi.study}</Link>
+                          </p>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed mt-4">{proofUi.priceNote}</p>
+                </div>
+              )}
+
               {/* QR architecture flow diagram */}
               {slug === "qr-attendance-systems" && (
                 <QrArchitectureDiagram lang={lang} />
@@ -511,7 +552,7 @@ export default async function ServicePage({
                 <h2 className="section-label mb-5">{local.localTitle}</h2>
                 <p className="text-base text-muted-foreground leading-relaxed mb-6">{local.localIntro}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {local.districts.map((d) => (
+                  {moneyDistricts.map((d) => (
                     <div key={d.name} className="p-5 border border-border bg-surface">
                       <h3 className="text-sm font-bold text-foreground mb-2">{d.name}</h3>
                       <p className="text-sm text-muted-foreground leading-relaxed">{d.text}</p>
@@ -563,7 +604,7 @@ export default async function ServicePage({
                       </tr>
                     </thead>
                     <tbody>
-                      {local.compareRows.map((row) => (
+                      {moneyCompareRows.map((row) => (
                         <tr key={row[0]} className="border-b border-border last:border-0">
                           <td className="p-4 font-bold text-foreground">{row[0]}</td>
                           <td className="p-4 text-muted-foreground">{row[1]}</td>
@@ -667,7 +708,7 @@ export default async function ServicePage({
                       currentIndex >= 0
                         ? [...allServices.slice(currentIndex + 1), ...allServices.slice(0, currentIndex)]
                         : allServices.filter((s) => s.slug !== slug);
-                    return rotated.slice(0, 5).map((s) => (
+                    return [...rotated].sort((a,b)=>{const m=["restaurant-menu-websites","website-and-landing-page-development"];return (m.indexOf(a.slug)===-1?9:m.indexOf(a.slug))-(m.indexOf(b.slug)===-1?9:m.indexOf(b.slug));}).slice(0, 5).map((s) => (
                       <Link
                         key={s.slug}
                         href={`/${lang}/services/${s.slug}`}

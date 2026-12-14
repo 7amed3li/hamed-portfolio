@@ -21,11 +21,12 @@ const siteUrl = "https://www.hamedmohamed.dev";
 // architectureArticle link from the case-study data.
 const RELATED_SERVICES_BY_CASE_STUDY: Record<string, string[]> = {
   "qr-attendance-system": ["qr-attendance-systems"],
-  "kardesler-restaurant-platform": ["restaurant-menu-websites", "wordpress-to-nextjs-migration"],
+  "kardesler-restaurant-platform": ["restaurant-menu-websites", "website-and-landing-page-development"],
   "lucky-sushi-multi-branch-platform": ["restaurant-menu-websites"],
   "cihangir-ev-yemekleri-platform": ["restaurant-menu-websites"],
   "healix-medical-platform": ["medical-tourism-website-development"],
-  "genc-group-corporate-platform": ["construction-company-websites", "interactive-3d-websites"],
+  "genc-group-corporate-platform": ["construction-company-websites", "website-and-landing-page-development"],
+  "ulas-balikcilik-platform": ["restaurant-menu-websites"],
   "nodesecure-open-source": ["application-security-review"],
   dragonsploit: ["application-security-review"],
 };

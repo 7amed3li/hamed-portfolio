@@ -4,7 +4,7 @@ export const servicesData: ServicePage[] = [
   {
     slug: "website-and-landing-page-development",
     title: "Web Sitesi ve Açılış Sayfası Geliştirme",
-    metaTitle: "Kurumsal Web Sitesi ve Özel Web Yazılım Geliştirme | Hamed Mohamed",
+    metaTitle: "İstanbul Web Tasarım Fiyatları | Kurumsal Web Sitesi ₺9.500'den | Hamed Mohamed",
     metaDescription:
       "Şirketler, klinikler ve hizmet işletmeleri için hızlı, SEO uyumlu, müşteri kazandıran modern web siteleri geliştiriyorum. WhatsApp'tan hızlı teklif alın.",
     h1: "İşletmeniz ve Markanız İçin Hızlı, Modern ve Müşteri Odaklı Web Siteleri",
@@ -87,7 +87,7 @@ export const servicesData: ServicePage[] = [
   {
     slug: "restaurant-menu-websites",
     title: "Restoran Web Sitesi ve QR Menü Geliştirme",
-    metaTitle: "Restoran Web Sitesi Yaptırmak | QR Menü, Sipariş Sistemi ve Fiyatlar | Hamed Mohamed",
+    metaTitle: "İstanbul Restoran Web Sitesi Yapımı | QR Menü ve Fiyatlar ₺9.500'den | Hamed Mohamed",
     metaDescription:
       "Restoranınıza web sitesi yaptırmak mı istiyorsunuz? İstanbul ve Türkiye genelinde restoranlar için ₺9.500'den başlayan fiyatlarla QR menülü, çok dilli ve komisyonsuz sipariş alan web siteleri geliştiriyorum.",
     h1: "Restoran Web Sitesi Yaptırmak: QR Menü ve Komisyonsuz Sipariş Sistemi",

@@ -28,7 +28,8 @@ const SERVICE_ICONS = [
 ];
 
 export function EngineeringPrinciples({ lang }: { lang: "en" | "ar" | "tr" }) {
-  const langServices = servicesData[lang] || servicesData.en;
+  const moneyFirst = ["restaurant-menu-websites", "website-and-landing-page-development"];
+  const langServices = [...(servicesData[lang] || servicesData.en)].sort((a, b) => { const ai = moneyFirst.indexOf(a.slug); const bi = moneyFirst.indexOf(b.slug); return (ai === -1 ? 9 : ai) - (bi === -1 ? 9 : bi); });
 
   const ui = {
     en: {

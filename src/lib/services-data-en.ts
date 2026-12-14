@@ -4,7 +4,7 @@ export const servicesData: ServicePage[] = [
   {
     slug: "website-and-landing-page-development",
     title: "Website & Landing Page Development",
-    metaTitle: "Websites That Take Direct Orders & Bookings, No Commission | Hamed Mohamed",
+    metaTitle: "Website Design in Istanbul | Prices from $350, No Commission | Hamed Mohamed",
     metaDescription:
       "Multilingual websites for restaurants, hotels and small businesses that take orders and bookings directly, with no platform commission and no agency in between.",
     h1: "Take Orders and Bookings From Your Own Website, With No Platform Commission",
@@ -87,7 +87,7 @@ export const servicesData: ServicePage[] = [
   {
     slug: "restaurant-menu-websites",
     title: "Restaurant Menu Website Development",
-    metaTitle: "QR Menu and Restaurant Website Design in Istanbul | Hamed Mohamed",
+    metaTitle: "Restaurant Website Design in Istanbul | QR Menu Prices from $350 | Hamed Mohamed",
     metaDescription:
       "I build QR menu systems and restaurant websites for restaurants in Istanbul and across Turkey: multilingual menus in Turkish, English and Arabic, direct ordering on your own site with no platform commission, and WhatsApp ordering.",
     h1: "QR Menu Systems and Restaurant Website Design in Istanbul",
