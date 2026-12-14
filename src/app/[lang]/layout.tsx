@@ -169,10 +169,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
     icons: {
       icon: [
-        { url: '/favicon.ico', sizes: '32x32' },
-        { url: '/logo.png', type: 'image/png', sizes: '1024x1024' },
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/icon.png', type: 'image/png', sizes: '512x512' },
       ],
-      apple: '/logo.png',
+      apple: { url: '/apple-icon.png', type: 'image/png', sizes: '180x180' },
     },
 
     category: "technology",
