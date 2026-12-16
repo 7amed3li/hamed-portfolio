@@ -22,6 +22,7 @@ import {
   SILA_DEMO_VIDEO_WATCH_URL,
   SILA_PROMO_VIDEO_WATCH_URL,
 } from "@/lib/sila-app-data";
+import SilaDownloadLink from "@/components/ui/SilaDownloadLink";
 import {
   tactileButtonClasses,
   TactileIconBadge,
@@ -198,6 +199,16 @@ export default async function SilaAppPage({
         embedUrl: SILA_PROMO_VIDEO_URL,
         inLanguage: lang,
       },
+      {
+        "@type": "FAQPage",
+        "@id": `${siteUrl}/${lang}/apps/sila/#faq`,
+        inLanguage: lang,
+        mainEntity: data.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      },
     ],
   };
 
@@ -260,11 +271,12 @@ export default async function SilaAppPage({
 
               {/* CTA Buttons */}
               <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-4 mb-8 sm:mb-10">
-                <a
+                <SilaDownloadLink
                   id="sila-download-hero"
                   href={SILA_DOWNLOAD_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  lang={lang}
+                  placement="hero"
+                  version={SILA_VERSION}
                   className={tactileButtonClasses(
                     "primary",
                     "flex sm:inline-flex items-center justify-center text-center gap-2 sm:gap-3 px-3 py-3.5 sm:px-8 sm:py-4 tracking-wide sm:tracking-widest text-[11px] sm:text-sm leading-tight min-h-[46px]"
@@ -272,7 +284,7 @@ export default async function SilaAppPage({
                 >
                   <Download className="w-4 h-4 shrink-0" />
                   <span>{data.downloadLabel}</span>
-                </a>
+                </SilaDownloadLink>
                 <a
                   id="sila-watch-demo-hero"
                   href="#videos"
@@ -423,6 +435,44 @@ export default async function SilaAppPage({
           </div>
         </section>
 
+        {/* ───── INSTALL + FAQ ───── */}
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
+          <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div>
+              <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-8">
+                {data.installTitle}
+              </h2>
+              <ol className="space-y-4">
+                {data.installSteps.map((step, index) => (
+                  <li key={step} className="flex gap-4 text-sm leading-relaxed text-muted-foreground">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-accent/40 font-mono text-xs text-accent">
+                      {index + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div>
+              <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-8">
+                {data.faqTitle}
+              </h2>
+              <div className="divide-y divide-border border-y border-border">
+                {data.faqs.map((faq) => (
+                  <details key={faq.question} className="group py-5">
+                    <summary className="cursor-pointer list-none font-bold text-foreground marker:hidden">
+                      {faq.question}
+                    </summary>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      {faq.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* ───── BOTTOM CTA ───── */}
         <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 md:py-24">
           <div className="max-w-3xl">
@@ -434,11 +484,12 @@ export default async function SilaAppPage({
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <a
+              <SilaDownloadLink
                 id="sila-download-cta"
                 href={SILA_DOWNLOAD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                lang={lang}
+                placement="bottom"
+                version={SILA_VERSION}
                 className={tactileButtonClasses(
                   "primary",
                   "w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-4 sm:px-10 sm:py-5 tracking-widest text-xs sm:text-sm"
@@ -446,10 +497,24 @@ export default async function SilaAppPage({
               >
                 <Download className="w-4 h-4 shrink-0" />
                 <span>{data.ctaButton}</span>
-              </a>
+              </SilaDownloadLink>
               <span className="text-xs font-mono text-[#a8a8a2] self-start sm:self-center">
                 {data.androidOnly}
               </span>
+            </div>
+
+            <div className="mt-14">
+              <h2 className="text-sm font-mono uppercase tracking-widest text-muted-foreground mb-4">
+                {data.relatedTitle}
+              </h2>
+              <div className="flex flex-wrap gap-3">
+                <Link href={`/${lang}/hire`} className="border border-border px-4 py-3 text-sm text-foreground hover:border-accent hover:text-accent transition-colors">
+                  {data.relatedHire}
+                </Link>
+                <Link href={`/${lang}/apps/hamedprint`} className="border border-border px-4 py-3 text-sm text-foreground hover:border-accent hover:text-accent transition-colors">
+                  {data.relatedHamedPrint}
+                </Link>
+              </div>
             </div>
 
             {/* Back to portfolio link */}

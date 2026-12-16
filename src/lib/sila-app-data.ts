@@ -33,6 +33,13 @@ export type SilaAppData = {
   androidOnly: string;
   breadcrumbHome: string;
   breadcrumbApps: string;
+  installTitle: string;
+  installSteps: string[];
+  faqTitle: string;
+  faqs: { question: string; answer: string }[];
+  relatedTitle: string;
+  relatedHire: string;
+  relatedHamedPrint: string;
 };
 
 export const SILA_VERSION = "4.1.0";
@@ -51,7 +58,7 @@ export const SILA_PROMO_VIDEO_WATCH_URL = "https://www.youtube.com/watch?v=9Kujv
 
 export const silaAppData: Record<string, SilaAppData> = {
   en: {
-    metaTitle: "Sila Islamic App | Prayer Times, Quran & AI Hifz Companion",
+    metaTitle: "Download Sila Islamic App for Android | Prayer, Quran & Azkar",
     metaDescription:
       "Download Sila Islamic App: prayer times with automatic Adhan, Quran reader, interactive Hifz, AI recitation verification, daily Azkar, and Ibadah tracking.",
     heroTitle: "Sila Islamic App",
@@ -128,12 +135,27 @@ export const silaAppData: Record<string, SilaAppData> = {
       "Transform your phone into a complete Islamic companion. Free, no ads, no account required.",
     ctaButton: "Download for Android",
     androidOnly: "Currently available for Android only",
+    installTitle: "Install Sila on Android",
+    installSteps: [
+      "Download the Sila APK from the official GitHub release.",
+      "Open the downloaded file and allow installation when Android asks.",
+      "Open Sila, choose your language, and allow location only if you want prayer times for your area.",
+    ],
+    faqTitle: "Questions before you install",
+    faqs: [
+      { question: "Is Sila free?", answer: "Yes. Sila is free, has no ads, and does not require an account." },
+      { question: "Is Sila on Google Play?", answer: "The current Android release is distributed as an APK through GitHub Releases. Use the download button on this page." },
+      { question: "What does Sila include?", answer: "Prayer times and Adhan, Quran reading, interactive Hifz, AI recitation checking, Azkar, and Ibadah tracking." },
+    ],
+    relatedTitle: "More from Hamed",
+    relatedHire: "Hire Hamed for a website or app",
+    relatedHamedPrint: "See HamedPrint",
     breadcrumbHome: "Home",
     breadcrumbApps: "Apps",
   },
 
   ar: {
-    metaTitle: "تطبيق صلة الإسلامي | مواقيت الصلاة، القرآن، والتسميع بالذكاء الاصطناعي",
+    metaTitle: "تحميل تطبيق صِلة الإسلامي لأندرويد | الصلاة والقرآن والأذكار",
     metaDescription:
       "حمّل تطبيق صلة الإسلامي المجاني: مواقيت صلاة دقيقة مع أذان تلقائي، قارئ القرآن الكريم، حفظ تفاعلي، تسميع بالذكاء الاصطناعي، وأذكار الصباح والمساء.",
     heroTitle: "تطبيق صِلَة",
@@ -210,12 +232,27 @@ export const silaAppData: Record<string, SilaAppData> = {
       "حوّل هاتفك إلى رفيق إسلامي شامل. مجاني، بدون إعلانات، بدون حساب.",
     ctaButton: "تحميل لأندرويد",
     androidOnly: "متاح حالياً لأندرويد فقط",
+    installTitle: "تثبيت صِلة على أندرويد",
+    installSteps: [
+      "حمّل ملف APK من إصدار GitHub الرسمي.",
+      "افتح الملف واسمح بالتثبيت لما أندرويد يطلب.",
+      "افتح صِلة واختار لغتك، واسمح بالموقع بس لو عايز مواقيت صلاة منطقتك.",
+    ],
+    faqTitle: "أسئلة قبل التثبيت",
+    faqs: [
+      { question: "هل تطبيق صِلة مجاني؟", answer: "أيوه. صِلة مجاني، من غير إعلانات، ومش محتاج حساب." },
+      { question: "هل صِلة موجود على Google Play؟", answer: "الإصدار الحالي لأندرويد بيتوزع كملف APK من GitHub Releases. استخدم زر التحميل في الصفحة دي." },
+      { question: "تطبيق صِلة فيه إيه؟", answer: "مواقيت الصلاة والأذان، قراءة القرآن، الحفظ التفاعلي، التسميع بالذكاء الاصطناعي، الأذكار، وتتبع العبادات." },
+    ],
+    relatedTitle: "شغل تاني من حامد",
+    relatedHire: "اطلب موقع أو تطبيق من حامد",
+    relatedHamedPrint: "شوف HamedPrint",
     breadcrumbHome: "الرئيسية",
     breadcrumbApps: "التطبيقات",
   },
 
   tr: {
-    metaTitle: "Sıla İslami Uygulaması | Namaz Vakitleri, Kur'an ve Yapay Zeka Hıfz",
+    metaTitle: "Sıla İslami Uygulamasını Android için İndirin | Namaz, Kur'an ve Zikir",
     metaDescription:
       "Sıla İslami Uygulamasını indirin: doğru namaz vakitleri, otomatik ezan, Kur'an okuyucu, interaktif hıfz, yapay zeka ile tilavet kontrolü ve günlük zikirler.",
     heroTitle: "Sıla İslami Uygulaması",
@@ -292,6 +329,21 @@ export const silaAppData: Record<string, SilaAppData> = {
       "Telefonunuzu eksiksiz bir İslami yardımcıya dönüştürün. Ücretsiz, reklamsız, hesap gerektirmez.",
     ctaButton: "Android İçin İndir",
     androidOnly: "Şu anda yalnızca Android için mevcuttur",
+    installTitle: "Sıla'yı Android'e kurun",
+    installSteps: [
+      "Sıla APK dosyasını resmi GitHub sürümünden indirin.",
+      "İndirilen dosyayı açın ve Android sorduğunda kuruluma izin verin.",
+      "Sıla'yı açın, dilinizi seçin ve yalnızca bölgenizin namaz vakitlerini istiyorsanız konuma izin verin.",
+    ],
+    faqTitle: "Kurulumdan önce sorular",
+    faqs: [
+      { question: "Sıla ücretsiz mi?", answer: "Evet. Sıla ücretsizdir, reklam yoktur ve hesap gerekmez." },
+      { question: "Sıla Google Play'de var mı?", answer: "Güncel Android sürümü GitHub Releases üzerinden APK olarak dağıtılıyor. Bu sayfadaki indirme düğmesini kullanın." },
+      { question: "Sıla'da neler var?", answer: "Namaz vakitleri ve ezan, Kur'an okuma, interaktif hıfz, yapay zeka ile tilavet kontrolü, zikirler ve ibadet takibi." },
+    ],
+    relatedTitle: "Hamed'den daha fazlası",
+    relatedHire: "Web sitesi veya uygulama için Hamed'i işe alın",
+    relatedHamedPrint: "HamedPrint'i görün",
     breadcrumbHome: "Ana Sayfa",
     breadcrumbApps: "Uygulamalar",
   },
