@@ -3,14 +3,13 @@
 import { useEffect, useState, type ComponentType } from "react";
 
 /**
- * Vercel Analytics + Speed Insights load on first interaction (pointer,
+ * Speed Insights loads on first interaction (pointer,
  * key, touch or scroll) instead of during page load. They are telemetry,
  * not content: keeping their scripts and hydration off the critical path
  * is what lets the pages hit Lighthouse 100, and engaged visitors are
  * still measured from their first interaction onward.
  */
 export function DeferredAnalytics() {
-  const [Analytics, setAnalytics] = useState<ComponentType | null>(null);
   const [SpeedInsights, setSpeedInsights] = useState<ComponentType | null>(null);
 
   useEffect(() => {
@@ -21,7 +20,6 @@ export function DeferredAnalytics() {
       if (loaded) return;
       loaded = true;
       events.forEach((e) => window.removeEventListener(e, load));
-      import("@vercel/analytics/next").then((m) => setAnalytics(() => m.Analytics));
       import("@vercel/speed-insights/next").then((m) => setSpeedInsights(() => m.SpeedInsights));
     };
 
@@ -31,7 +29,6 @@ export function DeferredAnalytics() {
 
   return (
     <>
-      {Analytics ? <Analytics /> : null}
       {SpeedInsights ? <SpeedInsights /> : null}
     </>
   );

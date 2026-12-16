@@ -11,6 +11,7 @@ import { GsapPageAnimator } from "@/components/providers/GsapPageAnimator";
 import { Nav } from "@/components/sections/Nav";
 import { Footer } from "@/components/sections/Footer";
 import { DeferredAnalytics } from "@/components/providers/DeferredAnalytics";
+import { Analytics } from "@vercel/analytics/next";
 import { DeferredEnhancements } from "@/components/providers/DeferredEnhancements";
 import { t } from "@/lib/translations";
 import { GoogleAdsTracker } from "@/components/providers/GoogleAdsTracker";
@@ -360,6 +361,7 @@ export default async function LangLayout({
           {children}
         </div>
         <Footer lang={lang} />
+        <Analytics />
         <DeferredAnalytics />
         <DeferredEnhancements />
         <GoogleAdsTracker />
