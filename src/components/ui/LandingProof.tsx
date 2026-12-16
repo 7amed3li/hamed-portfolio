@@ -69,9 +69,9 @@ const projects: Project[] = [
     image: "/ad-images/ulas-191.jpg",
     caseStudySlug: "ulas-balikcilik-platform",
     fact: {
-      tr: "2 şube, 138 çeşit menü, WhatsApp siparişi ve masa rezervasyonu. Cihangir 4.8, Maslak 1453 4.9 Google puanı.",
-      ar: "فرعان، قائمة من 138 صنفاً، طلب وحجز طاولات عبر واتساب. جيهانغير 4.8 وماسلاك 1453 عند 4.9 على جوجل.",
-      en: "2 branches, a 138-item menu, WhatsApp ordering and table reservations. Cihangir 4.8, Maslak 1453 4.9 on Google.",
+      tr: "2 şube, 136 çeşit menü, WhatsApp siparişi ve masa rezervasyonu. Cihangir 4.8, Maslak 1453 4.9 Google puanı.",
+      ar: "فرعان، قائمة من 136 صنفاً، طلب وحجز طاولات عبر واتساب. جيهانغير 4.8 وماسلاك 1453 عند 4.9 على جوجل.",
+      en: "2 branches, a 136-item menu, WhatsApp ordering and table reservations. Cihangir 4.8, Maslak 1453 4.9 on Google.",
     },
   },
   {

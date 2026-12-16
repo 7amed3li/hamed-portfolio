@@ -249,7 +249,7 @@ export const storiesData: Record<
         period: "2026 · Cihangir and Maslak, Istanbul",
         text: "Two alcohol-free family fish restaurants, in Cihangir and Maslak 1453, needed one home online: the full menu, both branch addresses and hours, table reservations, and ordering that does not pay a marketplace commission. Hamed built the complete Next.js platform, with WhatsApp ordering and reservations routed to the branch each guest picks.",
         metrics:
-          "2 branches on one platform · 138-item menu · Cihangir 4.8 (603 Google reviews), Maslak 1453 4.9 (363 reviews)",
+          "2 branches on one platform · 136-item menu · Cihangir 4.8 (604 Google reviews), Maslak 1453 4.9 (363 reviews)",
         href: "/case-studies/ulas-balikcilik-platform",
       },
       {
@@ -343,7 +343,7 @@ export const storiesData: Record<
         period: "2026 · Cihangir ve Maslak, İstanbul",
         text: "Cihangir ve Maslak 1453'teki alkolsüz iki aile balık restoranının internette tek bir eve ihtiyacı vardı: menünün tamamı, iki şubenin adres ve saatleri, masa rezervasyonu ve aracı platform komisyonu ödemeyen sipariş. Hamed, WhatsApp sipariş ve rezervasyonunu misafirin seçtiği şubeye yönlendiren Next.js platformunun tamamını yaptı.",
         metrics:
-          "Tek platformda 2 şube · 138 çeşit menü · Cihangir 4.8 (603 Google yorumu), Maslak 1453 4.9 (363 yorum)",
+          "Tek platformda 2 şube · 136 çeşit menü · Cihangir 4.8 (604 Google yorumu), Maslak 1453 4.9 (363 yorum)",
         href: "/case-studies/ulas-balikcilik-platform",
       },
       {
@@ -437,7 +437,7 @@ export const storiesData: Record<
         period: "2026 · جيهانغير وماسلاك، إسطنبول",
         text: "مطعما سمك عائليان بلا كحول في جيهانغير وماسلاك 1453 احتاجا بيتاً واحداً على الإنترنت: القائمة كاملة، وعنوانا الفرعين وساعاتهما، وحجز الطاولات، وطلباً لا يدفع عمولة لمنصة وسيطة. بنى حامد منصة Next.js كاملة توجّه طلب وحجز واتساب إلى الفرع الذي يختاره كل ضيف.",
         metrics:
-          "فرعان على منصة واحدة · قائمة من 138 صنفاً · جيهانغير 4.8 (603 تقييمات على جوجل)، ماسلاك 1453 عند 4.9 (363 تقييماً)",
+          "فرعان على منصة واحدة · قائمة من 136 صنفاً · جيهانغير 4.8 (604 تقييمات على جوجل)، ماسلاك 1453 عند 4.9 (363 تقييماً)",
         href: "/case-studies/ulas-balikcilik-platform",
       },
       {

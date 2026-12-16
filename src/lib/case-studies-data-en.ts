@@ -617,15 +617,15 @@ export const caseStudies: CaseStudy[] = [
     title: "Ulaş Balıkçılık: Two-Branch Fish Restaurant Platform",
     metaTitle: "Ulaş Balıkçılık Two-Branch Restaurant Platform Case Study | Hamed Mohamed",
     metaDescription:
-      "How Hamed Mohamed built ulasbalikcilik.com: a two-branch Istanbul fish restaurant platform with a 138-item menu, WhatsApp ordering and table reservations direct to each branch, 10 languages and Restaurant JSON-LD local SEO.",
+      "How Hamed Mohamed built ulasbalikcilik.com: a two-branch Istanbul fish restaurant platform with a 136-item menu, WhatsApp ordering and table reservations direct to each branch, 10 languages and Restaurant JSON-LD local SEO.",
     category: "Full-Stack · Next.js · Two-Branch Restaurant Platform",
     year: "2026",
-    tags: ["Next.js", "React", "2-Branch Routing", "138-Item Menu", "10 Languages", "WhatsApp Ordering", "Table Reservations", "JSON-LD Local SEO"],
+    tags: ["Next.js", "React", "2-Branch Routing", "136-Item Menu", "10 Languages", "WhatsApp Ordering", "Table Reservations", "JSON-LD Local SEO"],
     heroStat: { value: "2 Branches", label: "Cihangir 4.8 · Maslak 1453 4.9 on Google" },
     problem:
-      "Ulaş Balıkçılık runs two alcohol-free family fish restaurants in Istanbul, both open until midnight: the established branch at Liva Sk. No: 15/A in Cihangir, Beyoğlu, and the new one at Ağaoğlu Maslak 1453. The branches share one kitchen concept but not an address, a phone line, directions, or a Google rating, so an order sent to the wrong branch lands in the wrong kitchen. The menu runs to 138 items and had to stay readable with photos and prices on a phone. Cihangir draws visitors from everywhere, so one language was never going to be enough. Routing orders through marketplace apps would have meant commission on every order and the guest relationship living inside someone else's platform. What the restaurant needed was one place that shows the full menu, sends each guest to the right branch, books tables, and delivers orders straight to the branch with no commission in between.",
+      "Ulaş Balıkçılık runs two alcohol-free family fish restaurants in Istanbul, both open until midnight: the established branch at Liva Sk. No: 15/A in Cihangir, Beyoğlu, and the new one at Ağaoğlu Maslak 1453. The branches share one kitchen concept but not an address, a phone line, directions, or a Google rating, so an order sent to the wrong branch lands in the wrong kitchen. The menu runs to 136 items and had to stay readable with photos and prices on a phone. Cihangir draws visitors from everywhere, so one language was never going to be enough. Routing orders through marketplace apps would have meant commission on every order and the guest relationship living inside someone else's platform. What the restaurant needed was one place that shows the full menu, sends each guest to the right branch, books tables, and delivers orders straight to the branch with no commission in between.",
     solution:
-      "Hamed built the whole platform with Next.js. Branch data lives in one central configuration: address, phone, coordinates, opening hours and Google rating all read from a single source, so pages never contradict each other. The 138-item menu is live with categories, photos and prices, and every dish has its own page. Ordering starts with branch selection; the guest builds a basket and the order goes as a ready-made message to that branch's WhatsApp line. Table reservations travel the same way, with date and party size included. No app download, no account. The site runs in 10 languages, with Arabic and Persian fully right to left. On the Google side, each branch carries its own Restaurant structured data with its rating, hours and coordinates; the menu is marked up with Menu and MenuItem schema and common questions with FAQ schema. A guest opens the menu on their phone, picks a branch, and sends an order or a reservation to the right kitchen in one tap.",
+      "Hamed built the whole platform with Next.js. Branch data lives in one central configuration: address, phone, coordinates, opening hours and Google rating all read from a single source, so pages never contradict each other. The 136-item menu is live with categories, photos and prices, and every dish has its own page. Ordering starts with branch selection; the guest builds a basket and the order goes as a ready-made message to that branch's WhatsApp line. Table reservations travel the same way, with date and party size included. No app download, no account. The site runs in 10 languages, with Arabic and Persian fully right to left. On the Google side, each branch carries its own Restaurant structured data with its rating, hours and coordinates; the menu is marked up with Menu and MenuItem schema and common questions with FAQ schema. A guest opens the menu on their phone, picks a branch, and sends an order or a reservation to the right kitchen in one tap.",
     architectureDecisions: [
       {
         decision: "Single-Source Branch Configuration",
@@ -647,7 +647,7 @@ export const caseStudies: CaseStudy[] = [
       "Next.js App Router",
       "React",
       "Single-Source Branch Configuration",
-      "138-Item Menu with Photos and Prices",
+      "136-Item Menu with Photos and Prices",
       "Per-Dish Pages",
       "WhatsApp Ordering Direct to Branch",
       "WhatsApp Table Reservations",
@@ -659,7 +659,7 @@ export const caseStudies: CaseStudy[] = [
       {
         metric: "Two Branches, One Menu, Right Kitchen",
         description:
-          "Cihangir and Maslak 1453 share the same 138-item menu; every order and reservation goes to the line of the branch the guest picked.",
+          "Cihangir and Maslak 1453 share the same 136-item menu; every order and reservation goes to the line of the branch the guest picked.",
       },
       {
         metric: "4.8 and 4.9 on Google",
@@ -684,7 +684,7 @@ export const caseStudies: CaseStudy[] = [
       {
         metric: "Every Dish on Its Own Page",
         description:
-          "Each of the 138 items has its own page with photo and price, and the menu is defined for Google with Menu and MenuItem schema.",
+          "Each of the 136 items has its own page with photo and price, and the menu is defined for Google with Menu and MenuItem schema.",
       },
       {
         metric: "Open Until Midnight, Stated Plainly",

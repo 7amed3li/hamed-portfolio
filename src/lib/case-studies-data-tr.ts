@@ -617,15 +617,15 @@ export const caseStudies: CaseStudy[] = [
     title: "Ulaş Balıkçılık: İki Şubeli Balık Restoranı Platformu",
     metaTitle: "Ulaş Balıkçılık İki Şubeli Restoran Platformu Vaka Analizi | Hamed Mohamed",
     metaDescription:
-      "Hamed Mohamed'in ulasbalikcilik.com için geliştirdiği iki şubeli restoran platformu: 138 çeşit menü, şubeye doğrudan WhatsApp siparişi ve masa rezervasyonu, 10 dil ve Restaurant JSON-LD yerel SEO.",
+      "Hamed Mohamed'in ulasbalikcilik.com için geliştirdiği iki şubeli restoran platformu: 136 çeşit menü, şubeye doğrudan WhatsApp siparişi ve masa rezervasyonu, 10 dil ve Restaurant JSON-LD yerel SEO.",
     category: "Full-Stack · Next.js · İki Şubeli Restoran Platformu",
     year: "2026",
-    tags: ["Next.js", "React", "2 Şube Yönlendirme", "138 Çeşit Menü", "10 Dil", "WhatsApp Siparişi", "Masa Rezervasyonu", "JSON-LD Yerel SEO"],
+    tags: ["Next.js", "React", "2 Şube Yönlendirme", "136 Çeşit Menü", "10 Dil", "WhatsApp Siparişi", "Masa Rezervasyonu", "JSON-LD Yerel SEO"],
     heroStat: { value: "2 Şube", label: "Cihangir 4.8 · Maslak 1453 4.9 Google puanı" },
     problem:
-      "Ulaş Balıkçılık, İstanbul'da ikisi de gece yarısına kadar açık, alkolsüz iki aile balık restoranı işletiyor: köklü şube Beyoğlu Cihangir'de Liva Sk. No: 15/A adresinde, yeni şube Ağaoğlu Maslak 1453'te. İki şube aynı mutfağı paylaşsa da adresi, telefonu, yol tarifi ve Google puanı ayrı; misafir yanlış şubeye sipariş verirse yemek yanlış mutfağa düşer. Menü 138 çeşit ve fotoğraflı fiyatlarıyla telefonda okunabilir olmalıydı. Cihangir turistlerin yoğun olduğu bir semt, bu yüzden site tek dille sınırlı kalamazdı. Bir de siparişin aracı platformlara girmesi demek, her siparişten komisyon kesilmesi ve misafirle ilişkinin platformda kalması demekti. Restoranın ihtiyacı netti: menünün tamamını gösteren, misafiri doğru şubeye yönlendiren, masa ayırtan ve siparişi komisyonsuz doğrudan şubeye ulaştıran tek bir yer.",
+      "Ulaş Balıkçılık, İstanbul'da ikisi de gece yarısına kadar açık, alkolsüz iki aile balık restoranı işletiyor: köklü şube Beyoğlu Cihangir'de Liva Sk. No: 15/A adresinde, yeni şube Ağaoğlu Maslak 1453'te. İki şube aynı mutfağı paylaşsa da adresi, telefonu, yol tarifi ve Google puanı ayrı; misafir yanlış şubeye sipariş verirse yemek yanlış mutfağa düşer. Menü 136 çeşit ve fotoğraflı fiyatlarıyla telefonda okunabilir olmalıydı. Cihangir turistlerin yoğun olduğu bir semt, bu yüzden site tek dille sınırlı kalamazdı. Bir de siparişin aracı platformlara girmesi demek, her siparişten komisyon kesilmesi ve misafirle ilişkinin platformda kalması demekti. Restoranın ihtiyacı netti: menünün tamamını gösteren, misafiri doğru şubeye yönlendiren, masa ayırtan ve siparişi komisyonsuz doğrudan şubeye ulaştıran tek bir yer.",
     solution:
-      "Hamed platformun tamamını Next.js ile yaptı. Şube bilgileri tek merkezî yapılandırma dosyasında toplandı: adres, telefon, koordinat, çalışma saatleri ve Google puanı tek kaynaktan besleniyor, sayfalar arasında çelişki çıkmıyor. 138 çeşit menü kategorileri, fotoğrafları ve fiyatlarıyla yayında; her yemeğin kendi sayfası var. Sipariş akışı şube seçimiyle başlıyor, misafir sepetini kuruyor ve sipariş hazır mesaj olarak seçtiği şubenin WhatsApp hattına gidiyor; masa rezervasyonu da aynı yolla, tarih ve kişi sayısıyla şubeye ulaşıyor. Uygulama indirmek yok, hesap açmak yok. Site 10 dilde çalışıyor, Arapça ve Farsça sağdan sola. Google tarafında her şube kendi Restaurant yapılandırılmış verisiyle, puanı, saati ve koordinatıyla tanımlı; menü Menu ve MenuItem şemasıyla işaretli, sık sorulan sorular FAQ şemasında. Sonuç: misafir telefondan menüyü açıyor, şubesini seçiyor, siparişini ya da rezervasyonunu tek dokunuşla doğru mutfağa gönderiyor.",
+      "Hamed platformun tamamını Next.js ile yaptı. Şube bilgileri tek merkezî yapılandırma dosyasında toplandı: adres, telefon, koordinat, çalışma saatleri ve Google puanı tek kaynaktan besleniyor, sayfalar arasında çelişki çıkmıyor. 136 çeşit menü kategorileri, fotoğrafları ve fiyatlarıyla yayında; her yemeğin kendi sayfası var. Sipariş akışı şube seçimiyle başlıyor, misafir sepetini kuruyor ve sipariş hazır mesaj olarak seçtiği şubenin WhatsApp hattına gidiyor; masa rezervasyonu da aynı yolla, tarih ve kişi sayısıyla şubeye ulaşıyor. Uygulama indirmek yok, hesap açmak yok. Site 10 dilde çalışıyor, Arapça ve Farsça sağdan sola. Google tarafında her şube kendi Restaurant yapılandırılmış verisiyle, puanı, saati ve koordinatıyla tanımlı; menü Menu ve MenuItem şemasıyla işaretli, sık sorulan sorular FAQ şemasında. Sonuç: misafir telefondan menüyü açıyor, şubesini seçiyor, siparişini ya da rezervasyonunu tek dokunuşla doğru mutfağa gönderiyor.",
     architectureDecisions: [
       {
         decision: "Tek Kaynaklı Şube Yapılandırması",
@@ -647,7 +647,7 @@ export const caseStudies: CaseStudy[] = [
       "Next.js App Router",
       "React",
       "Tek Kaynaklı Şube Yapılandırması",
-      "Fotoğraflı ve Fiyatlı 138 Çeşit Menü",
+      "Fotoğraflı ve Fiyatlı 136 Çeşit Menü",
       "Yemek Bazlı Sayfalar",
       "Şubeye Doğrudan WhatsApp Siparişi",
       "WhatsApp Masa Rezervasyonu",
@@ -659,7 +659,7 @@ export const caseStudies: CaseStudy[] = [
       {
         metric: "İki Şube, Tek Menü, Doğru Mutfak",
         description:
-          "Cihangir ve Maslak 1453 aynı 138 çeşit menüyü paylaşıyor; sipariş ve rezervasyon, misafirin seçtiği şubenin hattına gidiyor.",
+          "Cihangir ve Maslak 1453 aynı 136 çeşit menüyü paylaşıyor; sipariş ve rezervasyon, misafirin seçtiği şubenin hattına gidiyor.",
       },
       {
         metric: "Google'da 4.8 ve 4.9",
@@ -684,7 +684,7 @@ export const caseStudies: CaseStudy[] = [
       {
         metric: "Her Yemek Kendi Sayfasında",
         description:
-          "138 çeşidin her biri fotoğrafı ve fiyatıyla kendi sayfasında; menü Google'da Menu ve MenuItem şemasıyla tanımlı.",
+          "136 çeşidin her biri fotoğrafı ve fiyatıyla kendi sayfasında; menü Google'da Menu ve MenuItem şemasıyla tanımlı.",
       },
       {
         metric: "Gece Yarısına Kadar Açık, Net Yazılı",
