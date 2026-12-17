@@ -11,6 +11,31 @@ import { Stack } from "@/components/sections/NodeSecure";
 import { Blog } from "@/components/sections/Blog";
 import { Contact } from "@/components/sections/Contact";
 import { getFeaturedPosts } from "@/lib/blog";
+import type { Metadata } from "next";
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: "en" | "ar" | "tr" }> }): Promise<Metadata> {
+  const { lang } = await params;
+  const copy = {
+    tr: {
+      title: "İstanbul Web Tasarım ve Yazılım | ₺9.500'den Başlayan Siteler",
+      description: "İstanbul'da restoranlar, klinikler ve küçük işletmeler için komisyonsuz sipariş ve rezervasyon alan web siteleri. Başlangıç ₺9.500, kurumsal site ₺19.500'den. Kapsam ve sabit fiyat yazılı verilir.",
+    },
+    en: {
+      title: "Website Design in Istanbul | Sites from $350, No Commission",
+      description: "Websites for restaurants, clinics and small businesses in Istanbul that take orders and bookings directly. Starter sites from $350 (₺9,500), corporate sites from $750 (₺19,500), with written scope and fixed price.",
+    },
+    ar: {
+      title: "تصميم مواقع في إسطنبول | مواقع تبدأ من 350 دولاراً",
+      description: "أبني في إسطنبول مواقع للمطاعم والعيادات والشركات الصغيرة تستقبل الطلبات والحجوزات مباشرة بدون عمولة. البداية من 350 دولاراً (9,500 ليرة)، وموقع الشركات من 750 دولاراً (19,500 ليرة)، بنطاق وسعر ثابتين كتابة.",
+    },
+  }[lang];
+  return {
+    title: { absolute: copy.title },
+    description: copy.description,
+    openGraph: { title: copy.title, description: copy.description },
+    twitter: { title: copy.title, description: copy.description },
+  };
+}
 
 export default async function Home({ params }: { params: Promise<{ lang: 'en' | 'ar' | 'tr' }> }) {
   const resolvedParams = await params;

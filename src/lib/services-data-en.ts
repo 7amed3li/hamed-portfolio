@@ -60,7 +60,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "How is the price determined?",
-        a: "Starting prices are published: from $350 for a landing page or one-page website, from $750 for a multi-page, multilingual company website with an admin panel, and from $1,400 for custom systems. What moves the price inside those ranges is the number of pages and languages and features like ordering, booking or payments. The exact price is fixed in writing on WhatsApp within 10 minutes once the scope is clear, with no hidden fees.",
+        a: "Starting prices are published: from $350 for a landing page or one-page website, from $750 for a multi-page, multilingual company website with an admin panel, and from $1,400 for custom systems. What moves the price inside those ranges is the number of pages and languages and features like ordering, booking or payments. The exact price is fixed in writing on WhatsApp once the scope is clear, with no hidden fees.",
       },
       {
         q: "What do you need from me before we start?",
@@ -158,7 +158,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "How much does a restaurant menu website cost?",
-        a: "Restaurant sites start at $350 with the Starter package: a QR menu, a one-page site and WhatsApp ordering. Multi-branch, multilingual sites with an admin panel fall in the Corporate & Multi-Language package from $750. The exact price is fixed in writing on WhatsApp within 10 minutes once the scope is clear, with no extra charges later.",
+        a: "Restaurant sites start at $350 with the Starter package: a QR menu, a one-page site and WhatsApp ordering. Multi-branch, multilingual sites with an admin panel fall in the Corporate & Multi-Language package from $750. The exact price is fixed in writing on WhatsApp once the scope is clear, with no extra charges later.",
       },
       {
         q: "Do you build QR menu systems for restaurants in Turkey?",

@@ -84,7 +84,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       "Kaynaklar: Larigo.ai (Mart 2026), Agend.co (2026), Medyografya (Ağustos 2026), Alis Dijital (2026), Atalay.ai (Temmuz 2026), Premium Dijital (Kasım 2026). Aralıklar rehberlerin ortaklaştığı bantlardır, tek bir kaynağın rakamı değil.",
     myPricesTitle: "Benim başlangıç fiyatlarım",
     myPricesIntro:
-      "Ben tek kişi çalışıyorum, ajans değilim. Bu yüzden fiyatlarım ajans bandının altında kalıyor ama iş ajans işi: aynı Next.js altyapısı, aynı hız ve güvenlik standardı, canlıda çalışan gerçek siteler. Aşağıdaki fiyatlar başlangıç fiyatlarıdır, kesin fiyat kapsam netleşince WhatsApp'tan 10 dakika içinde yazılır.",
+      "Ben tek kişi çalışıyorum, ajans değilim. Bu yüzden fiyatlarım ajans bandının altında kalıyor ama iş ajans işi: aynı Next.js altyapısı, aynı hız ve güvenlik standardı, canlıda çalışan gerçek siteler. Aşağıdaki fiyatlar başlangıç fiyatlarıdır, kesin fiyat kapsam netleşince WhatsApp'tan yazılır.",
     tiers: [
       {
         name: "Başlangıç Paketi",
@@ -204,7 +204,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         q: "Web sitesi yaptırmak ne kadar tutar, fiyat neye göre değişir?",
-        a: "Yaptırmak istediğiniz sitenin türü fiyatı belirler: benim başlangıç fiyatlarım tek sayfa ve restoran sitesinde ₺9.500, kurumsal ve çok dilli sitede ₺19.500, özel yazılımda ₺35.000'dir. Fiyatı değiştiren kalemler sayfa sayısı, dil sayısı, yönetim paneli, entegrasyonlar ve teslim süresidir; yukarıdaki tabloda her birini tek tek açtım. Kesin fiyat, kapsam netleşince WhatsApp'tan 10 dakika içinde yazılı olarak verilir.",
+        a: "Yaptırmak istediğiniz sitenin türü fiyatı belirler: benim başlangıç fiyatlarım tek sayfa ve restoran sitesinde ₺9.500, kurumsal ve çok dilli sitede ₺19.500, özel yazılımda ₺35.000'dir. Fiyatı değiştiren kalemler sayfa sayısı, dil sayısı, yönetim paneli, entegrasyonlar ve teslim süresidir; yukarıdaki tabloda her birini tek tek açtım. Kesin fiyat, kapsam netleşince WhatsApp'tan yazılı olarak verilir.",
       },
       {
         q: "Fiyat neden bu kadar değişiyor?",
@@ -220,7 +220,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         q: "Kesin fiyatı nasıl öğrenirim?",
-        a: "WhatsApp'tan yazın, ne istediğinizi sade bir dille anlatın. 10 dakika içinde kesin fiyatı ve kapsamı netleştiriyorum. Ücretsiz, bağlayıcı değil. İsterseniz önce işe alım sayfasındaki hesaplayıcı ile tahmini aralığı da görebilirsiniz.",
+        a: "WhatsApp'tan yazın, ne istediğinizi sade bir dille anlatın. Kapsamı ve kesin fiyatı WhatsApp'tan netleştiriyorum. Ücretsiz, bağlayıcı değil. İsterseniz önce işe alım sayfasındaki hesaplayıcı ile tahmini aralığı da görebilirsiniz.",
       },
       {
         q: "İstanbul'da kurumsal web sitesi fiyatı ne kadar?",
@@ -231,9 +231,9 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
         a: "Rehberlerdeki bantlar Türkiye geneli için yayınlanıyor; İstanbul'daki ajans fiyatları genelde bandın üst tarafında kalıyor. Ben İstanbul merkezli çalışıyorum ve başlangıç fiyatlarım şehre göre değişmiyor: tek sayfa ₺9.500'den, kurumsal site ₺19.500'den, özel yazılım ₺35.000'den başlıyor.",
       },
     ],
-    ctaTitle: "Kesin fiyat 10 dakikada WhatsApp'ta",
+    ctaTitle: "Kesin fiyat WhatsApp'ta",
     ctaDesc:
-      "Ne istediğinizi sade bir dille anlatın, kapsamı ve kesin fiyatı 10 dakika içinde netleştireyim. Ücretsiz ve bağlayıcı değil.",
+      "Ne istediğinizi sade bir dille anlatın, kapsamı ve kesin fiyatı netleştireyim. Ücretsiz ve bağlayıcı değil.",
     ctaWhatsapp: "WhatsApp'tan Kesin Fiyat Al",
     ctaCalculator: "Hesaplayıcı ile Tahmini Aralığı Gör",
     whatsappGeneric:
@@ -283,7 +283,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       "Sources: Larigo.ai (Mar 2026), Agend.co (2026), Medyografya (Aug 2026), Alis Dijital (2026), Atalay.ai (Jul 2026), Premium Dijital (Nov 2026). The bands are where the guides agree, not one source's figure.",
     myPricesTitle: "My starting prices",
     myPricesIntro:
-      "I work alone, not as an agency. That is why my prices sit below the agency band, while the standard stays the same: the same Next.js stack, the same speed and security bar, real sites live in production. The prices below are starting prices; once the scope is clear, the exact price is fixed on WhatsApp within 10 minutes.",
+      "I work alone, not as an agency. That is why my prices sit below the agency band, while the standard stays the same: the same Next.js stack, the same speed and security bar, real sites live in production. The prices below are starting prices; once the scope is clear, the exact price is fixed on WhatsApp.",
     tiers: [
       {
         name: "Starter Package",
@@ -415,7 +415,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         q: "How do I get an exact quote?",
-        a: "Message me on WhatsApp and describe what you need in plain language. I fix the exact price and scope within 10 minutes. It is free and not binding. You can also see an estimated range first with the calculator on the hire page.",
+        a: "Message me on WhatsApp and describe what you need in plain language. I fix the exact price and scope on WhatsApp. It is free and not binding. You can also see an estimated range first with the calculator on the hire page.",
       },
       {
         q: "How much does a corporate website cost in Turkey?",
@@ -426,9 +426,9 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
         a: "Istanbul agency quotes usually sit at the top of the Turkey bands above. My starting prices do not change by city: one-page and restaurant sites from $350, corporate and multi-language sites from $750, and custom software from $1,400+. I am based in Istanbul.",
       },
     ],
-    ctaTitle: "Exact price on WhatsApp in 10 minutes",
+    ctaTitle: "Exact price on WhatsApp",
     ctaDesc:
-      "Describe what you need in plain language, and I will fix the scope and the exact price within 10 minutes. Free and not binding.",
+      "Describe what you need in plain language, and I will fix the scope and the exact price on WhatsApp. Free and not binding.",
     ctaWhatsapp: "Get an Exact Price on WhatsApp",
     ctaCalculator: "See an Estimated Range with the Calculator",
     whatsappGeneric:
@@ -478,7 +478,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       "المصادر: Larigo.ai (مارس 2026)، Agend.co (2026)، Medyografya (أغسطس 2026)، Alis Dijital (2026)، Atalay.ai (يوليو 2026)، Premium Dijital (نوفمبر 2026). النطاقات هي ما اتفقت عليه الأدلة، وليست رقم مصدر واحد.",
     myPricesTitle: "أسعاري الخاصة",
     myPricesIntro:
-      "أعمل وحدي، لست وكالة. لذلك أسعاري أقل من أسعار الوكالات، لكن مستوى العمل نفسه: نفس بنية Next.js، ونفس السرعة والأمان، ومواقع حقيقية تعمل فعلياً. الأسعار أدناه أسعار بداية، والسعر النهائي يتحدد على واتساب خلال 10 دقائق بعد وضوح نطاق العمل.",
+      "أعمل وحدي، لست وكالة. لذلك أسعاري أقل من أسعار الوكالات، لكن مستوى العمل نفسه: نفس بنية Next.js، ونفس السرعة والأمان، ومواقع حقيقية تعمل فعلياً. الأسعار أدناه أسعار بداية، والسعر النهائي يتحدد على واتساب بعد وضوح نطاق العمل.",
     tiers: [
       {
         name: "باقة البداية",
@@ -610,7 +610,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         q: "كيف أحصل على عرض سعر دقيق؟",
-        a: "راسلني على واتساب واشرح ما تحتاجه بلغة بسيطة. أحدد السعر الدقيق والنطاق خلال 10 دقائق. مجاناً وبدون التزام. ويمكنك أيضاً رؤية نطاق تقديري أولاً من خلال الحاسبة في صفحة التوظيف.",
+        a: "راسلني على واتساب واشرح ما تحتاجه بلغة بسيطة. أحدد السعر الدقيق والنطاق على واتساب. مجاناً وبدون التزام. ويمكنك أيضاً رؤية نطاق تقديري أولاً من خلال الحاسبة في صفحة التوظيف.",
       },
       {
         q: "كم تكلفة موقع شركة في تركيا؟",
@@ -621,9 +621,9 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
         a: "عروض وكالات إسطنبول تكون عادة في الطرف الأعلى من النطاقات التركية أعلاه. أسعاري لا تتغير بحسب المدينة: الصفحة الواحدة ومواقع المطاعم من 350 دولاراً، ومواقع الشركات متعددة اللغات من 750 دولاراً، والبرمجيات المخصصة من 1,400 دولار فأكثر. أقيم في إسطنبول وأبني للعملاء هنا وعن بُعد.",
       },
     ],
-    ctaTitle: "السعر الدقيق على واتساب خلال 10 دقائق",
+    ctaTitle: "السعر الدقيق على واتساب",
     ctaDesc:
-      "اشرح ما تحتاجه بلغة بسيطة، وسأحدد النطاق والسعر الدقيق خلال 10 دقائق. مجاناً وبدون التزام.",
+      "اشرح ما تحتاجه بلغة بسيطة، وسأحدد النطاق والسعر الدقيق على واتساب. مجاناً وبدون التزام.",
     ctaWhatsapp: "احصل على سعر دقيق عبر واتساب",
     ctaCalculator: "شاهد نطاقاً تقديرياً من خلال الحاسبة",
     whatsappGeneric: "مرحباً حامد، أود عرض سعر لموقعي.",

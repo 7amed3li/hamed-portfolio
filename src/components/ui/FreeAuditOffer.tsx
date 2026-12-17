@@ -22,45 +22,45 @@ const COPY: Record<
 > = {
   tr: {
     badge: "Ücretsiz Ön İnceleme · Bağlayıcı Değil",
-    heading: "Ücretsiz Site & Hız Analizi + 10 Dakikada Fiyat Teklifi",
+    heading: "Ücretsiz Site & Hız Analizi + WhatsApp'tan Fiyat Teklifi",
     desc: "Mevcut web sitenizin adresini yazın (veya sıfırdan site istiyorsanız sektörünüzü belirtin). Hız, mobil uyumluluk, Google SEO eksiklerini ve net kapsam teklifini WhatsApp'tan ücretsiz göndereyim.",
     placeholder: "Örn: siteniz.com veya 'Klinik web sitesi istiyorum'",
     cta: "WhatsApp'tan Ücretsiz Analiz Al",
     points: [
       "%100 Ücretsiz · Karar zorunluluğu yok",
-      "10 dakika içinde doğrudan mühendis yanıtı",
+      "Doğrudan mühendisle görüşürsünüz",
       "Hız, mobil UX ve SEO kontrol listesi",
     ],
     buildMessage: (input) =>
       input
         ? `Merhaba Hamed Bey, ücretsiz site & hız analizi ve fiyat teklifi almak istiyorum. Site/Proje: ${input}`
-        : "Merhaba Hamed Bey, ücretsiz site & hız analizi ve 10 dakikada fiyat teklifi almak istiyorum.",
+        : "Merhaba Hamed Bey, ücretsiz site & hız analizi ve fiyat teklifi almak istiyorum.",
   },
   ar: {
     badge: "فحص مبدئي مجاني · بدون أي التزام",
-    heading: "فحص مجاني لسرعة ومشاكل موقعك + عرض سعر خلال 10 دقائق",
+    heading: "فحص مجاني لسرعة ومشاكل موقعك + عرض سعر على واتساب",
     desc: "اكتب رابط موقعك الحالي (أو نوع مشروعك الجديد إذا كنت تبدأ من الصفر)، وسأرسل لك عبر واتساب تقريرًا سريعًا لمشاكل السرعة والموبايل والـ SEO مع عرض سعر واضح مجانًا.",
     placeholder: "مثال: yoursite.com أو 'أريد موقع لعيادة / مطعم'",
     cta: "احصل على الفحص المجاني عبر واتساب",
     points: [
       "مجاني 100% بدون أي التزام",
-      "رد مباشر من المهندس خلال 10 دقائق",
+      "تتحدث مباشرة مع المهندس",
       "فحص السرعة والموبايل وتهيئة جوجل SEO",
     ],
     buildMessage: (input) =>
       input
         ? `مرحباً حامد، أريد الحصول على الفحص المجاني وعرض السعر. الموقع/المشروع: ${input}`
-        : "مرحباً حامد، أريد الحصول على الفحص المجاني لسرعة ومشاكل الموقع وعرض السعر خلال 10 دقائق.",
+        : "مرحباً حامد، أريد الحصول على الفحص المجاني لسرعة ومشاكل الموقع وعرض السعر.",
   },
   en: {
     badge: "Free Pre-Project Audit · No Obligation",
-    heading: "Free Website Speed & SEO Audit + 10-Min Quote on WhatsApp",
+    heading: "Free Website Speed & SEO Audit + WhatsApp Quote",
     desc: "Drop your current website URL (or tell me your business type if building from scratch). I'll send a free mobile, speed, and SEO check plus a clear project estimate on WhatsApp.",
     placeholder: "e.g. yoursite.com or 'New clinic website'",
     cta: "Get Free Audit on WhatsApp",
     points: [
       "100% Free · Zero commitment",
-      "Direct engineer reply within 10 minutes",
+      "You speak directly with the engineer",
       "Speed, mobile UX & Google SEO checklist",
     ],
     buildMessage: (input) =>

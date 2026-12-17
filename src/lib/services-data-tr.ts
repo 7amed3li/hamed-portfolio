@@ -9,7 +9,7 @@ export const servicesData: ServicePage[] = [
       "Şirketler, klinikler ve hizmet işletmeleri için hızlı, SEO uyumlu, müşteri kazandıran modern web siteleri geliştiriyorum. WhatsApp'tan hızlı teklif alın.",
     h1: "İşletmeniz ve Markanız İçin Hızlı, Modern ve Müşteri Odaklı Web Siteleri",
     intro:
-      "Ben Hamed Mohamed. İstanbul'da şirketler, klinikler, hizmet işletmeleri ve markalar için yüksek dönüşümlü kurumsal web siteleri ve özel açılış sayfaları geliştiren bir full-stack yazılım geliştiricisiyim. Ajans komisyonu ve aracı olmadan doğrudan benimle çalışırsınız; projenizi aşamalı olarak geliştirir, her aşamada canlı önizlemeyle size gösterir ve mobilde kusursuz, Google SEO'ya hazır şekilde teslim ederim. WhatsApp'tan yazın, 10 dakika içinde kapsam ve ücretsiz fiyat teklifi paylaşayım.",
+      "Ben Hamed Mohamed. İstanbul'da şirketler, klinikler, hizmet işletmeleri ve markalar için yüksek dönüşümlü kurumsal web siteleri ve özel açılış sayfaları geliştiren bir full-stack yazılım geliştiricisiyim. Ajans komisyonu ve aracı olmadan doğrudan benimle çalışırsınız; projenizi aşamalı olarak geliştirir, her aşamada canlı önizlemeyle size gösterir ve mobilde kusursuz, Google SEO'ya hazır şekilde teslim ederim. WhatsApp'tan yazın, kapsamı ve ücretsiz fiyat teklifini WhatsApp'tan paylaşayım.",
     forWho:
       "Kurumsal kimliğini güçlendirmek, Google'dan doğrudan müşteri ve WhatsApp/telefon talebi toplamak isteyen şirketler, klinikler, doktorlar, danışmanlık ofisleri, emlak/inşaat firmaları ve hizmet işletmeleri.",
     whatIBuild: [
@@ -60,7 +60,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Fiyat nasıl belirleniyor?",
-        a: "Başlangıç fiyatları açıktır: tek sayfalık site veya açılış sayfası 9.500 TL'den, çok sayfalı ve çok dilli kurumsal site 19.500 TL'den, özel yazılım 35.000 TL'den başlar. Bu aralıkların içinde fiyatı belirleyen; sayfa ve dil sayısı ile sipariş, rezervasyon veya ödeme gibi özelliklerdir. Kesin fiyat, kapsam netleşince WhatsApp üzerinden 10 dakika içinde yazılı olarak sabitlenir; gizli ücret yoktur.",
+        a: "Başlangıç fiyatları açıktır: tek sayfalık site veya açılış sayfası 9.500 TL'den, çok sayfalı ve çok dilli kurumsal site 19.500 TL'den, özel yazılım 35.000 TL'den başlar. Bu aralıkların içinde fiyatı belirleyen; sayfa ve dil sayısı ile sipariş, rezervasyon veya ödeme gibi özelliklerdir. Kesin fiyat, kapsam netleşince WhatsApp üzerinden yazılı olarak sabitlenir; gizli ücret yoktur.",
       },
       {
         q: "Başlamadan önce benden neye ihtiyacınız var?",
@@ -158,7 +158,7 @@ export const servicesData: ServicePage[] = [
       },
       {
         q: "Restoran web sitesi yaptırmak ne kadar tutar?",
-        a: "Restoran sitelerim ₺9.500'den başlıyor: Başlangıç Paketi QR menü, tek sayfalı tanıtım sitesi ve WhatsApp sipariş düzenini kapsar. Çok şubeli, çok dilli ve yönetim panelli kapsam ₺19.500'den başlayan Kurumsal & Çok Dilli pakete girer. Kesin fiyat, kapsam netleşince WhatsApp'tan 10 dakika içinde yazılı olarak verilir; sonradan ek ücret çıkmaz.",
+        a: "Restoran sitelerim ₺9.500'den başlıyor: Başlangıç Paketi QR menü, tek sayfalı tanıtım sitesi ve WhatsApp sipariş düzenini kapsar. Çok şubeli, çok dilli ve yönetim panelli kapsam ₺19.500'den başlayan Kurumsal & Çok Dilli pakete girer. Kesin fiyat, kapsam netleşince WhatsApp'tan yazılı olarak verilir; sonradan ek ücret çıkmaz.",
       },
       {
         q: "Restoran web sitesi ne kadar sürede hazır olur?",

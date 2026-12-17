@@ -577,7 +577,7 @@ export default async function HirePage({
               </div>
               <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
                 <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground sm:w-24 inline-block text-start">
-                  Email
+                  {lang === 'ar' ? 'البريد الإلكتروني' : lang === 'tr' ? 'E-posta' : 'Email'}
                 </span>
                 <a
                   href="mailto:hamed.m.abdelalim@gmail.com"
@@ -588,7 +588,7 @@ export default async function HirePage({
               </div>
               <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
                 <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground sm:w-24 inline-block text-start">
-                  Phone
+                  {lang === 'ar' ? 'الهاتف' : lang === 'tr' ? 'Telefon' : 'Phone'}
                 </span>
                 <a
                   href="tel:+905060453906"

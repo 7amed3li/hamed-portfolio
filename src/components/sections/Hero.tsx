@@ -1,4 +1,4 @@
-import { ArrowDownRight, Briefcase, Download, ExternalLink, MapPin, Send } from "lucide-react";
+import { ArrowDownRight, Briefcase, Download, ExternalLink, MapPin, MessageCircle, Send } from "lucide-react";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
 import { t } from "@/lib/translations";
 import { cvPathForLang } from "@/lib/cv";
@@ -21,12 +21,12 @@ export function Hero({ lang }: { lang: "en" | "ar" | "tr" }) {
                 <bdi dir="ltr" className="text-foreground/90">
                   Full-Stack (Next.js · Node.js · PostgreSQL)
                 </bdi>
-                . متاح لوظائف الدوام الكامل ومشاريع العملاء.
+                . أبني مواقع وأنظمة للشركات والمطاعم والعيادات في إسطنبول.
               </>
             ) : lang === "tr" ? (
-              "Full-Stack Mühendis (Next.js · Node.js · PostgreSQL · Güvenlik). Tam zamanlı pozisyonlara ve seçme müşteri projelerine açığım."
+              "Full-Stack Mühendis (Next.js · Node.js · PostgreSQL · Güvenlik). İstanbul'da şirketler, restoranlar ve klinikler için web siteleri ve sistemler kuruyorum."
             ) : (
-              "Full-Stack Engineer (Next.js · Node.js · PostgreSQL · Security). Open to full-time roles and select client projects."
+              "Full-Stack Engineer (Next.js · Node.js · PostgreSQL · Security). I build websites and systems for companies, restaurants and clinics in Istanbul."
             )}
           </span>
         </div>
@@ -68,6 +68,16 @@ export function Hero({ lang }: { lang: "en" | "ar" | "tr" }) {
           <span className="text-foreground font-medium">{tr.taglineSub}</span>
         </p>
 
+        <div className="hero-copy mb-5 sm:mb-7 max-w-2xl border border-border bg-surface/70 px-4 py-3.5 text-sm leading-relaxed text-muted-foreground relative z-20">
+          {lang === "ar" ? (
+            <>مواقع تبدأ من <strong className="text-foreground">350 دولاراً (9,500 ليرة)</strong>، وموقع شركات متعدد الصفحات واللغات من <strong className="text-foreground">750 دولاراً (19,500 ليرة)</strong>. النطاق والسعر الثابت يصلك كتابة قبل بدء العمل، وتُوضح حالة الضريبة في العرض.</>
+          ) : lang === "tr" ? (
+            <>Web siteleri <strong className="text-foreground">₺9.500'den</strong>, çok sayfalı ve çok dilli kurumsal siteler <strong className="text-foreground">₺19.500'den</strong> başlar. Kapsam ve sabit fiyat işe başlamadan yazılı verilir; KDV durumu teklifte açıkça belirtilir.</>
+          ) : (
+            <>Websites from <strong className="text-foreground">$350 (₺9,500)</strong>; multi-page, multilingual company sites from <strong className="text-foreground">$750 (₺19,500)</strong>. Written scope and fixed price before work starts, with VAT treatment stated in the quote.</>
+          )}
+        </div>
+
         {/* Client-focused description: visible to users and AI crawlers */}
         {lang === "en" && (
           <p className="hero-copy text-xs sm:text-sm max-w-2xl mb-5 sm:mb-7 text-muted-foreground leading-relaxed relative z-20">
@@ -89,9 +99,26 @@ export function Hero({ lang }: { lang: "en" | "ar" | "tr" }) {
           <div className="hero-cta-item w-full lg:w-auto">
             <div className="w-full lg:w-auto">
               <a
-                href="#projects"
+                href={`https://wa.me/905060453906?text=${encodeURIComponent(lang === "ar" ? "مرحباً حامد، أريد موقعاً لعملي وأود معرفة النطاق والسعر." : lang === "tr" ? "Merhaba Hamed Bey, işletmem için web sitesi yaptırmak istiyorum. Kapsam ve fiyat bilgisi alabilir miyim?" : "Hi Hamed, I need a website for my business and would like the scope and price.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="whatsapp"
                 className={tactileButtonClasses(
                   "primary",
+                  "w-full lg:w-auto flex items-center justify-center text-center gap-1.5 sm:gap-2 px-3 py-3.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm tracking-wider sm:tracking-widest leading-tight min-h-[46px] whitespace-nowrap"
+                )}
+              >
+                <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                <span>{lang === "ar" ? "راسلني واتساب" : lang === "tr" ? "WhatsApp'tan Yaz" : "Message on WhatsApp"}</span>
+              </a>
+            </div>
+          </div>
+          <div className="hero-cta-item w-full lg:w-auto">
+            <div className="w-full lg:w-auto">
+              <a
+                href="#projects"
+                className={tactileButtonClasses(
+                  "outline",
                   "w-full lg:w-auto flex items-center justify-center text-center gap-1.5 sm:gap-2 px-3 py-3.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm tracking-wider sm:tracking-widest leading-tight min-h-[46px] whitespace-nowrap"
                 )}
               >

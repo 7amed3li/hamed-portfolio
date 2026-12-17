@@ -34,7 +34,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
     subheading:
       "Doğrudan mühendis ile çalışarak İstanbul ajans fiyatlarının %30–40 altında, özel kodlanmış hızlı web sitelerine sahip olun.",
     footnote:
-      "Kesin fiyat, sayfa ve özellik kapsamına göre 10 dakika içinde WhatsApp'tan ücretsiz netleştirilir. Gizli maliyet yok.",
+      "Kesin fiyat, sayfa ve özellik kapsamına göre WhatsApp'tan ücretsiz netleştirilir. KDV durumu yazılı teklifte açıkça belirtilir.",
     tiers: [
       {
         id: "starter",
@@ -104,12 +104,12 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
     subheading:
       "تتعامل مباشرة مع مهندس Full-Stack للحصول على موقع مبرمج خصيصًا بسرعة عالية وجودة وكالات بتكلفة أوفر 30–40%.",
     footnote:
-      "يتم تحديد السعر النهائي مجانًا خلال 10 دقائق على واتساب حسب عدد الصفحات والمزايا. لا توجد أي تكاليف مخفية.",
+      "يُحدد السعر النهائي مجانًا على واتساب حسب عدد الصفحات والمزايا، وتُوضح حالة ضريبة القيمة المضافة في العرض المكتوب.",
     tiers: [
       {
         id: "starter",
         name: "باقة البداية",
-        price: "$350",
+        price: "$350 (9,500 ليرة)",
         priceNote: "تبدأ من",
         turnaround: "المحتوى أولاً، ثم معاينة حية، ثم الإطلاق",
         description:
@@ -129,7 +129,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
         id: "corporate",
         name: "باقة الشركات والعيادات",
         badge: "الأكثر طلبًا",
-        price: "$750",
+        price: "$750 (19,500 ليرة)",
         priceNote: "تبدأ من",
         turnaround: "بناء على مراحل، واللوحة تُسلَّم عند الإطلاق",
         description:
@@ -150,7 +150,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
       {
         id: "custom",
         name: "الأنظمة الخاصة والمتاجر",
-        price: "$1,400+",
+        price: "$1,400+ (35,000 ليرة)",
         priceNote: "حسب النطاق",
         turnaround: "حسب حجم المشروع",
         description:
@@ -174,12 +174,12 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
     subheading:
       "Work directly with a full-stack engineer for custom-coded, high-speed websites at 30–40% below typical agency rates.",
     footnote:
-      "Exact scope and quote shared free on WhatsApp within 10 minutes based on pages and features. Zero hidden fees.",
+      "Exact scope and quote are shared free on WhatsApp based on pages and features. VAT treatment is stated clearly in the written quote.",
     tiers: [
       {
         id: "starter",
         name: "Starter Package",
-        price: "$350",
+        price: "$350 (9,500 ليرة)",
         priceNote: "starting at",
         turnaround: "Content first, previewed live, then launched",
         description:
@@ -199,7 +199,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
         id: "corporate",
         name: "Corporate & Multi-Language",
         badge: "Most Popular",
-        price: "$750",
+        price: "$750 (19,500 ليرة)",
         priceNote: "starting at",
         turnaround: "Built in stages, panel handed over at launch",
         description:
@@ -220,7 +220,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
       {
         id: "custom",
         name: "Custom Systems & E-Commerce",
-        price: "$1,400+",
+        price: "$1,400+ (35,000 ليرة)",
         priceNote: "Custom Scope",
         turnaround: "Scoped by Project",
         description:

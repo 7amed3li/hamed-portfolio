@@ -202,7 +202,7 @@ export function ProjectCostCalculator({
 
   const [projectType, setProjectType] = useState<ProjectTypeId>("corporate");
   const [langTier, setLangTier] = useState<LangTierId>("single");
-  const [addons, setAddons] = useState<AddonId[]>(["seo"]);
+  const [addons, setAddons] = useState<AddonId[]>([]);
 
   const toggleAddon = (id: AddonId) => {
     setAddons((prev) =>
@@ -211,21 +211,33 @@ export function ProjectCostCalculator({
   };
 
   const isTRY = safeLang === "tr";
-  const base = isTRY ? BASE_TRY[projectType] : BASE_USD[projectType];
-  const langCost = isTRY ? LANG_TRY[langTier] : LANG_USD[langTier];
-  const addonsCost = addons.reduce(
-    (sum, id) => sum + (isTRY ? ADDON_TRY[id] : ADDON_USD[id]),
-    0
-  );
-  const minTotal = base + langCost + addonsCost;
-  const maxTotal = Math.round((minTotal * 1.25) / (isTRY ? 500 : 50)) * (isTRY ? 500 : 50);
-
-  const fmt = (n: number) =>
-    isTRY
-      ? `₺${n.toLocaleString("tr-TR")}`
-      : `$${n.toLocaleString("en-US")}`;
-
-  const rangeText = `${fmt(minTotal)} – ${fmt(maxTotal)}`;
+  // The published corporate package already includes up to 10 languages,
+  // admin panel, technical SEO/Schema and Ads tracking, so the calculator
+  // must not charge those again on top of the ₺19,500 / $750 starting price.
+  const corporateIncludesExtras = projectType === "corporate";
+  const totalFor = (currency: "try" | "usd") => {
+    const base = currency === "try" ? BASE_TRY[projectType] : BASE_USD[projectType];
+    const langCost = corporateIncludesExtras ? 0 : currency === "try" ? LANG_TRY[langTier] : LANG_USD[langTier];
+    const addonsCost = corporateIncludesExtras ? 0 : addons.reduce(
+      (sum, id) => sum + (currency === "try" ? ADDON_TRY[id] : ADDON_USD[id]),
+      0
+    );
+    return base + langCost + addonsCost;
+  };
+  const fmt = (n: number, currency: "try" | "usd") =>
+    currency === "try" ? `₺${n.toLocaleString("tr-TR")}` : `$${n.toLocaleString("en-US")}`;
+  const startingWord = safeLang === "ar" ? "تبدأ من " : safeLang === "tr" ? "" : "from ";
+  const startingSuffix = safeLang === "tr" ? "'den başlayan" : "";
+  const rangeFor = (currency: "try" | "usd") => {
+    const min = totalFor(currency);
+    const base = currency === "try" ? BASE_TRY[projectType] : BASE_USD[projectType];
+    if (min === base) return `${startingWord}${fmt(min, currency)}${startingSuffix}`;
+    const max = Math.round((min * 1.25) / (currency === "try" ? 500 : 50)) * (currency === "try" ? 500 : 50);
+    return `${fmt(min, currency)} – ${fmt(max, currency)}`;
+  };
+  const rangeText = isTRY
+    ? rangeFor("try")
+    : `${rangeFor("usd")} (${rangeFor("try")})`;
   const selectedType = copy.types[projectType];
   const selectedLangLabel = copy.langs[langTier];
   const selectedAddonLabels = addons.map((a) => copy.addons[a]);
@@ -369,8 +381,8 @@ export function ProjectCostCalculator({
                 {copy.estimateLabel}
               </p>
               <div
-                dir="ltr"
-                className="text-3xl sm:text-4xl font-bold tracking-tight accent-text tabular-nums mb-4"
+                dir={isRTL ? "rtl" : "ltr"}
+                className="text-2xl sm:text-3xl font-bold tracking-tight accent-text tabular-nums mb-4"
               >
                 {rangeText}
               </div>
