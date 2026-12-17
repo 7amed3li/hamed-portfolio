@@ -179,7 +179,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
       {
         id: "starter",
         name: "Starter Package",
-        price: "$350 (9,500 ليرة)",
+        price: "$350 (₺9,500)",
         priceNote: "starting at",
         turnaround: "Content first, previewed live, then launched",
         description:
@@ -199,7 +199,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
         id: "corporate",
         name: "Corporate & Multi-Language",
         badge: "Most Popular",
-        price: "$750 (19,500 ليرة)",
+        price: "$750 (₺19,500)",
         priceNote: "starting at",
         turnaround: "Built in stages, panel handed over at launch",
         description:
@@ -220,7 +220,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
       {
         id: "custom",
         name: "Custom Systems & E-Commerce",
-        price: "$1,400+ (35,000 ليرة)",
+        price: "$1,400+ (₺35,000)",
         priceNote: "Custom Scope",
         turnaround: "Scoped by Project",
         description:

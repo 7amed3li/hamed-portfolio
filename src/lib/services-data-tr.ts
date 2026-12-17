@@ -4,9 +4,9 @@ export const servicesData: ServicePage[] = [
   {
     slug: "website-and-landing-page-development",
     title: "Web Sitesi ve Açılış Sayfası Geliştirme",
-    metaTitle: "İstanbul Web Tasarım Fiyatları | Kurumsal Web Sitesi ₺9.500'den | Hamed Mohamed",
+    metaTitle: "İstanbul Kurumsal Web Sitesi Yapımı | ₺19.500'den | Hamed Mohamed",
     metaDescription:
-      "Şirketler, klinikler ve hizmet işletmeleri için hızlı, SEO uyumlu, müşteri kazandıran modern web siteleri geliştiriyorum. WhatsApp'tan hızlı teklif alın.",
+      "Şirketler, klinikler ve hizmet işletmeleri için hızlı, SEO uyumlu, müşteri kazandıran modern web siteleri geliştiriyorum. Kurumsal siteler ₺19.500'den başlar, fiyatlara KDV eklenmez. WhatsApp'tan hızlı teklif alın.",
     h1: "İşletmeniz ve Markanız İçin Hızlı, Modern ve Müşteri Odaklı Web Siteleri",
     intro:
       "Ben Hamed Mohamed. İstanbul'da şirketler, klinikler, hizmet işletmeleri ve markalar için yüksek dönüşümlü kurumsal web siteleri ve özel açılış sayfaları geliştiren bir full-stack yazılım geliştiricisiyim. Ajans komisyonu ve aracı olmadan doğrudan benimle çalışırsınız; projenizi aşamalı olarak geliştirir, her aşamada canlı önizlemeyle size gösterir ve mobilde kusursuz, Google SEO'ya hazır şekilde teslim ederim. WhatsApp'tan yazın, kapsamı ve ücretsiz fiyat teklifini WhatsApp'tan paylaşayım.",

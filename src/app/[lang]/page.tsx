@@ -11,6 +11,7 @@ import { Stack } from "@/components/sections/NodeSecure";
 import { Blog } from "@/components/sections/Blog";
 import { Contact } from "@/components/sections/Contact";
 import { getFeaturedPosts } from "@/lib/blog";
+import { BuyerCTA } from "@/components/ui/BuyerCTA";
 import type { Metadata } from "next";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: "en" | "ar" | "tr" }> }): Promise<Metadata> {
@@ -59,6 +60,12 @@ export default async function Home({ params }: { params: Promise<{ lang: 'en' | 
         <Contact lang={lang} />
         <LazyHomeWidgets lang={lang} />
       </main>
+      <BuyerCTA
+        lang={lang}
+        page="home"
+        contextTitle={lang === "ar" ? "موقع لعملي" : lang === "tr" ? "İşletmem için web sitesi" : "a website for my business"}
+        variant="sticky"
+      />
     </>
   );
 }

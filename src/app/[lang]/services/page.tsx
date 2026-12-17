@@ -8,7 +8,7 @@ const siteUrl = "https://www.hamedmohamed.dev";
 
 const copy = {
   tr: {
-    metaTitle: "Hizmetler | Hamed Mohamed",
+    metaTitle: "İstanbul Web Tasarım ve Yazılım Hizmetleri | ₺9.500'den | Hamed Mohamed",
     metaDesc:
       "İstanbul'dan çalışan bir yazılımcının hizmetleri: restoran siteleri, kurumsal ve çok dilli siteler, Node.js backend, yönetim panelleri, hız ve güvenlik işleri. Her hizmetin kapsamı ve canlı örnekleri kendi sayfasında.",
     back: "Portföye dön",
@@ -22,7 +22,7 @@ const copy = {
     view: "Detayı gör",
   },
   en: {
-    metaTitle: "Services | Hamed Mohamed",
+    metaTitle: "Web Design and Software Services in Istanbul | From $350 | Hamed Mohamed",
     metaDesc:
       "Services from a software engineer working out of Istanbul: restaurant websites, corporate and multilingual sites, Node.js backends, admin panels, performance and security work. Each service page carries its scope and live examples.",
     back: "Back to portfolio",
@@ -36,7 +36,7 @@ const copy = {
     view: "View details",
   },
   ar: {
-    metaTitle: "الخدمات | حامد محمد",
+    metaTitle: "خدمات تصميم المواقع والبرمجيات في إسطنبول | من 350 دولاراً | حامد محمد",
     metaDesc:
       "خدمات مهندس برمجيات يعمل من إسطنبول: مواقع مطاعم، مواقع شركات متعددة اللغات، أنظمة Node.js، لوحات تحكم، وأعمال سرعة وأمان. كل خدمة لها صفحتها بنطاق العمل وأمثلة حية منشورة.",
     back: "العودة إلى الملف الشخصي",

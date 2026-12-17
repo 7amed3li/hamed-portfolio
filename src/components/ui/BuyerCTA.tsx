@@ -4,7 +4,7 @@ import { tactileButtonClasses } from "./TactilePrimitives";
 
 type BuyerCTAProps = {
   lang: string;
-  page: "hire" | "service" | "case-study";
+  page: "hire" | "service" | "case-study" | "home";
   slug?: string;
   contextTitle: string;
   variant?: "hero" | "bottom" | "sidebar" | "sticky";

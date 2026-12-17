@@ -57,6 +57,7 @@ const COPY: Record<
     step2: string;
     step3: string;
     estimateLabel: string;
+    includedNote: string;
     timelineLabel: string;
     cta: string;
     milestonesTitle: string;
@@ -76,6 +77,7 @@ const COPY: Record<
     step2: "2. Dil Sayısı",
     step3: "3. Ek Özellikler (İsteğe Bağlı)",
     estimateLabel: "Tahmini Yatırım Aralığı",
+    includedNote: "Kurumsal paket 10 dile kadar çok dillilik, yönetim paneli, teknik SEO ve Ads takibini zaten içerir; bu yüzden seçimler fiyatı artırmaz. Başlangıç sitesi ₺9.500'den başlar.",
     timelineLabel: "Tahmini Teslim Süresi",
     cta: "Bu Planı WhatsApp'tan Gönder",
     milestonesTitle: "Güvenli 3 Aşamalı Ödeme & Garanti",
@@ -115,6 +117,7 @@ const COPY: Record<
     step2: "2. عدد اللغات",
     step3: "3. مزايا إضافية (اختياري)",
     estimateLabel: "النطاق السعري التقديري",
+    includedNote: "باقة الشركات تشمل أصلاً حتى 10 لغات ولوحة التحكم وSEO التقني وتتبع الإعلانات، لذلك اختياراتك لا ترفع السعر. موقع البداية من 350 دولاراً (9,500 ليرة).",
     timelineLabel: "مدة التسليم المتوقعة",
     cta: "أرسل هذه الخطة عبر واتساب",
     milestonesTitle: "نظام الدفع الآمن على 3 مراحل + الضمان",
@@ -154,6 +157,7 @@ const COPY: Record<
     step2: "2. Languages",
     step3: "3. Optional Add-ons",
     estimateLabel: "Estimated Budget Range",
+    includedNote: "The corporate package already includes up to 10 languages, the admin panel, technical SEO and Ads tracking, so these choices do not raise the price. Starter sites begin at $350 (₺9,500).",
     timelineLabel: "Estimated Timeline",
     cta: "Send This Plan on WhatsApp",
     milestonesTitle: "Safe 3-Stage Milestone Payment & Guarantees",
@@ -386,6 +390,10 @@ export function ProjectCostCalculator({
               >
                 {rangeText}
               </div>
+
+              {corporateIncludesExtras && (
+                <p className="text-xs sm:text-sm text-muted-foreground mb-4">{copy.includedNote}</p>
+              )}
 
               <div className="flex items-center justify-between py-3 border-y border-border/70 text-xs sm:text-sm">
                 <span className="text-muted-foreground">{copy.timelineLabel}</span>

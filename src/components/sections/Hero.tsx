@@ -72,7 +72,7 @@ export function Hero({ lang }: { lang: "en" | "ar" | "tr" }) {
           {lang === "ar" ? (
             <>مواقع تبدأ من <strong className="text-foreground">350 دولاراً (9,500 ليرة)</strong>، وموقع شركات متعدد الصفحات واللغات من <strong className="text-foreground">750 دولاراً (19,500 ليرة)</strong>. النطاق والسعر الثابت يصلك كتابة قبل بدء العمل. لا تضاف ضريبة قيمة مضافة إلى الأسعار المعروضة.</>
           ) : lang === "tr" ? (
-            <>Web siteleri <strong className="text-foreground">₺9.500'den</strong>, çok sayfalı ve çok dilli kurumsal siteler <strong className="text-foreground">₺19.500'den</strong> başlar. Kapsam ve sabit fiyat işe başlamadan yazılı verilir; Fiyatlara KDV eklenmez.</>
+            <>Web siteleri <strong className="text-foreground">₺9.500'den</strong>, çok sayfalı ve çok dilli kurumsal siteler <strong className="text-foreground">₺19.500'den</strong> başlar. Kapsam ve sabit fiyat işe başlamadan yazılı verilir; fiyatlara KDV eklenmez.</>
           ) : (
             <>Websites from <strong className="text-foreground">$350 (₺9,500)</strong>; multi-page, multilingual company sites from <strong className="text-foreground">$750 (₺19,500)</strong>. Written scope and fixed price before work starts. No VAT is added to quoted prices.</>
           )}

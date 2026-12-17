@@ -84,7 +84,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       "Kaynaklar: Larigo.ai (Mart 2026), Agend.co (2026), Medyografya (Ağustos 2026), Alis Dijital (2026), Atalay.ai (Temmuz 2026), Premium Dijital (Kasım 2026). Aralıklar rehberlerin ortaklaştığı bantlardır, tek bir kaynağın rakamı değil.",
     myPricesTitle: "Benim başlangıç fiyatlarım",
     myPricesIntro:
-      "Ben tek kişi çalışıyorum, ajans değilim. Bu yüzden fiyatlarım ajans bandının altında kalıyor ama iş ajans işi: aynı Next.js altyapısı, aynı hız ve güvenlik standardı, canlıda çalışan gerçek siteler. Aşağıdaki fiyatlar başlangıç fiyatlarıdır, kesin fiyat kapsam netleşince WhatsApp'tan yazılır.",
+      "Ben tek kişi çalışıyorum, ajans değilim. Bu yüzden fiyatlarım ajans bandının altında kalıyor ama iş ajans işi: aynı Next.js altyapısı, aynı hız ve güvenlik standardı, canlıda çalışan gerçek siteler. Aşağıdaki fiyatlar başlangıç fiyatlarıdır, kesin fiyat kapsam netleşince WhatsApp'tan yazılır. Fiyatlara KDV eklenmez.",
     tiers: [
       {
         name: "Başlangıç Paketi",
@@ -283,11 +283,11 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       "Sources: Larigo.ai (Mar 2026), Agend.co (2026), Medyografya (Aug 2026), Alis Dijital (2026), Atalay.ai (Jul 2026), Premium Dijital (Nov 2026). The bands are where the guides agree, not one source's figure.",
     myPricesTitle: "My starting prices",
     myPricesIntro:
-      "I work alone, not as an agency. That is why my prices sit below the agency band, while the standard stays the same: the same Next.js stack, the same speed and security bar, real sites live in production. The prices below are starting prices; once the scope is clear, the exact price is fixed on WhatsApp.",
+      "I work alone, not as an agency. That is why my prices sit below the agency band, while the standard stays the same: the same Next.js stack, the same speed and security bar, real sites live in production. The prices below are starting prices; once the scope is clear, the exact price is fixed on WhatsApp. No VAT is added to quoted prices.",
     tiers: [
       {
         name: "Starter Package",
-        price: "$350",
+        price: "$350 (₺9,500)",
         priceNote: "starting at",
         turnaround: "Staged build, order path tested live",
         desc: "Ideal for a one-page landing page, a restaurant QR menu, or a fast WhatsApp ordering site.",
@@ -304,7 +304,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         name: "Corporate & Multi-Language",
-        price: "$750",
+        price: "$750 (₺19,500)",
         priceNote: "starting at",
         turnaround: "Staged previews, admin panel at launch",
         desc: "A corporate website that brings regular customers from Google, for companies, clinics, doctors and growing brands.",
@@ -322,7 +322,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         name: "Custom Software & E-Commerce",
-        price: "$1,400+",
+        price: "$1,400+ (₺35,000)",
         priceNote: "Custom Scope",
         turnaround: "Scoped by Project",
         desc: "Custom business systems, multi-branch platforms, database-driven panels and high-security e-commerce projects.",
@@ -478,11 +478,11 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       "المصادر: Larigo.ai (مارس 2026)، Agend.co (2026)، Medyografya (أغسطس 2026)، Alis Dijital (2026)، Atalay.ai (يوليو 2026)، Premium Dijital (نوفمبر 2026). النطاقات هي ما اتفقت عليه الأدلة، وليست رقم مصدر واحد.",
     myPricesTitle: "أسعاري الخاصة",
     myPricesIntro:
-      "أعمل وحدي، لست وكالة. لذلك أسعاري أقل من أسعار الوكالات، لكن مستوى العمل نفسه: نفس بنية Next.js، ونفس السرعة والأمان، ومواقع حقيقية تعمل فعلياً. الأسعار أدناه أسعار بداية، والسعر النهائي يتحدد على واتساب بعد وضوح نطاق العمل.",
+      "أعمل وحدي، لست وكالة. لذلك أسعاري أقل من أسعار الوكالات، لكن مستوى العمل نفسه: نفس بنية Next.js، ونفس السرعة والأمان، ومواقع حقيقية تعمل فعلياً. الأسعار أدناه أسعار بداية، والسعر النهائي يتحدد على واتساب بعد وضوح نطاق العمل. لا تضاف ضريبة قيمة مضافة إلى الأسعار المعروضة.",
     tiers: [
       {
         name: "باقة البداية",
-        price: "$350",
+        price: "$350 (9,500 ليرة)",
         priceNote: "تبدأ من",
         turnaround: "بناء على مراحل، ومسار الطلب يُجرَّب حياً",
         desc: "مثالية لصفحة هبوط من صفحة واحدة، أو قائمة طعام QR لمطعم، أو موقع طلبات سريع عبر واتساب.",
@@ -499,7 +499,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         name: "الشركات والعيادات",
-        price: "$750",
+        price: "$750 (19,500 ليرة)",
         priceNote: "تبدأ من",
         turnaround: "معاينات مرحلية، ولوحة التحكم عند الإطلاق",
         desc: "موقع شركات يجلب عملاء منتظمين من جوجل، للشركات والعيادات والأطباء والعلامات النامية.",
@@ -517,7 +517,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       },
       {
         name: "برمجيات مخصصة وتجارة إلكترونية",
-        price: "$1,400+",
+        price: "$1,400+ (35,000 ليرة)",
         priceNote: "حسب النطاق",
         turnaround: "يُحدَّد حسب المشروع",
         desc: "أنظمة أعمال مخصصة ومنصات متعددة الفروع ولوحات تعتمد على قواعد بيانات ومشاريع تجارة إلكترونية عالية الأمان.",
