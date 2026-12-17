@@ -70,11 +70,11 @@ export function Hero({ lang }: { lang: "en" | "ar" | "tr" }) {
 
         <div className="hero-copy mb-5 sm:mb-7 max-w-2xl border border-border bg-surface/70 px-4 py-3.5 text-sm leading-relaxed text-muted-foreground relative z-20">
           {lang === "ar" ? (
-            <>مواقع تبدأ من <strong className="text-foreground">350 دولاراً (9,500 ليرة)</strong>، وموقع شركات متعدد الصفحات واللغات من <strong className="text-foreground">750 دولاراً (19,500 ليرة)</strong>. النطاق والسعر الثابت يصلك كتابة قبل بدء العمل، وتُوضح حالة الضريبة في العرض.</>
+            <>مواقع تبدأ من <strong className="text-foreground">350 دولاراً (9,500 ليرة)</strong>، وموقع شركات متعدد الصفحات واللغات من <strong className="text-foreground">750 دولاراً (19,500 ليرة)</strong>. النطاق والسعر الثابت يصلك كتابة قبل بدء العمل. لا تضاف ضريبة قيمة مضافة إلى الأسعار المعروضة.</>
           ) : lang === "tr" ? (
-            <>Web siteleri <strong className="text-foreground">₺9.500'den</strong>, çok sayfalı ve çok dilli kurumsal siteler <strong className="text-foreground">₺19.500'den</strong> başlar. Kapsam ve sabit fiyat işe başlamadan yazılı verilir; KDV durumu teklifte açıkça belirtilir.</>
+            <>Web siteleri <strong className="text-foreground">₺9.500'den</strong>, çok sayfalı ve çok dilli kurumsal siteler <strong className="text-foreground">₺19.500'den</strong> başlar. Kapsam ve sabit fiyat işe başlamadan yazılı verilir; Fiyatlara KDV eklenmez.</>
           ) : (
-            <>Websites from <strong className="text-foreground">$350 (₺9,500)</strong>; multi-page, multilingual company sites from <strong className="text-foreground">$750 (₺19,500)</strong>. Written scope and fixed price before work starts, with VAT treatment stated in the quote.</>
+            <>Websites from <strong className="text-foreground">$350 (₺9,500)</strong>; multi-page, multilingual company sites from <strong className="text-foreground">$750 (₺19,500)</strong>. Written scope and fixed price before work starts. No VAT is added to quoted prices.</>
           )}
         </div>
 
