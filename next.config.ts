@@ -80,6 +80,28 @@ const nextConfig: NextConfig = {
         destination: "/:lang/apps/sila",
         permanent: true,
       },
+      // Renamed service slug: the old URL was the top Vercel page
+      // (174 views/30d) and returned 404 with no redirect (cycle 137).
+      {
+        source: "/:lang(en|ar|tr)/services/website-development-istanbul",
+        destination: "/:lang/services/website-and-landing-page-development",
+        permanent: true,
+      },
+      // Guessed legacy URLs customers and old links try (cycle 137).
+      { source: "/iletisim", destination: "/tr/hire", permanent: true },
+      { source: "/contact", destination: "/en/hire", permanent: true },
+      { source: "/hakkimizda", destination: "/tr", permanent: true },
+      { source: "/about", destination: "/en", permanent: true },
+      {
+        source: "/fiyatlar",
+        destination: "/tr/web-tasarim-fiyatlari",
+        permanent: true,
+      },
+      {
+        source: "/tr/fiyatlar",
+        destination: "/tr/web-tasarim-fiyatlari",
+        permanent: true,
+      },
     ];
   },
 };
