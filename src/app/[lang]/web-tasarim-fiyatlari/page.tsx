@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MessageCircle, Calculator } from "lucide-react";
 import { pricingGuideData } from "@/lib/pricing-guide-data";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
+import { BuyerCTA } from "@/components/ui/BuyerCTA";
 
 const siteUrl = "https://www.hamedmohamed.dev";
 const WHATSAPP_NUMBER = "905060453906";
@@ -280,6 +281,7 @@ export default async function PricingGuidePage({
           </div>
         </section>
       </main>
+      <BuyerCTA lang={safeLang} page="prices" contextTitle={safeLang === "ar" ? "موقع لعملي" : safeLang === "tr" ? "İşletmem için web sitesi" : "a website for my business"} variant="sticky" />
     </>
   );
 }

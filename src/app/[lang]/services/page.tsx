@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 import { servicesData } from "@/lib/services-data";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
+import { BuyerCTA } from "@/components/ui/BuyerCTA";
 
 const siteUrl = "https://www.hamedmohamed.dev";
 
@@ -196,6 +197,7 @@ export default async function ServicesIndexPage({
           </div>
         </section>
       </main>
+      <BuyerCTA lang={lang} page="services" contextTitle={lang === "ar" ? "موقع لعملي" : lang === "tr" ? "İşletmem için web sitesi" : "a website for my business"} variant="sticky" />
     </>
   );
 }

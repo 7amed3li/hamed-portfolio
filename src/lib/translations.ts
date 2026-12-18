@@ -53,7 +53,7 @@ export const t = {
       label: "About Me",
       heading1: "Full-Stack Engineer.",
       heading2: "Node.js & React.",
-      bio1: "I'm Hamed, an Egyptian Full-Stack Engineer and Computer Engineering graduate (GPA 3.5/4.0), based in Turkey. I build production web systems, from university platforms serving 1,713 users (1,666 students & 40 academics + 7 admins) to multilingual restaurant websites with ~100 daily visitors.",
+      bio1: "I'm Hamed, an Egyptian Full-Stack Engineer and Computer Engineering graduate (AGNO 85.42/100), based in Turkey. I build production web systems, from university platforms serving 1,713 users (1,666 students & 40 academics + 7 admins) to multilingual restaurant websites with ~100 daily visitors.",
       bio2part1: "Recently, I helped ship a high-throughput QR attendance platform for",
       bio2strong1: "1,713 users (1,666 students & 40 academics + 7 admins) across 6 faculties",
       bio2part2: ". We cut response latency by",
@@ -66,7 +66,7 @@ export const t = {
       cta_cv: "Download CV",
       info: [
         { label: "University", value: "Tokat Gaziosmanpaşa University, Turkey" },
-        { label: "Degree", value: "B.Sc. Computer Engineering · GPA 3.5/4.0" },
+        { label: "Degree", value: "B.Sc. Computer Engineering · AGNO 85.42/100" },
         { label: "Location", value: "Istanbul, Turkey · From Minya, Egypt · Open to KSA (Riyadh, Jeddah)" },
       ],
       stackTitle: "My Core Stack (Honest Opinions)",
@@ -82,7 +82,7 @@ export const t = {
       heading: "Experience",
       educationLabel: "Education",
       educationDegree: "B.Sc. Computer Engineering",
-      educationSub: "Tokat Gaziosmanpaşa University, Turkey · GPA 3.5/4.0",
+      educationSub: "Tokat Gaziosmanpaşa University, Turkey · AGNO 85.42/100",
       educationBadge: "Graduated Jun 2026",
       jobs: [
         {
@@ -118,7 +118,7 @@ export const t = {
           period: "2026",
           type: "Freelance",
           highlights: [
-            "Shipped Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr): Next.js 16 + PostgreSQL + Prisma 7 generating 960 static pages across 10 languages (RTL), 6 live currencies, and an Argon2-secured owner portal",
+            "Shipped Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr): Next.js 16 + PostgreSQL + Prisma 7 generating 950 static pages across 10 languages (RTL), 6 live currencies, and an Argon2-secured owner portal",
             "Delivered Lucky Sushi & Chinese (luckysushichinese.com.tr): 3-branch late-night ordering platform across Alibeyköy, Zeytinburnu, and Sarıyer in 5 languages (TR/EN/AR/RU/中文) with branch-aware WhatsApp checkout",
             "Built Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com) replacing legacy WordPress with 11 languages, 25+ 301 redirects, and Schema.org Local SEO",
             "Built Ulaş Balıkçılık (ulasbalikcilik.com): two-branch fish restaurant platform with a 136-item menu, WhatsApp ordering and table reservations for Cihangir and Maslak 1453",
@@ -249,9 +249,9 @@ export const t = {
           category: "Full-Stack · Next.js 16 · PostgreSQL · Prisma",
           tags: ["Next.js 16", "PostgreSQL", "Prisma 7", "Argon2 Admin", "10 Languages", "6 Currencies"],
           year: "2026",
-          summary: "Full-stack restaurant platform generating 960 static pages across 10 languages (with RTL), 85 dishes, 6 live currencies, a layered WebP Smart Splash, and a self-healing PostgreSQL + Prisma admin portal secured with Argon2.",
+          summary: "Full-stack restaurant platform generating 950 static pages across 10 languages (with RTL), 85 dishes, 6 live currencies, a layered WebP Smart Splash, and a self-healing PostgreSQL + Prisma admin portal secured with Argon2.",
           lesson: "Lesson Learned: Scaling a daily-changing 85-dish menu to 10 languages requires static generation at the edge paired with an audited relational schema for live menu updates.",
-          metrics: ["960 SSG Pages", "10 Languages (RTL)", "PostgreSQL + Prisma 7", "Argon2 Admin"],
+          metrics: ["950 SSG Pages", "10 Languages (RTL)", "PostgreSQL + Prisma 7", "Argon2 Admin"],
           links: [
             { label: "Live Website", url: "https://www.cihangirevyemekler.com.tr" },
             { label: "Developer Credit", url: "https://www.cihangirevyemekler.com.tr/tr/tasarim-gelistirme" }
@@ -468,7 +468,7 @@ export const t = {
           period: "2026",
           type: "مستقل (Freelance)",
           highlights: [
-            "إطلاق منصة Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr): بـ Next.js 16 و PostgreSQL + Prisma 7 مع 960 صفحة ثابتة بـ 10 لغات (RTL)، 6 عملات حية، ولوحة تحكم محمية بـ Argon2",
+            "إطلاق منصة Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr): بـ Next.js 16 و PostgreSQL + Prisma 7 مع 950 صفحة ثابتة بـ 10 لغات (RTL)، 6 عملات حية، ولوحة تحكم محمية بـ Argon2",
             "بناء منصة Lucky Sushi & Chinese (luckysushichinese.com.tr) لـ 3 فروع في إسطنبول بـ 5 لغات (TR/EN/AR/RU/中文) مع توجيه الطلبات بالواتساب حسب الفرع ونطاق التوصيل",
             "تطوير منصة كاردشلر جيهانغير (kardeslercihangir.com) وترحيلها من WordPress بـ 11 لغة و25+ قاعدة تحويل 301 وسيو محلي شامل",
             "بناء منصة Ulaş Balıkçılık (ulasbalikcilik.com): مطعم سمك بفرعين في جيهانغير وماسلاك 1453، قائمة من 136 صنفاً وطلب وحجز طاولات عبر واتساب",
@@ -599,9 +599,9 @@ export const t = {
           category: "فول ستاك · Next.js 16 · PostgreSQL · Prisma",
           tags: ["Next.js 16", "PostgreSQL", "Prisma 7", "أمان Argon2", "10 لغات", "6 عملات"],
           year: "2026",
-          summary: "منصة مطعم كاملة تولّد 960 صفحة ثابتة بـ 10 لغات (مع RTL)، 85 طبقاً، 6 عملات حية، شاشة Smart Splash بطبقات WebP، ولوحة تحكم PostgreSQL + Prisma محمية بـ Argon2.",
+          summary: "منصة مطعم كاملة تولّد 950 صفحة ثابتة بـ 10 لغات (مع RTL)، 85 طبقاً، 6 عملات حية، شاشة Smart Splash بطبقات WebP، ولوحة تحكم PostgreSQL + Prisma محمية بـ Argon2.",
           lesson: "الدرس المستفاد: إدارة قائمة تتغير يومياً بـ 10 لغات تتطلب الجمع بين سرعة التوليد الثابت SSG وقاعدة بيانات علائقية محكمة لتحديث وجبات اليوم لحظياً.",
-          metrics: ["960 صفحة SSG", "10 لغات (RTL)", "PostgreSQL + Prisma 7", "لوحة تحكم Argon2"],
+          metrics: ["950 صفحة SSG", "10 لغات (RTL)", "PostgreSQL + Prisma 7", "لوحة تحكم Argon2"],
           links: [
             { label: "الموقع الحي", url: "https://www.cihangirevyemekler.com.tr" },
             { label: "اعتماد المطور", url: "https://www.cihangirevyemekler.com.tr/tr/tasarim-gelistirme" }
@@ -818,7 +818,7 @@ export const t = {
           period: "2026",
           type: "Freelance",
           highlights: [
-            "Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr): Next.js 16 + PostgreSQL + Prisma 7 ile 10 dilde 960 statik sayfa, 6 canlı döviz ve Argon2 korumalı yönetici paneli",
+            "Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr): Next.js 16 + PostgreSQL + Prisma 7 ile 10 dilde 950 statik sayfa, 6 canlı döviz ve Argon2 korumalı yönetici paneli",
             "Lucky Sushi & Chinese (luckysushichinese.com.tr): Alibeyköy, Zeytinburnu ve Sarıyer şubeleri için 5 dilde (TR/EN/AR/RU/中文) şubeye duyarlı WhatsApp sipariş platformu",
             "Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com): WordPress'ten 25+ 301 yönlendirmesiyle taşıma, 11 dil, canlı döviz ve Schema.org Yerel SEO",
             "Ulaş Balıkçılık (ulasbalikcilik.com): Cihangir ve Maslak 1453 için 136 çeşit menü, WhatsApp siparişi ve masa rezervasyonuyla iki şubeli balık restoranı platformu",
@@ -949,9 +949,9 @@ export const t = {
           category: "Full-Stack · Next.js 16 · PostgreSQL · Prisma",
           tags: ["Next.js 16", "PostgreSQL", "Prisma 7", "Argon2 Admin", "10 Dil", "6 Döviz"],
           year: "2026",
-          summary: "10 dilde (RTL dahil) 960 statik sayfa üreten tam kapsamlı restoran platformu; 85 yemeklik katalog, 6 canlı döviz kuru, katmanlı WebP Smart Splash ve Argon2 korumalı PostgreSQL + Prisma 7 yönetim paneli.",
+          summary: "10 dilde (RTL dahil) 950 statik sayfa üreten tam kapsamlı restoran platformu; 85 yemeklik katalog, 6 canlı döviz kuru, katmanlı WebP Smart Splash ve Argon2 korumalı PostgreSQL + Prisma 7 yönetim paneli.",
           lesson: "Öğrenilen Ders: Her gün değişen 85 çeşitlik bir menüyü 10 dilde sıfır gecikmeyle sunmak, statik SSG hızı ile ilişkisel veritabanı esnekliğini birleştirmeyi gerektirir.",
-          metrics: ["960 SSG Sayfa", "10 Dil (RTL)", "PostgreSQL + Prisma 7", "Argon2 Panel"],
+          metrics: ["950 SSG Sayfa", "10 Dil (RTL)", "PostgreSQL + Prisma 7", "Argon2 Panel"],
           links: [
             { label: "Canlı Web Sitesi", url: "https://www.cihangirevyemekler.com.tr" },
             { label: "Geliştirici Referansı", url: "https://www.cihangirevyemekler.com.tr/tr/tasarim-gelistirme" }

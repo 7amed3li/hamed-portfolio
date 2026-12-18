@@ -365,7 +365,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Cihangir Ev Yemekleri & Pide: 10-Language Restaurant & Admin Platform",
     metaTitle: "Cihangir Ev Yemekleri Case Study | Hamed Mohamed",
     metaDescription:
-      "How Hamed Mohamed built cihangirevyemekler.com.tr: 960 static pages in 10 languages (RTL), 6 live currencies, PostgreSQL + Prisma, Argon2 admin portal.",
+      "How Hamed Mohamed built cihangirevyemekler.com.tr: 950 static pages in 10 languages (RTL), 6 live currencies, PostgreSQL + Prisma, Argon2 admin portal.",
     category: "Full-Stack · Next.js 16 · Restaurant Platform & Admin Portal",
     year: "2026",
     tags: [
@@ -376,13 +376,13 @@ export const caseStudies: CaseStudy[] = [
       "Argon2 Auth",
       "10 Languages (RTL)",
       "6 Live Currencies",
-      "960 SSG Pages",
+      "950 SSG Pages",
     ],
-    heroStat: { value: "960", label: "Prerendered Static Pages (10 Languages)" },
+    heroStat: { value: "950", label: "Prerendered Static Pages (10 Languages)" },
     problem:
       "Located in Cihangir, Beyoğlu, one of Istanbul's busiest tourist and residential districts, Cihangir Ev Yemekleri & Pide serves 85 daily home-cooked stews and wood-fired pides to locals and international guests. They needed a flagship digital menu platform capable of serving 10 languages cleanly (including Arabic and Persian RTL), showing real-time prices across 6 currencies, managing changing Daily Menu specials and price history in PostgreSQL without engineering help, and delivering instant zero-FOUC mobile performance.",
     solution:
-      "Built a full-stack Next.js 16 (App Router + Turbopack) and PostgreSQL + Prisma 7 platform generating 960 static locale/dish pages at build time. Designed a self-healing database layer with 12 relational models (Products, Categories, DailyMenu, Offers, PriceHistory, AuditLog, AdminUser) and multi-language translation tables. Built an authenticated Admin Portal protected with Argon2 password hashing, RBAC, and complete audit logging for real-time daily pot updates. Engineered a layered WebP Smart Splash entrance (0 ms FOUC) and live currency conversion via /api/rates.",
+      "Built a full-stack Next.js 16 (App Router + Turbopack) and PostgreSQL + Prisma 7 platform generating 950 static locale/dish pages at build time. Designed a self-healing database layer with 12 relational models (Products, Categories, DailyMenu, Offers, PriceHistory, AuditLog, AdminUser) and multi-language translation tables. Built an authenticated Admin Portal protected with Argon2 password hashing, RBAC, and complete audit logging for real-time daily pot updates. Engineered a layered WebP Smart Splash entrance (0 ms FOUC) and live currency conversion via /api/rates.",
     technologies: [
       "Next.js 16 (App Router & Turbopack SSG)",
       "React 19 & TypeScript",
@@ -395,7 +395,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     results: [
       {
-        metric: "960 SSG Pages Across 10 Languages",
+        metric: "950 SSG Pages Across 10 Languages",
         description:
           "Dedicated localized routes for every dish, category, allergen notice, and legal page across TR, EN, AR, RU, FA, FR, DE, IT, ES, and ZH.",
       },

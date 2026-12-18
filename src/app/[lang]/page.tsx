@@ -33,8 +33,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: "en
   return {
     title: { absolute: copy.title },
     description: copy.description,
-    openGraph: { title: copy.title, description: copy.description },
-    twitter: { title: copy.title, description: copy.description },
+    openGraph: { title: copy.title, description: copy.description, images: ["/logo.png"] },
+    twitter: { card: "summary_large_image", title: copy.title, description: copy.description, images: ["/logo.png"] },
   };
 }
 

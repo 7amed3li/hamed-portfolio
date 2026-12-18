@@ -4,7 +4,7 @@ export const servicesData: ServicePage[] = [
   {
     slug: "website-and-landing-page-development",
     title: "Website & Landing Page Development",
-    metaTitle: "Website Design in Istanbul | Prices from $350, No Commission | Hamed Mohamed",
+    metaTitle: "Restaurant and Small Business Websites in Istanbul | From $350 | Hamed Mohamed",
     metaDescription:
       "Multilingual websites for restaurants, hotels and small businesses that take orders and bookings directly, with no platform commission and no agency in between.",
     h1: "Take Orders and Bookings From Your Own Website, With No Platform Commission",
@@ -43,7 +43,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "My work is live and you can inspect it yourself: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 languages, prices in 6 currencies, commission-free WhatsApp ordering), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 languages, 960 pages, daily menu), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 branches, 5 languages, 142 products, admin panel), and Genç Group (gencgroupinsaat.com.tr, a dual-brand corporate site for construction and automotive, with a live 8-stage project diary).",
+      "My work is live and you can inspect it yourself: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 languages, prices in 6 currencies, commission-free WhatsApp ordering), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 languages, 950 pages, daily menu), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 branches, 5 languages, 142 products, admin panel), and Genç Group (gencgroupinsaat.com.tr, a dual-brand corporate site for construction and automotive, with a live 8-stage project diary).",
     relatedReading: [
       { label: "Web Design Prices in Turkey 2026", href: "/web-tasarim-fiyatlari" },
       { label: "Kardeşler Kebap Platform Case Study", href: "/case-studies/kardesler-restaurant-platform" },
@@ -129,9 +129,9 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "Built and deployed three live restaurant platforms in Istanbul: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 960 SSG pages, 10 languages, 6 live currencies, PostgreSQL + Prisma 7 & Argon2 owner portal), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 Istanbul branches, 5 languages including RTL & Chinese, branch-aware WhatsApp ordering), and Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com, 11 languages, 6 currencies, 25+ WordPress 301 redirects).",
+      "Built and deployed three live restaurant platforms in Istanbul: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 950 SSG pages, 10 languages, 6 live currencies, PostgreSQL + Prisma 7 & Argon2 owner portal), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 Istanbul branches, 5 languages including RTL & Chinese, branch-aware WhatsApp ordering), and Kardeşler Kebap & Cafe Cihangir (kardeslercihangir.com, 11 languages, 6 currencies, 25+ WordPress 301 redirects).",
     relatedReading: [
-      { label: "Multi-Branch Restaurant Ordering Architecture: Branch Routing & 960 SSG Pages", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
+      { label: "Multi-Branch Restaurant Ordering Architecture: Branch Routing & 950 SSG Pages", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
       { label: "Commission-Free QR Restaurant Menus: 11 Languages & WhatsApp Orders", href: "/blog/qr-restaurant-menu-without-commissions" },
       { label: "HamedPrint: Printing WhatsApp Orders Automatically on the Kitchen Printer", href: "/apps/hamedprint" },
     ],

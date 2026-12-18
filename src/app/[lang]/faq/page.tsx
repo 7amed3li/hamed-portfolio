@@ -4,6 +4,7 @@ import { Mail } from "lucide-react";
 import { faqData } from "@/lib/faq-data";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
 import FaqAccordion from "@/components/FaqAccordion";
+import { BuyerCTA } from "@/components/ui/BuyerCTA";
 
 const siteUrl = "https://www.hamedmohamed.dev";
 
@@ -131,6 +132,7 @@ export default async function FAQPage({
           </div>
         </section>
       </main>
+      <BuyerCTA lang={lang} page="faq" contextTitle={lang === "ar" ? "موقع لعملي" : lang === "tr" ? "İşletmem için web sitesi" : "a website for my business"} variant="sticky" />
     </>
   );
 }

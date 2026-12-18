@@ -33,9 +33,9 @@ const projects: Project[] = [
     image: "/ad-images/cihangir-191.jpg",
     caseStudySlug: "cihangir-ev-yemekleri-platform",
     fact: {
-      tr: "10 dil (tam RTL desteği), 960 sayfa, günlük değişen menü ve online sipariş.",
-      ar: "10 لغات (دعم RTL كامل)، 960 صفحة، قائمة يومية وطلب أونلاين.",
-      en: "10 languages (full RTL), 960 pages, daily-changing menu and online ordering.",
+      tr: "10 dil (tam RTL desteği), 950 sayfa, günlük değişen menü ve online sipariş.",
+      ar: "10 لغات (دعم RTL كامل)، 950 صفحة، قائمة يومية وطلب أونلاين.",
+      en: "10 languages (full RTL), 950 pages, daily-changing menu and online ordering.",
     },
   },
   {

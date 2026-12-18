@@ -43,7 +43,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "Yaptığım işler yayında ve incelenebilir durumda: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 dil, 6 para biriminde fiyat, komisyonsuz WhatsApp siparişi), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 dil, 960 sayfa, günlük menü), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 şube, 5 dil, 142 ürün, yönetim paneli) ve Genç Group (gencgroupinsaat.com.tr, inşaat ve otomotiv için iki markalı kurumsal site, 8 aşamalı canlı proje günlüğü).",
+      "Yaptığım işler yayında ve incelenebilir durumda: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 dil, 6 para biriminde fiyat, komisyonsuz WhatsApp siparişi), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 dil, 950 sayfa, günlük menü), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 şube, 5 dil, 142 ürün, yönetim paneli) ve Genç Group (gencgroupinsaat.com.tr, inşaat ve otomotiv için iki markalı kurumsal site, 8 aşamalı canlı proje günlüğü).",
     relatedReading: [
       { label: "Web Tasarım Fiyatları 2026: Türkiye’de Web Sitesi Kaça Mal Olur?", href: "/web-tasarim-fiyatlari" },
       { label: "Kardeşler Kebap Platformu: 11 Dil, Komisyonsuz Sipariş", href: "/case-studies/kardesler-restaurant-platform" },
@@ -129,9 +129,9 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "İstanbul'da yayında olan üç restoran platformu kurdum: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 10 dilde 960 SSG sayfası, 6 canlı döviz kuru ve PostgreSQL + Prisma 7 & Argon2 yönetici paneli), Lucky Sushi & Chinese (luckysushichinese.com.tr. Alibeyköy, Zeytinburnu ve Sarıyer şubeleri için 5 dilli ve şubeye özel WhatsApp sipariş akışı) ve Kardeşler Cihangir (kardeslercihangir.com, 11 dil, 6 para birimi ve 25+ 301 WordPress yönlendirmesi).",
+      "İstanbul'da yayında olan üç restoran platformu kurdum: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr, 10 dilde 950 SSG sayfası, 6 canlı döviz kuru ve PostgreSQL + Prisma 7 & Argon2 yönetici paneli), Lucky Sushi & Chinese (luckysushichinese.com.tr. Alibeyköy, Zeytinburnu ve Sarıyer şubeleri için 5 dilli ve şubeye özel WhatsApp sipariş akışı) ve Kardeşler Cihangir (kardeslercihangir.com, 11 dil, 6 para birimi ve 25+ 301 WordPress yönlendirmesi).",
     relatedReading: [
-      { label: "Çok Şubeli Restoran Sipariş Mimarisi: Şube Yönlendirme ve 960 SSG Sayfası", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
+      { label: "Çok Şubeli Restoran Sipariş Mimarisi: Şube Yönlendirme ve 950 SSG Sayfası", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
       { label: "Komisyonsuz QR Restoran Menüsü: 11 Dil, Canlı Kur ve WhatsApp Sipariş Mimarisi", href: "/blog/qr-restaurant-menu-without-commissions" },
       { label: "HamedPrint: WhatsApp Siparişlerini Mutfak Yazıcısından Otomatik Yazdırma", href: "/apps/hamedprint" },
     ],

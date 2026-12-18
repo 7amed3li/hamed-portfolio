@@ -376,13 +376,13 @@ export const caseStudies: CaseStudy[] = [
       "Argon2 Güvenlik",
       "10 Dil (RTL)",
       "6 Canlı Döviz",
-      "960 SSG Sayfa",
+      "950 SSG Sayfa",
     ],
-    heroStat: { value: "960", label: "Önceden Derlenmiş Statik Sayfa (10 Dil)" },
+    heroStat: { value: "950", label: "Önceden Derlenmiş Statik Sayfa (10 Dil)" },
     problem:
       "Beyoğlu Cihangir'in hem yerel müdavimlere hem de uluslararası turistlere hizmet veren geleneksel ev yemekleri ve taş fırın pide restoranı, her gün değişen 85 tencere yemeği ve pide çeşidini 10 dilde (Arapça ve Farsça RTL dahil) ve 6 canlı para biriminde hızlıca sunmak, ayrıca günlük menüyü geliştirici olmadan PostgreSQL üzerinden yönetmek istiyordu.",
     solution:
-      "Next.js 16 (App Router + Turbopack) ve PostgreSQL + Prisma 7 ile 10 dil için 960 statik (SSG) sayfa üreten tam kapsamlı bir platform inşa edildi. Ürünler, Kategoriler, DailyMenu, Offers, PriceHistory ve AuditLog dahil 12 ilişkisel modelden oluşan kendi kendini onaran veritabanı tasarlandı. Argon2 şifrelemeli güvenli yönetim paneli, 0 ms FOUC sunan katmanlı WebP Smart Splash ve canlı döviz dönüştürücü kuruldu.",
+      "Next.js 16 (App Router + Turbopack) ve PostgreSQL + Prisma 7 ile 10 dil için 950 statik (SSG) sayfa üreten tam kapsamlı bir platform inşa edildi. Ürünler, Kategoriler, DailyMenu, Offers, PriceHistory ve AuditLog dahil 12 ilişkisel modelden oluşan kendi kendini onaran veritabanı tasarlandı. Argon2 şifrelemeli güvenli yönetim paneli, 0 ms FOUC sunan katmanlı WebP Smart Splash ve canlı döviz dönüştürücü kuruldu.",
     technologies: [
       "Next.js 16 (App Router & Turbopack SSG)",
       "React 19 & TypeScript",
@@ -395,7 +395,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     results: [
       {
-        metric: "10 Dilde 960 Statik (SSG) Sayfa",
+        metric: "10 Dilde 950 Statik (SSG) Sayfa",
         description:
           "TR, EN, AR, RU, FA, FR, DE, IT, ES ve ZH dillerinde her yemek ve kategori için önceden derlenmiş sayfalar.",
       },

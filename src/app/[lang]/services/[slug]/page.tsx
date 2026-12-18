@@ -193,7 +193,7 @@ export default async function ServicePage({
       quickWorkflowLabel: "Execution",
       quickWorkflowValue: "Direct Engineer · No Middlemen",
       quickLanguagesLabel: "Communication",
-      quickLanguagesValue: "EN · AR · TR",
+      quickLanguagesValue: "AR native · TR good · EN basic",
     },
     ar: {
       home: "الرئيسية",
@@ -219,7 +219,7 @@ export default async function ServicePage({
       quickWorkflowLabel: "آلية العمل",
       quickWorkflowValue: "تواصل مباشر مع المهندس",
       quickLanguagesLabel: "لغات التواصل",
-      quickLanguagesValue: "العربية · EN · TR",
+      quickLanguagesValue: "العربية الأم · التركية جيدة · الإنجليزية أساسية",
     },
     tr: {
       home: "Ana Sayfa",
@@ -245,7 +245,7 @@ export default async function ServicePage({
       quickWorkflowLabel: "Çalışma Modeli",
       quickWorkflowValue: "Doğrudan Mühendis · Aracısız",
       quickLanguagesLabel: "İletişim Dilleri",
-      quickLanguagesValue: "TR · AR · EN",
+      quickLanguagesValue: "AR ana dil · TR iyi · EN temel",
     },
   }[safeLang];
 

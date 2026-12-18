@@ -4,7 +4,7 @@ export const servicesData: ServicePage[] = [
   {
     slug: "website-and-landing-page-development",
     title: "تصميم مواقع الشركات وصفحات الهبوط",
-    metaTitle: "تصميم مواقع في إسطنبول | مواقع شركات ومطاعم تبدأ من 350 دولاراً | حامد محمد",
+    metaTitle: "تصميم مواقع مطاعم في إسطنبول | تبدأ من 350 دولاراً | حامد محمد",
     metaDescription:
       "أبني للمطاعم والفنادق والشركات الصغيرة مواقع متعددة اللغات تستقبل الطلبات والحجوزات مباشرة بدون عمولات الوسطاء. تتعامل معي مباشرة، بدون وكالات.",
     h1: "تصميم مواقع في إسطنبول تستقبل طلباتك وحجوزاتك مباشرة، بدون عمولة وسطاء",
@@ -43,7 +43,7 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "أعمالي منشورة ويمكنك معاينتها بنفسك: Kardeşler Kebap في جيهانغير (kardeslercihangir.com، 11 لغة، أسعار بـ 6 عملات، طلب واتساب بدون عمولة)، وCihangir Ev Yemekleri (cihangirevyemekler.com.tr، 10 لغات، 960 صفحة، قائمة يومية)، وLucky Sushi & Chinese (luckysushichinese.com.tr، 3 فروع، 5 لغات، 142 منتجاً، لوحة تحكم)، وGenç Group (gencgroupinsaat.com.tr، موقع مؤسسي لعلامتين: الإنشاءات والسيارات، مع سجل مشاريع حي من 8 مراحل).",
+      "أعمالي منشورة ويمكنك معاينتها بنفسك: Kardeşler Kebap في جيهانغير (kardeslercihangir.com، 11 لغة، أسعار بـ 6 عملات، طلب واتساب بدون عمولة)، وCihangir Ev Yemekleri (cihangirevyemekler.com.tr، 10 لغات، 950 صفحة، قائمة يومية)، وLucky Sushi & Chinese (luckysushichinese.com.tr، 3 فروع، 5 لغات، 142 منتجاً، لوحة تحكم)، وGenç Group (gencgroupinsaat.com.tr، موقع مؤسسي لعلامتين: الإنشاءات والسيارات، مع سجل مشاريع حي من 8 مراحل).",
     relatedReading: [
       { label: "أسعار تصميم المواقع في تركيا 2026", href: "/web-tasarim-fiyatlari" },
       { label: "دراسة حالة منصة مطعم Kardeşler", href: "/case-studies/kardesler-restaurant-platform" },
@@ -129,9 +129,9 @@ export const servicesData: ServicePage[] = [
       },
     ],
     proof:
-      "بنيت وأطلقت ثلاث منصات مطاعم عاملة في إسطنبول: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr، 960 صفحة ثابتة بـ 10 لغات، 6 عملات حية، وقاعدة PostgreSQL + Prisma 7 مع لوحة إدارة بـ Argon2)، و Lucky Sushi & Chinese (luckysushichinese.com.tr، 3 فروع في إسطنبول بـ 5 لغات مع توجيه الطلبات بالواتساب حسب الفرع)، و Kardeşler Cihangir (kardeslercihangir.com، 11 لغة، 6 عملات، وترحيل كامل من WordPress).",
+      "بنيت وأطلقت ثلاث منصات مطاعم عاملة في إسطنبول: Cihangir Ev Yemekleri & Pide (cihangirevyemekler.com.tr، 950 صفحة ثابتة بـ 10 لغات، 6 عملات حية، وقاعدة PostgreSQL + Prisma 7 مع لوحة إدارة بـ Argon2)، و Lucky Sushi & Chinese (luckysushichinese.com.tr، 3 فروع في إسطنبول بـ 5 لغات مع توجيه الطلبات بالواتساب حسب الفرع)، و Kardeşler Cihangir (kardeslercihangir.com، 11 لغة، 6 عملات، وترحيل كامل من WordPress).",
     relatedReading: [
-      { label: "هندسة منصات المطاعم متعددة الفروع: توجيه الطلبات بالفرع و960 صفحة سيو", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
+      { label: "هندسة منصات المطاعم متعددة الفروع: توجيه الطلبات بالفرع و950 صفحة سيو", href: "/blog/multi-branch-restaurant-whatsapp-ordering-system" },
       { label: "منيو إلكتروني QR للمطاعم بدون عمولة تطبيقات: 11 لغة وطلب مباشر عبر واتساب", href: "/blog/qr-restaurant-menu-without-commissions" },
       { label: "HamedPrint: طباعة طلبات واتساب أوتوماتيك على طابعة المطبخ", href: "/apps/hamedprint" },
     ],

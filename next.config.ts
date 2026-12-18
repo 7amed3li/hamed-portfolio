@@ -102,6 +102,21 @@ const nextConfig: NextConfig = {
         destination: "/tr/web-tasarim-fiyatlari",
         permanent: true,
       },
+      // Locale-prefixed guessed URLs 404ed while root forms redirected
+      // (cycle 155). Keep the visitor in the language they typed.
+      { source: "/:lang(en|ar|tr)/iletisim", destination: "/:lang/hire", permanent: true },
+      { source: "/:lang(en|ar|tr)/contact", destination: "/:lang/hire", permanent: true },
+      { source: "/:lang(en|ar|tr)/hakkimizda", destination: "/:lang", permanent: true },
+      { source: "/:lang(en|ar|tr)/about", destination: "/:lang", permanent: true },
+      { source: "/:lang(en|ar|tr)/fiyatlar", destination: "/:lang/web-tasarim-fiyatlari", permanent: true },
+      { source: "/:lang(en|ar|tr)/pricing", destination: "/:lang/web-tasarim-fiyatlari", permanent: true },
+      { source: "/:lang(en|ar|tr)/prices", destination: "/:lang/web-tasarim-fiyatlari", permanent: true },
+      { source: "/:lang(en|ar|tr)/hizmetler", destination: "/:lang/services", permanent: true },
+      { source: "/pricing", destination: "/en/web-tasarim-fiyatlari", permanent: true },
+      { source: "/prices", destination: "/en/web-tasarim-fiyatlari", permanent: true },
+      { source: "/hizmetler", destination: "/tr/services", permanent: true },
+      { source: "/projects", destination: "/en", permanent: true },
+      { source: "/cv", destination: "/en/hire", permanent: true },
     ];
   },
 };

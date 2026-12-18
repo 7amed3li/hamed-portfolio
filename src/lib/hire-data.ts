@@ -47,7 +47,7 @@ export const hireData = {
       },
       {
         title: "Multilingual: Arabic, English, Turkish",
-        desc: "Arabic (native), Turkish (fluent), English (basic). Communication stays easy for clients across the Middle East, Turkey, and beyond.",
+        desc: "Arabic (native), Turkish (good), English (basic). Communication stays easy for clients across the Middle East, Turkey, and beyond.",
       },
     ],
     localProof: "Local Proof in Istanbul",
@@ -151,7 +151,7 @@ export const hireData = {
       },
       {
         q: "Which languages can we work in?",
-        a: "Arabic is Hamed's native language and his Turkish is fluent, so calls and messages are easiest in those two. Written English works as well.",
+        a: "Arabic is Hamed's native language and his Turkish is good, so calls and messages are easiest in those two. Written English works as well.",
       },
     ],
   },
@@ -203,7 +203,7 @@ export const hireData = {
       },
       {
         title: "متعدد اللغات: العربية، الإنجليزية، التركية",
-        desc: "العربية (اللغة الأم)، التركية (بطلاقة)، الإنجليزية (مستوى أساسي)، فيبقى التواصل سهلاً مع عملاء الشرق الأوسط وتركيا وغيرها.",
+        desc: "العربية (اللغة الأم)، التركية (مستوى جيد)، الإنجليزية (مستوى أساسي)، فيبقى التواصل سهلاً مع عملاء الشرق الأوسط وتركيا وغيرها.",
       },
     ],
     localProof: "أعمال منشورة في إسطنبول",
@@ -363,7 +363,7 @@ export const hireData = {
       },
       {
         title: "Çok dilli: Arapça, İngilizce, Türkçe",
-        desc: "Arapça (ana dil), Türkçe (akıcı), İngilizce (temel seviye). Orta Doğu'dan ve Türkiye'den müşterilerle iletişim bu yüzden rahat ilerler.",
+        desc: "Arapça (ana dil), Türkçe (iyi seviye), İngilizce (temel seviye). Orta Doğu'dan ve Türkiye'den müşterilerle iletişim bu yüzden rahat ilerler.",
       },
     ],
     localProof: "İstanbul'da Canlı Referanslar",
@@ -471,7 +471,7 @@ export const hireData = {
       },
       {
         q: "Hangi dillerde çalışabiliriz?",
-        a: "Hamed'in ana dili Arapça, Türkçesi akıcı; görüşmeler ve mesajlar bu iki dilde en rahatı olur. Yazılı İngilizce de mümkündür.",
+        a: "Hamed'in ana dili Arapça, Türkçesi iyi seviyede; görüşmeler ve mesajlar bu iki dilde en rahatı olur. Yazılı İngilizce de mümkündür.",
       },
     ],
   }
