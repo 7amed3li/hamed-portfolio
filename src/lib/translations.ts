@@ -403,7 +403,7 @@ export const t = {
       label: "نبذة عني",
       heading1: "مهندس برمجيات (Full-Stack).",
       heading2: "Node.js و React.",
-      bio1: "أنا حامد، مهندس برمجيات مصري خريج هندسة حاسبات (معدل 3.5/4.0)، أعيش في تركيا. أبني أنظمة ويب إنتاجية حقيقية، من منصات جامعية تخدم 1,713 مستخدم نشط (1,666 طالب و40 أكاديمي و7 مسؤولين) إلى مواقع مطاعم متعددة اللغات بأكثر من 100 زائر يومياً.",
+      bio1: "أنا حامد، مهندس برمجيات مصري خريج هندسة حاسبات (معدل 85.42/100)، أعيش في تركيا. أبني أنظمة ويب إنتاجية حقيقية، من منصات جامعية تخدم 1,713 مستخدم نشط (1,666 طالب و40 أكاديمي و7 مسؤولين) إلى مواقع مطاعم متعددة اللغات بأكثر من 100 زائر يومياً.",
       bio2part1: "مؤخراً، كنت المطور الأساسي في إطلاق نظام حضور عالي الأداء يعتمد على الـ QR ويخدم",
       bio2strong1: "1,713 مستخدم (1,666 طالب و40 أكاديمي و7 مسؤولين) في 6 كليات مختلفة",
       bio2part2: ". قلّلنا زمن استجابة الخادم بنسبة",
@@ -416,7 +416,7 @@ export const t = {
       cta_cv: "تحميل السيرة الذاتية",
       info: [
         { label: "الجامعة", value: "جامعة توقات غازي عثمان باشا، تركيا" },
-        { label: "الدرجة العلمية", value: "بكالوريوس هندسة الحاسبات · معدل 3.5/4.0" },
+        { label: "الدرجة العلمية", value: "بكالوريوس هندسة الحاسبات · معدل 85.42/100" },
         { label: "الموقع", value: "إسطنبول، تركيا · من مصر (قرية ابشاق، المنيا) · متاح للانتقال لأي دولة" },
       ],
       stackTitle: "أهم التقنيات التي أستخدمها (ورأيي الصريح فيها)",
@@ -432,7 +432,7 @@ export const t = {
       heading: "الخبرات",
       educationLabel: "التعليم",
       educationDegree: "بكالوريوس هندسة الحاسبات",
-      educationSub: "جامعة توقات غازي عثمان باشا، تركيا · بمعدل 3.5/4.0",
+      educationSub: "جامعة توقات غازي عثمان باشا، تركيا · بمعدل 85.42/100",
       educationBadge: "خريج دفعة 2026",
       jobs: [
         {
@@ -753,7 +753,7 @@ export const t = {
       label: "Hakkımda",
       heading1: "Full-Stack Mühendisi.",
       heading2: "Node.js & React.",
-      bio1: "Ben Hamed, Türkiye'de yaşayan Mısırlı bir Full-Stack Mühendisi ve Bilgisayar Mühendisliği mezunuyum (GNO 3.5/4.0). 1.713 aktif kullanıcıya (1.666 öğrenci, 40 akademisyen ve 7 yönetici) hizmet veren üniversite platformlarından günde yaklaşık 100 ziyaretçi alan çok dilli restoran web sitelerine kadar canlı üretim sistemleri inşa ediyorum.",
+      bio1: "Ben Hamed, Türkiye'de yaşayan Mısırlı bir Full-Stack Mühendisi ve Bilgisayar Mühendisliği mezunuyum (AGNO 85,42/100). 1.713 aktif kullanıcıya (1.666 öğrenci, 40 akademisyen ve 7 yönetici) hizmet veren üniversite platformlarından günde yaklaşık 100 ziyaretçi alan çok dilli restoran web sitelerine kadar canlı üretim sistemleri inşa ediyorum.",
       bio2part1: "Son dönemde, 6 fakültede kayıtlı",
       bio2strong1: "1.713 aktif kullanıcı (1.666 öğrenci, 40 akademisyen ve 7 yönetici)",
       bio2part2: " için yüksek verimli bir QR yoklama platformunu canlıya aldım. Devre kesiciler (circuit breakers) ile sistem kullanılabilirliğini yüksek tutarken yanıt gecikmesini ",
@@ -766,7 +766,7 @@ export const t = {
       cta_cv: "CV İndir",
       info: [
         { label: "Üniversite", value: "Tokat Gaziosmanpaşa Üniversitesi, Türkiye" },
-        { label: "Derece", value: "B.Sc. Bilgisayar Mühendisliği · GNO 3.5/4.0" },
+        { label: "Derece", value: "B.Sc. Bilgisayar Mühendisliği · AGNO 85,42/100" },
         { label: "Konum", value: "İstanbul, Türkiye · KSA'ya taşınmaya açık" },
       ],
       stackTitle: "Ana Teknolojilerim (Dürüst Yorumlarımla)",
@@ -782,7 +782,7 @@ export const t = {
       heading: "Deneyim",
       educationLabel: "Eğitim",
       educationDegree: "Lisans, Bilgisayar Mühendisliği",
-      educationSub: "Tokat Gaziosmanpaşa Üniversitesi, Türkiye · GNO 3.5/4.0",
+      educationSub: "Tokat Gaziosmanpaşa Üniversitesi, Türkiye · AGNO 85,42/100",
       educationBadge: "Mezuniyet Haziran 2026",
       jobs: [
         {

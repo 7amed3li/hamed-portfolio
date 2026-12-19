@@ -116,6 +116,9 @@ const nextConfig: NextConfig = {
       { source: "/prices", destination: "/en/web-tasarim-fiyatlari", permanent: true },
       { source: "/hizmetler", destination: "/tr/services", permanent: true },
       { source: "/projects", destination: "/en", permanent: true },
+      { source: "/sss", destination: "/tr/faq", permanent: true },
+      { source: "/:lang(en|ar|tr)/sss", destination: "/:lang/faq", permanent: true },
+      { source: "/resume", destination: "/en/hire", permanent: true },
       { source: "/cv", destination: "/en/hire", permanent: true },
     ];
   },

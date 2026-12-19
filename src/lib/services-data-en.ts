@@ -4,9 +4,9 @@ export const servicesData: ServicePage[] = [
   {
     slug: "website-and-landing-page-development",
     title: "Website & Landing Page Development",
-    metaTitle: "Restaurant and Small Business Websites in Istanbul | From $350 | Hamed Mohamed",
+    metaTitle: "Company and Small Business Websites in Istanbul | From $750 | Hamed Mohamed",
     metaDescription:
-      "Multilingual websites for restaurants, hotels and small businesses that take orders and bookings directly, with no platform commission and no agency in between.",
+      "Multilingual company and small business websites in Istanbul with an admin panel, built by a full-stack engineer you deal with directly, with no agency in between. From $750.",
     h1: "Take Orders and Bookings From Your Own Website, With No Platform Commission",
     intro:
       "I'm Hamed Mohamed, a full-stack developer in Istanbul building websites for restaurants, hotels, and small businesses. On the sites I build, orders and bookings come straight to you instead of to middleman platforms: the customer sees your menu and orders via WhatsApp, and you pay no commission. You work directly with me, not an agency, on WhatsApp.",
