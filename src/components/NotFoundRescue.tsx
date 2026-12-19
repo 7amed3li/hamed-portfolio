@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
 
 // Next does not pass route params to a not-found component, so the language
@@ -14,8 +14,13 @@ const copy = {
 } as const;
 
 export default function NotFoundRescue() {
-  const pathname = usePathname() || "";
-  const lang = pathname.startsWith("/ar") ? "ar" : pathname.startsWith("/tr") ? "tr" : "en";
+  // usePathname reported the default locale inside the not-found boundary
+  // (cycle 164 QA), so read the real URL after mount.
+  const [lang, setLang] = useState<"en" | "tr" | "ar">("en");
+  useEffect(() => {
+    const p = window.location.pathname;
+    setLang(p.startsWith("/ar") ? "ar" : p.startsWith("/tr") ? "tr" : "en");
+  }, []);
   const c = copy[lang];
   return (
     <div dir={lang === "ar" ? "rtl" : "ltr"} className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center text-center px-4">
