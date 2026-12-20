@@ -14,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const lang = (await params)?.lang
   const title = lang === 'tr' || lang === 'ar' ? titles[lang] : titles.en
-  return { title, robots: { index: false, follow: true } }
+  return { title: { absolute: title }, robots: { index: false, follow: true } }
 }
 
 export default function NotFound() {

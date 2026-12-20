@@ -21,6 +21,19 @@ export async function generateMetadata({
     // template from appending "| Hamed Mohamed" a second time.
     title: { absolute: data.metaTitle },
     description: data.metaDesc,
+    openGraph: {
+      title: data.metaTitle,
+      description: data.metaDesc,
+      url: `${siteUrl}/${lang}/faq`,
+      type: "website",
+      images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Hamed Mohamed", type: "image/png" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: data.metaTitle,
+      description: data.metaDesc,
+      images: ["/logo.png"],
+    },
     alternates: { 
       canonical: `${siteUrl}/${lang}/faq`,
       languages: {

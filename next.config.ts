@@ -120,6 +120,8 @@ const nextConfig: NextConfig = {
       { source: "/:lang(en|ar|tr)/sss", destination: "/:lang/faq", permanent: true },
       { source: "/resume", destination: "/en/hire", permanent: true },
       { source: "/cv", destination: "/en/hire", permanent: true },
+      { source: "/:lang(en|ar|tr)/resume", destination: "/:lang/hire", permanent: true },
+      { source: "/:lang(en|ar|tr)/cv", destination: "/:lang/hire", permanent: true },
     ];
   },
 };
