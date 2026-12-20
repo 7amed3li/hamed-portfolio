@@ -147,6 +147,7 @@ export function Contact({ lang }: { lang: "en" | "ar" | "tr" }) {
           <div data-gsap="reveal"
           >
             <LazyContactForm
+              lang={lang}
               labels={{
                 ...tr.form,
                 retry: lang === "ar" ? "إعادة المحاولة" : lang === "tr" ? "Tekrar Dene" : "Try Again",
@@ -154,7 +155,7 @@ export function Contact({ lang }: { lang: "en" | "ar" | "tr" }) {
             >
               {/* Native fallback form: posts straight to Web3Forms and
                   works before (or without) the interactive form loads. */}
-              <form action="https://api.web3forms.com/submit" method="POST" className="space-y-6">
+              <form action="https://api.web3forms.com/submit" method="POST" className="space-y-6" data-track-event="contact_form_submit" data-track-props={JSON.stringify({ lang, page: "home" })}>
                 <input type="hidden" name="access_key" value="863a8b72-97be-464b-b8f9-f26369a6d3de" />
                 <input type="hidden" name="subject" value="رسالة جديدة من موقعك" />
                 <input type="hidden" name="from_name" value="Hamed Portfolio" />

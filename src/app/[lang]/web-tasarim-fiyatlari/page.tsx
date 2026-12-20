@@ -29,7 +29,7 @@ export async function generateMetadata({
       description: data.metaDesc,
       url: `${siteUrl}/${lang}/web-tasarim-fiyatlari`,
       type: "website",
-      images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Hamed Mohamed", type: "image/png" }],
+      images: [{ url: "/logo.png", width: 1024, height: 1024, alt: "Hamed Mohamed", type: "image/png" }],
     },
     twitter: {
       card: "summary_large_image",
@@ -123,7 +123,7 @@ export default async function PricingGuidePage({
               <span>{data.ctaWhatsapp}</span>
             </a>
             <Link prefetch={false}
-              href={`/${safeLang}/hire`}
+              href={`/${safeLang}/hire#calculator`}
               className={tactileButtonClasses(
                 "outline",
                 "inline-flex items-center justify-center gap-2 px-6 py-4 text-xs sm:text-sm tracking-widest"
@@ -281,7 +281,7 @@ export default async function PricingGuidePage({
                 <span>{data.ctaWhatsapp}</span>
               </a>
               <Link prefetch={false}
-                href={`/${safeLang}/hire`}
+                href={`/${safeLang}/hire#calculator`}
                 className={tactileButtonClasses(
                   "outline",
                   "inline-flex items-center justify-center gap-2 px-6 py-4 text-xs sm:text-sm tracking-widest"

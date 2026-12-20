@@ -66,9 +66,27 @@ export function DeferredEnhancements() {
     };
     document.addEventListener("click", onClick);
 
+    // Form submits reuse the same data-track pattern. Only the event
+    // name, locale, page and path are sent, never field values.
+    const onSubmit = (e: SubmitEvent) => {
+      const form = e.target as HTMLFormElement | null;
+      if (!form?.dataset?.trackEvent) return;
+      let props: Record<string, string> = {};
+      try {
+        props = JSON.parse(form.dataset.trackProps || "{}");
+      } catch {
+        props = {};
+      }
+      void import("@vercel/analytics")
+        .then(({ track }) => track(form.dataset.trackEvent as string, { ...props, path: window.location.pathname }))
+        .catch(() => {});
+    };
+    document.addEventListener("submit", onSubmit);
+
     return () => {
       observer?.disconnect();
       document.removeEventListener("click", onClick);
+      document.removeEventListener("submit", onSubmit);
     };
   }, []);
 

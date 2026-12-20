@@ -13,13 +13,15 @@ import type { ContactFormLabels } from "@/components/sections/ContactForm";
  */
 export function LazyContactForm({
   labels,
+  lang,
   children,
 }: {
   labels: ContactFormLabels;
+  lang: string;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [Form, setForm] = useState<ComponentType<{ labels: ContactFormLabels }> | null>(null);
+  const [Form, setForm] = useState<ComponentType<{ labels: ContactFormLabels; lang: string }> | null>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -44,5 +46,5 @@ export function LazyContactForm({
     return () => observer.disconnect();
   }, []);
 
-  return <div ref={ref}>{Form ? <Form labels={labels} /> : children}</div>;
+  return <div ref={ref}>{Form ? <Form labels={labels} lang={lang} /> : children}</div>;
 }

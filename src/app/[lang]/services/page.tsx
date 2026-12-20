@@ -86,8 +86,8 @@ export async function generateMetadata({
       images: [
         {
           url: "/logo.png",
-          width: 1200,
-          height: 630,
+          width: 1024,
+          height: 1024,
           alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher",
           type: "image/png",
         },
@@ -153,6 +153,15 @@ export default async function ServicesIndexPage({
           <p className="text-base text-muted-foreground max-w-2xl leading-relaxed">
             {data.desc}
           </p>
+          <div className="mt-8">
+            <BuyerCTA
+              lang={lang}
+              page="services"
+              contextTitle={lang === "ar" ? "موقع لعملي" : lang === "tr" ? "İşletmem için web sitesi" : "a website for my business"}
+              variant="hero"
+              hideEmail
+            />
+          </div>
         </section>
 
         <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20">

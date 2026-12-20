@@ -228,8 +228,12 @@ export function ProjectCostCalculator({
     );
     return base + langCost + addonsCost;
   };
-  const fmt = (n: number, currency: "try" | "usd") =>
-    currency === "try" ? `₺${n.toLocaleString("tr-TR")}` : `$${n.toLocaleString("en-US")}`;
+  const fmt = (n: number, currency: "try" | "usd") => {
+    if (currency === "usd") return `$${n.toLocaleString("en-US")}`;
+    if (safeLang === "tr") return `₺${n.toLocaleString("tr-TR")}`;
+    if (safeLang === "ar") return `${n.toLocaleString("en-US")} ليرة`;
+    return `₺${n.toLocaleString("en-US")}`;
+  };
   const startingWord = safeLang === "ar" ? "تبدأ من " : safeLang === "tr" ? "" : "from ";
   const startingSuffix = safeLang === "tr" ? "'den başlayan" : "";
   const rangeFor = (currency: "try" | "usd") => {
@@ -257,13 +261,22 @@ export function ProjectCostCalculator({
 
   const handleSendPlan = () => {
     try {
-      void import("@vercel/analytics").then(({ track }) => track("cta_whatsapp_click", {
-        lang: safeLang,
-        page,
-        slug: slug || "hire",
-        source: "cost_calculator",
-        projectType,
-      }));
+      void import("@vercel/analytics").then(({ track }) => {
+        track("cta_whatsapp_click", {
+          lang: safeLang,
+          page,
+          slug: slug || "hire",
+          source: "cost_calculator",
+          projectType,
+        });
+        track("calculator_whatsapp_send", {
+          lang: safeLang,
+          page,
+          slug: slug || "hire",
+          path: window.location.pathname,
+          projectType,
+        });
+      });
     } catch {
       // Analytics must never block navigation
     }

@@ -10,6 +10,7 @@ type BuyerCTAProps = {
   variant?: "hero" | "bottom" | "sidebar" | "sticky";
   secondaryLink?: { href: string; label: string };
   showPhone?: boolean;
+  hideEmail?: boolean;
 };
 
 const WHATSAPP_NUMBER = "905060453906";
@@ -24,6 +25,7 @@ export function BuyerCTA({
   variant = "hero",
   secondaryLink,
   showPhone = true,
+  hideEmail = false,
 }: BuyerCTAProps) {
   const safeLang = lang === "ar" || lang === "tr" ? lang : "en";
 
@@ -175,18 +177,20 @@ export function BuyerCTA({
           <span>{labels.call}</span>
         </a>
       )}
-      <a
-        href={mailtoHref}
-        data-cta="email"
-        {...trackAttrs("cta_email_click")}
-        className={tactileButtonClasses(
-          "outline",
-          `${paddingClass} tracking-wide sm:tracking-widest text-[11px] sm:text-sm flex sm:inline-flex items-center justify-center text-center leading-tight min-h-[46px] gap-1.5 sm:gap-2`
-        )}
-      >
-        <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-        <span>{labels.email}</span>
-      </a>
+      {!hideEmail && (
+        <a
+          href={mailtoHref}
+          data-cta="email"
+          {...trackAttrs("cta_email_click")}
+          className={tactileButtonClasses(
+            "outline",
+            `${paddingClass} tracking-wide sm:tracking-widest text-[11px] sm:text-sm flex sm:inline-flex items-center justify-center text-center leading-tight min-h-[46px] gap-1.5 sm:gap-2`
+          )}
+        >
+          <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+          <span>{labels.email}</span>
+        </a>
+      )}
       {secondaryLink && (
         <Link
           href={secondaryLink.href}

@@ -8,6 +8,23 @@ import { getCaseStudyBySlug } from '@/lib/case-studies-data'
 import { MDXContent } from '@/components/blog/MdxComponents'
 import { posts } from '#site/content'
 
+// Real pixel sizes of the cover files in public/, verified in the repo.
+// Declared og:image dimensions must match the file, not a template guess.
+const COVER_IMAGE_SIZES: Record<string, { width: number; height: number }> = {
+  '/case-studies/genc-group/case-study.png': { width: 1440, height: 900 },
+  '/case-studies/genc-group/hero.png': { width: 1440, height: 900 },
+  '/case-studies/genc-group/mobile.png': { width: 390, height: 844 },
+  '/case-studies/healix-medical/hero-ar.png': { width: 1440, height: 950 },
+  '/case-studies/healix-medical/hero-en.png': { width: 1440, height: 950 },
+  '/case-studies/lucky-sushi/hero.png': { width: 1440, height: 900 },
+  '/static/blog/hamed-coding-desk-cover.webp': { width: 1024, height: 1024 },
+  '/static/blog/nodejs-excel-optimization.png': { width: 1024, height: 1024 },
+  '/static/blog/prisma-refactor-cover.png': { width: 1024, height: 1024 },
+  '/static/blog/qr-attendance-architecture-cover.png': { width: 1600, height: 800 },
+  '/static/blog/qr-restaurant-menu-cover.png': { width: 1600, height: 800 },
+  '/static/blog/wordpress-to-nextjs-migration-cover.png': { width: 1600, height: 800 },
+};
+
 const RELATED_CASE_STUDIES_BY_POST: Record<string, string[]> = {
   'multilingual-medical-tourism-website-architecture': ['healix-medical-platform', 'genc-group-corporate-platform'],
   'corporate-construction-3d-web-platform-nextjs': ['genc-group-corporate-platform', 'healix-medical-platform'],
@@ -73,7 +90,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
       modifiedTime: post.updated || post.date,
       authors: [post.author],
       tags: post.tags,
-      images: post.coverImage ? [{ url: `${siteUrl}${post.coverImage}`, width: 1200, height: 630, alt: post.title }] : undefined,
+      images: post.coverImage ? [{ url: `${siteUrl}${post.coverImage}`, ...(COVER_IMAGE_SIZES[post.coverImage] || {}), alt: post.title }] : undefined,
     },
     twitter: {
       card: 'summary_large_image',

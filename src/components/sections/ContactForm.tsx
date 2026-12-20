@@ -19,7 +19,7 @@ export interface ContactFormLabels {
   retry: string;
 }
 
-export function ContactForm({ labels }: { labels: ContactFormLabels }) {
+export function ContactForm({ labels, lang }: { labels: ContactFormLabels; lang: string }) {
   const [formState, setFormState] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -87,7 +87,7 @@ export function ContactForm({ labels }: { labels: ContactFormLabels }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6" data-track-event="contact_form_submit" data-track-props={JSON.stringify({ lang, page: "home" })}>
       {[
         { id: "name", label: labels.nameLabel, type: "text", placeholder: labels.namePlaceholder, autoComplete: "name" },
         { id: "email", label: labels.emailLabel, type: "email", placeholder: labels.emailPlaceholder, autoComplete: "email" },

@@ -55,8 +55,8 @@ export async function generateMetadata({
       images: [
         {
           url: "/logo.png",
-          width: 1200,
-          height: 630,
+          width: 1024,
+          height: 1024,
           alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher",
           type: "image/png",
         },
@@ -121,8 +121,8 @@ export default async function ServicePage({
           {
             "@type": "ListItem",
             position: 2,
-            name: lang === "ar" ? "وظّفني" : lang === "tr" ? "Hizmetler" : "Hire",
-            item: `${siteUrl}/${lang}/hire`,
+            name: lang === "ar" ? "الخدمات" : lang === "tr" ? "Hizmetler" : "Services",
+            item: `${siteUrl}/${lang}/services`,
           },
           {
             "@type": "ListItem",
@@ -171,7 +171,7 @@ export default async function ServicePage({
   const ui = {
     en: {
       home: "Home",
-      hire: "Hire",
+      hire: "Services",
       serviceLabel: "Service",
       allServices: "All Services",
       whoThisIsFor: "Who This Is For",
@@ -197,7 +197,7 @@ export default async function ServicePage({
     },
     ar: {
       home: "الرئيسية",
-      hire: "وظّفني",
+      hire: "الخدمات",
       serviceLabel: "الخدمة",
       allServices: "جميع الخدمات",
       whoThisIsFor: "لمن هذه الخدمة؟",
@@ -263,7 +263,7 @@ export default async function ServicePage({
             {ui.home}
           </Link>
           <span>/</span>
-          <Link href={`/${lang}/hire`} className="hover:text-accent transition-colors">
+          <Link href={`/${lang}/services`} className="hover:text-accent transition-colors">
             {ui.hire}
           </Link>
           <span>/</span>
@@ -289,7 +289,7 @@ export default async function ServicePage({
               contextTitle={service.title}
               variant="hero"
               showPhone={isLandingPage}
-              secondaryLink={{ href: `/${lang}/hire`, label: ui.allServices }}
+              secondaryLink={{ href: `/${lang}/services`, label: ui.allServices }}
             />
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-border">
               <div className="order-1">
@@ -736,7 +736,7 @@ export default async function ServicePage({
                     ));
                   })()}
                   <Link
-                    href={`/${lang}/hire`}
+                    href={`/${lang}/services`}
                     className="block text-sm text-accent hover:underline py-1 mt-2"
                   >
                     {ui.viewAllServices}
