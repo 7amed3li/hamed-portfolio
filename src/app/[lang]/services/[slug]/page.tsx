@@ -3,7 +3,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, MessageCircle, ShieldCheck } from "lucide-react";
 import { getServiceBySlug, servicesData } from "@/lib/services-data";
 import { serviceLocalContent } from "@/lib/service-local-content";
 import { BuyerCTA } from "@/components/ui/BuyerCTA";
@@ -13,6 +13,7 @@ import { PricingTiers } from "@/components/ui/PricingTiers";
 import { ProjectCostCalculator } from "@/components/ui/ProjectCostCalculator";
 import { ProjectProofStrip, HowItWorks } from "@/components/ui/LandingProof";
 import QrArchitectureDiagram from "@/components/QrArchitectureDiagram";
+import { clinicLanding } from "@/lib/clinic-landing-content";
 
 const siteUrl = "https://www.hamedmohamed.dev";
 
@@ -53,20 +54,22 @@ export async function generateMetadata({
       description: service.metaDescription,
       url: `${siteUrl}/${lang}/services/${slug}`,
       images: [
-        {
-          url: "/logo.png",
-          width: 1024,
-          height: 1024,
-          alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher",
-          type: "image/png",
-        },
+        slug === "clinic-whatsapp-assistant"
+          ? { url: "/clinic-whatsapp/intake.webp", width: 650, height: 730, alt: service.title, type: "image/webp" }
+          : {
+              url: "/logo.png",
+              width: 1024,
+              height: 1024,
+              alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher",
+              type: "image/png",
+            },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title: service.metaTitle,
       description: service.metaDescription,
-      images: ["/logo.png"],
+      images: [slug === "clinic-whatsapp-assistant" ? "/clinic-whatsapp/intake.webp" : "/logo.png"],
     },
   };
 }
@@ -81,6 +84,8 @@ export default async function ServicePage({
   if (!service) notFound();
 
   const isLandingPage = slug === "website-and-landing-page-development";
+  const isClinic = slug === "clinic-whatsapp-assistant";
+  const clinic = clinicLanding[lang === "ar" || lang === "tr" ? lang : "en"];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -100,13 +105,22 @@ export default async function ServicePage({
         ],
         url: `${siteUrl}/${lang}/services/${slug}`,
         inLanguage: lang,
-        offers: {
-          "@type": "Offer",
-          priceCurrency: lang === "tr" ? "TRY" : "USD",
-          price: lang === "tr" ? "9500" : "350",
-          availability: "https://schema.org/InStock",
-          url: `${siteUrl}/${lang}/services/${slug}`,
-        },
+        offers:
+          slug === "clinic-whatsapp-assistant"
+            ? {
+                "@type": "Offer",
+                priceCurrency: "TRY",
+                priceSpecification: { "@type": "PriceSpecification", minPrice: "15000", maxPrice: "35000", priceCurrency: "TRY" },
+                availability: "https://schema.org/InStock",
+                url: `${siteUrl}/${lang}/services/${slug}`,
+              }
+            : {
+                "@type": "Offer",
+                priceCurrency: lang === "tr" ? "TRY" : "USD",
+                price: lang === "tr" ? "9500" : "350",
+                availability: "https://schema.org/InStock",
+                url: `${siteUrl}/${lang}/services/${slug}`,
+              },
       },
       {
         "@type": "BreadcrumbList",
@@ -315,6 +329,62 @@ export default async function ServicePage({
         </section>
 
         <ClientTrustBar lang={lang} />
+
+        {isClinic && (
+          <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 border-b border-border">
+            <div className="max-w-6xl mx-auto w-full">
+              <p className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-accent border border-accent px-3 py-1.5 mb-6">
+                <MessageCircle className="w-3.5 h-3.5" /> {clinic.pilotBadge}
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-3">{clinic.shotsTitle}</h2>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-3xl mb-8">{clinic.shotsIntro}</p>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                {clinic.shots.map((shot) => (
+                  <figure key={shot.src} className="border border-border bg-surface p-2.5">
+                    <Image src={shot.src} alt={shot.alt} width={390} height={844} className="w-full h-auto" sizes="(max-width: 1024px) 45vw, 260px" />
+                    <figcaption className="text-xs text-muted-foreground leading-relaxed pt-2.5 px-1 pb-1">{shot.cap}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <div className="grid md:grid-cols-2 gap-8 md:gap-12 mt-12">
+                <div>
+                  <h3 className="flex items-center gap-2 text-lg font-bold text-foreground mb-4">
+                    <ShieldCheck className="w-5 h-5 text-accent shrink-0" /> {clinic.safetyTitle}
+                  </h3>
+                  <ul className="space-y-2.5">
+                    {clinic.safety.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-sm text-muted-foreground">
+                        <span className="mt-1.5 w-1 h-1 rounded-full bg-accent flex-shrink-0" /> {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="flex items-center gap-2 text-lg font-bold text-foreground mb-4">
+                    <MessageCircle className="w-5 h-5 text-accent shrink-0" /> {clinic.pilotTitle}
+                  </h3>
+                  <ol className="space-y-3 mb-5">
+                    {clinic.pilotSteps.map((step, i) => (
+                      <li key={step} className="flex items-start gap-3 text-sm text-muted-foreground">
+                        <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center rounded-full border border-accent text-accent text-xs font-mono font-bold">{i + 1}</span> {step}
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">{clinic.pilotNote}</p>
+                  <a
+                    href={`https://wa.me/905060453906?text=${encodeURIComponent(clinic.msg)}`}
+                    target="_blank" rel="noopener noreferrer"
+                    data-track-event="cta_whatsapp_click"
+                    data-track-props={JSON.stringify({ lang, page: "service", slug })}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold bg-accent text-background hover:opacity-90 transition-opacity"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" /> {clinic.cta}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Landing page conversion sections: live proof + how it works */}
         {isLandingPage && (
@@ -747,14 +817,13 @@ export default async function ServicePage({
           </div>
         </div>
 
-        {/* Transparent Starting Prices */}
-        <PricingTiers lang={lang} page="service" slug={slug} />
-
-        {/* Interactive Cost Calculator & Milestone Payment Guarantees */}
-        <ProjectCostCalculator lang={lang} page="service" slug={slug} />
-
-        {/* Free Website & Speed Audit Offer */}
-        <FreeAuditOffer lang={lang} page="service" slug={slug} />
+        {!isClinic && (
+          <>
+            <PricingTiers lang={lang} page="service" slug={slug} />
+            <ProjectCostCalculator lang={lang} page="service" slug={slug} />
+            <FreeAuditOffer lang={lang} page="service" slug={slug} />
+          </>
+        )}
 
         {/* Bottom CTA */}
         <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-14 sm:py-20 border-t border-border">

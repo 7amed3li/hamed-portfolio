@@ -1031,6 +1031,7 @@ export const servicesData: ServicePage[] = [
       "I built Healix Medical, a live medical tourism platform in 5 languages with 12 specialty coordination pages and 11 patient guides per language, a searchable directory of 33 contracted healthcare facilities in Türkiye, and a privacy-first contact form. The Healix case study and the multilingual architecture article on my blog document the build.",
     relatedReading: [
       { label: "5-Language Medical Tourism Website Architecture: Arabic RTL & Privacy", href: "/blog/multilingual-medical-tourism-website-architecture" },
+      { label: "Clinic WhatsApp Revenue Desk", href: "/services/clinic-whatsapp-assistant" },
     ],
     faq: [
       {
@@ -1073,6 +1074,46 @@ export const servicesData: ServicePage[] = [
         q: "What happens after the site launches?",
         a: "Your team publishes and answers inquiries in the patient's language from day one; no developer is needed for daily work. Every project includes 30 days of free technical support after launch for anything that does not work as agreed, and the delivered stages include two revision rounds. Adding a language, new specialty pages or guides later is scoped and priced in writing first.",
       },
+    ],
+  },
+  {
+    slug: "clinic-whatsapp-assistant",
+    title: "Clinic WhatsApp Revenue Desk",
+    metaTitle: "Clinic WhatsApp Assistant for Arabic Patients in Istanbul | Hamed Mohamed",
+    metaDescription: "A WhatsApp revenue desk for Istanbul clinics: Arabic after-hours intake, Turkish staff summaries, quote and deposit tracking, appointments and manager reports. 14-day paid pilot.",
+    h1: "Clinic WhatsApp Revenue Desk for Arabic Patient Demand",
+    intro: "Arabic-speaking patients message your clinic at night, on weekends and between shifts. If nobody answers in Arabic, the conversation goes cold and the case goes to the clinic that replied first. I built a revenue desk that catches that demand on WhatsApp, replies in Arabic from your approved information, and hands your Turkish team a clear summary with the next step and a deadline.",
+    forWho: "Dental, hair transplant, aesthetic and medical tourism clinics in Istanbul that receive Arabic inquiries on WhatsApp and lose cases after hours or in slow follow-up. It fits clinics that already get messages and want fewer lost leads, not a generic chatbot for a website.",
+    whatIBuild: [
+      "Arabic WhatsApp intake for treatment, country, travel timing and contact consent",
+      "Turkish staff summary for every inquiry, with owner, deadline and escalation",
+      "Lead pipeline with stages, source attribution, duplicate detection and stale-lead alerts",
+      "Doctor-approved quote PDF in multiple currencies, prices only from your approved price list",
+      "Deposit and payment tracking, appointment booking without double booking, waitlist refill",
+      "Hotel, flight and transfer tracking, aftercare, review, referral and recall follow-ups",
+      "Manager reports: speed to first reply, conversion by source, lost and stale leads",
+      "Staff login with roles, MFA and passkeys, clinic data isolated per clinic",
+    ],
+    technologies: ["Next.js", "React.js", "Node.js", "TypeScript", "PostgreSQL", "WhatsApp Cloud API"],
+    businessValue: "The money is in the messages you already receive. One recovered implant, hair transplant or aesthetic case pays for months of the system. The desk makes every Arabic inquiry visible: who owns it, how long it waited, what stage it reached and why it was lost, so the clinic owner manages numbers instead of guessing.",
+    processSteps: [
+      { title: "Baseline first", text: "We count your current Arabic inquiries, reply times and lost conversations for a short baseline period. No baseline, no claims about improvement later." },
+      { title: "Your approved information only", text: "Services, approved prices, hours and answers are loaded from documents your clinic approves with a review date. The assistant never invents a price, a doctor or a result." },
+      { title: "14-day paid pilot, one scope", text: "One clinic, one WhatsApp number, one agreed scope and a fixed pilot price in writing. Your team uses it on real inquiries while I watch reply times, handoffs and opt-outs daily." },
+      { title: "Decision gate with your numbers", text: "At day 14 we compare response time, recovered leads and booked cases against the baseline. You continue, adjust the scope, or stop. The report is yours either way." },
+    ],
+    proof: "The system is built and hard-tested: lead pipeline, doctor-approved quotes with Arabic PDF, deposit tracking, appointment overlap protection, tenant-isolated knowledge base, staff roles with MFA and passkeys, and WhatsApp opt-in and STOP handling, all verified with automated tests on a real PostgreSQL database. It is now open for its first clinic pilot in Istanbul, which is why the pilot is scoped, measured and priced as a pilot, not sold as a finished product with invented results.",
+    relatedReading: [
+      { label: "Medical Tourism Website Development for Clinics", href: "/services/medical-tourism-website-development" },
+      { label: "5-Language Medical Tourism Website Architecture: Arabic RTL and Privacy", href: "/blog/multilingual-medical-tourism-website-architecture" },
+    ],
+    faq: [
+      { q: "Is this a chatbot that diagnoses patients?", a: "No. It never diagnoses, never interprets X-rays or lab results and never promises an outcome. It collects the inquiry, answers only from clinic-approved information, and hands anything medical, urgent or unclear to a human on your team." },
+      { q: "What happens when a patient asks for a price?", a: "The assistant does not invent prices. It collects the case details your doctor needs, and the quote is built from your approved price list and approved by your doctor before it is sent as a PDF. If the price is not approved, the patient is told the clinic will confirm after review." },
+      { q: "Which WhatsApp number does it use?", a: "Your clinic number, on the official WhatsApp Cloud API, in your Meta business account. Message fees are billed by Meta to the clinic by recipient country, with a monthly cap agreed in the pilot so Gulf-heavy volume never surprises you. No unofficial automation that risks your number." },
+      { q: "How does the 14-day pilot work?", a: "One clinic, one number, one written scope and a fixed pilot price, with at least half paid before setup. We measure a baseline first, run 14 days on real inquiries, then compare reply time, recovered leads and bookings. No guaranteed results are promised; the numbers decide." },
+      { q: "What does it cost after the pilot?", a: "Full setup typically ranges from TRY 15,000 to 35,000 and monthly maintenance from TRY 5,000 to 12,000 depending on languages, message volume and integrations. No VAT is added to quoted prices. The exact figure follows a written scope, and Meta message fees stay on the clinic account with an agreed cap." },
+      { q: "How is patient data protected?", a: "Each clinic data is isolated in PostgreSQL with row-level security, staff sign in with roles, MFA or passkeys, files are encrypted with expiring links, and backups are encrypted with restore drills. Patients give recorded opt-in, STOP ends messages immediately, and no real patient data is used before the pilot agreement and data terms are signed." },
     ],
   },
   {

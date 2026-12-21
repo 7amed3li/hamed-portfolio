@@ -1027,6 +1027,7 @@ export const servicesData: ServicePage[] = [
       "Beş dilde canlı bir medikal turizm platformu olan Healix Medical'i geliştirdim: dil başına 12 branş koordinasyon sayfası ve 11 hasta rehberi, Türkiye'de 33 anlaşmalı sağlık kurumunu içeren aranabilir bir rehber ve gizlilik öncelikli bir iletişim formu. Healix vaka analizi ve blogumdaki çok dilli mimari makalesi bu yapıyı belgeler.",
     relatedReading: [
       { label: "5 Dilli Sağlık Turizmi Platformu Mimarisi: Arapça RTL ve Gizlilik", href: "/blog/multilingual-medical-tourism-website-architecture" },
+      { label: "Klinikler için WhatsApp Gelir Masası", href: "/services/clinic-whatsapp-assistant" },
     ],
     faq: [
       {
@@ -1069,6 +1070,46 @@ export const servicesData: ServicePage[] = [
         q: "Site yayına girdikten sonra ne olur?",
         a: "Ekibiniz ilk günden, geliştiriciye ihtiyaç duymadan hastanın dilinde yayın yapar ve başvuruları yanıtlar. Her projede, anlaştığımız gibi çalışmayan her şey için yayın sonrası 30 gün ücretsiz teknik destek vardır; teslim edilen aşamalar iki revizyon turu içerir. Sonradan dil, branş sayfası veya rehber eklemek, önce yazılı olarak kapsam ve fiyatla netleşir.",
       },
+    ],
+  },
+  {
+    slug: "clinic-whatsapp-assistant",
+    title: "Klinikler için WhatsApp Gelir Masası",
+    metaTitle: "İstanbul Klinikleri için Arapça WhatsApp Asistanı | Hamed Mohamed",
+    metaDescription: "İstanbul klinikleri için WhatsApp gelir masası: mesai dışı Arapça karşılama, Türkçe ekip özeti, teklif ve kapora takibi, randevu ve yönetici raporları. 14 gün ücretli pilot.",
+    h1: "Arap Hasta Talebi için Klinik WhatsApp Gelir Masası",
+    intro: "Arapça konuşan hasta kliniğinize gece, hafta sonu ve vardiya aralarında yazar. Arapça cevap veren olmazsa konuşma soğur ve vaka ilk cevap veren kliniğe gider. Bu talebi WhatsApp'ta yakalayan, kliniğinizin onayladığı bilgilerle Arapça cevap veren ve Türkçe ekibinize sonraki adım ve süreyle net bir özet teslim eden bir gelir masası kurdum.",
+    forWho: "WhatsApp'tan Arapça soru alan ve mesai dışında ya da yavaş takipte vaka kaybeden İstanbul diş, saç ekimi, estetik ve sağlık turizmi klinikleri. Zaten mesaj alan ve daha az kayıp lead isteyen klinikler için uygundur, siteye genel bir sohbet robotu değildir.",
+    whatIBuild: [
+      "Tedavi, ülke, seyahat zamanı ve iletişim onayı için Arapça WhatsApp karşılama",
+      "Her soru için sorumlu, süre ve gecikmede yükseltme ile Türkçe ekip özeti",
+      "Aşamalar, kaynak atfı, tekrar tespiti ve bekleyen lead uyarılarıyla lead hattı",
+      "Doktor onaylı, çok para birimli teklif PDF'i, fiyatlar yalnızca onaylı listenizden",
+      "Kapora ve ödeme takibi, çifte randevusuz rezervasyon, bekleme listesi doldurma",
+      "Otel, uçuş ve transfer takibi, tedavi sonrası takip, yorum, yönlendirme ve hatırlatma",
+      "Yönetici raporları: ilk cevap hızı, kaynağa göre dönüşüm, kayıp ve bekleyenler",
+      "Rol, iki adımlı doğrulama ve geçiş anahtarıyla personel girişi, klinik verisi izole",
+    ],
+    technologies: ["Next.js", "React.js", "Node.js", "TypeScript", "PostgreSQL", "WhatsApp Cloud API"],
+    businessValue: "Para zaten aldığınız mesajlarda. Geri kazanılan tek bir implant, saç ekimi veya estetik vakası sistemin aylarını öder. Masa her Arapça soruyu görünür kılar: sorumlusu kim, ne kadar bekledi, hangi aşamaya geldi ve neden kayboldu. Klinik sahibi tahminle değil sayıyla yönetir.",
+    processSteps: [
+      { title: "Önce baz ölçüm", text: "Mevcut Arapça sorularınızı, cevap sürelerinizi ve kaybolan konuşmaları kısa bir baz dönemde sayarız. Baz yoksa sonra iyileşme iddiası da olmaz." },
+      { title: "Yalnızca onayladığınız bilgi", text: "Hizmetler, onaylı fiyatlar, saatler ve cevaplar kliniğinizin inceleme tarihiyle onayladığı belgelerden yüklenir. Asistan fiyat, doktor veya sonuç uydurmaz." },
+      { title: "14 gün ücretli pilot, tek kapsam", text: "Tek klinik, tek WhatsApp numarası, tek anlaşılan kapsam ve yazılı sabit pilot fiyatı. Ekibiniz gerçek sorularda kullanır, ben cevap sürelerini, devirleri ve çıkışları günlük izlerim." },
+      { title: "14. günde sayılarla karar", text: "Cevap süresini, geri kazanılan leadleri ve rezervasyonları bazla karşılaştırırız. Devam eder, kapsamı değiştirir veya durursunuz. Rapor her durumda sizindir." },
+    ],
+    proof: "Sistem kuruldu ve zor testlerden geçti: lead hattı, doktor onaylı Arapça PDF teklifler, kapora takibi, randevu çakışma koruması, klinik bazlı izole bilgi tabanı, iki adımlı doğrulama ve geçiş anahtarlı personel rolleri, WhatsApp onayı ve STOP yönetimi, hepsi gerçek PostgreSQL üzerinde otomatik testlerle doğrulandı. Şimdi İstanbul'da ilk klinik pilotuna açık; bu yüzden pilot kapsamlı, ölçülü ve pilot olarak fiyatlı, uydurma sonuçlarla bitmiş ürün gibi satılmıyor.",
+    relatedReading: [
+      { label: "Klinikler için Sağlık Turizmi Web Sitesi", href: "/services/medical-tourism-website-development" },
+      { label: "5 Dilli Sağlık Turizmi Sitesi Mimarisi: Arapça RTL ve Gizlilik", href: "/blog/multilingual-medical-tourism-website-architecture" },
+    ],
+    faq: [
+      { q: "Bu hastalara tanı koyan bir robot mu?", a: "Hayır. Asla tanı koymaz, röntgen veya laboratuvar yorumlamaz ve sonuç vaat etmez. Soruyu toplar, yalnızca klinik onaylı bilgiden cevap verir, tıbbi, acil veya belirsiz her şeyi ekibinizden bir insana devreder." },
+      { q: "Hasta fiyat sorarsa ne olur?", a: "Asistan fiyat uydurmaz. Doktorunuzun ihtiyaç duyduğu vaka ayrıntılarını toplar, teklif onaylı fiyat listenizden kurulur ve PDF gönderilmeden önce doktorunuz onaylar. Fiyat onaylı değilse hastaya kliniğin incelemeden sonra teyit edeceği söylenir." },
+      { q: "Hangi WhatsApp numarasını kullanır?", a: "Kliniğinizin numarasını, resmi WhatsApp Cloud API üzerinde, kliniğin Meta işletme hesabında. Mesaj ücretlerini Meta alıcı ülkesine göre kliniğe yansıtır, pilotunda anlaşılan aylık sınırla Körfez yoğunluğu sizi şaşırtmaz. Numaranızı riske atan resmi olmayan otomasyon yok." },
+      { q: "14 günlük pilot nasıl çalışır?", a: "Tek klinik, tek numara, yazılı kapsam ve sabit pilot fiyatı, en az yarısı kurulumdan önce. Önce baz ölçer, 14 gün gerçek sorularda çalıştırır, sonra cevap süresi, geri kazanılan lead ve rezervasyonları karşılaştırırız. Garanti sonuç vaat edilmez, sayılar karar verir." },
+      { q: "Pilottan sonra maliyeti nedir?", a: "Tam kurulum genellikle ₺15.000 ile ₺35.000, aylık bakım dil, mesaj hacmi ve entegrasyonlara göre ₺5.000 ile ₺12.000 arasındadır. Fiyatlara KDV eklenmez. Kesin rakam yazılı kapsamı izler, Meta mesaj ücretleri anlaşılan sınırla klinik hesabında kalır." },
+      { q: "Hasta verisi nasıl korunur?", a: "Her klinik verisi satır düzeyi güvenlikle PostgreSQL'de izole edilir, personel rol, iki adımlı doğrulama veya geçiş anahtarıyla girer, dosyalar süreli bağlantılarla şifrelidir, yedekler şifreli ve geri yükleme tatbikatlıdır. Hasta onayı kayıtlıdır, STOP mesajları hemen bitirir ve pilot anlaşması ile veri şartları imzalanmadan gerçek hasta verisi kullanılmaz." },
     ],
   },
   {
