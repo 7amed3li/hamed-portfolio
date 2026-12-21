@@ -165,9 +165,10 @@ export function Contact({ lang }: { lang: "en" | "ar" | "tr" }) {
                   value={`https://www.hamedmohamed.dev/${lang}?sent=1#contact`}
                 />
                 {[
-                  { id: "name", label: tr.form.nameLabel, type: "text", placeholder: tr.form.namePlaceholder, autoComplete: "name" },
-                  { id: "email", label: tr.form.emailLabel, type: "email", placeholder: tr.form.emailPlaceholder, autoComplete: "email" },
-                ].map(({ id, label, type, placeholder, autoComplete }) => (
+                  { id: "name", label: tr.form.nameLabel, type: "text", placeholder: tr.form.namePlaceholder, autoComplete: "name", required: true },
+                  { id: "email", label: tr.form.emailLabel, type: "email", placeholder: tr.form.emailPlaceholder, autoComplete: "email", required: true },
+                  { id: "whatsapp", label: tr.form.whatsappLabel, type: "tel", placeholder: tr.form.whatsappPlaceholder, autoComplete: "tel", required: false },
+                ].map(({ id, label, type, placeholder, autoComplete, required }) => (
                   <div key={id}>
                     <label htmlFor={id} className="block text-xs font-mono uppercase tracking-widest mb-2 text-muted-foreground">
                       {label}
@@ -176,7 +177,7 @@ export function Contact({ lang }: { lang: "en" | "ar" | "tr" }) {
                       id={id}
                       name={id}
                       type={type}
-                      required
+                      required={required}
                       autoComplete={autoComplete}
                       placeholder={placeholder}
                       className="w-full px-4 py-3 text-sm outline-none transition-colors bg-surface border border-border text-foreground focus:border-accent rounded-[6px]"

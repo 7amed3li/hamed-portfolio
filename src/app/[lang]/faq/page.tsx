@@ -26,7 +26,7 @@ export async function generateMetadata({
       description: data.metaDesc,
       url: `${siteUrl}/${lang}/faq`,
       type: "website",
-      images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Hamed Mohamed", type: "image/png" }],
+      images: [{ url: "/logo.png", width: 1024, height: 1024, alt: "Hamed Mohamed", type: "image/png" }],
     },
     twitter: {
       card: "summary_large_image",

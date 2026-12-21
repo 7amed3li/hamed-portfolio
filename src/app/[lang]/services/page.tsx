@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle } from "lucide-react";
 import { servicesData } from "@/lib/services-data";
 import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
 import { BuyerCTA } from "@/components/ui/BuyerCTA";
@@ -21,6 +21,7 @@ const copy = {
       "Kısaca ne sattığınızı ve sitenin ne yapması gerektiğini yazın. Kapsam netleşince fiyatı yazılı olarak sabitlerim.",
     ctaButton: "E-posta gönder",
     view: "Detayı gör",
+    whatsapp: "WhatsApp'tan Sor",
   },
   en: {
     metaTitle: "Web Design and Software Services in Istanbul | From $350 | Hamed Mohamed",
@@ -35,6 +36,7 @@ const copy = {
       "Tell me briefly what you sell and what the site has to do. Once the scope is clear, I fix the price in writing.",
     ctaButton: "Send an email",
     view: "View details",
+    whatsapp: "Ask on WhatsApp",
   },
   ar: {
     metaTitle: "خدمات تصميم المواقع والبرمجيات في إسطنبول | من 350 دولاراً | حامد محمد",
@@ -49,6 +51,7 @@ const copy = {
       "اكتب لي باختصار ماذا تبيع والموقع المفروض يعمل إيه. أول ما النطاق يبقى واضح، أثبت السعر كتابة.",
     ctaButton: "ابعت إيميل",
     view: "شوف التفاصيل",
+    whatsapp: "اسأل على واتساب",
   },
 } as const;
 
@@ -166,24 +169,53 @@ export default async function ServicesIndexPage({
 
         <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20">
           <div className="max-w-6xl mx-auto w-full grid gap-5 sm:grid-cols-2">
-            {services.map((service) => (
-              <Link
-                key={service.slug}
-                href={`/${lang}/services/${service.slug}`}
-                className="group block border border-border p-6 sm:p-8 hover:border-accent transition-colors"
-              >
-                <h2 className="text-xl sm:text-2xl font-bold tracking-tight mb-3 text-foreground">
-                  {service.title}
-                </h2>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-5 line-clamp-3">
-                  {service.metaDescription}
-                </p>
-                <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-accent">
-                  {data.view}
-                  <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-                </span>
-              </Link>
-            ))}
+            {services.map((service) => {
+              const whatsappMessage =
+                lang === "ar"
+                  ? `مرحباً حامد، أود الاستفسار عن "${service.title}".`
+                  : lang === "tr"
+                    ? `Merhaba Hamed, "${service.title}" hizmeti hakkında bilgi almak istiyorum.`
+                    : `Hi Hamed, I'd like to ask about "${service.title}".`;
+              return (
+                <article
+                  key={service.slug}
+                  className="group flex flex-col border border-border p-6 sm:p-8 hover:border-accent transition-colors"
+                >
+                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight mb-3 text-foreground">
+                    <Link href={`/${lang}/services/${service.slug}`} className="hover:text-accent transition-colors">
+                      {service.title}
+                    </Link>
+                  </h2>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-5 line-clamp-3 flex-1">
+                    {service.metaDescription}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Link
+                      href={`/${lang}/services/${service.slug}`}
+                      className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-accent"
+                    >
+                      {data.view}
+                      <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                    </Link>
+                    <a
+                      href={`https://wa.me/905060453906?text=${encodeURIComponent(whatsappMessage)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cta="whatsapp"
+                      data-track-event="cta_whatsapp_click"
+                      data-track-props={JSON.stringify({ lang, page: "services", slug: service.slug })}
+                      className={tactileButtonClasses(
+                        "primary",
+                        "inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs tracking-widest"
+                      )}
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                      <span>{data.whatsapp}</span>
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 

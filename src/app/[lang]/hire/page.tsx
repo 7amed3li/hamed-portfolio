@@ -56,8 +56,8 @@ export async function generateMetadata({
       images: [
         {
           url: "/logo.png",
-          width: 1200,
-          height: 630,
+          width: 1024,
+          height: 1024,
           alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher",
           type: "image/png",
         },
@@ -113,7 +113,7 @@ export default async function HirePage({
         "@id": `${siteUrl}/${lang}/hire/#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: lang === "ar" ? "الرئيسية" : lang === "tr" ? "Ana Sayfa" : "Home", item: `${siteUrl}/${lang}` },
-          { "@type": "ListItem", position: 2, name: lang === "ar" ? "وظّفني" : lang === "tr" ? "Hizmetler" : "Hire", item: `${siteUrl}/${lang}/hire` },
+          { "@type": "ListItem", position: 2, name: lang === "ar" ? "وظّفني" : lang === "tr" ? "Birlikte Çalışalım" : "Hire", item: `${siteUrl}/${lang}/hire` },
         ],
       },
       {
@@ -162,7 +162,7 @@ export default async function HirePage({
             {lang === "ar" ? "الرئيسية" : lang === "tr" ? "Ana Sayfa" : "Home"}
           </Link>
           <span>/</span>
-          <span className="text-foreground">{lang === "ar" ? "وظّفني" : lang === "tr" ? "Hizmetler" : "Hire"}</span>
+          <span className="text-foreground">{lang === "ar" ? "وظّفني" : lang === "tr" ? "Birlikte Çalışalım" : "Hire"}</span>
         </nav>
         {/* Nav back link */}
         <div className="px-5 sm:px-6 md:px-10 lg:px-12 pt-6">

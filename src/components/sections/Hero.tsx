@@ -236,7 +236,7 @@ export function Hero({ lang }: { lang: "en" | "ar" | "tr" }) {
           {tr.stats.map((s) => (
             <div key={s.label} className="hero-stat-item">
               <div className="text-3xl md:text-4xl font-bold tracking-tight mb-1 accent-text tabular-nums">
-                <span data-counter={s.to} data-suffix={s.suffix}>{s.to.toLocaleString(lang === "tr" ? "tr-TR" : "en-US")}{s.suffix}</span>
+                <span data-counter={s.to} data-suffix={s.suffix}>{lang === "tr" && s.suffix === "%" ? `%${s.to.toLocaleString("tr-TR")}` : `${s.to.toLocaleString(lang === "tr" ? "tr-TR" : "en-US")}${s.suffix}`}</span>
               </div>
               <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">{s.label}</div>
             </div>

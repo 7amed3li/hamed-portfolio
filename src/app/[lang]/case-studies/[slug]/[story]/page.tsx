@@ -65,7 +65,7 @@ export async function generateMetadata({
       description: content.metaDescription,
       url: base,
       type: "article",
-      images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher", type: "image/png" }],
+      images: [{ url: "/logo.png", width: 1024, height: 1024, alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher", type: "image/png" }],
     },
     twitter: {
       card: "summary_large_image",

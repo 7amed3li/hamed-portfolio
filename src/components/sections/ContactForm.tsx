@@ -8,6 +8,8 @@ export interface ContactFormLabels {
   namePlaceholder: string;
   emailLabel: string;
   emailPlaceholder: string;
+  whatsappLabel: string;
+  whatsappPlaceholder: string;
   messageLabel: string;
   messagePlaceholder: string;
   submit: string;
@@ -31,6 +33,7 @@ export function ContactForm({ labels, lang }: { labels: ContactFormLabels; lang:
       access_key: "863a8b72-97be-464b-b8f9-f26369a6d3de",
       name: formData.get("name"),
       email: formData.get("email"),
+      whatsapp: formData.get("whatsapp") || "",
       message: formData.get("message"),
       subject: "رسالة جديدة من موقعك",
       from_name: "Hamed Portfolio",
@@ -89,9 +92,10 @@ export function ContactForm({ labels, lang }: { labels: ContactFormLabels; lang:
   return (
     <form onSubmit={handleSubmit} className="space-y-6" data-track-event="contact_form_submit" data-track-props={JSON.stringify({ lang, page: "home" })}>
       {[
-        { id: "name", label: labels.nameLabel, type: "text", placeholder: labels.namePlaceholder, autoComplete: "name" },
-        { id: "email", label: labels.emailLabel, type: "email", placeholder: labels.emailPlaceholder, autoComplete: "email" },
-      ].map(({ id, label, type, placeholder, autoComplete }) => (
+        { id: "name", label: labels.nameLabel, type: "text", placeholder: labels.namePlaceholder, autoComplete: "name", required: true },
+        { id: "email", label: labels.emailLabel, type: "email", placeholder: labels.emailPlaceholder, autoComplete: "email", required: true },
+        { id: "whatsapp", label: labels.whatsappLabel, type: "tel", placeholder: labels.whatsappPlaceholder, autoComplete: "tel", required: false },
+      ].map(({ id, label, type, placeholder, autoComplete, required }) => (
         <div key={id}>
           <label htmlFor={id} className="block text-xs font-mono uppercase tracking-widest mb-2 text-muted-foreground">
             {label}
@@ -100,7 +104,7 @@ export function ContactForm({ labels, lang }: { labels: ContactFormLabels; lang:
             id={id}
             name={id}
             type={type}
-            required
+            required={required}
             autoComplete={autoComplete}
             disabled={formState === "submitting"}
             placeholder={placeholder}

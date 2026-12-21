@@ -74,7 +74,7 @@ export async function generateMetadata({
       url: `${siteUrl}/${lang}/case-studies/${slug}`,
       images: cs.images && cs.images.length > 0
         ? [{ url: cs.images[0].src, alt: cs.images[0].alt }]
-        : [{ url: "/logo.png", width: 1200, height: 630, alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher", type: "image/png" }],
+        : [{ url: "/logo.png", width: 1024, height: 1024, alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher", type: "image/png" }],
     },
     twitter: {
       card: "summary_large_image",
