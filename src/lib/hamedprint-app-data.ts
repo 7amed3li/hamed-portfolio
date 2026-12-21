@@ -112,7 +112,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     heroTitle: "HamedPrint",
     heroSubtitle: "WhatsApp orders print themselves in the kitchen",
     heroDescription:
-      "An Android app for restaurants and shops that take orders on WhatsApp and WhatsApp Business. Install it once on the shop phone, connect the thermal printer, and every order message prints automatically in the kitchen, without anyone touching the phone.",
+      "An Android app for restaurants and shops that take orders on WhatsApp and WhatsApp Business. Install it once on the shop phone, connect the thermal printer, and every message that starts with your order word prints automatically in the kitchen, without anyone touching the phone.",
     versionLabel: "Version",
     languagesLabel: "Languages",
     videoLabel: "Watch it work",
@@ -134,7 +134,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
         icon: "print",
         title: "Automatic printing",
         description:
-          "Every order message prints on the thermal printer the moment it arrives. No one needs to watch the phone.",
+          "Every message that starts with your order word prints on the thermal printer the moment it arrives. No one needs to watch the phone.",
       },
       {
         icon: "dedupe",
@@ -246,7 +246,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       {
         label: "What changes?",
         pos: "Your ordering moves into a new system",
-        app: "Nothing changes, the ticket simply prints itself",
+        app: "Customers start the message with your order word, the rest stays the same",
       },
     ],
     newsLabel: "Latest version",
@@ -254,7 +254,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     newsItems: [
       "Orders inside WhatsApp Business group notifications are now captured too",
       "A capture log on the diagnostics screen records what the app saw and why it printed or skipped a message",
-      "Full raster printing is now the default on uncalibrated printers, so Turkish characters print correctly whatever code page the printer uses",
+      "Full raster printing is now the default on uncalibrated printers, and calibration test tickets confirm Turkish characters on your printer before setup ends",
       "The order keyword is now matched at the very start of the message, so chat messages never print by accident",
     ],
     faqLabel: "Questions",
@@ -270,7 +270,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       },
       {
         q: "Does it work with WhatsApp Business?",
-        a: "Yes. The app watches notifications from both WhatsApp and WhatsApp Business. Version 1.1.0 also captures orders that arrive inside Business group summary notifications.",
+        a: "Yes. The app watches notifications from both WhatsApp and WhatsApp Business. Version 1.1.0 also captures orders that arrive inside Business group summary notifications. In my own tests, orders sent from regular WhatsApp to the shop WhatsApp Business printed, and the reverse direction did not, so tell me which app your shop receives orders on and we test it before any install.",
       },
       {
         q: "Really no computer?",
@@ -282,7 +282,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       },
       {
         q: "Do Turkish characters print correctly?",
-        a: "Yes. With full raster printing the ticket is rendered as an image, so letters such as ğ, ş, ı and İ come out correctly whatever code page the printer uses. The calibration screen finds the right print mode for your printer with test tickets.",
+        a: "Yes. With full raster printing the ticket is rendered as an image, so letters such as ğ, ş, ı and İ are drawn as part of the image instead of depending on the printer code page. We confirm it on your printer with calibration test tickets before the install is finished.",
       },
       {
         q: "How do I get it?",
@@ -311,7 +311,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "No public download yet. The app is installed personally at each shop, and the price is agreed with me directly. Message me and tell me about your shop.",
     ctaButton: "Ask on WhatsApp",
-    whatsappText: "Hi Hamed, I want to ask about HamedPrint for my shop.",
+    whatsappText: "Hi Hamed, I want to ask about HamedPrint for my shop. My city is: . My printer model is: . Orders arrive on WhatsApp / WhatsApp Business (delete one). Paper width 58 or 80 mm: .",
     androidOnly: "Android only",
     breadcrumbHome: "Home",
     breadcrumbApps: "Apps",
@@ -326,7 +326,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     heroTitle: "HamedPrint",
     heroSubtitle: "طلبات واتساب بتتطبع لوحدها في المطبخ",
     heroDescription:
-      "تطبيق أندرويد للمطاعم والمحلات اللي بتستقبل طلباتها على واتساب وواتساب للأعمال. ثبته مرة واحدة على موبايل المحل، ووصله بالطابعة الحرارية، وكل رسالة طلب توصل تتطبع أوتوماتيك في المطبخ من غير ما حد يلمس الموبايل.",
+      "تطبيق أندرويد للمطاعم والمحلات اللي بتستقبل طلباتها على واتساب وواتساب للأعمال. ثبته مرة واحدة على موبايل المحل، ووصله بالطابعة الحرارية، وكل رسالة تبدأ بكلمة الطلب بتاعتك تتطبع أوتوماتيك في المطبخ من غير ما حد يلمس الموبايل.",
     versionLabel: "الإصدار",
     languagesLabel: "اللغات",
     videoLabel: "شوفه شغال",
@@ -348,7 +348,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
         icon: "print",
         title: "طباعة أوتوماتيك",
         description:
-          "كل رسالة طلب بتتطبع على الطابعة الحرارية لحظة وصولها. مش محتاج حد يفضل ماسك الموبايل.",
+          "كل رسالة تبدأ بكلمة الطلب بتتطبع على الطابعة الحرارية لحظة وصولها. مش محتاج حد يفضل ماسك الموبايل.",
       },
       {
         icon: "dedupe",
@@ -459,7 +459,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       {
         label: "إيه اللي بيتغير؟",
         pos: "نظام طلباتك بينتقل لنظام جديد",
-        app: "مفيش حاجة بتتغير، الإيصال بيطلع لوحده بس",
+        app: "العميل بيبدأ الرسالة بكلمة الطلب، والباقي زي ما هو",
       },
     ],
     newsLabel: "أحدث إصدار",
@@ -467,7 +467,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     newsItems: [
       "الطلبات اللي جوه إشعارات مجموعات واتساب للأعمال بقت بتتلقط هي كمان",
       "سجل التقاط في شاشة التشخيص بيبين التطبيق شاف إيه وليه طبع الرسالة أو عداها",
-      "الطباعة بالراستر الكامل بقت هي الافتراضية مع الطابعات غير المعايرة، فالحروف التركية بتطلع صح مهما كانت صفحة رموز الطابعة",
+      "الطباعة بالراستر الكامل بقت هي الافتراضية مع الطابعات غير المعايرة، وإيصالات المعايرة التجريبية بتأكد الحروف التركية على طابعتك قبل ما الإعداد يخلص",
       "كلمة الطلب بقت بتتطابق في أول الرسالة بالظبط، فالمحادثات العادية عمرها ما تتطبع بالغلط",
     ],
     faqLabel: "أسئلة",
@@ -483,7 +483,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       },
       {
         q: "بيشتغل مع واتساب للأعمال؟",
-        a: "أيوه. التطبيق بيراقب إشعارات واتساب وواتساب للأعمال الاتنين. وإصدار 1.1.0 بيلقط كمان الطلبات اللي بتوصل جوه إشعارات ملخص مجموعات واتساب للأعمال.",
+        a: "أيوه. التطبيق بيراقب إشعارات واتساب وواتساب للأعمال الاتنين. وإصدار 1.1.0 بيلقط كمان الطلبات اللي بتوصل جوه إشعارات ملخص مجموعات واتساب للأعمال. وفي اختباراتي، الطلبات اللي اتبعتت من واتساب العادي لواتساب الأعمال بتاع المحل اتطبعت، والعكس ما اتطبعش، فقوللي محلك بيستقبل على أنهي تطبيق ونجرب قبل أي تركيب.",
       },
       {
         q: "فعلا من غير كمبيوتر؟",
@@ -495,7 +495,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       },
       {
         q: "الحروف التركية بتطلع صح؟",
-        a: "أيوه. في الطباعة بالراستر الكامل الإيصال بيترسم كصورة، فحروف زي ğ وş وı وİ بتطلع صح مهما كانت صفحة رموز الطابعة. وشاشة المعايرة بتلاقي وضع الطباعة الصح لطابعتك بإيصالات تجريبية.",
+        a: "أيوه. في الطباعة بالراستر الكامل الإيصال بيترسم كصورة، فحروف زي ğ وş وı وİ بتترسم جزء من الصورة ومش معتمدة على صفحة رموز الطابعة. وبنتأكد منها على طابعتك بإيصالات معايرة تجريبية قبل ما التركيب يخلص.",
       },
       {
         q: "أحصل عليه إزاي؟",
@@ -524,7 +524,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "لسه مفيش تحميل عام. التطبيق بيتثبت شخصيا في كل محل، والسعر بيتفق عليه معايا مباشرة. ابعتلي وقولي عن محلك.",
     ctaButton: "اسأل على واتساب",
-    whatsappText: "أهلا حامد، عايز أسأل عن HamedPrint لمحلي.",
+    whatsappText: "أهلا حامد، عايز أسأل عن HamedPrint لمحلي. مدينتي: . موديل الطابعة: . الطلبات بتوصل على واتساب / واتساب للأعمال (امسح واحدة). عرض الورق 58 ولا 80 مم: .",
     androidOnly: "أندرويد بس",
     breadcrumbHome: "الرئيسية",
     breadcrumbApps: "التطبيقات",
@@ -539,7 +539,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     heroTitle: "HamedPrint",
     heroSubtitle: "WhatsApp siparişleri mutfakta kendiliğinden yazdırılır",
     heroDescription:
-      "WhatsApp ve WhatsApp Business üzerinden sipariş alan restoranlar ve dükkanlar için bir Android uygulaması. Dükkan telefonuna bir kez kurun, termal yazıcıya bağlayın; gelen her sipariş mesajı, kimse telefona dokunmadan mutfakta otomatik yazdırılır.",
+      "WhatsApp ve WhatsApp Business üzerinden sipariş alan restoranlar ve dükkanlar için bir Android uygulaması. Dükkan telefonuna bir kez kurun, termal yazıcıya bağlayın; sipariş kelimenizle başlayan her mesaj, kimse telefona dokunmadan mutfakta otomatik yazdırılır.",
     versionLabel: "Sürüm",
     languagesLabel: "Diller",
     videoLabel: "Çalışırken izleyin",
@@ -561,7 +561,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
         icon: "print",
         title: "Otomatik yazdırma",
         description:
-          "Her sipariş mesajı geldiği anda termal yazıcıdan çıkar. Kimsenin telefonu izlemesi gerekmez.",
+          "Sipariş kelimenizle başlayan her mesaj geldiği anda termal yazıcıdan çıkar. Kimsenin telefonu izlemesi gerekmez.",
       },
       {
         icon: "dedupe",
@@ -673,7 +673,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       {
         label: "Ne değişir?",
         pos: "Sipariş alma düzeniniz yeni sisteme taşınır",
-        app: "Hiçbir şey değişmez, sadece fiş kendiliğinden çıkar",
+        app: "Müşteri mesajına sipariş kelimenizle başlar, gerisi aynı kalır",
       },
     ],
     newsLabel: "Son sürüm",
@@ -681,7 +681,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     newsItems: [
       "WhatsApp Business grup bildirimlerindeki siparişler de yakalanıyor",
       "Tanı ekranına yakalama günlüğü eklendi: uygulama neyi gördüğünü, neden yazdırdığını ya da atladığını kaydeder",
-      "Kalibre edilmemiş yazıcılarda tam raster baskı varsayılan oldu; Türkçe karakterler yazıcının kod sayfasına takılmadan doğru basılır",
+      "Kalibre edilmemiş yazıcılarda tam raster baskı varsayılan oldu; kalibrasyon deneme fişleri Türkçe karakterleri kurulum bitmeden yazıcınızda doğrular",
       "Sipariş anahtar kelimesi artık mesajın en başında aranıyor; sohbet mesajları yanlışlıkla yazdırılmıyor",
     ],
     faqLabel: "Sorular",
@@ -697,7 +697,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       },
       {
         q: "WhatsApp Business ile çalışır mı?",
-        a: "Evet. Uygulama WhatsApp ve WhatsApp Business bildirimlerinin ikisini de izler. 1.1.0 sürümünde Business grup özeti bildirimlerinin içindeki siparişler de yakalanıyor.",
+        a: "Evet. Uygulama WhatsApp ve WhatsApp Business bildirimlerinin ikisini de izler. 1.1.0 sürümünde Business grup özeti bildirimlerinin içindeki siparişler de yakalanıyor. Kendi testlerimde normal WhatsApp'tan dükkanın WhatsApp Business'ına gönderilen siparişler yazdırıldı, ters yön yazdırılmadı; dükkanınızın siparişi hangi uygulamadan aldığını söyleyin, kurulumdan önce birlikte test edelim.",
       },
       {
         q: "Gerçekten bilgisayar gerekmiyor mu?",
@@ -709,7 +709,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       },
       {
         q: "Türkçe karakterler düzgün çıkar mı?",
-        a: "Evet. Tam raster baskıda fiş bir görsel olarak basılır; ğ, ş, ı ve İ gibi harfler, yazıcının kod sayfası ne olursa olsun doğru çıkar. Kalibrasyon ekranı, yazıcınız için doğru baskı biçimini deneme fişleriyle bulur.",
+        a: "Evet. Tam raster baskıda fiş bir görsel olarak basılır; ğ, ş, ı ve İ gibi harfler görselin parçası olarak basılır, yazıcının kod sayfasına bağlı kalmaz. Kurulum bitmeden kalibrasyon deneme fişleriyle yazıcınızda birlikte doğrularız.",
       },
       {
         q: "Uygulamayı nasıl alırım?",
@@ -738,7 +738,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "Henüz herkese açık indirme yok. Uygulama her dükkana bizzat kurulur, fiyatı benimle doğrudan konuşulur. Yazın, dükkanınızdan bahsedin.",
     ctaButton: "WhatsApp'tan sorun",
-    whatsappText: "Merhaba Hamed, dükkanım için HamedPrint hakkında soru sormak istiyorum.",
+    whatsappText: "Merhaba Hamed, dükkanım için HamedPrint hakkında soru sormak istiyorum. Şehrim: . Yazıcı modelim: . Siparişler WhatsApp / WhatsApp Business üzerinden geliyor (birini silin). Kağıt genişliği 58 mi 80 mm mi: .",
     androidOnly: "Yalnızca Android",
     breadcrumbHome: "Ana Sayfa",
     breadcrumbApps: "Uygulamalar",

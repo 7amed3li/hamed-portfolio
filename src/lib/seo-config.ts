@@ -11,5 +11,5 @@ export const CONTENT_LAST_MODIFIED = {
   services: "2026-12-20",
   caseStudies: "2026-12-18",
   sila: "2026-12-04",
-  hamedprint: "2026-12-10",
+  hamedprint: "2026-12-21",
 } as const;

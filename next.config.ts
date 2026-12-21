@@ -80,6 +80,9 @@ const nextConfig: NextConfig = {
         destination: "/:lang/apps/sila",
         permanent: true,
       },
+      // Guessed HamedPrint URLs without a locale 404ed (cycle 187).
+      { source: "/apps/hamedprint", destination: "/en/apps/hamedprint", permanent: true },
+      { source: "/hamedprint", destination: "/en/apps/hamedprint", permanent: true },
       // Renamed service slug: the old URL was the top Vercel page
       // (174 views/30d) and returned 404 with no redirect (cycle 137).
       {
