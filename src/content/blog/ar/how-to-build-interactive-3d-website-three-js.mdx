@@ -13,376 +13,137 @@ featured: false
 summary: "بناء قسم ثلاثي الأبعاد تفاعلي في موقع ويب باستخدام Three.js خطوة بخطوة: نموذج مضغوط بـDraco، وتفاعل بالأشعة وأزرار الواجهة، وقواعد تبقي بقية الصفحة سريعة."
 ---
 
-**الخلاصة:** الموقع التفاعلي ثلاثي الأبعاد هو صفحة ويب عادية بداخلها لوحة WebGL واحدة حسنة السلوك. ابنِ المشهد معزولاً، اضغط النموذج بـDraco، اجعل أزرار HTML العادية تقود حالة المشهد، وحمّل كل ذلك عند الحاجة فقط لتبقى بقية الصفحة سريعة وقابلة للفهرسة. الخطوات التالية هي نفسها التي يقف عليها مختبر التصميم ثلاثي الأبعاد الذي أطلقته لمجموعة Genç Group في إسطنبول.
+تخيل متجر أثاث يعرض كرسياً واحداً بصور ثابتة. الزائر يرى الكرسي من زاويتين، ثم يسأل: كيف يبدو من الخلف؟ وهل يناسب قماشه لون غرفتي؟ الصورة لا تجيب، فيغادر أو يرسل أسئلة كثيرة قبل أن يقرر. عارض منتج ثلاثي الأبعاد داخل صفحة المنتج نفسها يجيب عن هذه الأسئلة باليد: يدير الزائر الكرسي، يغير قماشه وخشبه، يضغط على أجزائه، ثم يشارك اختياره برابط واحد.
 
----
+هذه السلسلة تبني ذلك العارض على خمسة مستويات، وكل مستوى يضيف طبقة واحدة فوق سابقه. نموذج الكرسي المستخدم هنا مولد محلياً خصيصاً لهذه المقالات، وليس أصلاً من أصول عميل، فكل ما تراه قابل لإعادة البناء بنفس الخطوات. هذا المقال هو الباب والمستوى الأول معاً: عارض يعرض الكرسي ويديره بهدوء دون أن يثقل الصفحة.
 
-## الخطوة صفر: حدد ما الذي يجب أن يثبته البعد الثلاثي
+جرّب النتيجة الحية الآن قبل قراءة أي كود. الصورة الثابتة تظهر أولاً، ولا يتحمل المشهد إلا بعد ضغطك على زر التشغيل:
 
-لا تبدأ بالنموذج. ابدأ بالقرار الذي على الزائر اتخاذه. في منصة Genç Group وُجدت استوديوهات البعد الثلاثي لكي يقيّم المستثمر أو العميل كتلة المبنى ومادة واجهته وإضاءته قبل أي حديث عن البيع. كل عنصر تحكم في ذلك المشهد يجيب عن سؤال حقيقي. فإن لم يستطع مشهدك الإجابة عن سؤال لا تجيب عنه صورة منتج، فالصورة هي الأداة الأرخص.
+<ChairDemo stage={1} />
 
-اكتب ثلاثة أشياء قبل أي كود:
+## خريطة المستويات الخمسة
 
-- الشيء الواحد الذي سيفحصه الزائر (مبنى، آلة، منتج).
-- الحالتان أو الثلاث التي سيبدل بينها (مواد، إعدادات، نهار وليل).
-- الإجراء بعد الاستكشاف (نموذج عرض سعر، حجز، مكالمة).
+| المستوى | ما الذي يضيفه | المقال |
+|---|---|---|
+| 1 | عارض منتج: مشهد وكاميرا وتحميل نموذج وتدوير | هذا المقال |
+| 2 | تغيير خامات القماش وتشطيبات الخشب بأزرار HTML | [مخصص خامات المنتج في Three.js](/ar/blog/three-js-product-material-customizer) |
+| 3 | اختيار أجزاء الكرسي بالضغط ونقاط شرح | [اختيار الأجزاء بتقنية Raycasting](/ar/blog/three-js-raycasting-select-parts) |
+| 4 | حفظ الاختيار في رابط قابل للمشاركة مع ملخص وسعر | [حالة منتج قابلة للمشاركة بالرابط](/ar/blog/three-js-shareable-product-state) |
+| 5 | قياس الأداء وضبطه على أجهزة حقيقية | قيد الإعداد، أرقامه لم تجهز بعد |
 
----
+في نهاية السلسلة يقف الزائر أمام كرسي يديره بإصبعه، يبدل بين ثلاث خامات قماش وثلاثة تشطيبات خشب، يضغط على مسند الذراع أو الوسادة فيقرأ شرحاً قصيراً عن الجزء، ثم يرسل رابطه إلى من يشاركه القرار فيفتح الرابط على نفس الاختيار تماماً. كل ذلك داخل صفحة منتج عادية نصها وأزرارها تعمل حتى لو لم يتحمل المشهد أبداً.
 
-## الخطوة 1: جهّز النموذج (glTF مع Draco)
+## ما الذي نبنيه في المستوى الأول
 
-صدّر النموذج بصيغة glTF (`.glb`) واضغط هندسته بـDraco. مخرجات برامج التصميم غير المضغوطة أثقل بكثير مما تحتمله صفحة ويب، ووقت التحميل هو المكان الذي تخسر فيه أغلب مواقع البعد الثلاثي زوارها.
+عارض المنتج في أبسط صورة يحتاج خمس قطع: مشهد يحتوي النموذج، وكاميرا تنظر إليه، ومحرك عرض يرسم على لوحة، ومحمل يقرأ ملف glTF، وعناصر تحكم تسمح بالتدوير. حول هذه القطع نضيف طبقتين لحماية الصفحة: صورة بوستر ثابتة تظهر قبل أي تحميل، وتحميل كسول يؤجل مكتبة Three.js والنموذج حتى يطلب الزائر العرض أو يقترب منه أثناء التمرير.
 
-```bash
-# أداة gltfpack أو glTF Transform CLI تنتج ملفات جاهزة لـDraco
-npx @gltf-transform/cli copy model.glb model-web.glb
-npx @gltf-transform/cli draco model-web.glb model-draco.glb
-```
+ترتيب البناء مهم. نبدأ بالبوستر لأنه ما يراه الجميع، ثم المشهد، ثم التحميل، ثم التأطير التلقائي الذي يضع الكرسي في منتصف الشاشة مهما كان مقياس ملفه، وأخيراً التدوير بحدود تمنع الزائر من الضياع تحت الأرضية أو داخل الكرسي.
 
-قاعدتان في التجهيز أهم من أي إعداد:
+## المشهد والكاميرا ومحرك العرض
 
-1. **ادمج ما لا يتحرك.** الأجزاء التي لن يفصلها الزائر أبداً يجب أن تكون شبكة واحدة، لا مئات من أوامر الرسم.
-2. **اخبز ما لا يتغير.** الظلال الثابتة والإطباق المحيطي مكانهما الخرائط، لا منظومة إضاءة لحظية.
+المشهد حاوية فارغة في البداية. الكاميرا المنظورية بزاوية رؤية قريبة من خمس وأربعين درجة تعطي إحساساً طبيعياً بلا تشويه واسع. محرك العرض يرسم على لوحة موجودة في الصفحة أصلاً، ونحدد نسبة البكسل عند اثنين كحد أقصى لأن الهواتف الحديثة تعلن نسباً أعلى تكلف وحدة الرسوميات أضعاف العمل مقابل فرق بالكاد يرى.
 
----
+إضاءة هذا المستوى بسيطة عمداً: ضوء اتجاهي واحد يحدد الاتجاه، وضوء محيطي خفيف يمنع الجوانب البعيدة من السواد الكامل. ضبط الخامات وبيئة الإضاءة الاحترافية له مقال المستوى الثاني، فلا نستبقه هنا.
 
-## الخطوة 2: أصغر مشهد يعمل فعلاً
+## تحميل نموذج glTF
 
-يحتاج مشهد Three.js إلى أربعة أشياء: مشهد، وكاميرا، ومحرّك عرض، وإضاءة صادقة بما يكفي لقراءة الشيء. وهذه أصغر نسخة مفيدة فعلاً:
+صيغة glTF هي الصيغة القياسية لنقل النماذج ثلاثية الأبعاد إلى الويب، وملفها الثنائي يحمل الامتداد glb. فئة GLTFLoader في Three.js تقرأ الملف وتسلمك شجرة أجزاء جاهزة للإضافة إلى المشهد. عامل التحميل كعملية قد تفشل: اعرض حالة انتظار فوق البوستر، وإن فشل التحميل اترك البوستر والنص مكانهما مع رسالة قصيرة، فصفحة منتج بلا مشهد أفضل من صفحة مكسورة.
+
+أسماء الأجزاء داخل الملف ليست تفصيلاً شكلياً. سمّ الوسادة ومسند الظهر والأرجل بأسماء واضحة منذ التصدير، لأن المستويين الثاني والثالث سيخاطبان كل جزء باسمه.
+
+## التأطير التلقائي للكاميرا
+
+أكثر عطل يراه المبتدئ: النموذج يظهر نقطة صغيرة أو يملأ الشاشة ويخرج عنها. السبب أن الكاميرا وُضعت على مسافة ثابتة بينما مقياس النموذج مجهول. الحل حساب صندوق الإحاطة للنموذج بعد تحميله، وأخذ مركزه وحجمه، ثم وضع الكاميرا على مسافة مشتقة من الحجم وزاوية الرؤية. بهذا يعمل العارض نفسه مع كرسي أو طاولة أو أي منتج آخر دون تعديل أرقام.
+
+## التدوير بحدود واضحة
+
+فئة OrbitControls تمنح التدوير والتقريب جاهزين بالفأرة واللمس. مهمتك أن تضع الحدود: مسافة دنيا تمنع الدخول داخل الكرسي، ومسافة قصوى تمنع الابتعاد حتى الاختفاء، وزاوية عمودية لا تنزل تحت مستوى الأرض. فعّل التخميد ليتحرك المشهد بسلاسة بعد رفع الإصبع، وأوقف التدوير التلقائي إن فضّل الزائر تقليل الحركة في إعدادات جهازه.
+
+## البوستر والتحميل الكسول
+
+البوستر صورة ثابتة للكرسي بنفس أبعاد اللوحة، تحجز مكانها في التخطيط فلا تقفز الصفحة عند بدء المشهد، وتمنح الاتصال البطيء شيئاً حقيقياً ينظر إليه. فوقها زر واضح لتشغيل العرض ثلاثي الأبعاد. عند الضغط فقط نستورد Three.js استيراداً ديناميكياً ونحمل النموذج، فمن لم يضغط لم يدفع ثمن التحميل. بديل آخر هو التحميل عند اقتراب القسم من مجال الرؤية بمراقب تقاطع، لكن الزر أوضح للزائر وأصدق مع باقة بياناته.
+
+## كود المستوى الأول كاملاً
+
+هذا هو العارض كله في دالة واحدة مختصرة. لاحظ أن التأطير يحدث بعد وصول النموذج لا قبله، وأن حدود التدوير مشتقة من حجم الكرسي نفسه:
 
 ```ts
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
-import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-type SceneOptions = {
-  modelUrl: string;
-  onProgress?: (ratio: number) => void;
-  onError?: (error: unknown) => void;
-  onPick?: (name: string | null) => void;
-};
-
-export function createScene(canvas: HTMLCanvasElement, options: SceneOptions) {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export function createChairViewer(canvas: HTMLCanvasElement) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
 
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
-  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
-  sun.position.set(18, 24, 10);
-  scene.add(sun);
+  const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+  sun.position.set(3, 5, 4);
+  scene.add(sun, new THREE.AmbientLight(0xffffff, 0.5));
 
   const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = !reducedMotion;
+  controls.enableDamping = true;
+  controls.enablePan = false;
+  controls.maxPolarAngle = Math.PI / 2;
 
-  const draco = new DRACOLoader();
-  draco.setDecoderPath("/draco/");
-  const ktx2 = new KTX2Loader().setTranscoderPath("/basis/").detectSupport(renderer);
-  const loader = new GLTFLoader();
-  loader.setDRACOLoader(draco);
-  loader.setMeshoptDecoder(MeshoptDecoder);
-  loader.setKTX2Loader(ktx2);
-
-  const pickable: THREE.Mesh[] = [];
-  loader.load(
-    options.modelUrl,
-    (gltf) => {
-      scene.add(gltf.scene);
-      gltf.scene.traverse((o) => { if (o instanceof THREE.Mesh) pickable.push(o); });
-      frameObject(gltf.scene);
-    },
-    (event) => { if (event.total) options.onProgress?.(event.loaded / event.total); },
-    (error) => options.onError?.(error),
-  );
-
-  function frameObject(object: THREE.Object3D) {
-    const box = new THREE.Box3().setFromObject(object);
+  new GLTFLoader().load("/three-demo/chair.glb", (gltf) => {
+    scene.add(gltf.scene);
+    const box = new THREE.Box3().setFromObject(gltf.scene);
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3()).length();
     const distance = size / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
-    camera.position.copy(center).add(
-      new THREE.Vector3(distance * 0.7, distance * 0.45, distance * 0.7),
-    );
-    camera.near = distance / 100;
-    camera.far = distance * 10;
-    camera.updateProjectionMatrix();
+    camera.position.copy(center).add(new THREE.Vector3(distance * 0.7, distance * 0.4, distance * 0.7));
     controls.target.copy(center);
+    controls.minDistance = distance * 0.5;
+    controls.maxDistance = distance * 2;
     controls.update();
-  }
+  });
 
   const resize = new ResizeObserver(() => {
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
+    const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   });
   resize.observe(canvas);
 
-  canvas.addEventListener("webglcontextlost", (event) => {
-    event.preventDefault();
-    options.onError?.(new Error("WebGL context lost"));
-  });
-
-  let raf = 0;
-  let running = true;
-  function loop() {
-    if (!running) return;
+  renderer.setAnimationLoop(() => {
     controls.update();
     renderer.render(scene, camera);
-    raf = requestAnimationFrame(loop);
-  }
-  raf = requestAnimationFrame(loop);
+  });
 
-  return {
-    pickable,
-    setRunning(value: boolean) {
-      if (value === running) return;
-      running = value;
-      if (running) raf = requestAnimationFrame(loop);
-      else cancelAnimationFrame(raf);
-    },
-    dispose() {
-      running = false;
-      cancelAnimationFrame(raf);
-      resize.disconnect();
-      controls.dispose();
-      scene.traverse((obj) => {
-        if (obj instanceof THREE.Mesh) {
-          obj.geometry.dispose();
-          const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
-          materials.forEach((m) => {
-            Object.values(m).forEach((v) => {
-              if (v instanceof THREE.Texture) v.dispose();
-            });
-            m.dispose();
-          });
-        }
-      });
-      scene.environment?.dispose();
-      pmrem.dispose();
-      draco.dispose();
-      ktx2.dispose();
-      renderer.dispose();
-    },
+  return () => {
+    renderer.setAnimationLoop(null);
+    resize.disconnect();
+    controls.dispose();
+    renderer.dispose();
   };
 }
 ```
 
-تحديد نسبة البكسل عند 2 مقصود. الهواتف ذات النسبة 3 أو 4 تعالج أربعة أضعاف البكسلات مقابل فرق لا يلاحظه أغلب الزوار، ووحدة الرسوميات تدفع الثمن في كل إطار.
+الدالة المرجعة في النهاية ليست زينة. عند إزالة المكون من الصفحة يجب إيقاف حلقة الرسم وتحرير الموارد، وإلا بقيت حلقة خفية تستهلك البطارية. تفاصيل دمج هذا النمط داخل إطار عمل تجدها في مقال [استخدام Three.js داخل Next.js](/ar/blog/three-js-nextjs).
 
----
+## غلطة ممارسين: تحميل المشهد مع الصفحة
 
-## الخطوة 3: اجعله تفاعلياً (الأشعة وواجهة حقيقية)
-
-للتفاعل نصفان. داخل اللوحة، يحوّل بثّ الأشعة (raycasting) مواضع المؤشر إلى اختيارات للأشياء:
-
-```ts
-const raycaster = new THREE.Raycaster();
-const pointer = new THREE.Vector2();
-
-canvas.addEventListener("pointermove", (event) => {
-  const rect = canvas.getBoundingClientRect();
-  pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-  pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-  raycaster.setFromCamera(pointer, camera);
-  const hit = raycaster.intersectObjects(pickableMeshes)[0];
-  canvas.style.cursor = hit ? "pointer" : "grab";
-});
-```
-
-وخارج اللوحة، أبقِ عناصر التحكم HTML عادية. الأزرار والتبويبات والمنزلقات التي تبدل المواد أو الإضاءة أسهل في البناء والترجمة، وأيسر وصولاً لمحركات البحث وقارئات الشاشة من أي شيء يُرسم داخل WebGL. في استوديو Genç، مفاتيح الكتلة والواجهة والإضاءة واجهة صفحة عادية؛ اللوحة تعرض النتيجة فقط. الحالة تعيش في الصفحة، والمشهد يتبعها.
-
----
-
-## الخطوة 4: ضع اللوحة في الصفحة دون أن تؤذي الصفحة
-
-- **ركّب المشهد عند الحاجة.** حمّل Three.js فقط حين يقترب القسم من مجال الرؤية (يكفي `IntersectionObserver`). وبقية الصفحة يجب أن تكون HTML مُصيَّراً على الخادم يعمل في غياب اللوحة تماماً.
-- **اعرض ملصقاً أولاً.** صورة ثابتة للنموذج مع حالة «حمّل العرض ثلاثي الأبعاد» تثبّت التخطيط وتمنح الاتصالات البطيئة شيئاً حقيقياً تنظر إليه.
-- **احجز الصندوق.** امنح حاوية اللوحة نسبة أبعاد ثابتة فلا تقفز الصفحة عند بدء WebGL.
-- **أوقف العمل خارج الشاشة.** أوقف حلقة العرض حين يغادر القسم مجال الرؤية؛ حلقة رسوم متحركة خفية مشكلة بطارية ومراوح، لا ميزة.
-
----
-
-## شاهد النتيجة قبل قراءة التنظيف
-
-هذا نمط الكود وهو يعمل، وليس لقطة شاشة. تتحمل الصورة الثابتة أولا، ولا يتحمل Three.js والنموذج إلا بعد ضغطك.
-
-<ThreeDemo />
-
----
-
-## الخطوة 5: نظّف وكأنك تعنيها
-
-كل هندسة ومادة وخريطة تخصصها تبقى في ذاكرة الرسوميات حتى تحررها. عند إزالة المكوّن أو تبديل النموذج:
-
-```ts
-export function disposeScene(scene: THREE.Scene, renderer: THREE.WebGLRenderer) {
-  scene.traverse((obj) => {
-    if (obj instanceof THREE.Mesh) {
-      obj.geometry.dispose();
-      const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
-      materials.forEach((m) => m.dispose());
-    }
-  });
-  renderer.dispose();
-}
-```
-
-تخطَّ هذا، وسيتسرّب موقع من صفحة واحدة يبدل النماذج ذاكرته حتى تتباطأ علامة التبويب. هذا هو الخلل الذي أراه أكثر من غيره في أكواد البعد الثلاثي التي أرثها.
-
----
-
-## الضغط قرار، مش إعداد افتراضي
-
-Draco مش الخيار الوحيد، ومش دايمًا الصح. الأدوات الثلاثة تضغط أجزاء مختلفة من الملف:
-
-| الأداة | تضغط | اخترها لما | ربط المحمل |
-|---|---|---|---|
-| Draco | الهندسة | نماذج ثابتة وحجم التنزيل أهم حاجة | `DRACOLoader` وملفات فك على نطاقك |
-| Meshopt | الهندسة والحركة | نماذج متحركة، أو سرعة الفك أهم من آخر كيلوبايتات | `MeshoptDecoder` من غير ملفات منفصلة |
-| KTX2 بصيغة ETC1S أو UASTC | الخامات | خامات كبيرة، لأن كرت الشاشة يحتفظ بها مضغوطة في الذاكرة | `KTX2Loader` وملفات Basis |
-
-شغل `inspect` قبل الاختيار و`validate` بعده، كل مرة:
-
-```bash
-npx @gltf-transform/cli inspect model.glb
-npx @gltf-transform/cli validate model-draco.glb
-```
-
-قست ده يوم 22 ديسمبر 2026 على نموذج مبنى ولدته محليًا للاختبار: أربعة أبراج، 23,040 مثلثًا، خامة واجهة واحدة 1024×1024، وحركة دوران. مش أصل عميل، فالأرقام قابلة للتكرار من حيث المبدأ ونموذج حد مش مكشوف.
-
-| النسخة | حجم الملف | أصغر من الخام |
-|---|---|---|
-| glTF خام | 755 KB | الأساس |
-| Draco | 123 KB | 84% |
-| Meshopt | 154 KB | 80% |
-| KTX2 لوحده | 740 KB | 2% |
-| Meshopt مع KTX2 | 139 KB | 82% |
-
-درسان من الجدول. أولًا، أغلب الملف ده هندسة، فـKTX2 لوحده بالكاد حرك حجم التنزيل. مكان KTX2 الحقيقي ذاكرة كرت الشاشة: نفس خامة PNG بمقاس 1024×1024 تنفك لحوالي 5.3 MB مع mipmaps، بينما نسخة KTX2 تفضل مضغوطة على الكرت. ثانيًا، كل نسخة مضغوطة محتاجة فكاكها مربوطًا بالمحمل. ملف Meshopt من غير `setMeshoptDecoder` وخامة KTX2 من غير `setKTX2Loader` يفشلان في التحميل بخطأ واضح في الكونسول. قابلت الخطأين وأنا أشغل الاختبار، وده بالضبط سبب إن الربط مكانه الكود مش تعليق.
-
-للمقياس، وحدة Three.js نفسها إصدار 0.188.0 حوالي 132 KB بعد gzip. دي التكلفة الثابتة اللي التحميل الكسول يحمي باقي الصفحة منها.
-
----
-
-## الإضاءة: ليه النماذج تطلع سوداء أو باهتة
-
-ضوء اتجاهي مع ضوء محيطي يكفي للألوان المسطحة. لا يكفي لخامات PBR: المعدن من غير حاجة يعكسها يطلع أسود، والخشونة لا تجد ما تعمل عليه. الحل خريطة بيئة. `RoomEnvironment` تعطيك واحدة من غير ملف HDR خارجي تستضيفه:
-
-```ts
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
-```
-
-اترك ضوءًا اتجاهيًا واحدًا للاتجاه والظلال، وخلي البيئة تعمل الحشو. حدد خريطة الظل عند 2048 وضيق كاميرا الظل على الجسم؛ خريطة ظل 4096 على موقع كامل ميزانية إطارات مصروفة على بكسلات لا يراها أحد. لو الألوان لسه باهتة، افحص tone mapping قبل لمس ألوان الخامات. ACES يغمق الألوان المشبعة بالتصميم، فارفع التعريض قليلًا بدل إعادة تلوين الخامات.
-
----
-
-## تفاعل يشتغل على الموبايل والكيبورد
-
-الاختيار بالمرور لا يوجد على شاشات اللمس. اختر باللمسة، وافصل اللمسة عن سحب التدوير بالزمن:
-
-```ts
-let downAt = 0;
-canvas.addEventListener("pointerdown", () => { downAt = performance.now(); });
-canvas.addEventListener("pointerup", (event) => {
-  if (performance.now() - downAt > 300) return; // سحب، مش لمسة
-  const rect = canvas.getBoundingClientRect();
-  pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-  pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-  raycaster.setFromCamera(pointer, camera);
-  const hit = raycaster.intersectObjects(pickable, false)[0];
-  onPick(hit ? hit.object.name : null);
-});
-```
-
-بعدها اعكس نفس الاختيار في HTML: قائمة أزرار بأسماء الأجزاء، سطر `aria-live` واحد يعلن الجزء المختار نصًا، وتركيز كيبورد يتحرك في القائمة كأي تحكم آخر. اللوحة والقائمة يناديان نفس `onPick`، فمستخدم قارئ الشاشة ومستخدم الفأرة ينتهيان في نفس الحالة. في النماذج الكثيفة، أطلق الأشعة على قائمة قصيرة قابلة للاختيار، لا على شجرة المشهد كلها، وحدد فحوص المرور بواحد في الإطار.
-
----
-
-## جودة متكيفة وحالات فشل
-
-الأجهزة الضعيفة تستحق مشهدًا أبسط، لا صفحة أبطأ:
-
-- **نسبة بكسل حسب الطبقة.** حددها عند 2 عادة، وانزل إلى 1.25 لو زمن الإطارات فضل عاليًا، ولا ترسم أبدًا بنسبة 3 أو 4.
-- **الظلال وpostprocessing يقفلان أولًا.** أغلى بكسلات وأقلها افتقادًا.
-- **احترم `prefers-reduced-motion`.** اقفل التخميد والدوران التلقائي، وارسم عند الطلب بدل حلقة دائمة.
-- **عالج فقدان السياق.** استمع إلى `webglcontextlost`، أوقف الحلقة، واعرض الملصق مع النص. لوحة مجمدة بلا شرح تقرأ كموقع مكسور.
-
-| العرض | السبب المعتاد | الإصلاح |
-|---|---|---|
-| اللوحة فاضية والكونسول يذكر فكاكًا | مسار الفكاك غلط، أو فكاك Meshopt وKTX2 غير مربوط | قدم ملفات الفك من نطاقك وناد setter المناسب قبل `load` |
-| النموذج يطلع أسود | خامة PBR معدنية من غير خريطة بيئة | أضف `scene.environment` ثم افحص tone mapping |
-| النموذج صغير جدًا أو يملأ الشاشة | الكاميرا مؤطرة لمقياس مختلف | أطر من صندوق الإحاطة بعد التحميل، كالكود فوق |
-| النموذج يفشل في الإنتاج فقط | CORS أو مضيف النموذج يمنع الربط الساخن | قدم النموذج من نفس النطاق أو اضبط ترويسات CORS بقصد |
-| التبويب يبطأ مع تبديل النماذج | الهندسة والخامات والصور غير محررة | حرر الصور أيضًا، لا الهندسة والخامة فقط |
-| الصفحة تقطع أثناء التمرير بجانبها | حلقة الرسم شغالة خارج الشاشة بنسبة بكسل كاملة | أوقف خارج الشاشة وكيف نسبة البكسل |
-
----
-
-## ما قسته، وما أرفض ادعاءه
-
-لما حمل نموذج الاختبار فوق في Chrome بلا واجهة يوم 22 ديسمبر 2026، أبلغ `renderer.info` عن 4 نداءات رسم و23,040 مثلثًا، وده يطابق الأبراج الأربعة ويؤكد أن قاعدة الدمج في الخطوة 1 تعمل شغلها. لا أنشر معدل إطارات من التشغيل ده: Chrome بلا واجهة هنا يرسم على المعالج، فزمن إطاراته لا يقول شيئًا عن موبايل الزائر. ميزانيات الإطارات مكانها جهاز أندرويد متوسط حقيقي، مقاسة بالنموذج الذي يشحنه العميل فعلًا. من يقتبس لك رقم FPS من غير تسمية الجهاز والنموذج والطريقة يخمن.
-
----
-
-## لو أنت العميل، لا المطور
-
-المطلوب منك صغير: ملف النموذج لو موجود، الحالتان أو الثلاث التي يقارن الزوار بينها، والإجراء بعد الاستكشاف. لو الجسم له مظهر ثابت واحد ولا قرار مربوط به، صورة جيدة أو فيديو قصير أرخص وسأقول لك كده. القبول ملموس: نص الصفحة وأزرارها تعمل قبل تحميل النموذج، المشهد يقف خارج الشاشة، الاختيار يعمل باللمس والكيبورد، وملصق البديل يحمل الصفحة لو فشل WebGL. ده نفس المعيار وراء شغل [تطوير مواقع ثلاثية الأبعاد تفاعلية](/ar/services/interactive-3d-websites).
-
----
-
-## أخطاء تجعل مواقع البعد الثلاثي تبدو مكسورة
-
-1. **الصفحة كلها تنتظر النموذج.** إن لم تُحمَّل العناوين والنصوص إلا بعد وصول ملف من 20 ميغابايت، فالبعد الثلاثي ضريبة زينة لا ميزة.
-2. **عناصر التحكم تصارع التمرير.** لوحة تحتجز كل حركة لمس تجعل الصفحة غير قابلة للاستخدام على الهواتف. حدّد حركات الدوران داخل اللوحة، ودع تمرير الصفحة العمودي ينتصر عند الحواف.
-3. **لا بديل.** قد يتعذر WebGL (أجهزة قديمة، متصفحات مقيدة). التقط الفشل واترك صورة الملصق والنص؛ يجب أن تبيع الصفحة دون إطار واحد مُصيَّر.
-
----
-
-## أين يعمل هذا النمط في الإنتاج
-
-هذا الهيكل نفسه، Three.js معزول في جهة العميل ونماذج Draco وحالة تقودها الصفحة، هو ما بنيته في **[منصة Genç Group المؤسسية](/ar/case-studies/genc-group-corporate-platform)**: استوديو معماري يبدل الكتل ومواد الواجهات والإضاءة لحظياً، وتشريح سيارات تفاعلي من أربع مراحل. النسخة الخاصة بالعمارة من هذا الشرح في [Next.js وThree.js لمواقع العمارة](/ar/blog/nextjs-three-js-tutorial-architecture-website)، وتفاصيل الدمج مع الإطار في [استخدام Three.js داخل Next.js](/ar/blog/three-js-nextjs). وإن أردته مبنياً لك بدلاً من بنائه بنفسك، انظر [تطوير المواقع التفاعلية ثلاثية الأبعاد](/ar/services/interactive-3d-websites).
-
----
+الغلطة التي أراها تتكرر في عروض المنتجات هي استيراد Three.js في أعلى الصفحة وتشغيل المشهد فور فتحها، حتى لو كان العارض أسفل الصفحة بمسافة طويلة. الزائر الذي جاء يقرأ المواصفات يدفع ثمن مكتبة رسوميات ونموذج كامل قبل أن يرى سطراً واحداً، وعلى هاتف متوسط يظهر ذلك بطئاً في أول تفاعل. البوستر مع زر تشغيل أو تحميل عند الاقتراب يحل المشكلة من جذورها، ويجعل قرار التحميل بيد من سيستفيد منه.
 
 ## الأسئلة الشائعة
 
 <FaqAccordion items={[
-  { q: "ما الذي أحتاجه لبناء موقع تفاعلي ثلاثي الأبعاد باستخدام Three.js؟", a: "نموذج glTF مجهز للويب، ومشهد Three.js معزول في مكوّن عميل واحد، وعناصر تحكم HTML تقود حالة المشهد، وصورة بديلة للأجهزة التي لا تدعم WebGL. يبقى نص الصفحة وأزرارها HTML عادياً، فتُحمَّل الصفحة وتبيع حتى دون اللوحة." },
-  { q: "لماذا أضغط النموذج ثلاثي الأبعاد بـ Draco قبل تحميله؟", a: "مخرجات CAD غير المضغوطة أثقل عادة من أن تناسب صفحة ويب، ووقت التنزيل هو حيث تخسر أغلب مواقع البعد الثلاثي زوارها. يضغط Draco الهندسة داخل ملف glTF، فيصل النموذج أبكر ويبدأ المشهد أبكر." },
-  { q: "كيف يعمل النقر على الأجسام ثلاثية الأبعاد في Three.js؟", a: "بتقنية Raycasting. ترسل فئة Raycaster شعاعاً من الكاميرا عبر موضع المؤشر وتبلغ عن الأجسام التي يتقاطع معها، فيختار النقر جزءاً أو يفتح تفاصيله أو يبدل مادته." },
-  { q: "ما الذي يبقي صفحة Three.js سريعة على الهاتف؟", a: "التحميل الكسول للوحة، وتحديد نسبة البكسل، وإيقاف التصيير خارج الشاشة، وتحرير الهندسات والمواد والأنسجة عند إزالة المكوّن. تخطي التحرير يسرّب ذاكرة GPU حتى تتباطأ علامة التبويب." },
+  { q: "هل أحتاج نموذجاً ثلاثي الأبعاد جاهزاً قبل البدء؟", a: "نعم، ملف glTF بصيغة glb هو نقطة البداية. يمكن توليده أو تصميمه بأدوات نمذجة، والمهم أن تكون أجزاء المنتج مسماة بوضوح لأن المستويات التالية تخاطب كل جزء باسمه." },
+  { q: "لماذا لا يظهر النموذج في منتصف الشاشة؟", a: "لأن الكاميرا غالباً على مسافة ثابتة لا تناسب مقياس الملف. احسب صندوق الإحاطة بعد التحميل واشتقق مسافة الكاميرا من حجم النموذج وزاوية الرؤية كما في كود هذا المقال." },
+  { q: "هل يعمل التدوير على الهاتف؟", a: "نعم، OrbitControls يدعم اللمس أصلاً: إصبع واحد للتدوير وإصبعان للتقريب. ضع حدوداً للمسافة والزاوية حتى لا يضيع الزائر تحت الأرضية أو داخل المنتج." },
+  { q: "ماذا يحدث إن فشل تحميل النموذج؟", a: "يبقى البوستر ونص الصفحة وأزرارها تعمل كالمعتاد، مع رسالة قصيرة تشرح أن العرض ثلاثي الأبعاد غير متاح حالياً. الصفحة يجب أن تبيع دون المشهد أيضاً." },
 ]} />
 
 ## المصادر
 
 - [دليل Three.js: تحميل نماذج glTF](https://threejs.org/manual/#en/load-gltf)
-- [توثيق Three.js: Raycaster](https://threejs.org/docs/#api/en/core/Raycaster)
-- [توثيق Three.js](https://threejs.org/docs/)
-- [glTF Transform](https://gltf-transform.dev/)
-- [Khronos: KTX 2.0](https://www.khronos.org/news/press/khronos-ktx-2-0-textures-enable-compact-visually-rich-gltf-3d-assets)
-- [MDN: prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)
+- [توثيق Three.js: OrbitControls](https://threejs.org/docs/#examples/en/controls/OrbitControls)
+- [توثيق Three.js: Box3](https://threejs.org/docs/#api/en/math/Box3)
+- [MDN: IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)
 
-<CTA
-  topic="المواقع التفاعلية ثلاثية الأبعاد"
-  serviceSlug="interactive-3d-websites"
-  serviceLabel="تطوير مواقع تفاعلية ثلاثية الأبعاد"
-  title="تريد قسماً تفاعلياً ثلاثي الأبعاد لا يبطئ موقعك؟"
-  description="أرسل لي منتجك أو مشروعك على واتساب، وسأقول لك بصراحة إن كان البعد الثلاثي سيساعده على البيع، وما الذي يتطلبه بناؤه."
-/>
+الخطوة التالية أن يغير الزائر قماش الكرسي وخشبه بنفسه، وهذا موضوع [المستوى الثاني: مخصص الخامات](/ar/blog/three-js-product-material-customizer). وإن أردت عارضاً كهذا لمنتجك مبنياً لك، انظر صفحة [تطوير المواقع التفاعلية ثلاثية الأبعاد](/ar/services/interactive-3d-websites).

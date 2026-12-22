@@ -1,0 +1,104 @@
+---
+title: "Three.js in Production: glTF Compression, Adaptive Quality, and Fallbacks"
+description: "Level 5 of the chair series: measure the model, choose Draco, Meshopt or KTX2 by where the weight sits, adapt quality on weak phones, and ship a fallback."
+lang: "en"
+translationKey: "three-js-gltf-compression-production"
+date: "2026-12-22"
+updated: "2026-12-22"
+author: "Hamed Mohamed"
+tags: ["threejs", "gltf", "performance", "webgl"]
+coverImage: "/three-demo/chair-poster.png"
+published: true
+featured: false
+summary: "The production level of the chair configurator: real compression numbers measured on the chair model itself, adaptive quality, disposal, and a WebGL fallback."
+---
+
+This is level 5, the last level of the chair series. The configurator from [level 4](/en/blog/three-js-shareable-product-state) works. Now the store asks the only question left: will it load fast on a mid-range phone, and what happens when WebGL fails? This level answers with measurements from the chair model itself, not from a benchmark someone else ran. The model was generated locally for this series, so every number below is reproducible and no client asset is exposed.
+
+<ChairDemo stage={5} />
+
+## Measure Before You Compress
+
+Compression tools compress different parts of the file, so the first step is finding where the weight sits. Run `inspect` before choosing and `validate` after, every time:
+
+```bash
+npx @gltf-transform/cli inspect chair.glb
+npx @gltf-transform/cli validate chair-meshopt.glb
+```
+
+The chair has five named parts, 30,288 triangles, and two 1024 by 1024 procedural textures. Inspection showed the textures are only about 19 KB of PNG in total. Almost the whole file is geometry. That one fact decides the tool.
+
+## The Numbers on This Chair
+
+Measured on 22 December 2026 with the glTF Transform CLI:
+
+| Variant | File size | Against raw |
+|---|---|---|
+| Raw glTF | 927 KB | baseline |
+| Draco | 76 KB | 92% smaller |
+| Meshopt | 159 KB | 83% smaller |
+| KTX2 textures alone | 968 KB | 4% larger |
+| Meshopt plus KTX2 | 201 KB | 78% smaller |
+
+KTX2 alone made the file bigger, and that is the honest lesson: KTX2 compresses textures, and this chair barely has texture weight. Its value is elsewhere. A 1024 by 1024 PNG decodes to about 5.3 MB in GPU memory with mipmaps, so two of them cost roughly 10.6 MB on the phone. KTX2 stays compressed on the GPU. When textures dominate the file, that trade wins. Here geometry dominates, so geometry compression wins.
+
+## Why This Demo Ships Meshopt
+
+Draco is smaller, 76 KB against 159 KB. The demo still ships Meshopt, for two production reasons. The Meshopt decoder ships inside the JavaScript bundle, so there are no decoder files to host and no decoder path to get wrong in production. And Meshopt decodes faster, which matters more than the last kilobytes on a phone CPU. If download size were the only metric, Draco would win. It rarely is.
+
+```ts
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+
+const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
+```
+
+A Meshopt file without that line fails to load. The wiring belongs in the code, not in a comment.
+
+## Adaptive Quality, Not One Setting for Every Phone
+
+Weak devices should get a simpler scene, not a slower page:
+
+- **Pixel ratio by tier.** Cap at 2 normally, 1.25 on small screens, and drop to 1 when frame times stay high. The quality switch in the demo above does exactly this.
+- **Shadows off first.** They are the most expensive pixels and the least missed.
+- **Pause off-screen.** An `IntersectionObserver` stops the render loop when the section leaves the viewport.
+- **Respect `prefers-reduced-motion`.** No damping, no auto-rotation.
+- **Dispose on unmount.** Geometries, materials and textures hold GPU memory until released. A page that swaps models without disposal leaks until the tab slows down.
+
+## The Fallback Is Part of the Product
+
+WebGL can be unavailable or lose its context on a real phone. The demo creates the renderer before downloading the model, tries plainer context attributes when a GPU rejects the first set, retries the model download three times, and shows a stage code if it still fails. If the context is lost mid-session, the poster returns and the article keeps selling. A frozen canvas with no explanation reads as a broken site.
+
+I am not publishing a frame rate here. The available test browser renders on CPU, so its frame times say nothing about a visitor phone. Frame budgets belong on a real mid-range Android device with the model the client actually ships. Anyone quoting an FPS number without naming the device, the model and the method is guessing.
+
+## Production Acceptance Checklist
+
+- Page text and buttons work before the model loads.
+- Nothing 3D downloads before the visitor asks for it.
+- Selection works by tap, list and keyboard, with a text result for screen readers.
+- The shared link restores fabric, wood and part.
+- The scene pauses off-screen and disposes on unmount.
+- The poster fallback carries the page if WebGL fails.
+
+That checklist is the same standard behind my [interactive 3D website development](/en/services/interactive-3d-websites) work. Start again from [level 1](/en/blog/how-to-build-interactive-3d-website-three-js) if you landed here first.
+
+## Frequently Asked Questions
+
+### Draco or Meshopt for a product model?
+
+Measure first. Draco usually wins on download size, Meshopt on decode speed and simpler hosting because its decoder ships in JavaScript. For this chair, Meshopt at 159 KB was the production choice.
+
+### Why did KTX2 make the file bigger?
+
+Because the chair textures are only about 19 KB of PNG while geometry is most of the 927 KB. KTX2 compresses textures and saves GPU memory, so it earns its place when textures dominate, not here.
+
+### What keeps the page fast around the canvas?
+
+Lazy loading after a click, a reserved aspect ratio, capped pixel ratio, pausing off-screen, and disposal on unmount. The article around the demo stays plain HTML.
+
+## Sources
+
+- [glTF Transform](https://gltf-transform.dev/)
+- [Three.js manual: loading glTF models](https://threejs.org/manual/#en/load-gltf)
+- [Khronos: KTX 2.0 textures for glTF](https://www.khronos.org/news/press/khronos-ktx-2-0-textures-enable-compact-visually-rich-gltf-3d-assets)
+- [MDN: prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)

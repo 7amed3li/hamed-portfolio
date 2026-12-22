@@ -1,0 +1,136 @@
+---
+title: "Three.js Product Material Customizer: Fabric and Wood Buttons"
+description: "Level 2 of the chair configurator: PBR materials, an environment map, tone mapping, and HTML buttons that swap three fabrics and three wood finishes."
+lang: "en"
+translationKey: "three-js-product-material-customizer"
+date: "2026-12-22"
+updated: "2026-12-22"
+author: "Hamed Mohamed"
+tags: ["threejs", "product-configurator", "pbr", "tutorial"]
+coverImage: "/three-demo/chair-poster.png"
+published: true
+featured: false
+summary: "Add a material customizer to the Level 1 chair viewer: cloned PBR materials per part, environment lighting, ACES tone mapping, and plain HTML option buttons."
+---
+
+Level 1 put a chair on the page that shoppers can turn. A furniture shopper's next question is always about material: does it come in the green fabric, and what does the darker wood look like against it? This level answers that with buttons, not with more photos.
+
+The chair model was generated locally for this series. It is not a client asset, and the fabric and finish names below are demo options, not a real store catalog.
+
+<ChairDemo stage={2} />
+
+Pick a fabric, then a wood finish. The chair updates in place, the camera stays where you left it, and the buttons are ordinary HTML you could style, translate, or read with a screen reader. That last part is the architecture: state lives in the page, the scene only renders it.
+
+New here? Start with [Level 1, the basic product viewer](/en/blog/how-to-build-interactive-3d-website-three-js). This article adds only the customizer layer on top of it.
+
+## Why the chair looked flat
+
+The model's materials are PBR, physically based rendering. A PBR surface describes how rough or smooth it is and whether it behaves like metal or cloth, and the renderer works out the light from those numbers. The catch: smooth surfaces show reflections of their surroundings, so with no surroundings defined, they reflect nothing and read as flat or black.
+
+Two settings fix the look before any button exists:
+
+- **An environment map.** `RoomEnvironment` plus `PMREMGenerator` gives the scene a small virtual room to reflect. No HDR file to host, and fabric weave and wood sheen suddenly have something to respond to. Level 1 already wired this in; this level is where it pays off.
+- **Tone mapping.** `renderer.toneMapping = THREE.ACESFilmicToneMapping` rolls bright highlights off the way a camera does instead of clipping them to white. ACES also darkens saturated colors a little, so if the green fabric looks muted, raise `toneMappingExposure` slightly before you start repainting materials.
+
+One directional light on top of the environment gives the chair direction and a soft shadow. The environment does the fill work. That combination is the whole lighting rig; a product viewer does not need more.
+
+## Clone the material per part
+
+Exporters love sharing. The seat, backrest, and armrests often arrive pointing at one shared fabric material, because in the source file they were the same cloth. Change that material's color and every part changes together, including any part you meant to keep separate. So the first move after load is to walk the model, find the parts by name, and give each one its own cloned material:
+
+```ts
+const parts = new Map<string, THREE.MeshStandardMaterial>();
+
+gltf.scene.traverse((obj) => {
+  if (!(obj instanceof THREE.Mesh)) return;
+  const material = (obj.material as THREE.MeshStandardMaterial).clone();
+  obj.material = material;
+  parts.set(obj.name, material);
+});
+```
+
+Now `parts.get("seat")` and `parts.get("legs")` are independent. Cloning is cheap, a handful of materials, and it is what makes per-part options possible at all.
+
+## The options, as data
+
+Define the choices once, as plain data the buttons and the scene both read. Three fabrics, three wood finishes:
+
+```ts
+const FABRICS = {
+  sand: { label: "Sand weave", color: 0xcbb59a, roughness: 0.95 },
+  forest: { label: "Forest green", color: 0x3f5d4c, roughness: 0.9 },
+  slate: { label: "Slate blue", color: 0x4a5a6a, roughness: 0.92 },
+} as const;
+
+const WOODS = {
+  oak: { label: "Natural oak", color: 0xb08954, roughness: 0.55 },
+  walnut: { label: "Walnut", color: 0x6b4a2f, roughness: 0.45 },
+  ebony: { label: "Ebonized", color: 0x2e2622, roughness: 0.35 },
+} as const;
+
+type FabricKey = keyof typeof FABRICS;
+type WoodKey = keyof typeof WOODS;
+
+function applyFabric(key: FabricKey) {
+  for (const name of ["seat", "backrest", "armrests"]) {
+    const material = parts.get(name);
+    if (!material) continue;
+    material.color.setHex(FABRICS[key].color);
+    material.roughness = FABRICS[key].roughness;
+  }
+}
+
+function applyWood(key: WoodKey) {
+  for (const name of ["legs", "frame"]) {
+    const material = parts.get(name);
+    if (!material) continue;
+    material.color.setHex(WOODS[key].color);
+    material.roughness = WOODS[key].roughness;
+  }
+}
+```
+
+Notice roughness changes with the option, not just color. Ebonized wood is smoother and catches a sharper highlight than natural oak; pretending finish is only a color is why cheap configurators look like paint buckets. When real fabric textures enter the picture, the same functions swap `material.map` and set `material.needsUpdate = true`, and nothing else in the design moves.
+
+## Buttons are HTML, on purpose
+
+```tsx
+<div role="group" aria-label="Fabric">
+  {Object.entries(FABRICS).map(([key, option]) => (
+    <button
+      key={key}
+      aria-pressed={fabric === key}
+      onClick={() => { setFabric(key as FabricKey); applyFabric(key as FabricKey); }}
+    >
+      {option.label}
+    </button>
+  ))}
+</div>
+```
+
+The wood group is the same shape. Buttons in HTML are focusable, translatable, and announced correctly for free. Drawing the option picker inside the canvas would mean rebuilding all of that by hand, badly. Keep the canvas for the chair and the page for the choices.
+
+## The practitioner mistake at this level
+
+Mutating the shared material. The demo works, the first fabric click recolors the whole chair including the wooden legs, and the bug report says the customizer is broken. It is not broken; the model simply arrived with shared materials, which is normal and correct in the source file. Clone per part right after load, before any option code runs, and the entire class of bug disappears.
+
+The runner-up mistake is judging colors with tone mapping off, then shipping with it on. Decide the tone mapping and exposure first, then tune option colors under those exact settings.
+
+## Next level
+
+The shopper can now dress the chair. Next they will want to ask about a specific part, so [Level 3 adds tap-to-select parts with raycasting](/en/blog/three-js-raycasting-select-parts), plus the keyboard and screen reader path that makes selection honest.
+
+## Frequently Asked Questions
+
+<FaqAccordion items={[
+  { q: "Why does my model look black or flat in Three.js?", a: "Usually because its PBR materials have no environment to reflect. Add scene.environment from RoomEnvironment and PMREMGenerator, then check tone mapping before touching material colors." },
+  { q: "Why did changing one part recolor the whole product?", a: "The exporter shared one material across those parts. Clone the material for each mesh after loading so every part can change independently." },
+  { q: "Should the option buttons live inside the canvas?", a: "No. HTML buttons are focusable, translatable, and screen reader friendly for free. Let the page own the choices and the canvas render the result." },
+]} />
+
+## Sources
+
+- [Three.js manual: materials](https://threejs.org/manual/#en/materials)
+- [Three.js documentation: MeshStandardMaterial](https://threejs.org/docs/#api/en/materials/MeshStandardMaterial)
+- [Three.js documentation: RoomEnvironment](https://threejs.org/docs/#examples/en/environments/RoomEnvironment)
+- [Khronos glTF PBR materials](https://www.khronos.org/gltf/pbr)

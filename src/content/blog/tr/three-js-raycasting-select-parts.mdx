@@ -1,0 +1,143 @@
+---
+title: "Three.js Raycasting ile Parça Seçimi: Dokunma, Liste ve Klavye"
+description: "Koltuğun parçalarını raycasting ile seçme, dokunmayı sürüklemeden ayırma, açıklama noktaları ve klavye ile ekran okuyucuya uygun HTML liste."
+lang: "tr"
+translationKey: "three-js-raycasting-select-parts"
+date: "2026-12-22"
+updated: "2026-12-22"
+author: "Hamed Mohamed"
+tags: ["threejs", "raycasting", "accessibility", "tutorial"]
+coverImage: "/three-demo/chair-poster.png"
+published: true
+featured: false
+summary: "Seviye 3: raycast ile parça seçimi, dokunma ve sürükleme ayrımı, açıklama noktaları, HTML liste, klavye ve ekran okuyucu desteği, kamerayı parçaya taşıma."
+---
+
+[Seviye 2](/tr/blog/three-js-product-material-customizer) koltuğun kumaşını ve ahşabını değiştirmeyi sağladı. Şimdi ziyaretçi kolçağa dokunup onun ne olduğunu, sırt minderinin çıkarılıp çıkarılmadığını öğrenmek istiyor. Bu yazı parçaları seçilebilir yapıyor ve seçimi yalnızca fareye bırakmıyor: dokunma, klavye ve ekran okuyucu aynı sonuca varıyor.
+
+Koltuk modeli bu seri için yerel olarak üretildi, bir müşterinin varlığı değil. Parça adları ve açıklamalar da örnek içerik.
+
+## Önce Sonucu Görün
+
+Koltuğun bir parçasına dokunun ya da altındaki listeden seçin. Kamera seçilen parçaya yaklaşır, açıklama hem görselde hem metinde belirir.
+
+<ChairDemo stage={3} />
+
+## Raycast: Ekrandaki Noktadan Parçaya
+
+Raycasting, kameradan işaretçinin olduğu noktaya hayali bir ışın gönderip hangi nesneye çarptığını bulmaktır. İşaretçi konumu önce ekran koordinatından normalize edilmiş koordinata çevrilir, sonra ışın yalnızca seçilebilir parçalarla sınanır:
+
+```ts
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+
+function pickAt(clientX: number, clientY: number) {
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hit = raycaster.intersectObjects(selectableParts, false)[0];
+  return hit ? hit.object.name : null;
+}
+```
+
+Tüm sahne grafiğine değil, seçilebilir kısa listeye ışın göndermek önemli. Zemin, gölge düzlemi ya da dekor parçaları listede yoksa yanlışlıkla seçilemezler ve sınama ucuz kalır.
+
+## Dokunmayı Sürüklemeden Ayırmak
+
+Canvas üzerinde parmak hareketi iki anlama gelir: koltuğu döndürmek ya da bir parçaya dokunmak. İkisini ayırmazsanız her döndürme bir seçim tetikler, ziyaretçi de ne olduğunu anlamaz. Ayrım iki ölçüyle yapılır: parmağın ne kadar yol aldığı ve ne kadar süre kaldığı.
+
+```ts
+let downX = 0, downY = 0, downAt = 0;
+
+canvas.addEventListener("pointerdown", (event) => {
+  downX = event.clientX;
+  downY = event.clientY;
+  downAt = performance.now();
+});
+
+canvas.addEventListener("pointerup", (event) => {
+  const moved = Math.hypot(event.clientX - downX, event.clientY - downY);
+  const held = performance.now() - downAt;
+  if (moved > 6 || held > 400) return; // sürükleme, dokunma değil
+  selectPart(pickAt(event.clientX, event.clientY));
+});
+```
+
+Altı piksellik pay, parmağın doğal titremesini dokunma sayar. Dört yüz milisaniyeden uzun basış ise döndürme niyeti olarak yorumlanır.
+
+## Açıklama Noktaları
+
+Parçaların üzerinde duran küçük noktalar, ziyaretçiye neyin seçilebileceğini gösterir. Nokta üç boyutlu bir konuma bağlıdır ama HTML olarak çizilir; her karede konum üç boyuttan ekrana yansıtılır:
+
+```ts
+function placeHotspot(part: THREE.Object3D, element: HTMLElement) {
+  const center = new THREE.Box3().setFromObject(part).getCenter(new THREE.Vector3());
+  const projected = center.project(camera);
+  const x = (projected.x * 0.5 + 0.5) * canvas.clientWidth;
+  const y = (-projected.y * 0.5 + 0.5) * canvas.clientHeight;
+  element.style.transform = `translate(${x}px, ${y}px)`;
+  element.hidden = projected.z > 1; // kameranın arkasında
+}
+```
+
+Noktanın kendisi de düğme olmalı. Böylece açıklama noktası yalnızca görsel işaret değil, klavyeyle ulaşılabilen gerçek bir kontrol olur.
+
+## HTML Liste, Klavye ve Ekran Okuyucu
+
+Canvas seçimi tek başına erişilebilir değildir. Aynı parçalar sayfada bir düğme listesi olarak da durur ve iki yol da aynı `selectPart` fonksiyonunu çağırır:
+
+```tsx
+<ul>
+  {PARTS.map((part) => (
+    <li key={part.id}>
+      <button aria-pressed={selected === part.id} onClick={() => selectPart(part.id)}>
+        {part.label}
+      </button>
+    </li>
+  ))}
+</ul>
+<p aria-live="polite">{selected ? PARTS.find((p) => p.id === selected)?.description : ""}</p>
+```
+
+Liste düğmeleri doğal sırayla Tab ile gezilir, Enter ve boşlukla seçilir. `aria-live` satırı seçilen parçanın açıklamasını ekran okuyucuya duyurur. Canvas tarafında seçim yapan ziyaretçi de aynı duyuruyu alır, çünkü durum tek yerde tutulur.
+
+## Kamerayı Seçilen Parçaya Taşımak
+
+Seçim yapıldığında kamera parçaya yumuşakça yaklaşır. Hedef, parçanın sınırlayıcı kutusunun merkezidir; kamera o merkeze, kutunun boyutuna göre hesaplanan mesafeden bakar:
+
+```ts
+function focusPart(part: THREE.Object3D) {
+  const box = new THREE.Box3().setFromObject(part);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3()).length();
+  const direction = camera.position.clone().sub(controls.target).normalize();
+  const targetPosition = center.clone().add(direction.multiplyScalar(size * 2.2));
+  animateCamera(targetPosition, center); // konum ve hedef birlikte, kısa sürede
+}
+```
+
+`animateCamera` konum ile `controls.target` değerini aynı anda, kısa bir sürede ara değerlerle taşır. Yalnızca kamerayı taşımak bakış yönünü bozar, yalnızca hedefi taşımak da koltuğu kadrajdan kaçırır. Hareket azaltma tercihi olan ziyaretçide bu geçiş animasyonsuz, tek adımda yapılır.
+
+## Uygulayıcı Hatası: Seçimi Hover'a Bağlamak
+
+Masaüstünde rahat görünen desen, parçayı fare üzerine gelince vurgulayıp tıklamayla seçmektir. Dokunmatik ekranda hover yoktur; ilk dokunma hem vurguyu hem seçimi aynı anda tetikler, ziyaretçi neyi seçtiğini göremeden seçim yapılmış olur. Klavye kullanıcısı için de hover karşılığı yoktur. Çözüm bu yazıdaki gibi seçimi dokunma ve düğmeye bağlamak, hover'ı yalnızca imleç biçimi gibi zararsız bir ipucuna indirmek. Ayrıca her `pointermove` olayında raycast yapmak zayıf cihazlarda kare süresini yer; gerekiyorsa sınamayı kare başına birle sınırlayın.
+
+## Sonraki Adım
+
+Parça seçimi hazır. Şimdi ziyaretçinin yaptığı seçimi bağlantıyla paylaşılabilir hâle getirelim: [seviye 4, paylaşılabilir ürün durumu](/tr/blog/three-js-shareable-product-state). Bir önceki adım için [seviye 2, malzeme özelleştirme](/tr/blog/three-js-product-material-customizer) burada.
+
+## Sık Sorulan Sorular
+
+<FaqAccordion items={[
+  { q: "Raycasting tam olarak ne yapar?", a: "Kameradan işaretçi konumuna bir ışın gönderir ve ışının çarptığı nesneleri mesafe sırasıyla döndürür. İlk çarpan nesne, ziyaretçinin dokunduğu parçadır." },
+  { q: "Döndürürken yanlışlıkla parça seçiliyor, neden?", a: "Dokunma ile sürükleme ayrılmamış demektir. Parmağın aldığı yol ve basılı kalma süresi ölçülürse döndürme hareketi seçim tetiklemez." },
+  { q: "Ekran okuyucu kullanıcısı parçaları nasıl seçer?", a: "Sayfadaki HTML düğme listesinden. Liste ile canvas aynı seçim fonksiyonunu çağırır ve açıklama aria-live satırıyla duyurulur." },
+]} />
+
+## Kaynaklar
+
+- [Three.js belgeleri: Raycaster](https://threejs.org/docs/#api/en/core/Raycaster)
+- [MDN: Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events)
+- [MDN: aria-live](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-live)
+- [WAI: klavye erişimi](https://www.w3.org/WAI/fundamentals/accessibility-principles/)

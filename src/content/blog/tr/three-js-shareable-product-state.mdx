@@ -1,0 +1,142 @@
+---
+title: "Three.js ile Paylaşılabilir Ürün Durumu: Bağlantıda Kumaş, Ahşap, Parça"
+description: "Koltuk seçimini tek durum nesnesinde toplayıp fabric, wood ve part parametreleriyle paylaşılabilir bağlantıya, özet metnine ve ürün verisinden gelen fiyata bağlama."
+lang: "tr"
+translationKey: "three-js-shareable-product-state"
+date: "2026-12-22"
+updated: "2026-12-22"
+author: "Hamed Mohamed"
+tags: ["threejs", "product-configurator", "url-state", "tutorial"]
+coverImage: "/three-demo/chair-poster.png"
+published: true
+featured: false
+summary: "Seviye 4: tek durum nesnesi, parametreli paylaşılabilir bağlantı, seçim özeti, ürün verisinden fiyat ve gerçek mağaza numarası olmadan WhatsApp paylaşımı."
+---
+
+[Seviye 3](/tr/blog/three-js-raycasting-select-parts) parçaları seçilebilir yaptı. Şimdi gerçek hayatta en sık istenen davranış geliyor: ziyaretçi koltuğu yeşil kadife ve ceviz ayakla kuruyor, sonra bu hâli eşine ya da mağazaya göndermek istiyor. Ekran görüntüsü göndermek zorunda kalmamalı. Seçim, bağlantının içinde taşınmalı.
+
+Koltuk modeli bu seri için yerel olarak üretildi, bir müşterinin varlığı değil. Aşağıdaki paylaşım da gerçek bir mağaza numarası içermiyor; bunu özellikle belirtiyorum çünkü örnek kodda numara görmek, onu gerçek sanıp kopyalama riskini doğurur.
+
+## Önce Sonucu Görün
+
+Kumaşı, ahşabı ve parçayı değiştirin, sonra bağlantıyı kopyalayıp yeni sekmede açın. Koltuk aynı hâliyle açılır, özet satırı da seçiminizi yazar.
+
+<ChairDemo stage={4} />
+
+## Tek Durum, Tek Doğru Kaynak
+
+Paylaşılabilir olmanın şartı, seçimin tek bir nesnede durmasıdır. Sahne de düğmeler de özet de bağlantı da bu nesneyi okur:
+
+```ts
+type ChairState = {
+  fabric: string;
+  wood: string;
+  part: string | null;
+};
+
+const state: ChairState = { fabric: "keten-bej", wood: "dogal-mese", part: null };
+
+function setState(patch: Partial<ChairState>) {
+  Object.assign(state, patch);
+  applyOption(fabricParts, FABRICS.find((f) => f.id === state.fabric)!);
+  applyOption(woodParts, WOODS.find((w) => w.id === state.wood)!);
+  renderSummary();
+  syncUrl();
+}
+```
+
+Her değişiklik aynı kapıdan geçer. Düğme de canvas seçimi de bağlantıdan gelen ilk değer de `setState` çağırır. Böylece sahne ile arayüzün birbirinden habersiz kalması mümkün olmaz.
+
+## Bağlantı Parametreleri: fabric, wood, part
+
+Durum, adres çubuğuna üç parametre olarak yazılır. Sayfa yenilenmeden güncellenir, ziyaretçinin geri düğmesi de kirlenmez:
+
+```ts
+function syncUrl() {
+  const params = new URLSearchParams({ fabric: state.fabric, wood: state.wood });
+  if (state.part) params.set("part", state.part);
+  history.replaceState(null, "", `?${params.toString()}`);
+}
+
+function readUrl() {
+  const params = new URLSearchParams(location.search);
+  const fabric = FABRICS.some((f) => f.id === params.get("fabric")) ? params.get("fabric")! : state.fabric;
+  const wood = WOODS.some((w) => w.id === params.get("wood")) ? params.get("wood")! : state.wood;
+  const part = PARTS.some((p) => p.id === params.get("part")) ? params.get("part") : null;
+  setState({ fabric, wood, part });
+}
+```
+
+Bağlantıdan gelen değer asla olduğu gibi kabul edilmez. Tanınmayan bir kumaş adı varsayılana düşer; böylece bozuk ya da elle değiştirilmiş bir bağlantı sayfayı kırmaz, yalnızca varsayılan koltuğu açar.
+
+## Seçim Özeti
+
+Özet, durumun insan dilindeki hâlidir. Hem sayfada görünür hem paylaşım metnine girer:
+
+```ts
+function summaryText() {
+  const fabric = FABRICS.find((f) => f.id === state.fabric)?.label;
+  const wood = WOODS.find((w) => w.id === state.wood)?.label;
+  const part = PARTS.find((p) => p.id === state.part)?.label;
+  return part
+    ? `Koltuk: ${fabric} kumaş, ${wood} ahşap. İncelenen parça: ${part}.`
+    : `Koltuk: ${fabric} kumaş, ${wood} ahşap.`;
+}
+```
+
+Özet tek fonksiyondan üretildiği için sayfadaki metin ile paylaşılan metin birbirinden ayrışamaz.
+
+## Fiyat Ürün Verisinden Gelir
+
+Fiyat bu bileşenin içinde yazılmaz. Ürün verisi nereden geliyorsa, mağaza kataloğu ya da ürün sayfasının kendi verisi, fiyat oradan okunur ve para birimiyle birlikte biçimlendirilir:
+
+```ts
+type Product = { priceMinor: number; currency: string };
+
+function priceText(product: Product | null) {
+  if (!product) return "Fiyat mağazadan teyit edilir";
+  return new Intl.NumberFormat("tr-TR", {
+    style: "currency",
+    currency: product.currency,
+  }).format(product.priceMinor / 100);
+}
+```
+
+Bu örnekte gerçek bir ürün olmadığı için gösterilecek gerçek bir fiyat da yok; veri gelmezse özet bunu açıkça söyler. Seçeneğe göre fiyat farkı varsa o fark da ürün verisinin içinde tanımlanır, görüntüleyici farkı kendi kendine uydurmaz.
+
+## WhatsApp ile Paylaşma, Numarasız
+
+Paylaşım düğmesi, özeti ve bağlantıyı WhatsApp paylaşım adresine verir. Adreste telefon numarası yoktur; mesajın kime gideceğini ziyaretçi kendi WhatsApp'ında seçer:
+
+```ts
+function shareOnWhatsApp() {
+  const text = `${summaryText()} ${location.href}`;
+  const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+  window.open(url, "_blank", "noopener");
+}
+```
+
+Tekrar edeyim: bu örnekte gerçek bir mağaza numarası yok ve paylaşım bir mağazaya değil, ziyaretçinin seçtiği sohbete gider. Gerçek bir mağaza kendi numarasına mesaj almak isterse numara mağaza verisinden gelmeli, kodun içine gömülmemeli; numara değiştiğinde kod değil veri güncellenir.
+
+## Uygulayıcı Hatası: Dağınık Durum ve Sabit Fiyat
+
+İki hata bu seviyede pahalıya patlar. Birincisi durumun dağılması: kumaş bir değişkende, seçili düğme sınıf adında, parça sahnenin içinde, bağlantı da hiç yok. Her parça kendi doğrusunu söyler, biri güncellenince diğeri eski kalır ve paylaşılan bağlantı yanlış koltuğu açar. İkincisi fiyatın bileşene sabit yazılması. Mağaza fiyatı değiştirir, ürün sayfası güncellenir ama görüntüleyicinin içindeki eski sayı kalır; ziyaretçi iki farklı fiyat görür. Çözüm ikisinde de aynı: durum tek nesnede, fiyat ürün verisinde, geri kalan her şey bunlardan türetilir.
+
+## Sonraki Adım
+
+Serinin beşinci seviyesi ölçülen performans sayılarına ayrıldı: model sıkıştırma ve kalite ayarları, gerçek ölçümler hazır olmadan yayınlanmayacak. Harita ve önceki seviyeler [ana makalede](/tr/blog/how-to-build-interactive-3d-website-three-js), parça seçiminin ayrıntısı [seviye 3 yazısında](/tr/blog/three-js-raycasting-select-parts).
+
+## Sık Sorulan Sorular
+
+<FaqAccordion items={[
+  { q: "Bağlantıdaki parametreler elle değiştirilirse ne olur?", a: "Değerler bilinen seçenek listesiyle doğrulanır. Tanınmayan kumaş, ahşap ya da parça varsayılana düşer, sayfa kırılmaz." },
+  { q: "Fiyat neden kodun içinde değil?", a: "Fiyat mağazanın verisidir ve değişir. Görüntüleyici fiyatı ürün verisinden okursa ürün sayfası ile özet her zaman aynı sayıyı gösterir." },
+  { q: "WhatsApp paylaşımı mağazaya mı gidiyor?", a: "Bu örnekte hayır. Adreste gerçek bir mağaza numarası yok; ziyaretçi mesajı kendi seçtiği sohbete gönderir." },
+]} />
+
+## Kaynaklar
+
+- [MDN: URLSearchParams](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams)
+- [MDN: History.replaceState](https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState)
+- [MDN: Intl.NumberFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat)
+- [WhatsApp: paylaşım bağlantıları](https://faq.whatsapp.com/5913398998672934)

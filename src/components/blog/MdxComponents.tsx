@@ -6,6 +6,7 @@ import { CodeBlock } from './CodeBlock'
 import { CTA } from './CTA'
 import FaqAccordion from '@/components/FaqAccordion'
 import ThreeDemo from './ThreeDemo'
+import ChairDemo from './ChairDemo'
 import { breakLongToken, inlineCodeChipClassName } from '@/components/ui/codeText'
 
 const getMDXComponent = (code: string) => {
@@ -128,11 +129,13 @@ export function MDXContent({ code, lang = 'en' }: MDXProps) {
   const mdxComponents = useMemo(() => {
     const CustomCTA = (props: Record<string, unknown>) => <CTA lang={lang} {...props} />;
     const CustomThreeDemo = () => <ThreeDemo lang={lang} />;
+    const CustomChairDemo = (props: { stage?: 1 | 2 | 3 | 4 | 5 }) => <ChairDemo lang={lang} stage={props.stage ?? 1} />;
     
     return {
       ...components,
       CTA: CustomCTA,
-      ThreeDemo: CustomThreeDemo
+      ThreeDemo: CustomThreeDemo,
+      ChairDemo: CustomChairDemo
     };
   }, [lang]);
   

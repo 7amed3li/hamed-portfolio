@@ -1,0 +1,136 @@
+---
+title: "Three.js ile Ürün Malzemesi Özelleştirme: Kumaş ve Ahşap Değiştirme"
+description: "Koltuk görüntüleyicisine PBR malzemeler, ortam ışığı ve HTML düğmeleriyle üç kumaş ve üç ahşap kaplama seçeneği ekleme."
+lang: "tr"
+translationKey: "three-js-product-material-customizer"
+date: "2026-12-22"
+updated: "2026-12-22"
+author: "Hamed Mohamed"
+tags: ["threejs", "product-configurator", "pbr", "tutorial"]
+coverImage: "/three-demo/chair-poster.png"
+published: true
+featured: false
+summary: "Seviye 2: ortam ışığı ve tone mapping ile doğru görünen PBR malzemeler, her parçaya ayrı malzeme kopyası ve HTML düğmeleriyle kumaş ve ahşap değiştirme."
+---
+
+[Seviye 1](/tr/blog/how-to-build-interactive-3d-website-three-js) koltuğu sayfaya koyup döndürmeyi sağladı. Mağazadaki asıl soru ise genelde şu: bu koltuk yeşil kadifeyle nasıl durur, ayağı ceviz olursa ne değişir? Bu yazı görüntüleyiciye o iki kararı ekliyor. Üç kumaş ve üç ahşap kaplama, hepsi sıradan HTML düğmeleriyle seçiliyor.
+
+Koltuk modeli bu seri için yerel olarak üretildi, bir müşterinin varlığı değil. Kumaş ve kaplama adları da örnek seçenekler, gerçek bir mağazanın kataloğu değil.
+
+## Önce Sonucu Görün
+
+Kumaş ve ahşap düğmelerine basın. Koltuğun gövdesi ile ayakları birbirinden bağımsız değişir, biri diğerinin rengini sürüklemez.
+
+<ChairDemo stage={2} />
+
+## PBR Nedir, Neden Önemli
+
+PBR, yani fiziksel tabanlı render, malzemenin ışığa gerçek yüzeyler gibi tepki vermesidir. İki ayar çoğu işi görür: `roughness` yüzeyin ne kadar pürüzlü olduğunu, `metalness` ne kadar metal gibi davrandığını söyler. Kumaş pürüzlüdür ve metal değildir; ışığı geniş alana yayar, parlama yapmaz. Cilalı ahşap daha az pürüzlüdür, ışığı daha toplu yansıtır ama o da metal değildir. Bu iki değeri yanlış girerseniz kumaş plastik gibi parlar, ahşap da tebeşir gibi matlaşır. Renk tek başına malzemeyi anlatmaz, bu ikisi anlatır.
+
+## Ortam Işığı ve Tone Mapping
+
+PBR malzemenin yansıtacak bir şeye ihtiyacı var. Tek yönlü ışıkla kumaş düz, ahşap cansız görünür. Çözüm sahneye bir ortam haritası vermek. `RoomEnvironment` harici dosya indirmeden kapalı bir oda ışığı üretir:
+
+```ts
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+```
+
+Tone mapping, sahnenin parlak değerlerini ekranın gösterebileceği aralığa sıkıştırır. ACES bu işi film benzeri bir eğriyle yapar, renkler biraz koyulaşır ama parlak yüzeyler patlamaz. Renkler soluk geliyorsa önce pozlamaya bakın, malzeme renklerini tek tek açmak her seçenekte ayrı dengesizlik yaratır.
+
+## Seçenekleri Veri Olarak Tanımlayın
+
+Kumaş ve kaplama seçenekleri kodun içine dağılmış renkler değil, tek bir veri listesi olmalı. Düğmeler de sahne de aynı listeyi okur:
+
+```ts
+const FABRICS = [
+  { id: "keten-bej", label: "Keten Bej", color: 0xcbb99b, roughness: 0.95 },
+  { id: "kadife-yesil", label: "Kadife Yeşil", color: 0x2f5d50, roughness: 0.85 },
+  { id: "boucle-krem", label: "Bouclé Krem", color: 0xe8e0d0, roughness: 1.0 },
+];
+
+const WOODS = [
+  { id: "dogal-mese", label: "Doğal Meşe", color: 0xb08954, roughness: 0.55 },
+  { id: "koyu-ceviz", label: "Koyu Ceviz", color: 0x5d4030, roughness: 0.45 },
+  { id: "mat-siyah", label: "Mat Siyah", color: 0x232323, roughness: 0.6 },
+];
+```
+
+Gerçek bir mağazada bu liste ürün verisinden gelir, koda yazılmaz. Burada örnek olduğu için sabit duruyor.
+
+## Her Parçaya Ayrı Malzeme Kopyası
+
+Model yüklendikten sonra parçaları adına göre ayırıyoruz. Kritik nokta şu: her parçaya malzemenin kendi kopyasını veriyoruz.
+
+```ts
+const fabricParts: THREE.Mesh[] = [];
+const woodParts: THREE.Mesh[] = [];
+
+gltf.scene.traverse((obj) => {
+  if (!(obj instanceof THREE.Mesh)) return;
+  obj.material = (obj.material as THREE.MeshStandardMaterial).clone();
+  if (obj.name.startsWith("kumas")) fabricParts.push(obj);
+  if (obj.name.startsWith("ahsap")) woodParts.push(obj);
+});
+
+function applyOption(parts: THREE.Mesh[], option: { color: number; roughness: number }) {
+  for (const part of parts) {
+    const material = part.material as THREE.MeshStandardMaterial;
+    material.color.setHex(option.color);
+    material.roughness = option.roughness;
+    material.metalness = 0;
+  }
+}
+```
+
+Parça adlarının modelde anlamlı olması şart. Modeli üreten kişi parçalara `kumas-oturma`, `kumas-sirt`, `ahsap-ayak` gibi adlar vermezse bu ayrımı kod tarafında tahminle yapmak zorunda kalırsınız ve tahmin ilk model güncellemesinde kırılır.
+
+## HTML Düğmeleriyle Seçim
+
+Kontroller canvasın içinde değil, sayfanın HTML tarafında durur. Böylece düğmeler klavyeyle gezilir, ekran okuyucu seçili durumu söyler ve arama motoru seçenek adlarını metin olarak görür:
+
+```tsx
+<div role="group" aria-label="Kumaş">
+  {FABRICS.map((fabric) => (
+    <button
+      key={fabric.id}
+      aria-pressed={selectedFabric === fabric.id}
+      onClick={() => {
+        setSelectedFabric(fabric.id);
+        applyOption(fabricParts, fabric);
+      }}
+    >
+      {fabric.label}
+    </button>
+  ))}
+</div>
+```
+
+Ahşap grubu da aynı desenle çalışır, yalnızca liste ve parça kümesi değişir. `aria-pressed` seçili düğmeyi yardımcı teknolojiye bildirir; görsel vurgu tek başına yeterli değildir.
+
+## Uygulayıcı Hatası: Paylaşılan Malzemeyi Değiştirmek
+
+glTF dosyasında aynı malzemeyi kullanan parçalar, sahnede de aynı malzeme nesnesini paylaşır. Kopyalamadan rengi değiştirirseniz o malzemeyi taşıyan her parça birlikte değişir. Koltukta bu, kumaşı değiştirirken yastığın da, bazen ahşap sanılan bir parçanın da renk değiştirmesi demek. Hata ilk bakışta fark edilmez çünkü her şey tutarlı değişir, ta ki bir parçanın ayrı kalması gereken gün gelene kadar. Yukarıdaki `clone()` satırı bu yüzden var: her parça kendi malzemesine sahip olunca seçimler birbirine karışmaz.
+
+## Sonraki Adım
+
+Koltuk artık özelleştirilebiliyor ama ziyaretçi parçaların ne olduğunu hâlâ tahmin ediyor. [Seviye 3](/tr/blog/three-js-raycasting-select-parts) dokunmayla parça seçimini ve açıklama noktalarını ekliyor. Serinin başına dönmek isterseniz [ana makale ve seviye 1](/tr/blog/how-to-build-interactive-3d-website-three-js) burada.
+
+## Sık Sorulan Sorular
+
+<FaqAccordion items={[
+  { q: "Kumaş neden plastik gibi parlıyor?", a: "Genelde roughness değeri düşük ya da metalness sıfırdan büyük olduğu için. Kumaşta pürüzlülük yüksek, metalness sıfır olmalı; parlama ancak o zaman dağılır." },
+  { q: "Ortam ışığı olmadan PBR çalışır mı?", a: "Çalışır ama yüzeyler yansıtacak bir şey bulamadığı için düz ve cansız görünür. RoomEnvironment harici dosya olmadan ortam haritası verir." },
+  { q: "Seçenekler neden HTML düğmesi, canvas içinde değil?", a: "HTML düğmesi klavye ve ekran okuyucuyla çalışır, seçili durumu aria-pressed ile bildirir ve seçenek adları sayfa metninde durur. Canvas içine çizilen kontrol bunların hiçbirini bedava vermez." },
+]} />
+
+## Kaynaklar
+
+- [Three.js belgeleri: MeshStandardMaterial](https://threejs.org/docs/#api/en/materials/MeshStandardMaterial)
+- [Three.js belgeleri: RoomEnvironment](https://threejs.org/docs/#examples/en/environments/RoomEnvironment)
+- [Three.js kılavuzu: ışıklandırma](https://threejs.org/manual/#en/lights)
+- [Khronos: glTF malzemeleri](https://www.khronos.org/gltf/)

@@ -1,0 +1,128 @@
+---
+title: "Shareable Product State in Three.js: The Configuration Lives in the URL"
+description: "Level 4 of the chair configurator: one state object for fabric, wood, and selected part, synced to the URL with a summary, a data-driven price, and WhatsApp sharing."
+lang: "en"
+translationKey: "three-js-shareable-product-state"
+date: "2026-12-22"
+updated: "2026-12-22"
+author: "Hamed Mohamed"
+tags: ["threejs", "product-configurator", "url-state", "tutorial"]
+coverImage: "/three-demo/chair-poster.png"
+published: true
+featured: false
+summary: "Unify fabric, wood, and part selection into one state object, mirror it into shareable URL parameters, and derive the summary and price from product data."
+---
+
+A shopper has dressed the chair in forest green with walnut legs and tapped the armrest to read about it. Then comes the most human step in furniture shopping: sending it to someone else and asking, what do you think? If the link opens the default chair, the conversation dies and the configuration work is lost.
+
+The chair model was generated locally for this series. It is not a client asset, and the product data below is sample data standing in for a store catalog, not a real offer.
+
+<ChairDemo stage={4} />
+
+Change the fabric or wood, select a part, then look at the address bar. The URL carries the configuration, and copying it into a new tab reopens this exact chair. That is the whole level: state that survives being shared.
+
+This builds on [Level 3, tap-to-select parts](/en/blog/three-js-raycasting-select-parts). The viewer, customizer, and selection stay as they were; only where their state lives changes.
+
+## One state object, or chaos
+
+Up to now, fabric lived in one component, wood in another, and selection in a third. That worked until something needed all three at once, which is exactly what a shareable link needs. So gather them:
+
+```ts
+type ChairState = {
+  fabric: FabricKey;
+  wood: WoodKey;
+  part: string | null;
+};
+
+const DEFAULT_STATE: ChairState = { fabric: "sand", wood: "oak", part: null };
+```
+
+Every control now reads from this object and writes back through one `setState`. The scene applies materials from it, the part list highlights from it, and the summary renders from it. One source of truth means the URL, the canvas, and the text can never tell three different stories.
+
+## State into the URL, and back out
+
+Writing is a translation exercise. Only non-default values need to appear, so the plain product URL stays clean:
+
+```ts
+function stateToSearch(state: ChairState): string {
+  const params = new URLSearchParams();
+  if (state.fabric !== DEFAULT_STATE.fabric) params.set("fabric", state.fabric);
+  if (state.wood !== DEFAULT_STATE.wood) params.set("wood", state.wood);
+  if (state.part) params.set("part", state.part);
+  const query = params.toString();
+  return query ? `?${query}` : "";
+}
+
+function stateFromSearch(search: string): ChairState {
+  const params = new URLSearchParams(search);
+  const fabric = params.get("fabric");
+  const wood = params.get("wood");
+  const part = params.get("part");
+  return {
+    fabric: fabric && fabric in FABRICS ? (fabric as FabricKey) : DEFAULT_STATE.fabric,
+    wood: wood && wood in WOODS ? (wood as WoodKey) : DEFAULT_STATE.wood,
+    part: part && PARTS.some((p) => p.id === part) ? part : null,
+  };
+}
+```
+
+Reading validates everything. A shared link gets edited, truncated by chat apps, and pasted with tracking parameters attached, so unknown values fall back to defaults instead of crashing the viewer or selecting a part that does not exist. On every change, write the URL with `history.replaceState`, not `pushState`: shoppers changing fabric five times should not need five Back presses to leave the page. On load, read the URL first, apply it to the scene, and only then show the viewer, so a shared chair never flashes the default one first.
+
+## The summary and the price come from data
+
+Beside the viewer, a summary line states the configuration in words: fabric, finish, and the selected part if any. It renders from the same state object and the same option data the buttons use, so it cannot drift from what the canvas shows.
+
+The price follows the same rule, harder. It is computed from product data, never typed into the page as fixed text:
+
+```ts
+const PRODUCT = {
+  name: "Demo chair",
+  currency: "USD",
+  basePrice: 0, // sample data: replace with the store catalog values
+  fabricDelta: { sand: 0, forest: 0, slate: 0 },
+  woodDelta: { oak: 0, walnut: 0, ebony: 0 },
+} as const;
+
+const price = PRODUCT.basePrice + PRODUCT.fabricDelta[state.fabric] + PRODUCT.woodDelta[state.wood];
+```
+
+The zeros are deliberate. This demo has no real product, so it invents no price. In a real store, `PRODUCT` comes from the catalog or database, the same source the checkout reads, and the displayed price is a calculation over that data. A price hard-coded into marketing copy will eventually disagree with the cart, and the shopper will believe the lower one.
+
+## Sharing to WhatsApp, without a store number
+
+The share button composes a message from the summary and the current URL, then hands it to WhatsApp's share endpoint:
+
+```ts
+function shareOnWhatsApp(state: ChairState) {
+  const url = `${location.origin}${location.pathname}${stateToSearch(state)}`;
+  const text = `Look at this chair: ${summarize(state)} ${url}`;
+  window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, "_blank");
+}
+```
+
+Note what is not in that code: a phone number. This demo embeds no real store number, because there is no real store behind it. The link opens WhatsApp's own contact picker and the shopper chooses who receives it. A production store that wants messages sent to its own line would put its number in configuration, in one place, not scattered through components.
+
+## The practitioner mistakes at this level
+
+Scattered state is the first. Fabric in one component, selection in another, and a share button that reads whichever copy it can reach: the link then captures some of the configuration and silently drops the rest. Gather state into one object before adding sharing, not after the first broken link report.
+
+The fixed price is the second. The moment an option changes what the product costs, a price typed as text is wrong for at least one configuration. Compute it from product data every render, and the summary, the share message, and the cart all agree because they read the same numbers.
+
+## Next level
+
+The configurator now works end to end. What remains is making it light and proving it: model compression and measured performance, which is Level 5 in [the series map](/en/blog/how-to-build-interactive-3d-website-three-js). It publishes when its numbers are measured on a real device, because performance claims without a device and a method are guesses.
+
+## Frequently Asked Questions
+
+<FaqAccordion items={[
+  { q: "How do I make a 3D product configuration shareable?", a: "Keep fabric, finish, and selection in one state object, mirror the non-default values into URL parameters with history.replaceState, and read and validate those parameters on load before showing the viewer." },
+  { q: "What happens if someone edits the shared link?", a: "Unknown fabric, wood, or part values fall back to defaults. Validation on read means a mangled link opens a valid chair instead of breaking the page." },
+  { q: "Where should the displayed price come from?", a: "From product data, calculated per configuration, ideally the same catalog source the checkout uses. A price typed as fixed text will disagree with the cart as soon as options affect cost." },
+]} />
+
+## Sources
+
+- [MDN: URLSearchParams](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams)
+- [MDN: History.replaceState](https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState)
+- [Three.js documentation](https://threejs.org/docs/)
+- [WhatsApp click to chat documentation](https://faq.whatsapp.com/5913398998672934)

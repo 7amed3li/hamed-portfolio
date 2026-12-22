@@ -1,0 +1,111 @@
+---
+title: "Three.js Raycasting: Let Shoppers Tap a Part to Select It"
+description: "Level 3 of the chair configurator: raycast taps into part selection, separate taps from orbit drags, and mirror selection in HTML for keyboard and screen readers."
+lang: "en"
+translationKey: "three-js-raycasting-select-parts"
+date: "2026-12-22"
+updated: "2026-12-22"
+author: "Hamed Mohamed"
+tags: ["threejs", "raycasting", "accessibility", "tutorial"]
+coverImage: "/three-demo/chair-poster.png"
+published: true
+featured: false
+summary: "Add part selection to the chair viewer with raycasting: tap versus drag detection, annotation points, an HTML part list, and a camera move that frames the chosen part."
+---
+
+The chair turns, and its fabric and wood change from buttons. Now the shopper leans in: what is the armrest made of, how is the backrest padded, are the legs solid? In a physical store they would touch the part. On the page, the equivalent is tapping it.
+
+The chair model was generated locally for this series. It is not a client asset, and the part descriptions in the demo are sample copy, not claims about a real product.
+
+<ChairDemo stage={3} />
+
+Tap the seat, the backrest, or a leg. The part highlights, its description appears, and the camera eases toward it. The same selection is available from the part list beside the viewer, which is not a courtesy extra. It is how keyboard and screen reader users get the identical feature.
+
+This builds on [Level 2, the material customizer](/en/blog/three-js-product-material-customizer). Only the selection layer is new here.
+
+## Raycasting in one paragraph
+
+A tap is a 2D point on the screen. Raycasting turns it into a 3D question: draw an imaginary line from the camera through that point into the scene, and report the first mesh it hits. `THREE.Raycaster` does the math. You give it normalized pointer coordinates, where x and y both run from -1 to 1, plus the list of meshes allowed to be picked, and it returns intersections sorted by distance. The first hit is the part under the shopper's finger.
+
+Keep that pickable list short and deliberate: the seat, backrest, armrests, legs, and frame. Raycasting the whole scene graph on every tap wastes time on ground planes and decoration, and worse, lets invisible helper objects steal the tap.
+
+## Separate the tap from the drag
+
+OrbitControls already owns dragging. If selection fires on every pointer release, every orbit ends with an accidental selection, and the viewer feels haunted. The fix is to measure the gesture: record where and when the pointer went down, and treat the release as a tap only if it stayed close and quick.
+
+```ts
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+let downAt = 0;
+let downX = 0;
+let downY = 0;
+
+canvas.addEventListener("pointerdown", (event) => {
+  downAt = performance.now();
+  downX = event.clientX;
+  downY = event.clientY;
+});
+
+canvas.addEventListener("pointerup", (event) => {
+  const moved = Math.hypot(event.clientX - downX, event.clientY - downY);
+  if (performance.now() - downAt > 300 || moved > 6) return; // a drag, not a tap
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hit = raycaster.intersectObjects(pickable, false)[0];
+  selectPart(hit ? hit.object.name : null);
+});
+```
+
+Distance matters as much as time. A slow, careful drag can finish within 300 milliseconds, and a hesitant tap can take longer. Checking both keeps orbiting and selecting from stepping on each other. Tapping empty space clears the selection, which shoppers expect without being taught.
+
+## One selection function, three callers
+
+`selectPart` is the only door into selection state. The canvas tap calls it, the HTML part list calls it, and the annotation points call it:
+
+```tsx
+<ul aria-label="Chair parts">
+  {PARTS.map((part) => (
+    <li key={part.id}>
+      <button aria-pressed={selected === part.id} onClick={() => selectPart(part.id)}>
+        {part.label}
+      </button>
+    </li>
+  ))}
+</ul>
+<p aria-live="polite">{selected ? PARTS.find((p) => p.id === selected)?.description : ""}</p>
+```
+
+The list is real buttons, so Tab reaches them, Enter selects, and `aria-pressed` announces the state. The `aria-live` line speaks the description when selection changes, whether the change came from a tap or a key press. Because all three callers share one function, the canvas highlight, the list state, and the spoken text can never disagree.
+
+Annotation points, the small dots pinned to parts in the demo, are HTML buttons positioned by projecting each part's 3D anchor to screen coordinates every frame. They give mouse users a visible target bigger than a thin chair leg, and being buttons, they join the same keyboard path for free. Hide a point when its part faces away from the camera, or dots will float over the chair's back pointing at parts nobody can see.
+
+Highlight the chosen part in the scene as well, with a subtle emissive tint or an outline, and clear it when selection clears. The highlight is confirmation, not decoration: on a small screen, it is how the shopper knows the tap landed on the leg and not the floor behind it.
+
+## Move the camera to the part
+
+Selecting a leg while the camera stares at the backrest leaves the shopper hunting. So selection also reframes: compute the part's bounding box, then animate `controls.target` to its center and the camera to a distance that fits the part, over about half a second with an easing curve. Respect `prefers-reduced-motion` by jumping straight there instead of animating. And never trap the shopper: orbiting still works during and after the move, and clearing the selection returns to the full-chair framing from Level 1.
+
+## The practitioner mistake at this level
+
+Building selection on hover. Hover picking feels slick on the developer's desktop, then the feature simply does not exist on phones, where there is no pointer hovering before the tap, and it does not exist for keyboard users either. Tap to select, mirror it in HTML, and let hover do at most a cursor change on devices that have a fine pointer. If the only way to reach a part is hovering over it, most shoppers will never reach it.
+
+## Next level
+
+Selection currently lives and dies inside the page. [Level 4 puts fabric, wood, and selected part into the URL](/en/blog/three-js-shareable-product-state), so the exact chair a shopper built can be sent to someone else.
+
+## Frequently Asked Questions
+
+<FaqAccordion items={[
+  { q: "How does tapping a 3D part work in Three.js?", a: "Raycasting. The tap becomes normalized coordinates, Raycaster casts a line from the camera through that point, and the first intersected mesh is the selected part." },
+  { q: "How do I stop orbiting from triggering selection?", a: "Measure the gesture. Record pointer position and time on pointerdown, and only treat pointerup as a tap if it stayed within a few pixels and a few hundred milliseconds." },
+  { q: "Can keyboard and screen reader users select parts too?", a: "Yes, if selection is mirrored in HTML. A list of part buttons plus an aria-live description gives the same feature without the canvas, as long as both paths call one shared selection function." },
+]} />
+
+## Sources
+
+- [Three.js documentation: Raycaster](https://threejs.org/docs/#api/en/core/Raycaster)
+- [Three.js manual: picking](https://threejs.org/manual/#en/picking)
+- [MDN: Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events)
+- [MDN: prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)

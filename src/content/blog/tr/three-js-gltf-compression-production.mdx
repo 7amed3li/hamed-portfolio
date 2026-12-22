@@ -1,0 +1,104 @@
+---
+title: "Üretimde Three.js: glTF Sıkıştırma, Uyarlanabilir Kalite ve Yedek Plan"
+description: "Koltuk serisinin 5. seviyesi: modeli ölçün, ağırlığın yerine göre Draco, Meshopt veya KTX2 seçin, zayıf telefonlarda kaliteyi uyarlayın ve yedek plan sunun."
+lang: "tr"
+translationKey: "three-js-gltf-compression-production"
+date: "2026-12-22"
+updated: "2026-12-22"
+author: "Hamed Mohamed"
+tags: ["threejs", "gltf", "performance", "webgl"]
+coverImage: "/three-demo/chair-poster.png"
+published: true
+featured: false
+summary: "Koltuk yapılandırıcının üretim seviyesi: koltuk modelinin kendisinde ölçülmüş gerçek sıkıştırma sayıları, uyarlanabilir kalite, bellek temizliği ve WebGL yedeği."
+---
+
+Bu, koltuk serisinin son seviyesi olan 5. seviye. [4. seviyedeki](/tr/blog/three-js-shareable-product-state) yapılandırıcı çalışıyor. Mağazanın geriye tek sorusu kaldı: orta sınıf bir telefonda hızlı açılır mı ve WebGL başarısız olursa ne olur? Bu seviye, başkasının ölçümüyle değil, koltuk modelinin kendi ölçümleriyle cevap veriyor. Model bu seri için yerel olarak üretildi, bu yüzden aşağıdaki her sayı yeniden üretilebilir ve hiçbir müşteri varlığı açığa çıkmıyor.
+
+<ChairDemo stage={5} />
+
+## Sıkıştırmadan Önce Ölçün
+
+Sıkıştırma araçları dosyanın farklı bölümlerini sıkıştırır, bu yüzden ilk adım ağırlığın nerede olduğunu bulmaktır. Seçmeden önce `inspect`, sonra her seferinde `validate` çalıştırın:
+
+```bash
+npx @gltf-transform/cli inspect chair.glb
+npx @gltf-transform/cli validate chair-meshopt.glb
+```
+
+Koltukta beş adlandırılmış parça, 30.288 üçgen ve iki adet 1024 x 1024 prosedürel doku var. İnceleme, dokuların toplamda yalnızca yaklaşık 19 KB PNG olduğunu gösterdi. Dosyanın neredeyse tamamı geometri. Aracı belirleyen tek gerçek bu.
+
+## Bu Koltuktaki Sayılar
+
+22 Aralık 2026 tarihinde glTF Transform CLI ile ölçüldü:
+
+| Varyant | Dosya boyutu | Ham dosyaya göre |
+|---|---|---|
+| Ham glTF | 927 KB | temel |
+| Draco | 76 KB | %92 daha küçük |
+| Meshopt | 159 KB | %83 daha küçük |
+| Yalnızca KTX2 dokuları | 968 KB | %4 daha büyük |
+| Meshopt artı KTX2 | 201 KB | %78 daha küçük |
+
+KTX2 tek başına dosyayı büyüttü ve dürüst ders bu: KTX2 dokuları sıkıştırır, bu koltukta ise doku ağırlığı neredeyse yok. Değeri başka yerde. 1024 x 1024 bir PNG, mipmap ile GPU belleğinde yaklaşık 5,3 MB olur, ikisi telefonda kabaca 10,6 MB tutar. KTX2 GPU üzerinde sıkıştırılmış kalır. Dokular dosyaya hakim olduğunda bu takas kazanır. Burada geometri hakim, bu yüzden geometri sıkıştırması kazanıyor.
+
+## Bu Demo Neden Meshopt Sunuyor
+
+Draco daha küçük, 159 KB karşısında 76 KB. Demo yine de Meshopt sunuyor, iki üretim nedeni var. Meshopt çözücüsü JavaScript paketiyle birlikte gelir, barındırılacak çözücü dosyası ve üretimde yanlış yazılacak çözücü yolu yoktur. Ve Meshopt daha hızlı çözer, bu da telefon işlemcisinde son kilobaytlardan daha önemlidir. İndirme boyutu tek ölçüt olsaydı Draco kazanırdı. Nadiren öyledir.
+
+```ts
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+
+const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
+```
+
+Bu satır olmadan Meshopt dosyası yüklenmez. Bağlantı yorumda değil, kodda olmalı.
+
+## Her Telefona Tek Ayar Değil, Uyarlanabilir Kalite
+
+Zayıf cihazlar daha yavaş bir sayfa değil, daha basit bir sahne almalı:
+
+- **Kademeye göre piksel oranı.** Normalde 2 ile sınırlayın, küçük ekranlarda 1,25, kare süreleri yüksek kalırsa 1 değerine düşün. Yukarıdaki demodaki kalite anahtarı tam bunu yapıyor.
+- **Önce gölgeleri kapatın.** En pahalı pikseller onlar ve en az özlenenler de.
+- **Ekran dışındayken duraklatın.** Bir `IntersectionObserver`, bölüm görünüm alanından çıkınca çizim döngüsünü durdurur.
+- **`prefers-reduced-motion` tercihine saygı gösterin.** Sönümleme yok, otomatik döndürme yok.
+- **Kaldırırken temizleyin.** Geometri, malzeme ve dokular serbest bırakılana kadar GPU belleğini tutar. Temizlik olmadan model değiştiren sayfa, sekme yavaşlayana kadar sızdırır.
+
+## Yedek Plan Ürünün Parçasıdır
+
+WebGL gerçek bir telefonda kullanılamayabilir veya bağlamını kaybedebilir. Demo, modeli indirmeden önce çiziciyi oluşturur, bir GPU ilk küme reddederse daha sade bağlam öznitelikleri dener, model indirmeyi üç kez tekrarlar ve yine başarısız olursa aşama kodu gösterir. Bağlam oturum ortasında kaybolursa poster geri gelir ve makale satmaya devam eder. Açıklamasız donmuş bir tuval, bozuk site gibi görünür.
+
+Burada kare hızı yayınlamıyorum. Kullanılabilir test tarayıcısı CPU üzerinde çiziyor, kare süreleri ziyaretçi telefonu hakkında hiçbir şey söylemez. Kare bütçeleri, müşterinin gerçekten sunduğu modelle gerçek bir orta sınıf Android cihazda ölçülür. Cihazı, modeli ve yöntemi söylemeden FPS sayısı veren tahmin yapıyordur.
+
+## Üretim Kabul Listesi
+
+- Sayfa metni ve düğmeler model yüklenmeden önce çalışır.
+- Ziyaretçi istemeden hiçbir 3D indirilmez.
+- Seçim dokunuş, liste ve klavyeyle çalışır, ekran okuyucular için metin sonucu vardır.
+- Paylaşılan bağlantı kumaşı, ahşabı ve parçayı geri getirir.
+- Sahne ekran dışında duraklatılır ve kaldırılırken temizlenir.
+- WebGL başarısız olursa poster yedeği sayfayı taşır.
+
+Bu liste, [etkileşimli 3D web sitesi geliştirme](/tr/services/interactive-3d-websites) işimdeki standardın aynısı. Buraya önce geldiyseniz [1. seviyeden](/tr/blog/how-to-build-interactive-3d-website-three-js) başlayın.
+
+## Sık Sorulan Sorular
+
+### Ürün modeli için Draco mu Meshopt mu?
+
+Önce ölçün. Draco genellikle indirme boyutunda, Meshopt çözme hızında ve çözücüsü JavaScript ile geldiği için daha basit barındırmada kazanır. Bu koltuk için 159 KB ile Meshopt üretim seçimi oldu.
+
+### KTX2 dosyayı neden büyüttü?
+
+Çünkü koltuk dokuları yalnızca yaklaşık 19 KB PNG iken 927 KB boyutun çoğu geometri. KTX2 dokuları sıkıştırır ve GPU belleğinden tasarruf eder, dokular hakim olduğunda yerini hak eder, burada değil.
+
+### Tuvalin çevresindeki sayfayı hızlı tutan nedir?
+
+Tıklama sonrası tembel yükleme, ayrılmış en boy oranı, sınırlı piksel oranı, ekran dışında duraklatma ve kaldırırken temizlik. Demonun çevresindeki makale düz HTML kalır.
+
+## Kaynaklar
+
+- [glTF Transform](https://gltf-transform.dev/)
+- [Three.js kılavuzu: glTF modelleri yükleme](https://threejs.org/manual/#en/load-gltf)
+- [Khronos: glTF için KTX 2.0 dokuları](https://www.khronos.org/news/press/khronos-ktx-2-0-textures-enable-compact-visually-rich-gltf-3d-assets)
+- [MDN: prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)
