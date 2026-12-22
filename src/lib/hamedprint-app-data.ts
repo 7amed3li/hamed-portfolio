@@ -118,7 +118,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     videoLabel: "Watch it work",
     videoHeading: "The order prints before anyone reaches for the phone",
     videoCaption:
-      "A 41 second look at a WhatsApp order landing on the kitchen printer while the phone stays untouched.",
+      "A 41 second look at a WhatsApp order message, starting with the shop order word, landing on the kitchen printer while the phone stays untouched.",
     videoPlayLabel: "Play the HamedPrint video",
     videoIntro:
       "Peak hour is exactly when orders get missed: the phone buzzes, everyone is busy, and the kitchen never sees the order. This short video shows the whole flow, from the WhatsApp message landing to the ticket coming out of the printer.",
@@ -152,7 +152,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
         icon: "printer",
         title: "LAN, Bluetooth and USB",
         description:
-          "Its own ESC/POS engine prints over network, Bluetooth or USB. Turkish text prints correctly, and Arabic text renders when needed.",
+          "Its own ESC/POS engine prints over network, Bluetooth or USB. Turkish text is confirmed on your printer with calibration test tickets before setup ends, and Arabic text renders when needed.",
       },
       {
         icon: "privacy",
@@ -262,7 +262,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     faq: [
       {
         q: "Does HamedPrint print WhatsApp orders automatically on a thermal printer?",
-        a: "Yes. When an order message arrives on the shop WhatsApp, HamedPrint sends it to the kitchen thermal printer by itself, so the ticket is on the counter before anyone picks up the phone. It works with LAN, Bluetooth and USB thermal printers.",
+        a: "Yes. When a message starting with your order word arrives on the shop WhatsApp, HamedPrint sends it to the kitchen thermal printer by itself, so the ticket is on the counter before anyone picks up the phone. It works with LAN, Bluetooth and USB thermal printers.",
       },
       {
         q: "Does it work with my printer?",
@@ -311,7 +311,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "No public download yet. The app is installed personally at each shop, and the price is agreed with me directly. Message me and tell me about your shop.",
     ctaButton: "Ask on WhatsApp",
-    whatsappText: "Hi Hamed, I want to ask about HamedPrint for my shop. My city is: . My printer model is: . Orders arrive on WhatsApp / WhatsApp Business (delete one). Paper width 58 or 80 mm: .",
+    whatsappText: "Hi Hamed, I want to ask about HamedPrint for my shop. Country and city: . Printer model (if you do not know it, write that and send a photo of the printer): . Connection: network / Bluetooth / USB (delete the others). Orders arrive on WhatsApp / WhatsApp Business (delete one). Paper width 58 or 80 mm: .",
     androidOnly: "Android only",
     breadcrumbHome: "Home",
     breadcrumbApps: "Apps",
@@ -332,10 +332,10 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     videoLabel: "شوفه شغال",
     videoHeading: "الطلب بيطبع قبل ما حد يمد إيده للتليفون",
     videoCaption:
-      "فيديو 41 ثانية بيوريك طلب واتساب وهو بيطلع من طابعة المطبخ والتليفون محدش لمسه.",
+      "فيديو 41 ثانية بيوريك رسالة طلب واتساب بادئة بكلمة طلب المحل وهي بتطلع من طابعة المطبخ والتليفون محدش لمسه.",
     videoPlayLabel: "شغل فيديو HamedPrint",
     videoIntro:
-      "ساعة الذروة هي بالظبط الوقت اللي الطلبات بتضيع فيه: التليفون بيرن، وكل الناس مشغولة، والمطبخ مبيشوفش الطلب أصلاً. الفيديو القصير ده بيوريك الرحلة كلها، من وصول رسالة الواتساب لحد خروج الفاتورة من الطابعة.",
+      "ساعة الذروة هي بالظبط الوقت اللي الطلبات بتضيع فيه: التليفون بيرن، وكل الناس مشغولة، والمطبخ مبيشوفش الطلب أصلاً. الفيديو القصير ده بيوريك الرحلة كلها، من وصول رسالة الواتساب لحد خروج إيصال المطبخ من الطابعة.",
     videoBullets: [
       "محدش محتاج يراقب التليفون وقت الزحمة",
       "بيشتغل على الطابعة الحرارية اللي عندك في المطبخ",
@@ -366,7 +366,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
         icon: "printer",
         title: "شبكة وبلوتوث وUSB",
         description:
-          "محرك طباعة ESC/POS خاص بيطبع عبر الشبكة أو البلوتوث أو USB. النص التركي بيطلع صح، والنص العربي بيتطبع لما تحتاجه.",
+          "محرك طباعة ESC/POS خاص بيطبع عبر الشبكة أو البلوتوث أو USB. النص التركي بنتأكد منه على طابعتك بإيصالات معايرة قبل ما التركيب يخلص، والنص العربي بيتطبع لما تحتاجه.",
       },
       {
         icon: "privacy",
@@ -408,7 +408,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
           "اختار أنهي تطبيقات وكلمات بتتحسب طلبات. كلمة الطلب بتتطابق في أول الرسالة بالظبط، فالمحادثات العادية عمرها ما تتطبع.",
       },
     ],
-    pilotLabel: "تجريبي",
+    pilotLabel: "شغال فعليا",
     pilotText:
       "شغال دلوقتي فعليا في مكانين: مطعم Kardeşler Kebap في إسطنبول على طابعة شبكة Sunlux RP8020، ومطعم Ulaş Balıkçılık. التثبيت بيتم معايا شخصيا في كل محل.",
     ticketLabel: "الإيصال المطبوع",
@@ -475,7 +475,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     faq: [
       {
         q: "هل يطبع HamedPrint طلبات واتساب تلقائيا على طابعة حرارية؟",
-        a: "نعم. عند وصول رسالة طلب على واتساب المحل يرسلها HamedPrint بنفسه إلى طابعة المطبخ الحرارية، فيكون الإيصال على الطاولة قبل أن يمسك أحد الهاتف. يعمل مع طابعات حرارية عبر الشبكة والبلوتوث وUSB.",
+        a: "أيوه. لما توصل رسالة تبدأ بكلمة الطلب بتاعتك على واتساب المحل، HamedPrint بيبعتها بنفسه لطابعة المطبخ الحرارية، فالإيصال بيكون على الترابيزة قبل ما حد يمسك التليفون. بيشتغل مع طابعات حرارية عبر الشبكة والبلوتوث وUSB.",
       },
       {
         q: "هيشتغل مع الطابعة بتاعتي؟",
@@ -524,7 +524,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "لسه مفيش تحميل عام. التطبيق بيتثبت شخصيا في كل محل، والسعر بيتفق عليه معايا مباشرة. ابعتلي وقولي عن محلك.",
     ctaButton: "اسأل على واتساب",
-    whatsappText: "أهلا حامد، عايز أسأل عن HamedPrint لمحلي. مدينتي: . موديل الطابعة: . الطلبات بتوصل على واتساب / واتساب للأعمال (امسح واحدة). عرض الورق 58 ولا 80 مم: .",
+    whatsappText: "أهلا حامد، عايز أسأل عن HamedPrint لمحلي. البلد والمدينة: . موديل الطابعة (لو مش عارفه اكتب كده وابعت صورة الطابعة): . التوصيل: شبكة / بلوتوث / USB (امسح الباقي). الطلبات بتوصل على واتساب / واتساب للأعمال (امسح واحدة). عرض الورق 58 ولا 80 مم: .",
     androidOnly: "أندرويد بس",
     breadcrumbHome: "الرئيسية",
     breadcrumbApps: "التطبيقات",
@@ -545,7 +545,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     videoLabel: "Çalışırken izleyin",
     videoHeading: "Sipariş, telefona uzanmadan yazıcıdan çıkıyor",
     videoCaption:
-      "41 saniyelik videoda WhatsApp siparişinin, telefona kimse dokunmadan mutfak yazıcısından çıkışını izleyin.",
+      "41 saniyelik videoda, dükkanın sipariş kelimesiyle başlayan WhatsApp sipariş mesajının, telefona kimse dokunmadan mutfak yazıcısından çıkışını izleyin.",
     videoPlayLabel: "HamedPrint videosunu oynat",
     videoIntro:
       "Siparişlerin kaçtığı an tam da yoğun saattir: telefon çalar, herkes meşguldür ve mutfak siparişi hiç görmez. Bu kısa video, WhatsApp mesajının gelişinden fişin yazıcıdan çıkışına kadar tüm akışı gösteriyor.",
@@ -579,7 +579,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
         icon: "printer",
         title: "LAN, Bluetooth ve USB",
         description:
-          "Kendi ESC/POS motoru ağ, Bluetooth veya USB üzerinden yazdırır. Türkçe metin doğru çıkar, gerektiğinde Arapça metin de yazdırılır.",
+          "Kendi ESC/POS motoru ağ, Bluetooth veya USB üzerinden yazdırır. Türkçe metin, kurulum bitmeden kalibrasyon deneme fişleriyle yazıcınızda doğrulanır; gerektiğinde Arapça metin de yazdırılır.",
       },
       {
         icon: "privacy",
@@ -591,7 +591,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
         icon: "licence",
         title: "Tek kod, tek cihaz",
         description:
-          "Her dükkan kendi etkinleştirme kodunu alır, tek cihaza bağlıdır. İnternet kesilirse 14 günlük ek süre boyunca mutfak yazdırmaya devam eder.",
+          "Her dükkan kendi aktivasyon kodunu alır, tek cihaza bağlıdır. İnternet kesilirse 14 günlük ek süre boyunca mutfak yazdırmaya devam eder.",
       },
     ],
     howLabel: "Kurulum",
@@ -689,7 +689,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     faq: [
       {
         q: "HamedPrint WhatsApp siparişlerini termal yazıcıda otomatik yazdırır mı?",
-        a: "Evet. Dükkanın WhatsApp'ına sipariş mesajı geldiğinde HamedPrint fişi kendiliğinden mutfak termal yazıcısına gönderir, fiş kimse telefonu eline almadan tezgaha çıkar. LAN, Bluetooth ve USB termal yazıcılarla çalışır.",
+        a: "Evet. Dükkanın WhatsApp'ına sipariş kelimenizle başlayan bir mesaj geldiğinde HamedPrint fişi kendiliğinden mutfak termal yazıcısına gönderir, fiş kimse telefonu eline almadan tezgaha çıkar. LAN, Bluetooth ve USB termal yazıcılarla çalışır.",
       },
       {
         q: "Yazıcımla çalışır mı?",
@@ -738,7 +738,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "Henüz herkese açık indirme yok. Uygulama her dükkana bizzat kurulur, fiyatı benimle doğrudan konuşulur. Yazın, dükkanınızdan bahsedin.",
     ctaButton: "WhatsApp'tan sorun",
-    whatsappText: "Merhaba Hamed, dükkanım için HamedPrint hakkında soru sormak istiyorum. Şehrim: . Yazıcı modelim: . Siparişler WhatsApp / WhatsApp Business üzerinden geliyor (birini silin). Kağıt genişliği 58 mi 80 mm mi: .",
+    whatsappText: "Merhaba Hamed, dükkanım için HamedPrint hakkında soru sormak istiyorum. Ülke ve şehir: . Yazıcı modelim (bilmiyorsanız öyle yazın, yazıcının fotoğrafını gönderin): . Bağlantı: ağ / Bluetooth / USB (diğerlerini silin). Siparişler WhatsApp / WhatsApp Business üzerinden geliyor (birini silin). Kağıt genişliği 58 mi 80 mm mi: .",
     androidOnly: "Yalnızca Android",
     breadcrumbHome: "Ana Sayfa",
     breadcrumbApps: "Uygulamalar",
