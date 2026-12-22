@@ -4,7 +4,7 @@ description: "من صفحة فارغة إلى مشهد Three.js تفاعلي: ت
 lang: "ar"
 translationKey: "how-to-build-interactive-3d-website-three-js"
 date: "2026-12-05"
-updated: "2026-12-08"
+updated: "2026-12-22"
 author: "Hamed Mohamed"
 tags: ["threejs", "nextjs", "tutorial", "webgl"]
 coverImage: "/case-studies/genc-group/hero.png"
@@ -147,6 +147,23 @@ export function disposeScene(scene: THREE.Scene, renderer: THREE.WebGLRenderer) 
 ## أين يعمل هذا النمط في الإنتاج
 
 هذا الهيكل نفسه، Three.js معزول في جهة العميل ونماذج Draco وحالة تقودها الصفحة، هو ما بنيته في **[منصة Genç Group المؤسسية](/ar/case-studies/genc-group-corporate-platform)**: استوديو معماري يبدل الكتل ومواد الواجهات والإضاءة لحظياً، وتشريح سيارات تفاعلي من أربع مراحل. النسخة الخاصة بالعمارة من هذا الشرح في [Next.js وThree.js لمواقع العمارة](/ar/blog/nextjs-three-js-tutorial-architecture-website)، وتفاصيل الدمج مع الإطار في [استخدام Three.js داخل Next.js](/ar/blog/three-js-nextjs). وإن أردته مبنياً لك بدلاً من بنائه بنفسك، انظر [تطوير المواقع التفاعلية ثلاثية الأبعاد](/ar/services/interactive-3d-websites).
+
+---
+
+## الأسئلة الشائعة
+
+<FaqAccordion items={[
+  { q: "ما الذي أحتاجه لبناء موقع تفاعلي ثلاثي الأبعاد باستخدام Three.js؟", a: "نموذج glTF مجهز للويب، ومشهد Three.js معزول في مكوّن عميل واحد، وعناصر تحكم HTML تقود حالة المشهد، وصورة بديلة للأجهزة التي لا تدعم WebGL. يبقى نص الصفحة وأزرارها HTML عادياً، فتُحمَّل الصفحة وتبيع حتى دون اللوحة." },
+  { q: "لماذا أضغط النموذج ثلاثي الأبعاد بـ Draco قبل تحميله؟", a: "مخرجات CAD غير المضغوطة أثقل عادة من أن تناسب صفحة ويب، ووقت التنزيل هو حيث تخسر أغلب مواقع البعد الثلاثي زوارها. يضغط Draco الهندسة داخل ملف glTF، فيصل النموذج أبكر ويبدأ المشهد أبكر." },
+  { q: "كيف يعمل النقر على الأجسام ثلاثية الأبعاد في Three.js؟", a: "بتقنية Raycasting. ترسل فئة Raycaster شعاعاً من الكاميرا عبر موضع المؤشر وتبلغ عن الأجسام التي يتقاطع معها، فيختار النقر جزءاً أو يفتح تفاصيله أو يبدل مادته." },
+  { q: "ما الذي يبقي صفحة Three.js سريعة على الهاتف؟", a: "التحميل الكسول للوحة، وتحديد نسبة البكسل، وإيقاف التصيير خارج الشاشة، وتحرير الهندسات والمواد والأنسجة عند إزالة المكوّن. تخطي التحرير يسرّب ذاكرة GPU حتى تتباطأ علامة التبويب." },
+]} />
+
+## المصادر
+
+- [دليل Three.js: تحميل نماذج glTF](https://threejs.org/manual/#en/load-gltf)
+- [توثيق Three.js: Raycaster](https://threejs.org/docs/#api/en/core/Raycaster)
+- [توثيق Three.js](https://threejs.org/docs/)
 
 <CTA
   topic="المواقع التفاعلية ثلاثية الأبعاد"

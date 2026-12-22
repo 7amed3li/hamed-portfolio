@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import { Callout } from './Callout'
 import { CodeBlock } from './CodeBlock'
 import { CTA } from './CTA'
+import FaqAccordion from '@/components/FaqAccordion'
 import { breakLongToken, inlineCodeChipClassName } from '@/components/ui/codeText'
 
 const getMDXComponent = (code: string) => {
@@ -15,6 +16,7 @@ const components = {
   Image,
   Callout,
   CodeBlock,
+  FaqAccordion,
   // CTA is injected in MDXContent to receive the lang prop
   // Custom styling for standard Markdown elements
   h1: ({ className = '', ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (

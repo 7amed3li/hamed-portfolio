@@ -55,7 +55,7 @@ export async function generateMetadata({
       url: `${siteUrl}/${lang}/services/${slug}`,
       images: [
         slug === "clinic-whatsapp-assistant"
-          ? { url: "/clinic-whatsapp/intake.webp", width: 650, height: 730, alt: service.title, type: "image/webp" }
+          ? { url: "/clinic-whatsapp/og-intake.jpg", width: 1200, height: 630, alt: service.title, type: "image/jpeg" }
           : {
               url: "/logo.png",
               width: 1024,
@@ -69,7 +69,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: service.metaTitle,
       description: service.metaDescription,
-      images: [slug === "clinic-whatsapp-assistant" ? "/clinic-whatsapp/intake.webp" : "/logo.png"],
+      images: [slug === "clinic-whatsapp-assistant" ? "/clinic-whatsapp/og-intake.jpg" : "/logo.png"],
     },
   };
 }

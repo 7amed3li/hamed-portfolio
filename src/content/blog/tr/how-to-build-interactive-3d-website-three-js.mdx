@@ -4,7 +4,7 @@ description: "Boş bir sayfadan etkileşimli bir Three.js sahnesine: Draco ile m
 lang: "tr"
 translationKey: "how-to-build-interactive-3d-website-three-js"
 date: "2026-12-05"
-updated: "2026-12-08"
+updated: "2026-12-22"
 author: "Hamed Mohamed"
 tags: ["threejs", "nextjs", "tutorial", "webgl"]
 coverImage: "/case-studies/genc-group/hero.png"
@@ -147,6 +147,23 @@ Bunu atlarsanız model değiştiren tek sayfalık bir site, sekme yavaşlayana k
 ## Bu Desenin Canlıda Çalıştığı Yer
 
 Müşteri tarafında izole edilmiş Three.js, Draco modelleri ve sayfadan yönetilen durumdan oluşan bu yapı, **[Genç Group kurumsal platformu](/tr/case-studies/genc-group-corporate-platform)** için kurduğum yapının aynısı: kütle, cephe malzemesi ve ışığı gerçek zamanlı değiştiren bir mimari stüdyo ve 4 aşamalı etkileşimli otomotiv anatomisi. Bu eğitimin mimariye özel hali [Next.js ve Three.js ile mimari web sitesi](/tr/blog/nextjs-three-js-tutorial-architecture-website) yazısında, çerçeveye entegrasyon detayları ise [Three.js'i Next.js içinde kullanmak](/tr/blog/three-js-nextjs) yazısında. Kendiniz uğraşmak yerine yaptırmak isterseniz [etkileşimli 3D web sitesi geliştirme](/tr/services/interactive-3d-websites) sayfasına bakın.
+
+---
+
+## Sık Sorulan Sorular
+
+<FaqAccordion items={[
+  { q: "Three.js ile etkileşimli bir 3D web sitesi için ne gerekir?", a: "Web için hazırlanmış bir glTF modeli, tek bir istemci bileşeninde izole edilmiş Three.js sahnesi, sahne durumunu yöneten HTML kontrolleri ve WebGL olmayan cihazlar için poster yedeği. Sayfa metni ve düğmeler normal HTML kalır, böylece sayfa canvas olmadan da yüklenir ve satar." },
+  { q: "3D modeli yüklemeden önce Draco ile neden sıkıştırmalıyım?", a: "Sıkıştırılmamış CAD çıktıları genellikle bir web sayfası için fazla ağırdır ve 3D siteler ziyaretçilerini en çok indirme süresinde kaybeder. Draco, geometriyi glTF dosyasının içinde sıkıştırır; model daha erken gelir ve sahne daha erken başlar." },
+  { q: "Three.js içinde 3D nesnelere tıklama nasıl çalışır?", a: "Raycasting ile. Raycaster sınıfı, kameradan işaretçi konumuna bir ışın gönderir ve hangi nesnelerle kesiştiğini bildirir; böylece tıklama bir parçayı seçebilir, detayını açabilir ya da malzemesini değiştirebilir." },
+  { q: "Three.js sayfasını telefonda hızlı tutan nedir?", a: "Canvası geç yüklemek, piksel oranını sınırlamak, ekran dışında renderı durdurmak ve bileşen kaldırılırken geometri, malzeme ve dokuları serbest bırakmak. Serbest bırakmayı atlamak, sekme yavaşlayana kadar GPU belleği sızdırır." },
+]} />
+
+## Kaynaklar
+
+- [Three.js kılavuzu: glTF modeli yükleme](https://threejs.org/manual/#en/load-gltf)
+- [Three.js belgeleri: Raycaster](https://threejs.org/docs/#api/en/core/Raycaster)
+- [Three.js belgeleri](https://threejs.org/docs/)
 
 <CTA
   topic="Etkileşimli 3D Web Siteleri"

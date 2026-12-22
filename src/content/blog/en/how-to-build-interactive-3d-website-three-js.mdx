@@ -4,7 +4,7 @@ description: "From an empty page to an interactive Three.js scene: Draco model p
 lang: "en"
 translationKey: "how-to-build-interactive-3d-website-three-js"
 date: "2026-12-05"
-updated: "2026-12-08"
+updated: "2026-12-22"
 author: "Hamed Mohamed"
 tags: ["threejs", "nextjs", "tutorial", "webgl"]
 coverImage: "/case-studies/genc-group/hero.png"
@@ -147,6 +147,23 @@ Skip this and a single-page site that swaps models will leak memory until the ta
 ## Where This Pattern Runs in Production
 
 This exact structure, client-isolated Three.js with Draco models and page-driven state, is what I built for the **[Genç Group corporate platform](/en/case-studies/genc-group-corporate-platform)**: an architectural studio that switches massing, facade materials, and lighting in real time, plus a 4-stage interactive automotive anatomy. The architecture-specific version of this tutorial is in [Next.js and Three.js for architecture websites](/en/blog/nextjs-three-js-tutorial-architecture-website), and the framework integration details are in [using Three.js inside Next.js](/en/blog/three-js-nextjs). If you would rather have it built for you, see [interactive 3D website development](/en/services/interactive-3d-websites).
+
+---
+
+## Frequently Asked Questions
+
+<FaqAccordion items={[
+  { q: "What do I need to build an interactive 3D website with Three.js?", a: "A glTF model prepared for the web, a Three.js scene isolated in one client component, HTML controls that drive the scene state, and a poster fallback for devices without WebGL. The page text and buttons stay normal HTML, so the page still loads and sells without the canvas." },
+  { q: "Why compress the 3D model with Draco before loading it?", a: "Uncompressed CAD exports are usually far too heavy for a web page, and download time is where most 3D sites lose their visitors. Draco compresses the geometry inside the glTF file, so the model arrives sooner and the scene can start earlier." },
+  { q: "How do clicks on 3D objects work in Three.js?", a: "With raycasting. The Raycaster class casts a ray from the camera through the pointer position and reports which objects it intersects, so a click or tap can select a part, open its details, or switch its material." },
+  { q: "What keeps a Three.js page fast on mobile?", a: "Lazy-loading the canvas, capping the pixel ratio, pausing rendering off screen, and disposing geometries, materials, and textures on unmount. Skipping disposal leaks GPU memory until the tab slows down." },
+]} />
+
+## Sources
+
+- [Three.js manual: loading glTF models](https://threejs.org/manual/#en/load-gltf)
+- [Three.js documentation: Raycaster](https://threejs.org/docs/#api/en/core/Raycaster)
+- [Three.js documentation](https://threejs.org/docs/)
 
 <CTA
   topic="Interactive 3D Websites"
