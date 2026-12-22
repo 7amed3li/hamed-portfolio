@@ -36,6 +36,7 @@ export function proxy(request: NextRequest) {
     pathname.startsWith("/apps/") ||
     pathname.startsWith("/case-studies/") ||
     pathname.startsWith("/ad-images/") ||
+    pathname.startsWith("/three-demo/") ||
     pathname.startsWith("/.well-known/")
   ) {
     return;
@@ -57,6 +58,6 @@ export const config = {
   // CPU saving: only page-like paths need the locale redirect. Any path
   // with a file extension is a static asset served by the CDN.
   matcher: [
-    "/((?!_next|static|api|apps|case-studies|ad-images|\\.well-known|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|txt|xml|json|pdf|html|woff|woff2|css|js|map|webmanifest)$).*)",
+    "/((?!_next|static|api|apps|case-studies|ad-images|three-demo|\\.well-known|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|txt|xml|json|pdf|html|woff|woff2|css|js|map|webmanifest|glb)$).*)",
   ],
 };

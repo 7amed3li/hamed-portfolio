@@ -5,6 +5,7 @@ import { Callout } from './Callout'
 import { CodeBlock } from './CodeBlock'
 import { CTA } from './CTA'
 import FaqAccordion from '@/components/FaqAccordion'
+import ThreeDemo from './ThreeDemo'
 import { breakLongToken, inlineCodeChipClassName } from '@/components/ui/codeText'
 
 const getMDXComponent = (code: string) => {
@@ -126,10 +127,12 @@ export function MDXContent({ code, lang = 'en' }: MDXProps) {
   // Memoize the components map, including the dynamically wrapped CTA component
   const mdxComponents = useMemo(() => {
     const CustomCTA = (props: Record<string, unknown>) => <CTA lang={lang} {...props} />;
+    const CustomThreeDemo = () => <ThreeDemo lang={lang} />;
     
     return {
       ...components,
-      CTA: CustomCTA
+      CTA: CustomCTA,
+      ThreeDemo: CustomThreeDemo
     };
   }, [lang]);
   
