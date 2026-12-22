@@ -25,7 +25,7 @@ const copy = {
     drawCalls: 'Draw calls',
     triangles: 'Triangles',
     modelSize: 'Model download',
-    error: 'The demo could not load. The poster and article still carry the result.',
+    error: 'The demo could not load. Check your connection and try again, or reload the page. The poster and article still carry the result.',
     context: 'WebGL context was lost. The poster is back so the page stays usable.',
     source: 'Model source: generated locally for this article, four towers, 23,040 triangles, one 1024 by 1024 facade texture. No client asset.',
     canvas: 'Interactive 3D model of four towers. Use the tower buttons below for keyboard selection.',
@@ -49,7 +49,7 @@ const copy = {
     drawCalls: 'Çizim çağrısı',
     triangles: 'Üçgen',
     modelSize: 'Model indirme boyutu',
-    error: 'Demo yüklenemedi. Poster ve makale sonucu yine taşıyor.',
+    error: 'Demo yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin ya da sayfayı yenileyin. Poster ve makale sonucu yine taşıyor.',
     context: 'WebGL bağlamı kayboldu. Sayfa kullanılabilir kalsın diye poster geri geldi.',
     source: 'Model kaynağı: bu makale için yerel olarak üretildi, dört kule, 23.040 üçgen, bir adet 1024 x 1024 cephe dokusu. Müşteri varlığı değil.',
     canvas: 'Dört kulenin etkileşimli 3D modeli. Klavye seçimi için aşağıdaki kule düğmelerini kullanın.',
@@ -73,12 +73,30 @@ const copy = {
     drawCalls: 'طلبات الرسم',
     triangles: 'المثلثات',
     modelSize: 'حجم تحميل النموذج',
-    error: 'تعذر تحميل الديمو. الصورة الثابتة والمقال ما زالا يعرضان النتيجة.',
+    error: 'تعذر تحميل الديمو. تحقق من الاتصال وحاول مرة أخرى، أو حدّث الصفحة. الصورة الثابتة والمقال ما زالا يعرضان النتيجة.',
     context: 'فقد سياق WebGL. عادت الصورة الثابتة حتى تظل الصفحة قابلة للاستخدام.',
     source: 'مصدر النموذج: مولد محليا لهذا المقال، أربعة أبراج، 23,040 مثلثا، وخامة واجهة واحدة 1024 في 1024. ليس أصلا لعميل.',
     canvas: 'نموذج تفاعلي ثلاثي الأبعاد لأربعة أبراج. استخدم أزرار الأبراج بالأسفل للاختيار بلوحة المفاتيح.',
   },
 } as const
+
+type Stage = 'import' | 'webgl' | 'model-fetch' | 'parse' | 'render'
+
+const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+async function withRetry<T>(stage: Stage, attempts: number, run: (attempt: number) => Promise<T>): Promise<T> {
+  let lastError: unknown
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    try {
+      return await run(attempt)
+    } catch (error) {
+      lastError = error
+      console.warn(`[three-demo] stage=${stage} attempt=${attempt + 1} failed`, error)
+      if (attempt < attempts - 1) await delay(700 * (attempt + 1))
+    }
+  }
+  throw lastError
+}
 
 type DemoApi = {
   select: (index: number) => void
@@ -99,6 +117,10 @@ export default function ThreeDemo({ lang = 'en' }: { lang?: Lang }) {
   const [evening, setEvening] = useState(false)
   const [showMetrics, setShowMetrics] = useState(false)
   const [metrics, setMetrics] = useState({ calls: 0, triangles: 0, bytes: 0 })
+  const [errorCode, setErrorCode] = useState<string | null>(null)
+  // A fresh canvas per attempt: a lost or half-created WebGL context on the
+  // old canvas would poison every retry on the same element.
+  const [session, setSession] = useState(0)
 
   const unload = useCallback(() => {
     apiRef.current?.dispose()
@@ -106,6 +128,8 @@ export default function ThreeDemo({ lang = 'en' }: { lang?: Lang }) {
     setStatus('idle')
     setSelected(null)
     setProgress(0)
+    setErrorCode(null)
+    setSession((value) => value + 1)
   }, [])
 
   useEffect(() => () => apiRef.current?.dispose(), [])
@@ -114,40 +138,100 @@ export default function ThreeDemo({ lang = 'en' }: { lang?: Lang }) {
     const canvas = canvasRef.current
     const wrap = wrapRef.current
     if (!canvas || !wrap || status === 'loading') return
+    apiRef.current?.dispose()
+    apiRef.current = null
     setStatus('loading')
     setProgress(0)
+    setErrorCode(null)
+    let stage: Stage = 'import'
+    let renderer: InstanceType<typeof import('three').WebGLRenderer> | null = null
+    let rendererCreated = false
     try {
-      const [THREE, controlsModule, loaderModule, roomModule] = await Promise.all([
+      const [THREE, controlsModule, loaderModule, roomModule] = await withRetry('import', 3, () => Promise.all([
         import('three'),
         import('three/addons/controls/OrbitControls.js'),
         import('three/addons/loaders/GLTFLoader.js'),
         import('three/addons/environments/RoomEnvironment.js'),
-      ])
-      const response = await fetch('/three-demo/four-towers.glb')
-      if (!response.ok || !response.body) throw new Error(`Model HTTP ${response.status}`)
-      const total = Number(response.headers.get('content-length') || 0)
-      const reader = response.body.getReader()
-      const chunks: Uint8Array[] = []
-      let loaded = 0
-      for (;;) {
-        const part = await reader.read()
-        if (part.done) break
-        chunks.push(part.value)
-        loaded += part.value.byteLength
-        if (total) setProgress(Math.round((loaded / total) * 100))
+      ]))
+
+      // Create the renderer before downloading the model, so a device
+      // without a usable WebGL2 context fails fast and says so. Some
+      // Android GPUs reject MSAA or a high-power context, so fall back to
+      // plainer attributes before giving up.
+      stage = 'webgl'
+      const smallScreen = window.innerWidth < 640
+      const attributeSets = [
+        { canvas, antialias: !smallScreen, powerPreference: 'default' as const, failIfMajorPerformanceCaveat: false },
+        { canvas, antialias: false, powerPreference: 'low-power' as const, failIfMajorPerformanceCaveat: false },
+        { canvas, antialias: false, failIfMajorPerformanceCaveat: false },
+      ]
+      let rendererError: unknown = null
+      for (const attributes of attributeSets) {
+        try {
+          renderer = new THREE.WebGLRenderer(attributes)
+          rendererError = null
+          break
+        } catch (error) {
+          rendererError = error
+          console.warn('[three-demo] stage=webgl attribute set rejected', attributes, error)
+        }
       }
-      const buffer = new Uint8Array(loaded)
-      let offset = 0
-      chunks.forEach((chunk) => { buffer.set(chunk, offset); offset += chunk.byteLength })
+      if (!renderer) throw rendererError instanceof Error ? rendererError : new Error('WebGL context creation failed')
+      rendererCreated = true
+      const activeRenderer = renderer
+      const gl = activeRenderer.getContext()
+      console.info(`[three-demo] webgl2 ready, renderer=${gl.getParameter(gl.RENDERER)} maxTexture=${gl.getParameter(gl.MAX_TEXTURE_SIZE)}`)
+
+      stage = 'model-fetch'
+      const buffer = await withRetry('model-fetch', 3, async (attempt) => {
+        const controller = new AbortController()
+        const timer = setTimeout(() => controller.abort(), 30000)
+        try {
+          const response = await fetch('/three-demo/four-towers.glb', {
+            signal: controller.signal,
+            // A retry bypasses any partial response a flaky connection cached.
+            cache: attempt === 0 ? 'default' : 'reload',
+          })
+          if (!response.ok || !response.body) throw new Error(`Model HTTP ${response.status}`)
+          const total = Number(response.headers.get('content-length') || 0)
+          const reader = response.body.getReader()
+          const chunks: Uint8Array[] = []
+          let loadedBytes = 0
+          for (;;) {
+            const part = await reader.read()
+            if (part.done) break
+            chunks.push(part.value)
+            loadedBytes += part.value.byteLength
+            if (total) setProgress(Math.round((loadedBytes / total) * 100))
+          }
+          if (total && loadedBytes !== total) throw new Error(`Model truncated: ${loadedBytes} of ${total} bytes`)
+          const bytes = new Uint8Array(loadedBytes)
+          let offset = 0
+          chunks.forEach((chunk) => { bytes.set(chunk, offset); offset += chunk.byteLength })
+          return bytes
+        } finally {
+          clearTimeout(timer)
+        }
+      })
+      const loaded = buffer.byteLength
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
-      renderer.toneMapping = THREE.ACESFilmicToneMapping
-      renderer.outputColorSpace = THREE.SRGBColorSpace
+      activeRenderer.toneMapping = THREE.ACESFilmicToneMapping
+      activeRenderer.outputColorSpace = THREE.SRGBColorSpace
       const scene = new THREE.Scene()
       scene.background = new THREE.Color(0xe8eff2)
-      const pmrem = new THREE.PMREMGenerator(renderer)
-      scene.environment = pmrem.fromScene(new roomModule.RoomEnvironment(), 0.04).texture
+      // PMREM needs renderable half-float targets, which some mobile GPUs
+      // lack. The demo must still run on plain lights there.
+      let pmrem: InstanceType<typeof THREE.PMREMGenerator> | null = null
+      try {
+        pmrem = new THREE.PMREMGenerator(activeRenderer)
+        scene.environment = pmrem.fromScene(new roomModule.RoomEnvironment(), 0.04).texture
+      } catch (error) {
+        console.warn('[three-demo] PMREM environment unavailable, using plain lights', error)
+        pmrem?.dispose()
+        pmrem = null
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x8a97a3, 1.6))
+      }
       const camera = new THREE.PerspectiveCamera(42, 16 / 10, 0.1, 200)
       camera.position.set(15, 12, 18)
       const sun = new THREE.DirectionalLight(0xffffff, 2.4)
@@ -162,7 +246,8 @@ export default function ThreeDemo({ lang = 'en' }: { lang?: Lang }) {
       controls.target.set(0, 5, 0)
       controls.update()
 
-      const gltf = await new loaderModule.GLTFLoader().parseAsync(buffer.buffer, '/three-demo/')
+      stage = 'parse'
+      const gltf = await new loaderModule.GLTFLoader().parseAsync(buffer.buffer as ArrayBuffer, '/three-demo/')
       const towers: InstanceType<typeof THREE.Mesh>[] = []
       gltf.scene.traverse((object) => {
         if (object instanceof THREE.Mesh) {
@@ -229,8 +314,8 @@ export default function ThreeDemo({ lang = 'en' }: { lang?: Lang }) {
         const width = wrap.clientWidth
         const height = wrap.clientHeight
         if (!width || !height) return
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap))
-        renderer.setSize(width, height, false)
+        activeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap))
+        activeRenderer.setSize(width, height, false)
         camera.aspect = width / height
         camera.updateProjectionMatrix()
       }
@@ -262,9 +347,9 @@ export default function ThreeDemo({ lang = 'en' }: { lang?: Lang }) {
         }
         if (!reduced) gltf.scene.rotation.y += 0.0012
         controls.update()
-        renderer.render(scene, camera)
+        activeRenderer.render(scene, camera)
         if (frames === 3) {
-          setMetrics({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, bytes: loaded })
+          setMetrics({ calls: activeRenderer.info.render.calls, triangles: activeRenderer.info.render.triangles, bytes: loaded })
         }
       }
       raf = requestAnimationFrame(loop)
@@ -272,7 +357,10 @@ export default function ThreeDemo({ lang = 'en' }: { lang?: Lang }) {
       const onContextLost = (event: Event) => {
         event.preventDefault()
         cancelAnimationFrame(raf)
+        console.error('[three-demo] failed stage=context-lost')
+        setErrorCode('context-lost')
         setStatus('context-lost')
+        setSession((value) => value + 1)
       }
       canvas.addEventListener('webglcontextlost', onContextLost)
 
@@ -290,7 +378,7 @@ export default function ThreeDemo({ lang = 'en' }: { lang?: Lang }) {
           scene.background = new THREE.Color(nextEvening ? 0x243447 : 0xe8eff2)
           sun.intensity = nextEvening ? 0.9 : 2.4
           sun.color.set(nextEvening ? 0xffb36b : 0xffffff)
-          renderer.toneMappingExposure = nextEvening ? 0.82 : 1
+          activeRenderer.toneMappingExposure = nextEvening ? 0.82 : 1
         },
         dispose: () => {
           disposed = true
@@ -313,15 +401,30 @@ export default function ThreeDemo({ lang = 'en' }: { lang?: Lang }) {
             }
           })
           scene.environment?.dispose()
-          pmrem.dispose()
-          renderer.dispose()
-          renderer.forceContextLoss()
+          pmrem?.dispose()
+          renderer?.dispose()
+          renderer?.forceContextLoss()
         },
       }
+      // Prove one real frame renders before claiming the demo is ready.
+      stage = 'render'
+      activeRenderer.render(scene, camera)
+      setMetrics({ calls: activeRenderer.info.render.calls, triangles: activeRenderer.info.render.triangles, bytes: loaded })
+      console.info(`[three-demo] ready calls=${activeRenderer.info.render.calls} triangles=${activeRenderer.info.render.triangles} bytes=${loaded}`)
       setStatus('ready')
     } catch (error) {
-      console.error('Three.js demo failed', error)
+      const message = error instanceof Error ? error.message : String(error)
+      console.error(`[three-demo] failed stage=${stage} message=${message} ua=${navigator.userAgent}`, error)
+      if (apiRef.current) {
+        apiRef.current.dispose()
+        apiRef.current = null
+      } else if (rendererCreated) {
+        renderer?.dispose()
+        renderer?.forceContextLoss()
+      }
+      setErrorCode(stage)
       setStatus('error')
+      setSession((value) => value + 1)
     }
   }
 
@@ -344,10 +447,11 @@ export default function ThreeDemo({ lang = 'en' }: { lang?: Lang }) {
       <div ref={wrapRef} className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-[#e8eff2]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/three-demo/four-towers-poster.png" alt="" className={`absolute inset-0 h-full w-full object-cover ${status === 'ready' ? 'hidden' : ''}`} />
-        <canvas ref={canvasRef} tabIndex={0} aria-label={t.canvas} className={`absolute inset-0 h-full w-full touch-pan-y ${status === 'ready' ? '' : 'pointer-events-none opacity-0'}`} />
+        <canvas key={session} ref={canvasRef} tabIndex={0} aria-label={t.canvas} className={`absolute inset-0 h-full w-full touch-pan-y ${status === 'ready' ? '' : 'pointer-events-none opacity-0'}`} />
         {status !== 'ready' && (
           <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 bg-[#17252e]/90 p-4 text-center text-white">
             {(status === 'error' || status === 'context-lost') && <p className="m-0 text-sm">{status === 'error' ? t.error : t.context}</p>}
+            {status === 'error' && errorCode && <p className="m-0 font-mono text-xs opacity-80" dir="ltr">three-demo: {errorCode}</p>}
             <button type="button" onClick={load} disabled={status === 'loading'} className="rounded-md bg-accent px-5 py-2.5 font-semibold text-white disabled:opacity-60">
               {status === 'loading' ? `${t.loading} ${progress}%` : status === 'idle' ? t.load : t.retry}
             </button>
