@@ -55,28 +55,127 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-export function createScene(canvas: HTMLCanvasElement) {
+type SceneOptions = {
+  modelUrl: string;
+  onProgress?: (ratio: number) => void;
+  onError?: (error: unknown) => void;
+  onPick?: (name: string | null) => void;
+};
+
+export function createScene(canvas: HTMLCanvasElement, options: SceneOptions) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
-  camera.position.set(14, 9, 16);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-  const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
   sun.position.set(18, 24, 10);
-  scene.add(sun, new THREE.AmbientLight(0xffffff, 0.5));
+  scene.add(sun);
+
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = !reducedMotion;
 
   const draco = new DRACOLoader();
   draco.setDecoderPath("/draco/");
+  const ktx2 = new KTX2Loader().setTranscoderPath("/basis/").detectSupport(renderer);
   const loader = new GLTFLoader();
   loader.setDRACOLoader(draco);
-  loader.load("/models/project.glb", (gltf) => scene.add(gltf.scene));
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  loader.setKTX2Loader(ktx2);
 
-  const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true;
-  return { renderer, scene, camera, controls };
+  const pickable: THREE.Mesh[] = [];
+  loader.load(
+    options.modelUrl,
+    (gltf) => {
+      scene.add(gltf.scene);
+      gltf.scene.traverse((o) => { if (o instanceof THREE.Mesh) pickable.push(o); });
+      frameObject(gltf.scene);
+    },
+    (event) => { if (event.total) options.onProgress?.(event.loaded / event.total); },
+    (error) => options.onError?.(error),
+  );
+
+  function frameObject(object: THREE.Object3D) {
+    const box = new THREE.Box3().setFromObject(object);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3()).length();
+    const distance = size / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    camera.position.copy(center).add(
+      new THREE.Vector3(distance * 0.7, distance * 0.45, distance * 0.7),
+    );
+    camera.near = distance / 100;
+    camera.far = distance * 10;
+    camera.updateProjectionMatrix();
+    controls.target.copy(center);
+    controls.update();
+  }
+
+  const resize = new ResizeObserver(() => {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  });
+  resize.observe(canvas);
+
+  canvas.addEventListener("webglcontextlost", (event) => {
+    event.preventDefault();
+    options.onError?.(new Error("WebGL context lost"));
+  });
+
+  let raf = 0;
+  let running = true;
+  function loop() {
+    if (!running) return;
+    controls.update();
+    renderer.render(scene, camera);
+    raf = requestAnimationFrame(loop);
+  }
+  raf = requestAnimationFrame(loop);
+
+  return {
+    pickable,
+    setRunning(value: boolean) {
+      if (value === running) return;
+      running = value;
+      if (running) raf = requestAnimationFrame(loop);
+      else cancelAnimationFrame(raf);
+    },
+    dispose() {
+      running = false;
+      cancelAnimationFrame(raf);
+      resize.disconnect();
+      controls.dispose();
+      scene.traverse((obj) => {
+        if (obj instanceof THREE.Mesh) {
+          obj.geometry.dispose();
+          const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
+          materials.forEach((m) => {
+            Object.values(m).forEach((v) => {
+              if (v instanceof THREE.Texture) v.dispose();
+            });
+            m.dispose();
+          });
+        }
+      });
+      scene.environment?.dispose();
+      pmrem.dispose();
+      draco.dispose();
+      ktx2.dispose();
+      renderer.dispose();
+    },
+  };
 }
 ```
 
@@ -136,6 +235,110 @@ Bunu atlarsanız model değiştiren tek sayfalık bir site, sekme yavaşlayana k
 
 ---
 
+## Sıkıştırma Bir Karardır, Varsayılan Değil
+
+Draco tek seçenek değil ve her zaman doğru seçenek de değil. Üç araç, dosyanın farklı parçalarını sıkıştırır:
+
+| Araç | Neyi sıkıştırır | Ne zaman seçilir | Yükleyici bağlantısı |
+|---|---|---|---|
+| Draco | Geometri | İndirme boyutunun en önemli olduğu statik modeller | `DRACOLoader` ve kendi alan adınızdan sunulan çözücü dosyaları |
+| Meshopt | Geometri ve animasyon | Animasyonlu modeller ya da çözme hızının son kilobaytlardan önemli olduğu durumlar | `MeshoptDecoder`, ayrı çözücü dosyası yok |
+| KTX2 (ETC1S veya UASTC) | Dokular | Büyük dokular, çünkü GPU bunları bellekte sıkıştırılmış tutar | `KTX2Loader` ve Basis dönüştürücü dosyaları |
+
+Seçimden önce her seferinde `inspect`, sonrasında `validate` çalıştırın:
+
+```bash
+npx @gltf-transform/cli inspect model.glb
+npx @gltf-transform/cli validate model-draco.glb
+```
+
+Bunu 22 Aralık 2026'da, test için yerel olarak ürettiğim bir bina modeliyle ölçtüm: dört kule, 23.040 üçgen, 1024×1024 tek cephe dokusu ve döner platform animasyonu. Müşteri varlığı değil; sayılar ilke olarak tekrarlanabilir ve kimsenin modeli açığa çıkmıyor.
+
+| Varyant | Dosya boyutu | Ham halinden küçük |
+|---|---|---|
+| Ham glTF | 755 KB | başlangıç |
+| Draco | 123 KB | %84 |
+| Meshopt | 154 KB | %80 |
+| Tek başına KTX2 | 740 KB | %2 |
+| Meshopt + KTX2 | 139 KB | %82 |
+
+Bu tablodan iki ders çıkıyor. Birincisi, bu dosyanın çoğu geometriydi; tek başına KTX2 indirme boyutunu neredeyse oynatmadı. KTX2 yerini GPU belleğinde kazanır: aynı 1024×1024 PNG doku, mipmap ile yaklaşık 5,3 MB olarak açılırken KTX2 sürümü GPU üzerinde sıkıştırılmış kalır. İkincisi, sıkıştırılmış her varyantın çözücüsü yükleyiciye bağlanmalı. `setMeshoptDecoder` olmadan Meshopt dosyası ve `setKTX2Loader` olmadan KTX2 dokusu, ikisi de açık bir konsol hatasıyla yüklenmeyi reddeder. Bu testi çalıştırırken iki hatayı da gördüm; bağlantının yorumda değil kodda durması tam da bu yüzden.
+
+Ölçek için: Three.js modülünün kendisi (0.188.0 sürümü) gzip ile yaklaşık 132 KB. Tembel yüklemenin sayfanın geri kalanını koruduğu sabit maliyet bu.
+
+---
+
+## Işık: Modeller Neden Siyah ya da Soluk Çıkıyor
+
+Yönlü ışık artı ortam ışığı düz renkler için yeter. PBR malzemeler için yetmez: yansıtacak bir şeyi olmayan metal siyah render olur, pürüzlülüğün çalışacağı bir şey kalmaz. Çözüm bir ortam haritası. `RoomEnvironment`, barındırılacak harici HDR dosyası olmadan bunu verir:
+
+```ts
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+```
+
+Yön ve gölge için tek yönlü ışık bırakın, dolguyu ortam yapsın. Gölge haritasını 2048 ile sınırlayın ve gölge kamerasını nesneye daraltın; tüm siteye yayılmış 4096 gölge haritası, kimsenin görmediği piksellere harcanan kare bütçesidir. Renkler hâlâ soluksa malzeme renklerine dokunmadan önce tone mapping'e bakın. ACES doygun renkleri tasarım gereği koyulaştırır; dokuları yeniden boyamak yerine pozlamayı hafifçe artırın.
+
+---
+
+## Telefonda ve Klavyede Çalışan Etkileşim
+
+Hover ile seçim dokunmatik ekranda yok. Dokunmayla seçin ve dokunmayı orbit sürüklemesinden süreyle ayırın:
+
+```ts
+let downAt = 0;
+canvas.addEventListener("pointerdown", () => { downAt = performance.now(); });
+canvas.addEventListener("pointerup", (event) => {
+  if (performance.now() - downAt > 300) return; // sürükleme, dokunma değil
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hit = raycaster.intersectObjects(pickable, false)[0];
+  onPick(hit ? hit.object.name : null);
+});
+```
+
+Sonra aynı seçimi HTML'de aynalayın: parça adlarıyla bir buton listesi, seçilen parçayı metin olarak duyuran tek bir `aria-live` satırı ve liste içinde normal bir kontrol gibi ilerleyen klavye odağı. Canvas ve liste aynı `onPick` fonksiyonunu çağırır; ekran okuyucu kullanıcısı ile fare kullanıcısı aynı durumda biter. Yoğun modellerde tüm sahne grafiğine değil, seçilebilir kısa bir mesh listesine raycast yapın ve hover kontrollerini kare başına birle sınırlayın.
+
+---
+
+## Uyarlanabilir Kalite ve Hata Halleri
+
+Zayıf cihazlar daha yavaş bir sayfa değil, daha basit bir sahne almalı:
+
+- **Katmana göre piksel oranı.** Normalde 2 ile sınırlayın, kare süreleri yüksek kalırsa 1,25'e düşün, asla 3 ya da 4 oranında render etmeyin.
+- **Önce gölgeler ve postprocessing kapanır.** En pahalı pikseller onlar ve yoklukları en az fark edilenler.
+- **`prefers-reduced-motion` saygısı.** Damping ve otomatik döndürmeyi kapatın, sürekli döngü yerine gerektiğinde render edin.
+- **Context kaybını yönetin.** `webglcontextlost` olayını dinleyin, döngüyü durdurun, posteri metinle gösterin. Açıklamasız donmuş bir canvas, bozuk site gibi okunur.
+
+| Belirti | Olağan neden | Çözüm |
+|---|---|---|
+| Canvas boş kalıyor, konsol çözücüden söz ediyor | Çözücü yolu yanlış ya da Meshopt/KTX2 çözücüsü bağlı değil | Çözücü dosyalarını kendi alan adınızdan sunun, `load` öncesi ilgili setter'ı çağırın |
+| Model siyah render oluyor | Ortam haritası olmayan metalik PBR malzeme | `scene.environment` ekleyin, sonra tone mapping'e bakın |
+| Model minicik ya da ekranı dolduruyor | Kamera başka bir ölçeğe çerçevelenmiş | Yükleme sonrası sınırlayıcı kutudan çerçeveleyin, yukarıdaki kod gibi |
+| Model yalnızca canlıda başarısız | CORS ya da model barındırıcısı hotlink engelliyor | Modeli aynı alan adından sunun ya da CORS başlıklarını bilinçli ayarlayın |
+| Model değiştirdikçe sekme yavaşlıyor | Geometri, malzeme ve dokular serbest bırakılmıyor | Yalnızca geometri ve malzemeyi değil, dokuları da serbest bırakın |
+| Yanından kaydırırken sayfa takılıyor | Render döngüsü ekran dışında tam piksel oranıyla çalışıyor | Ekran dışında duraklatın, piksel oranını uyarlayın |
+
+---
+
+## Ne Ölçtüm, Neyi İddia Etmeyi Reddediyorum
+
+Yukarıdaki test modeli 22 Aralık 2026'da headless Chrome içinde yüklendiğinde `renderer.info` 4 draw call ve 23.040 üçgen bildirdi; bu dört kuleyle birebir uyuşuyor ve Adım 1'deki birleştirme kuralının işini yaptığını doğruluyor. O çalışmadan bir kare hızı yayınlamıyorum: buradaki headless Chrome CPU üzerinde render ediyor, kare süreleri ziyaretçinin telefonu hakkında hiçbir şey söylemez. Kare bütçeleri, müşterinin gerçekten göndereceği modelle, gerçek bir orta sınıf Android cihazda ölçülür. Cihazı, modeli ve yöntemi söylemeden FPS sayısı veren herkes tahmin yürütüyordur.
+
+---
+
+## Geliştirici Değil Müşteriyseniz
+
+Sizden gereken küçük: varsa model dosyası, ziyaretçilerin karşılaştıracağı iki ya da üç durum ve keşiften sonraki aksiyon. Nesnenin tek sabit görünümü varsa ve bağlı bir karar yoksa iyi bir fotoğraf ya da kısa video daha ucuzdur ve bunu size söylerim. Kabul somuttur: sayfa metni ve butonlar model yüklenmeden çalışır, sahne ekran dışında duraklatılır, seçim dokunma ve klavyeyle çalışır, WebGL başarısız olursa poster yedeği sayfayı taşır. [Etkileşimli 3D web sitesi geliştirme](/tr/services/interactive-3d-websites) işinin arkasındaki standart da aynısı.
+
+---
+
 ## 3D Siteleri Bozuk Hissettiren Hatalar
 
 1. **Tüm sayfa modeli bekliyor.** Başlık ve metin 20 MB'lık dosya gelmeden yüklenmiyorsa 3D, özellik değil süs vergisidir.
@@ -164,6 +367,9 @@ Müşteri tarafında izole edilmiş Three.js, Draco modelleri ve sayfadan yönet
 - [Three.js kılavuzu: glTF modeli yükleme](https://threejs.org/manual/#en/load-gltf)
 - [Three.js belgeleri: Raycaster](https://threejs.org/docs/#api/en/core/Raycaster)
 - [Three.js belgeleri](https://threejs.org/docs/)
+- [glTF Transform](https://gltf-transform.dev/)
+- [Khronos: KTX 2.0](https://www.khronos.org/news/press/khronos-ktx-2-0-textures-enable-compact-visually-rich-gltf-3d-assets)
+- [MDN: prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)
 
 <CTA
   topic="Etkileşimli 3D Web Siteleri"

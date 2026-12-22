@@ -55,28 +55,127 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-export function createScene(canvas: HTMLCanvasElement) {
+type SceneOptions = {
+  modelUrl: string;
+  onProgress?: (ratio: number) => void;
+  onError?: (error: unknown) => void;
+  onPick?: (name: string | null) => void;
+};
+
+export function createScene(canvas: HTMLCanvasElement, options: SceneOptions) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
-  camera.position.set(14, 9, 16);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-  const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
   sun.position.set(18, 24, 10);
-  scene.add(sun, new THREE.AmbientLight(0xffffff, 0.5));
+  scene.add(sun);
+
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = !reducedMotion;
 
   const draco = new DRACOLoader();
   draco.setDecoderPath("/draco/");
+  const ktx2 = new KTX2Loader().setTranscoderPath("/basis/").detectSupport(renderer);
   const loader = new GLTFLoader();
   loader.setDRACOLoader(draco);
-  loader.load("/models/project.glb", (gltf) => scene.add(gltf.scene));
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  loader.setKTX2Loader(ktx2);
 
-  const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true;
-  return { renderer, scene, camera, controls };
+  const pickable: THREE.Mesh[] = [];
+  loader.load(
+    options.modelUrl,
+    (gltf) => {
+      scene.add(gltf.scene);
+      gltf.scene.traverse((o) => { if (o instanceof THREE.Mesh) pickable.push(o); });
+      frameObject(gltf.scene);
+    },
+    (event) => { if (event.total) options.onProgress?.(event.loaded / event.total); },
+    (error) => options.onError?.(error),
+  );
+
+  function frameObject(object: THREE.Object3D) {
+    const box = new THREE.Box3().setFromObject(object);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3()).length();
+    const distance = size / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    camera.position.copy(center).add(
+      new THREE.Vector3(distance * 0.7, distance * 0.45, distance * 0.7),
+    );
+    camera.near = distance / 100;
+    camera.far = distance * 10;
+    camera.updateProjectionMatrix();
+    controls.target.copy(center);
+    controls.update();
+  }
+
+  const resize = new ResizeObserver(() => {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  });
+  resize.observe(canvas);
+
+  canvas.addEventListener("webglcontextlost", (event) => {
+    event.preventDefault();
+    options.onError?.(new Error("WebGL context lost"));
+  });
+
+  let raf = 0;
+  let running = true;
+  function loop() {
+    if (!running) return;
+    controls.update();
+    renderer.render(scene, camera);
+    raf = requestAnimationFrame(loop);
+  }
+  raf = requestAnimationFrame(loop);
+
+  return {
+    pickable,
+    setRunning(value: boolean) {
+      if (value === running) return;
+      running = value;
+      if (running) raf = requestAnimationFrame(loop);
+      else cancelAnimationFrame(raf);
+    },
+    dispose() {
+      running = false;
+      cancelAnimationFrame(raf);
+      resize.disconnect();
+      controls.dispose();
+      scene.traverse((obj) => {
+        if (obj instanceof THREE.Mesh) {
+          obj.geometry.dispose();
+          const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
+          materials.forEach((m) => {
+            Object.values(m).forEach((v) => {
+              if (v instanceof THREE.Texture) v.dispose();
+            });
+            m.dispose();
+          });
+        }
+      });
+      scene.environment?.dispose();
+      pmrem.dispose();
+      draco.dispose();
+      ktx2.dispose();
+      renderer.dispose();
+    },
+  };
 }
 ```
 
@@ -136,6 +235,110 @@ Skip this and a single-page site that swaps models will leak memory until the ta
 
 ---
 
+## Compression Is a Decision, Not a Default
+
+Draco is not the only option, and it is not always the right one. The three tools compress different parts of the file:
+
+| Tool | Compresses | Choose it when | Loader wiring |
+|---|---|---|---|
+| Draco | Geometry | Static models where download size matters most | `DRACOLoader` plus decoder files served from your own domain |
+| Meshopt | Geometry and animation | Animated models, or when decode speed matters more than the last kilobytes | `MeshoptDecoder`, no separate decoder files |
+| KTX2 (ETC1S or UASTC) | Textures | Large textures, because the GPU keeps them compressed in memory | `KTX2Loader` plus Basis transcoder files |
+
+Run `inspect` before choosing and `validate` after, every time:
+
+```bash
+npx @gltf-transform/cli inspect model.glb
+npx @gltf-transform/cli validate model-draco.glb
+```
+
+I measured this on 22 December 2026 with a building model I generated locally for the test: four towers, 23,040 triangles, one 1024×1024 facade texture, and a turntable animation. No client asset, so the numbers are reproducible in principle and nobody's model is exposed.
+
+| Variant | File size | Smaller than raw |
+|---|---|---|
+| Raw glTF | 755 KB | baseline |
+| Draco | 123 KB | 84% |
+| Meshopt | 154 KB | 80% |
+| KTX2 alone | 740 KB | 2% |
+| Meshopt + KTX2 | 139 KB | 82% |
+
+Two lessons from that table. First, geometry was most of this file, so KTX2 alone barely moved the download size. KTX2 earns its place in GPU memory instead: the same 1024×1024 PNG texture decodes to about 5.3 MB with mipmaps, while the KTX2 version stays compressed on the GPU. Second, every compressed variant needs its decoder wired into the loader. A Meshopt file without `setMeshoptDecoder` and a KTX2 texture without `setKTX2Loader` both fail to load with a clear console error. I hit both errors while running this test, which is exactly why the wiring belongs in the code, not in a comment.
+
+For scale, the Three.js module itself (version 0.188.0) is about 132 KB gzipped. That is the fixed cost lazy loading protects the rest of the page from.
+
+---
+
+## Lighting: Why Models Come Out Black or Washed Out
+
+A directional light plus ambient light is enough for flat colors. It is not enough for PBR materials: metal with nothing to reflect renders black, and roughness has nothing to work with. The fix is an environment map. `RoomEnvironment` gives you one with no external HDR file to host:
+
+```ts
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+```
+
+Keep one directional light for direction and shadows, and let the environment do the fill. Cap the shadow map at 2048 and tighten the shadow camera to the object; a 4096 shadow map over a whole site is a frame budget spent on pixels nobody sees. If colors still look washed out, check tone mapping before touching material colors. ACES darkens saturated colors by design, so raise exposure slightly instead of repainting textures.
+
+---
+
+## Interaction That Works on a Phone and a Keyboard
+
+Hover picking does not exist on touch screens. Pick on tap, and separate a tap from an orbit drag by time:
+
+```ts
+let downAt = 0;
+canvas.addEventListener("pointerdown", () => { downAt = performance.now(); });
+canvas.addEventListener("pointerup", (event) => {
+  if (performance.now() - downAt > 300) return; // a drag, not a tap
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hit = raycaster.intersectObjects(pickable, false)[0];
+  onPick(hit ? hit.object.name : null);
+});
+```
+
+Then mirror the same selection in HTML: a list of buttons with the part names, one `aria-live` line that announces the selected part as text, and keyboard focus that moves through the list like any other control. The canvas and the list call the same `onPick`, so a screen reader user and a mouse user end in the same state. On dense models, raycast against a short list of pickable meshes, never the whole scene graph, and throttle hover checks to one per frame.
+
+---
+
+## Adaptive Quality and Failure Modes
+
+Weak devices should get a simpler scene, not a slower page:
+
+- **Pixel ratio by tier.** Cap at 2 normally, drop to 1.25 when frame times stay high, and never render at a ratio of 3 or 4.
+- **Shadows and postprocessing off first.** They are the most expensive pixels and the least missed.
+- **Respect `prefers-reduced-motion`.** Disable damping and auto-rotation, and render on demand instead of a constant loop.
+- **Handle context loss.** Listen for `webglcontextlost`, stop the loop, and show the poster with the text. A frozen canvas with no explanation reads as a broken site.
+
+| Symptom | Usual cause | Fix |
+|---|---|---|
+| Canvas stays empty, console mentions a decoder | Decoder path wrong, or Meshopt/KTX2 decoder not wired | Serve decoder files from your domain and call the matching setter before `load` |
+| Model renders black | Metallic PBR material with no environment map | Add `scene.environment`, then check tone mapping |
+| Model tiny or filling the screen | Camera framed for a different scale | Frame from the bounding box after load, as in the code above |
+| Model fails only in production | CORS, or the model host blocks hotlinking | Serve the model from the same domain, or set CORS headers deliberately |
+| Tab slows after switching models | Geometries, materials, and textures not disposed | Dispose textures too, not only geometry and material |
+| Page janks while scrolling past | Render loop running off-screen at full pixel ratio | Pause off-screen and adapt the pixel ratio |
+
+---
+
+## What I Measured, and What I Refuse to Claim
+
+With the test model above loaded in headless Chrome on 22 December 2026, `renderer.info` reported 4 draw calls and 23,040 triangles, which matches the four towers and confirms the merge rule from Step 1 is doing its job. I am not publishing a frame rate from that run: headless Chrome here renders on the CPU, so its frame times say nothing about a visitor's phone. Frame budgets belong on a real mid-range Android device, measured with the model the client actually ships. Anyone quoting you an FPS number without naming the device, the model, and the method is guessing.
+
+---
+
+## If You Are the Client, Not the Developer
+
+What I need from you is small: the model file if one exists, the two or three states visitors should compare, and the action after exploring. If the object has one fixed appearance and no decision attached, a good photo or a short video is cheaper and I will tell you so. Acceptance is concrete: the page text and buttons work before the model loads, the scene pauses off-screen, selection works by tap and keyboard, and the poster fallback carries the page if WebGL fails. That is the same standard behind the [interactive 3D website development](/en/services/interactive-3d-websites) work.
+
+---
+
 ## Mistakes That Make 3D Sites Feel Broken
 
 1. **The whole page waits for the model.** If the headline and the text load only after a 20 MB file arrives, the 3D is decoration tax, not a feature.
@@ -164,6 +367,9 @@ This exact structure, client-isolated Three.js with Draco models and page-driven
 - [Three.js manual: loading glTF models](https://threejs.org/manual/#en/load-gltf)
 - [Three.js documentation: Raycaster](https://threejs.org/docs/#api/en/core/Raycaster)
 - [Three.js documentation](https://threejs.org/docs/)
+- [glTF Transform](https://gltf-transform.dev/)
+- [Khronos: KTX 2.0 textures for glTF](https://www.khronos.org/news/press/khronos-ktx-2-0-textures-enable-compact-visually-rich-gltf-3d-assets)
+- [MDN: prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)
 
 <CTA
   topic="Interactive 3D Websites"

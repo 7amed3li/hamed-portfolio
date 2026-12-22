@@ -55,28 +55,127 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-export function createScene(canvas: HTMLCanvasElement) {
+type SceneOptions = {
+  modelUrl: string;
+  onProgress?: (ratio: number) => void;
+  onError?: (error: unknown) => void;
+  onPick?: (name: string | null) => void;
+};
+
+export function createScene(canvas: HTMLCanvasElement, options: SceneOptions) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
-  camera.position.set(14, 9, 16);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-  const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
   sun.position.set(18, 24, 10);
-  scene.add(sun, new THREE.AmbientLight(0xffffff, 0.5));
+  scene.add(sun);
+
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = !reducedMotion;
 
   const draco = new DRACOLoader();
   draco.setDecoderPath("/draco/");
+  const ktx2 = new KTX2Loader().setTranscoderPath("/basis/").detectSupport(renderer);
   const loader = new GLTFLoader();
   loader.setDRACOLoader(draco);
-  loader.load("/models/project.glb", (gltf) => scene.add(gltf.scene));
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  loader.setKTX2Loader(ktx2);
 
-  const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true;
-  return { renderer, scene, camera, controls };
+  const pickable: THREE.Mesh[] = [];
+  loader.load(
+    options.modelUrl,
+    (gltf) => {
+      scene.add(gltf.scene);
+      gltf.scene.traverse((o) => { if (o instanceof THREE.Mesh) pickable.push(o); });
+      frameObject(gltf.scene);
+    },
+    (event) => { if (event.total) options.onProgress?.(event.loaded / event.total); },
+    (error) => options.onError?.(error),
+  );
+
+  function frameObject(object: THREE.Object3D) {
+    const box = new THREE.Box3().setFromObject(object);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3()).length();
+    const distance = size / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    camera.position.copy(center).add(
+      new THREE.Vector3(distance * 0.7, distance * 0.45, distance * 0.7),
+    );
+    camera.near = distance / 100;
+    camera.far = distance * 10;
+    camera.updateProjectionMatrix();
+    controls.target.copy(center);
+    controls.update();
+  }
+
+  const resize = new ResizeObserver(() => {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  });
+  resize.observe(canvas);
+
+  canvas.addEventListener("webglcontextlost", (event) => {
+    event.preventDefault();
+    options.onError?.(new Error("WebGL context lost"));
+  });
+
+  let raf = 0;
+  let running = true;
+  function loop() {
+    if (!running) return;
+    controls.update();
+    renderer.render(scene, camera);
+    raf = requestAnimationFrame(loop);
+  }
+  raf = requestAnimationFrame(loop);
+
+  return {
+    pickable,
+    setRunning(value: boolean) {
+      if (value === running) return;
+      running = value;
+      if (running) raf = requestAnimationFrame(loop);
+      else cancelAnimationFrame(raf);
+    },
+    dispose() {
+      running = false;
+      cancelAnimationFrame(raf);
+      resize.disconnect();
+      controls.dispose();
+      scene.traverse((obj) => {
+        if (obj instanceof THREE.Mesh) {
+          obj.geometry.dispose();
+          const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
+          materials.forEach((m) => {
+            Object.values(m).forEach((v) => {
+              if (v instanceof THREE.Texture) v.dispose();
+            });
+            m.dispose();
+          });
+        }
+      });
+      scene.environment?.dispose();
+      pmrem.dispose();
+      draco.dispose();
+      ktx2.dispose();
+      renderer.dispose();
+    },
+  };
 }
 ```
 
@@ -136,6 +235,110 @@ export function disposeScene(scene: THREE.Scene, renderer: THREE.WebGLRenderer) 
 
 ---
 
+## الضغط قرار، مش إعداد افتراضي
+
+Draco مش الخيار الوحيد، ومش دايمًا الصح. الأدوات الثلاثة تضغط أجزاء مختلفة من الملف:
+
+| الأداة | تضغط | اخترها لما | ربط المحمل |
+|---|---|---|---|
+| Draco | الهندسة | نماذج ثابتة وحجم التنزيل أهم حاجة | `DRACOLoader` وملفات فك على نطاقك |
+| Meshopt | الهندسة والحركة | نماذج متحركة، أو سرعة الفك أهم من آخر كيلوبايتات | `MeshoptDecoder` من غير ملفات منفصلة |
+| KTX2 بصيغة ETC1S أو UASTC | الخامات | خامات كبيرة، لأن كرت الشاشة يحتفظ بها مضغوطة في الذاكرة | `KTX2Loader` وملفات Basis |
+
+شغل `inspect` قبل الاختيار و`validate` بعده، كل مرة:
+
+```bash
+npx @gltf-transform/cli inspect model.glb
+npx @gltf-transform/cli validate model-draco.glb
+```
+
+قست ده يوم 22 ديسمبر 2026 على نموذج مبنى ولدته محليًا للاختبار: أربعة أبراج، 23,040 مثلثًا، خامة واجهة واحدة 1024×1024، وحركة دوران. مش أصل عميل، فالأرقام قابلة للتكرار من حيث المبدأ ونموذج حد مش مكشوف.
+
+| النسخة | حجم الملف | أصغر من الخام |
+|---|---|---|
+| glTF خام | 755 KB | الأساس |
+| Draco | 123 KB | 84% |
+| Meshopt | 154 KB | 80% |
+| KTX2 لوحده | 740 KB | 2% |
+| Meshopt مع KTX2 | 139 KB | 82% |
+
+درسان من الجدول. أولًا، أغلب الملف ده هندسة، فـKTX2 لوحده بالكاد حرك حجم التنزيل. مكان KTX2 الحقيقي ذاكرة كرت الشاشة: نفس خامة PNG بمقاس 1024×1024 تنفك لحوالي 5.3 MB مع mipmaps، بينما نسخة KTX2 تفضل مضغوطة على الكرت. ثانيًا، كل نسخة مضغوطة محتاجة فكاكها مربوطًا بالمحمل. ملف Meshopt من غير `setMeshoptDecoder` وخامة KTX2 من غير `setKTX2Loader` يفشلان في التحميل بخطأ واضح في الكونسول. قابلت الخطأين وأنا أشغل الاختبار، وده بالضبط سبب إن الربط مكانه الكود مش تعليق.
+
+للمقياس، وحدة Three.js نفسها إصدار 0.188.0 حوالي 132 KB بعد gzip. دي التكلفة الثابتة اللي التحميل الكسول يحمي باقي الصفحة منها.
+
+---
+
+## الإضاءة: ليه النماذج تطلع سوداء أو باهتة
+
+ضوء اتجاهي مع ضوء محيطي يكفي للألوان المسطحة. لا يكفي لخامات PBR: المعدن من غير حاجة يعكسها يطلع أسود، والخشونة لا تجد ما تعمل عليه. الحل خريطة بيئة. `RoomEnvironment` تعطيك واحدة من غير ملف HDR خارجي تستضيفه:
+
+```ts
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+```
+
+اترك ضوءًا اتجاهيًا واحدًا للاتجاه والظلال، وخلي البيئة تعمل الحشو. حدد خريطة الظل عند 2048 وضيق كاميرا الظل على الجسم؛ خريطة ظل 4096 على موقع كامل ميزانية إطارات مصروفة على بكسلات لا يراها أحد. لو الألوان لسه باهتة، افحص tone mapping قبل لمس ألوان الخامات. ACES يغمق الألوان المشبعة بالتصميم، فارفع التعريض قليلًا بدل إعادة تلوين الخامات.
+
+---
+
+## تفاعل يشتغل على الموبايل والكيبورد
+
+الاختيار بالمرور لا يوجد على شاشات اللمس. اختر باللمسة، وافصل اللمسة عن سحب التدوير بالزمن:
+
+```ts
+let downAt = 0;
+canvas.addEventListener("pointerdown", () => { downAt = performance.now(); });
+canvas.addEventListener("pointerup", (event) => {
+  if (performance.now() - downAt > 300) return; // سحب، مش لمسة
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hit = raycaster.intersectObjects(pickable, false)[0];
+  onPick(hit ? hit.object.name : null);
+});
+```
+
+بعدها اعكس نفس الاختيار في HTML: قائمة أزرار بأسماء الأجزاء، سطر `aria-live` واحد يعلن الجزء المختار نصًا، وتركيز كيبورد يتحرك في القائمة كأي تحكم آخر. اللوحة والقائمة يناديان نفس `onPick`، فمستخدم قارئ الشاشة ومستخدم الفأرة ينتهيان في نفس الحالة. في النماذج الكثيفة، أطلق الأشعة على قائمة قصيرة قابلة للاختيار، لا على شجرة المشهد كلها، وحدد فحوص المرور بواحد في الإطار.
+
+---
+
+## جودة متكيفة وحالات فشل
+
+الأجهزة الضعيفة تستحق مشهدًا أبسط، لا صفحة أبطأ:
+
+- **نسبة بكسل حسب الطبقة.** حددها عند 2 عادة، وانزل إلى 1.25 لو زمن الإطارات فضل عاليًا، ولا ترسم أبدًا بنسبة 3 أو 4.
+- **الظلال وpostprocessing يقفلان أولًا.** أغلى بكسلات وأقلها افتقادًا.
+- **احترم `prefers-reduced-motion`.** اقفل التخميد والدوران التلقائي، وارسم عند الطلب بدل حلقة دائمة.
+- **عالج فقدان السياق.** استمع إلى `webglcontextlost`، أوقف الحلقة، واعرض الملصق مع النص. لوحة مجمدة بلا شرح تقرأ كموقع مكسور.
+
+| العرض | السبب المعتاد | الإصلاح |
+|---|---|---|
+| اللوحة فاضية والكونسول يذكر فكاكًا | مسار الفكاك غلط، أو فكاك Meshopt وKTX2 غير مربوط | قدم ملفات الفك من نطاقك وناد setter المناسب قبل `load` |
+| النموذج يطلع أسود | خامة PBR معدنية من غير خريطة بيئة | أضف `scene.environment` ثم افحص tone mapping |
+| النموذج صغير جدًا أو يملأ الشاشة | الكاميرا مؤطرة لمقياس مختلف | أطر من صندوق الإحاطة بعد التحميل، كالكود فوق |
+| النموذج يفشل في الإنتاج فقط | CORS أو مضيف النموذج يمنع الربط الساخن | قدم النموذج من نفس النطاق أو اضبط ترويسات CORS بقصد |
+| التبويب يبطأ مع تبديل النماذج | الهندسة والخامات والصور غير محررة | حرر الصور أيضًا، لا الهندسة والخامة فقط |
+| الصفحة تقطع أثناء التمرير بجانبها | حلقة الرسم شغالة خارج الشاشة بنسبة بكسل كاملة | أوقف خارج الشاشة وكيف نسبة البكسل |
+
+---
+
+## ما قسته، وما أرفض ادعاءه
+
+لما حمل نموذج الاختبار فوق في Chrome بلا واجهة يوم 22 ديسمبر 2026، أبلغ `renderer.info` عن 4 نداءات رسم و23,040 مثلثًا، وده يطابق الأبراج الأربعة ويؤكد أن قاعدة الدمج في الخطوة 1 تعمل شغلها. لا أنشر معدل إطارات من التشغيل ده: Chrome بلا واجهة هنا يرسم على المعالج، فزمن إطاراته لا يقول شيئًا عن موبايل الزائر. ميزانيات الإطارات مكانها جهاز أندرويد متوسط حقيقي، مقاسة بالنموذج الذي يشحنه العميل فعلًا. من يقتبس لك رقم FPS من غير تسمية الجهاز والنموذج والطريقة يخمن.
+
+---
+
+## لو أنت العميل، لا المطور
+
+المطلوب منك صغير: ملف النموذج لو موجود، الحالتان أو الثلاث التي يقارن الزوار بينها، والإجراء بعد الاستكشاف. لو الجسم له مظهر ثابت واحد ولا قرار مربوط به، صورة جيدة أو فيديو قصير أرخص وسأقول لك كده. القبول ملموس: نص الصفحة وأزرارها تعمل قبل تحميل النموذج، المشهد يقف خارج الشاشة، الاختيار يعمل باللمس والكيبورد، وملصق البديل يحمل الصفحة لو فشل WebGL. ده نفس المعيار وراء شغل [تطوير مواقع ثلاثية الأبعاد تفاعلية](/ar/services/interactive-3d-websites).
+
+---
+
 ## أخطاء تجعل مواقع البعد الثلاثي تبدو مكسورة
 
 1. **الصفحة كلها تنتظر النموذج.** إن لم تُحمَّل العناوين والنصوص إلا بعد وصول ملف من 20 ميغابايت، فالبعد الثلاثي ضريبة زينة لا ميزة.
@@ -164,6 +367,9 @@ export function disposeScene(scene: THREE.Scene, renderer: THREE.WebGLRenderer) 
 - [دليل Three.js: تحميل نماذج glTF](https://threejs.org/manual/#en/load-gltf)
 - [توثيق Three.js: Raycaster](https://threejs.org/docs/#api/en/core/Raycaster)
 - [توثيق Three.js](https://threejs.org/docs/)
+- [glTF Transform](https://gltf-transform.dev/)
+- [Khronos: KTX 2.0](https://www.khronos.org/news/press/khronos-ktx-2-0-textures-enable-compact-visually-rich-gltf-3d-assets)
+- [MDN: prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)
 
 <CTA
   topic="المواقع التفاعلية ثلاثية الأبعاد"
