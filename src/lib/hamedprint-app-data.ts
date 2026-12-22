@@ -410,7 +410,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ],
     pilotLabel: "شغال فعليا",
     pilotText:
-      "شغال دلوقتي فعليا في مكانين: مطعم Kardeşler Kebap في إسطنبول على طابعة شبكة Sunlux RP8020، ومطعم Ulaş Balıkçılık. التثبيت بيتم معايا شخصيا في كل محل.",
+      "شغال دلوقتي في مكانين: مطعم Kardeşler Kebap في إسطنبول على طابعة شبكة Sunlux RP8020، ومطعم Ulaş Balıkçılık. التثبيت بيتم معايا شخصيا في كل محل.",
     ticketLabel: "الإيصال المطبوع",
     ticketHeading: "اللي بيطلع في المطبخ",
     ticketText:
