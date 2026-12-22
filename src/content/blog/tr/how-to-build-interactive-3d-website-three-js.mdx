@@ -18,9 +18,9 @@ Bir mobilya mağazasında koltuğa oturan müşteri, kumaşın elinde nasıl dur
 Kullandığım koltuk modeli bu makale serisi için yerel olarak üretildi. Bir müşterinin varlığı değil, gerçek bir mağazanın ürünü de değil. O yüzden modelin kendisinden çok, etrafına kurduğumuz davranışa bakın.
 
 ## Önce Sonucu Görün
-Serinin sonunda ulaşacağımız hâl bu. Kumaşı ve ahşabı değiştirin, bir parçaya dokunun, sonra bağlantıyı kopyalayıp başka bir sekmede açın. Seçiminiz bağlantıyla birlikte taşınır.
+Serinin sonunda ulaşacağımız hâl, kumaşı ve ahşabı değişen, parçaları seçilebilen ve seçimi bağlantıyla taşınan bir koltuk. Bu yazıdaki canlı sonuç ilk adımı gösteriyor: dönen koltuk.
 
-<ChairDemo stage={4} />
+<ChairDemo stage={1} />
 
 ## Beş Seviyenin Haritası
 
@@ -32,7 +32,7 @@ Her seviye bir öncekinin üstüne tek bir davranış ekliyor. Sırayla okursan�
 | 2 | Kumaş ve ahşap kaplama değiştirme | [Three.js ile ürün malzemesi özelleştirme](/tr/blog/three-js-product-material-customizer) |
 | 3 | Parça seçimi, açıklama noktaları ve erişilebilir liste | [Three.js raycasting ile parça seçimi](/tr/blog/three-js-raycasting-select-parts) |
 | 4 | Paylaşılabilir bağlantı, seçim özeti ve fiyat | [Three.js ile paylaşılabilir ürün durumu](/tr/blog/three-js-shareable-product-state) |
-| 5 | Ölçülen performans sayılarıyla sıkıştırma ve kalite ayarları | Hazırlanıyor, ölçümler bitmeden yayınlamıyorum |
+| 5 | Ölçülen performans sayılarıyla sıkıştırma ve kalite ayarları | [Üretimde Three.js](/tr/blog/three-js-gltf-compression-production) |
 
 ## Seviye 1: Ürün Görüntüleyicinin İskeleti
 
@@ -138,9 +138,7 @@ return (
 ```
 
 ## Çalışan Hâli
-Bu, yukarıdaki kodun sayfadaki karşılığı. Poster önce durur, model yalnızca siz istediğinizde yüklenir.
-
-<ChairDemo stage={1} />
+Yukarıdaki canlı sonuç, bu kodun sayfadaki karşılığı. Poster önce durur, model yalnızca siz istediğinizde yüklenir.
 
 ## Uygulayıcı Hatası: Kamerayı Sabit Koordinata Çivilemek
 
