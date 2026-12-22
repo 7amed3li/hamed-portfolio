@@ -86,9 +86,9 @@ export async function generateMetadata({
       siteName: "Hamed Mohamed | حامد محمد",
       images: [
         {
-          url: "/logo.png",
-          width: 512,
-          height: 512,
+          url: "/apps/hamedprint/og.jpg",
+          width: 1200,
+          height: 630,
           alt: data.heroTitle,
         },
       ],
@@ -97,7 +97,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: data.metaTitle,
       description: data.metaDescription,
-      images: ["/logo.png"],
+      images: ["/apps/hamedprint/og.jpg"],
     },
     robots: {
       index: true,
@@ -146,7 +146,7 @@ export default async function HamedPrintAppPage({
         inLanguage: ["tr", "ar", "en"],
         author: { "@id": `${siteUrl}/#person` },
         creator: { "@id": `${siteUrl}/#person` },
-        image: `${siteUrl}/logo.png`,
+        image: `${siteUrl}/apps/hamedprint/og.jpg`,
         featureList: data.features.map((f) => f.title),
         releaseNotes: `Version ${HAMEDPRINT_VERSION}`,
       },

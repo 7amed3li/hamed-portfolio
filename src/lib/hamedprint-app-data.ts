@@ -108,7 +108,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   en: {
     metaTitle: "WhatsApp Order Printing App | HamedPrint",
     metaDescription:
-      "HamedPrint automatically prints WhatsApp and WhatsApp Business order messages on the kitchen thermal printer. No PC needed, no monthly fee. Android app for restaurants and shops.",
+      "HamedPrint prints WhatsApp and WhatsApp Business messages that start with your order word on the kitchen thermal printer, automatically. No PC needed, no monthly fee. Android app for restaurants and shops.",
     heroTitle: "HamedPrint",
     heroSubtitle: "WhatsApp orders print themselves in the kitchen",
     heroDescription:
@@ -116,7 +116,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     versionLabel: "Version",
     languagesLabel: "Languages",
     videoLabel: "Watch it work",
-    videoHeading: "The order prints before anyone reaches for the phone",
+    videoHeading: "An order starting with your word prints before anyone reaches for the phone",
     videoCaption:
       "A 41 second look at a WhatsApp order message, starting with the shop order word, landing on the kitchen printer while the phone stays untouched.",
     videoPlayLabel: "Play the HamedPrint video",
@@ -322,7 +322,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   ar: {
     metaTitle: "تطبيق طباعة طلبات واتساب | HamedPrint",
     metaDescription:
-      "HamedPrint بيطبع رسايل الطلبات اللي بتيجي على واتساب وواتساب للأعمال أوتوماتيك على الطابعة الحرارية في المطبخ. من غير كمبيوتر ومن غير اشتراك شهري. تطبيق أندرويد للمطاعم والمحلات.",
+      "HamedPrint بيطبع أوتوماتيك رسايل واتساب وواتساب للأعمال اللي بتبدأ بكلمة الطلب بتاعة محلك، على الطابعة الحرارية في المطبخ. من غير كمبيوتر ومن غير اشتراك شهري. تطبيق أندرويد للمطاعم والمحلات.",
     heroTitle: "HamedPrint",
     heroSubtitle: "طلبات واتساب بتتطبع لوحدها في المطبخ",
     heroDescription:
@@ -330,7 +330,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     versionLabel: "الإصدار",
     languagesLabel: "اللغات",
     videoLabel: "شوفه شغال",
-    videoHeading: "الطلب بيطبع قبل ما حد يمد إيده للتليفون",
+    videoHeading: "الطلب اللي بيبدأ بكلمتك بيطبع قبل ما حد يمد إيده للتليفون",
     videoCaption:
       "فيديو 41 ثانية بيوريك رسالة طلب واتساب بادئة بكلمة طلب المحل وهي بتطلع من طابعة المطبخ والتليفون محدش لمسه.",
     videoPlayLabel: "شغل فيديو HamedPrint",
@@ -474,7 +474,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     faqHeading: "اللي أصحاب المحلات بيسألوه",
     faq: [
       {
-        q: "هل يطبع HamedPrint طلبات واتساب تلقائيا على طابعة حرارية؟",
+        q: "HamedPrint بيطبع طلبات واتساب لوحده على طابعة حرارية؟",
         a: "أيوه. لما توصل رسالة تبدأ بكلمة الطلب بتاعتك على واتساب المحل، HamedPrint بيبعتها بنفسه لطابعة المطبخ الحرارية، فالإيصال بيكون على الترابيزة قبل ما حد يمسك التليفون. بيشتغل مع طابعات حرارية عبر الشبكة والبلوتوث وUSB.",
       },
       {
@@ -518,7 +518,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       "ESC/POS",
       "NotificationListenerService",
       "TCP / Bluetooth / USB",
-      "Cloudflare Workers + D1 licence server",
+      "خادم تراخيص على Cloudflare Workers + D1",
     ],
     ctaTitle: "اسألني عن HamedPrint",
     ctaDescription:
@@ -535,7 +535,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   tr: {
     metaTitle: "WhatsApp Sipariş Yazdırma Uygulaması | HamedPrint",
     metaDescription:
-      "HamedPrint, WhatsApp ve WhatsApp Business üzerinden gelen sipariş mesajlarını mutfaktaki termal yazıcıdan otomatik yazdırır. Bilgisayar gerekmez, aylık ücret yok. Restoran ve dükkanlar için Android uygulaması.",
+      "HamedPrint, WhatsApp ve WhatsApp Business üzerinden sipariş kelimenizle başlayan mesajları mutfaktaki termal yazıcıdan otomatik yazdırır. Bilgisayar gerekmez, aylık ücret yok. Restoran ve dükkanlar için Android uygulaması.",
     heroTitle: "HamedPrint",
     heroSubtitle: "WhatsApp siparişleri mutfakta kendiliğinden yazdırılır",
     heroDescription:
@@ -543,7 +543,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     versionLabel: "Sürüm",
     languagesLabel: "Diller",
     videoLabel: "Çalışırken izleyin",
-    videoHeading: "Sipariş, telefona uzanmadan yazıcıdan çıkıyor",
+    videoHeading: "Sipariş kelimenizle başlayan mesaj, telefona uzanmadan yazıcıdan çıkıyor",
     videoCaption:
       "41 saniyelik videoda, dükkanın sipariş kelimesiyle başlayan WhatsApp sipariş mesajının, telefona kimse dokunmadan mutfak yazıcısından çıkışını izleyin.",
     videoPlayLabel: "HamedPrint videosunu oynat",
