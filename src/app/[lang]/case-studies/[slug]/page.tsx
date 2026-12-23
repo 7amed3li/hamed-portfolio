@@ -12,6 +12,7 @@ import { tactileButtonClasses } from "@/components/ui/TactilePrimitives";
 import { NodeSecurePrHub } from "@/components/sections/NodeSecurePrHub";
 import { prMeta, HUB_SLUG } from "@/lib/nodesecure-pr-meta";
 import { getPrLocale } from "@/lib/nodesecure-pr-content";
+import { variantSrcSet, variantUrl } from "@/lib/image-variants";
 
 const siteUrl = "https://www.hamedmohamed.dev";
 
@@ -464,7 +465,9 @@ export default async function CaseStudyPage({
                           {isMobile ? (
                             /* eslint-disable-next-line @next/next/no-img-element */
                             <img
-                              src={img.src}
+                              src={variantUrl(img.src, 384)}
+                              srcSet={variantSrcSet(img.src)}
+                              sizes="(max-width: 768px) 45vw, 200px"
                               alt={img.alt}
                               loading="lazy"
                               decoding="async"

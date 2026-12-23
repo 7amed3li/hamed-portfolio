@@ -1,4 +1,5 @@
-import Image from 'next/image'
+import Image, { type ImageProps } from 'next/image'
+import { variantSrcSet, variantUrl } from '@/lib/image-variants'
 import * as runtime from 'react/jsx-runtime'
 import { useMemo } from 'react'
 import { Callout } from './Callout'
@@ -14,8 +15,21 @@ const getMDXComponent = (code: string) => {
   return fn({ ...runtime }).default
 }
 
+// MDX authors get correct sizes by default: the article column is at most
+// 976 CSS px wide, and a fixed-width image declares its own width. The
+// custom loader serves prebuilt variants, or the source unchanged when no
+// variant exists (remote, svg, OG), so an unknown src can never 404 here.
+function MdxImage(props: ImageProps) {
+  const sizes =
+    props.sizes ??
+    (typeof props.width === 'number'
+      ? `${props.width}px`
+      : '(max-width: 1024px) 100vw, 976px')
+  return <Image {...props} sizes={sizes} />
+}
+
 const components = {
-  Image,
+  Image: MdxImage,
   Callout,
   CodeBlock,
   FaqAccordion,
@@ -106,15 +120,21 @@ const components = {
       </code>
     )
   },
-  img: ({ className = '', alt = '', ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      className={`rounded-xl border border-border shadow-lg my-8 max-w-full h-auto mx-auto ${className}`}
-      alt={alt}
-      loading="lazy"
-      {...props}
-    />
-  ),
+  img: ({ className = '', alt = '', src, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => {
+    const srcSet = typeof src === 'string' ? variantSrcSet(src) : undefined
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        className={`rounded-xl border border-border shadow-lg my-8 max-w-full h-auto mx-auto ${className}`}
+        alt={alt}
+        loading="lazy"
+        src={typeof src === 'string' && srcSet ? variantUrl(src, 828) : src}
+        srcSet={srcSet}
+        sizes={srcSet ? '(max-width: 1024px) 100vw, 976px' : undefined}
+        {...props}
+      />
+    )
+  },
 }
 
 interface MDXProps {

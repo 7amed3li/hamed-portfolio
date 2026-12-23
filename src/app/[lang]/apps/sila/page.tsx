@@ -245,6 +245,7 @@ export default async function SilaAppPage({
                   alt={`${data.heroTitle} App Icon`}
                   width={160}
                   height={160}
+                  sizes="(max-width: 640px) 96px, (max-width: 768px) 128px, 160px"
                   className="w-full h-full object-contain"
                   priority
                 />

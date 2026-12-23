@@ -194,7 +194,7 @@ export function ProjectProofStrip({ lang }: { lang: string }) {
                   width={1200}
                   height={628}
                   className="w-full h-auto"
-                  sizes="(max-width: 640px) 100vw, 50vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 566px"
                 />
               </a>
               <div className="p-5">

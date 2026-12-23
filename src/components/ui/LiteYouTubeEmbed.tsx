@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Play } from "lucide-react";
+import { variantSrcSet, variantUrl } from "@/lib/image-variants";
 
 type LiteYouTubeEmbedProps = {
   videoId: string;
@@ -54,7 +55,9 @@ export default function LiteYouTubeEmbed({
         {/* The thumbnail is only a facade. YouTube itself loads after a click. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={posterUrl}
+          src={variantUrl(posterUrl, 640)}
+          srcSet={variantSrcSet(posterUrl)}
+          sizes="(max-width: 768px) 90vw, 340px"
           alt={posterAlt}
           width={720}
           height={1280}

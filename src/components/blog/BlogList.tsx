@@ -79,7 +79,7 @@ export function BlogList({ posts, lang, allTags }: BlogListProps) {
                       src={post.coverImage} 
                       alt={post.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>

@@ -217,6 +217,7 @@ export default async function PostPage({ params }: PostPageProps) {
               src={post.coverImage} 
               alt={post.title}
               fill
+              sizes="(max-width: 1024px) 100vw, 976px"
               className="object-cover object-top"
             />
           </div>

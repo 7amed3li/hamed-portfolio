@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Generate prebuilt WebP variants for every raster image the site displays.
+
+Variants land in public/img/{width}/<original path>.webp and are served by
+the custom next/image loader in src/lib/image-loader.ts, so Vercel image
+transformations stay at zero. Originals stay untouched: OG tags, schema and
+the sitemap keep pointing at the jpg/png files.
+
+Re-run after adding or replacing a displayed image:
+    python3 scripts/generate-image-variants.py
+It rewrites src/lib/image-variants.ts (the manifest the loader reads).
+"""
+
+import os
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PUBLIC = os.path.join(ROOT, "public")
+BUCKETS = [96, 192, 384, 640, 828, 1024, 1440]
+QUALITY = 75
+
+# Displayed source path -> largest variant width worth generating.
+# Sized from the real layout: nav/footer/hamedprint logo max 160 CSS px,
+# cards about 400 to 566 CSS px, blog hero about 976, case hero about 1100.
+SOURCES = {
+    "/logo.png": 384,
+    "/apps/sila/icon.png": 384,
+    "/apps/hamedprint/video-poster.jpg": 640,
+    "/ad-images/cihangir-191.jpg": 1024,
+    "/ad-images/genc-191.jpg": 1024,
+    "/ad-images/healix-191.jpg": 1024,
+    "/ad-images/kardesler-191.jpg": 1024,
+    "/ad-images/lucky-191.jpg": 1024,
+    "/ad-images/ulas-191.jpg": 1024,
+    "/case-studies/cihangir-ev-yemekleri/hero.png": 1440,
+    "/case-studies/cihangir-ev-yemekleri/menu.png": 1024,
+    "/case-studies/cihangir-ev-yemekleri/mobile.png": 384,
+    "/case-studies/genc-group/case-study.png": 1024,
+    "/case-studies/genc-group/hero.png": 1440,
+    "/case-studies/genc-group/mobile.png": 384,
+    "/case-studies/healix-medical/hero-ar.png": 1440,
+    "/case-studies/healix-medical/hero-en.png": 1440,
+    "/case-studies/healix-medical/mobile-ar.jpg": 384,
+    "/case-studies/healix-medical/mobile-en.jpg": 384,
+    "/case-studies/healix-medical/service-ar.png": 1024,
+    "/case-studies/healix-medical/tablet-facilities.png": 1024,
+    "/case-studies/kardesler/hero.png": 1440,
+    "/case-studies/kardesler/menu.png": 1024,
+    "/case-studies/kardesler/mobile.png": 384,
+    "/case-studies/lucky-sushi/hero.png": 1440,
+    "/case-studies/lucky-sushi/menu.png": 1024,
+    "/case-studies/lucky-sushi/mobile.png": 384,
+    "/case-studies/ulas-balikcilik/cihangir.jpg": 1024,
+    "/case-studies/ulas-balikcilik/hero.jpg": 1440,
+    "/case-studies/ulas-balikcilik/interior.jpg": 1024,
+    "/case-studies/ulas-balikcilik/menu.jpg": 1024,
+    "/case-studies/ulas-balikcilik/storefront-evening.jpg": 1024,
+    "/clinic-whatsapp/intake.webp": 640,
+    "/clinic-whatsapp/login.webp": 640,
+    "/clinic-whatsapp/passkey.webp": 640,
+    "/clinic-whatsapp/summary.webp": 640,
+    "/static/blog/certificate-google-digital-marketing-2020.webp": 828,
+    "/static/blog/certificate-mini-maintenance-2015.webp": 828,
+    "/static/blog/hamed-coding-desk-cover.webp": 1024,
+    "/static/blog/hamed-graduation-speech.webp": 828,
+    "/static/blog/nodejs-excel-optimization.png": 1024,
+    "/static/blog/prisma-refactor-cover.png": 1024,
+    "/static/blog/qr-attendance-architecture-cover.png": 1024,
+    "/static/blog/qr-restaurant-menu-cover.png": 1024,
+    "/static/blog/wordpress-to-nextjs-migration-cover.png": 1024,
+    "/three-demo/chair-poster.png": 828,
+    "/three-demo/four-towers-poster.png": 1024,
+}
+
+
+def effective_max(max_width, original_width):
+    """Largest bucket label to generate, never upscaling past the original."""
+    if original_width >= max_width:
+        return max_width
+    for bucket in BUCKETS:
+        if bucket >= original_width:
+            return min(bucket, max_width)
+    return max_width
+
+
+def main():
+    manifest = {}
+    total_files = 0
+    total_bytes = 0
+    for src, max_width in sorted(SOURCES.items()):
+        path = os.path.join(PUBLIC, src.lstrip("/"))
+        if not os.path.exists(path):
+            raise SystemExit(f"missing source image: {src}")
+        image = Image.open(path)
+        original_width, original_height = image.size
+        cap = effective_max(max_width, original_width)
+        manifest[src] = cap
+        stem = os.path.splitext(src)[0]
+        for bucket in BUCKETS:
+            if bucket > cap:
+                continue
+            target_width = min(bucket, original_width)
+            target_height = round(original_height * target_width / original_width)
+            variant = image.resize((target_width, target_height), Image.LANCZOS)
+            if variant.mode not in ("RGB", "RGBA"):
+                variant = variant.convert("RGBA" if "transparency" in variant.info else "RGB")
+            out = os.path.join(PUBLIC, "img", str(bucket), stem.lstrip("/") + ".webp")
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            variant.save(out, "WEBP", quality=QUALITY, method=6)
+            total_files += 1
+            total_bytes += os.path.getsize(out)
+        print(f"{src}: {original_width}x{original_height} cap {cap}")
+
+    lines = [
+        "// Generated by scripts/generate-image-variants.py. Do not edit by hand.",
+        "// Maps each displayed source image to the largest prebuilt WebP variant",
+        "// width in public/img/{width}/. Sources absent here (OG images, icons,",
+        "// svg, remote URLs) are served unchanged by the image loader.",
+        "",
+        "export const IMAGE_VARIANT_BUCKETS = [96, 192, 384, 640, 828, 1024, 1440] as const;",
+        "",
+        "export const IMAGE_VARIANT_MAX: Record<string, number> = {",
+    ]
+    for src in sorted(manifest):
+        lines.append(f'  "{src}": {manifest[src]},')
+    lines += [
+        "};",
+        "",
+        "export function variantUrl(src: string, width: number): string {",
+        "  const cap = IMAGE_VARIANT_MAX[src];",
+        "  if (!cap) return src;",
+        "  const bucket =",
+        "    IMAGE_VARIANT_BUCKETS.find((b) => b >= width) ??",
+        "    IMAGE_VARIANT_BUCKETS[IMAGE_VARIANT_BUCKETS.length - 1];",
+        "  const served = Math.min(bucket, cap);",
+        '  return `/img/${served}${src.replace(/\\.(png|jpe?g|webp)$/i, "")}.webp`;',
+        "}",
+        "",
+        "export function variantSrcSet(src: string): string | undefined {",
+        "  const cap = IMAGE_VARIANT_MAX[src];",
+        "  if (!cap) return undefined;",
+        "  return IMAGE_VARIANT_BUCKETS.filter((b) => b <= cap)",
+        "    .map((b) => `${variantUrl(src, b)} ${b}w`)",
+        '    .join(", ");',
+        "}",
+        "",
+    ]
+    manifest_path = os.path.join(ROOT, "src", "lib", "image-variants.ts")
+    with open(manifest_path, "w") as fh:
+        fh.write("\n".join(lines))
+    print(f"variants: {total_files} files, {total_bytes / 1024:.0f} KB total")
+    print(f"manifest: {manifest_path}")
+
+
+if __name__ == "__main__":
+    main()

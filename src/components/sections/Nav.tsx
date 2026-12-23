@@ -107,6 +107,7 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
               alt="Hamed Mohamed Logo"
               width={44}
               height={44}
+              sizes="44px"
               className="object-contain invert mix-blend-lighten contrast-125 opacity-95 hover:opacity-100 transition-opacity"
               priority
             />

@@ -594,7 +594,7 @@ export default async function ServicePage({
                     {proofShots.map((s) => (
                       <figure key={s.name} className="border border-border bg-surface overflow-hidden">
                         <a href={s.live} target="_blank" rel="noopener noreferrer">
-                          <Image src={s.img} alt={s.name} width={800} height={500} className="w-full h-44 object-cover" />
+                          <Image src={s.img} alt={s.name} width={800} height={500} className="w-full h-44 object-cover" sizes="(max-width: 768px) 100vw, 540px" />
                         </a>
                         <figcaption className="p-4">
                           <p className="text-sm font-bold text-foreground">{s.name}</p>

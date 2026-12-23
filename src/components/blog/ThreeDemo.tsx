@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { variantSrcSet, variantUrl } from '@/lib/image-variants'
 
 type Lang = 'en' | 'tr' | 'ar'
 type Status = 'idle' | 'loading' | 'ready' | 'error' | 'context-lost'
@@ -446,7 +447,7 @@ export default function ThreeDemo({ lang = 'en' }: { lang?: Lang }) {
       <p className="mt-2 leading-7 text-muted-foreground">{t.intro}</p>
       <div ref={wrapRef} className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-[#e8eff2]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/three-demo/four-towers-poster.png" alt="" className={`absolute inset-0 h-full w-full object-cover ${status === 'ready' ? 'hidden' : ''}`} />
+        <img src={variantUrl("/three-demo/four-towers-poster.png", 1024)} srcSet={variantSrcSet("/three-demo/four-towers-poster.png")} sizes="(max-width: 1024px) 100vw, 976px" alt="" className={`absolute inset-0 h-full w-full object-cover ${status === 'ready' ? 'hidden' : ''}`} />
         <canvas key={session} ref={canvasRef} tabIndex={0} aria-label={t.canvas} className={`absolute inset-0 h-full w-full touch-pan-y ${status === 'ready' ? '' : 'pointer-events-none opacity-0'}`} />
         {status !== 'ready' && (
           <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 bg-[#17252e]/90 p-4 text-center text-white">

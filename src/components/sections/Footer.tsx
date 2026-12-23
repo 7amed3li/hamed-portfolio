@@ -72,6 +72,7 @@ export function Footer({ lang }: { lang: string }) {
                 alt="Hamed Mohamed Logo"
                 width={48}
                 height={48}
+                sizes="48px"
                 className="object-contain invert mix-blend-screen opacity-90 hover:opacity-100 transition-opacity"
               />
             </Link>
