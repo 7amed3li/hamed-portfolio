@@ -9,7 +9,7 @@ export function proxy(request: NextRequest) {
   // Uppercase locale prefix (/TR, /EN/services) 404ed after the /en hop.
   // Redirect rules match case-insensitively and would self-loop /tr, so
   // handle the exact uppercase form here instead (cycle 210).
-  const upperLocale = pathname.match(/^\/(EN|AR|TR)(\/.*)?$/);
+  const upperLocale = pathname.match(/^\/(EN|AR|TR|PT|ID)(\/.*)?$/);
   if (upperLocale) {
     request.nextUrl.pathname = `/${upperLocale[1].toLowerCase()}${upperLocale[2] ?? ""}`;
     return NextResponse.redirect(request.nextUrl, 308);
@@ -57,6 +57,10 @@ export function proxy(request: NextRequest) {
   );
 
   if (pathnameHasLocale) return;
+
+  // HamedPrint product page also exists in Portuguese and Indonesian;
+  // the rest of the site stays en/ar/tr, so only this exact path passes.
+  if (/^\/(pt|id)\/apps\/hamedprint\/?$/.test(pathname)) return;
 
   // Redirect if there is no locale (permanent: the locale prefix is canonical)
   request.nextUrl.pathname = `/en${pathname}`;

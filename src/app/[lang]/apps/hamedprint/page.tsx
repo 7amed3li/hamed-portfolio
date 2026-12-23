@@ -49,7 +49,7 @@ const siteUrl = "https://www.hamedmohamed.dev";
 // Static Params: generate for all 3 langs
 // ────────────────────────────────────────
 export async function generateStaticParams() {
-  return [{ lang: "en" }, { lang: "ar" }, { lang: "tr" }];
+  return [{ lang: "en" }, { lang: "ar" }, { lang: "tr" }, { lang: "pt" }, { lang: "id" }];
 }
 
 // ────────────────────────────────────────
@@ -74,11 +74,13 @@ export async function generateMetadata({
         en: `${siteUrl}/en/apps/hamedprint`,
         ar: `${siteUrl}/ar/apps/hamedprint`,
         tr: `${siteUrl}/tr/apps/hamedprint`,
+        pt: `${siteUrl}/pt/apps/hamedprint`,
+        id: `${siteUrl}/id/apps/hamedprint`,
       },
     },
     openGraph: {
       type: "website",
-      locale: lang === "ar" ? "ar_EG" : lang === "tr" ? "tr_TR" : "en_US",
+      locale: lang === "ar" ? "ar_EG" : lang === "tr" ? "tr_TR" : lang === "pt" ? "pt_BR" : lang === "id" ? "id_ID" : "en_US",
       url: `${siteUrl}/${lang}/apps/hamedprint`,
       title: data.metaTitle,
       description: data.metaDescription,
@@ -123,6 +125,7 @@ export default async function HamedPrintAppPage({
   const { lang } = await params;
   const data = getHamedPrintAppData(lang);
   const isRTL = lang === "ar";
+  const chromeLang = lang === "pt" || lang === "id" ? "en" : lang;
 
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     data.whatsappText
@@ -141,7 +144,7 @@ export default async function HamedPrintAppPage({
         applicationCategory: "BusinessApplication",
         operatingSystem: "Android",
         softwareVersion: HAMEDPRINT_VERSION,
-        inLanguage: ["tr", "ar", "en"],
+        inLanguage: ["tr", "ar", "en", "pt", "id"],
         author: { "@id": `${siteUrl}/#person` },
         creator: { "@id": `${siteUrl}/#person` },
         image: `${siteUrl}/apps/hamedprint/og.jpg`,
@@ -154,8 +157,29 @@ export default async function HamedPrintAppPage({
                 "شبكة وبلوتوث وUSB",
                 "معالجة رسايل الطلب على الموبايل",
                 "كود تفعيل مربوط بجهاز واحد",
+                "تركيب عن بعد مع تجربة طباعة على طابعتك قبل الدفع",
               ]
-            : lang === "tr"
+            : lang === "pt"
+              ? [
+                  "Impressão automática das mensagens que começam com a sua palavra de pedido",
+                  "Feito para evitar impressão duplicada",
+                  "Fila de impressão que tenta de novo",
+                  "Rede, Bluetooth e USB",
+                  "Mensagens de pedido processadas no celular",
+                  "Código de ativação vinculado a um aparelho",
+                  "Instalação remota com teste na sua impressora antes do pagamento",
+                ]
+              : lang === "id"
+                ? [
+                    "Cetak otomatis pesan yang diawali kata pesanan Anda",
+                    "Dirancang agar tidak cetak dua kali",
+                    "Antrean cetak yang mencoba lagi",
+                    "LAN, Bluetooth, dan USB",
+                    "Pesan pesanan diproses di HP",
+                    "Kode aktivasi terikat pada satu perangkat",
+                    "Pemasangan jarak jauh dengan uji di printer Anda sebelum membayar",
+                  ]
+                : lang === "tr"
               ? [
                   "Sipariş kelimenizle başlayan mesajların otomatik yazdırılması",
                   "Çift yazdırmayı önlemeye yardımcı olur",
@@ -163,6 +187,7 @@ export default async function HamedPrintAppPage({
                   "LAN, Bluetooth ve USB",
                   "Sipariş mesajları telefonda işlenir",
                   "Tek cihaza bağlı aktivasyon kodu",
+                  "Ödemeden önce yazıcınızda deneme baskısıyla uzaktan kurulum",
                 ]
               : [
                   "Automatic printing of messages starting with your order word",
@@ -171,6 +196,7 @@ export default async function HamedPrintAppPage({
                   "LAN, Bluetooth and USB",
                   "Order messages processed on the phone",
                   "Activation code tied to one device",
+                  "Remote installation with a test print on your printer before payment",
                 ],
         releaseNotes: `Version ${HAMEDPRINT_VERSION}`,
       },
@@ -183,13 +209,13 @@ export default async function HamedPrintAppPage({
             "@type": "ListItem",
             position: 1,
             name: data.breadcrumbHome,
-            item: `${siteUrl}/${lang}`,
+            item: `${siteUrl}/${chromeLang}`,
           },
           {
             "@type": "ListItem",
             position: 2,
             name: data.breadcrumbApps,
-            item: `${siteUrl}/${lang}/apps`,
+            item: `${siteUrl}/${chromeLang}/apps`,
           },
           {
             "@type": "ListItem",
@@ -209,7 +235,11 @@ export default async function HamedPrintAppPage({
             ? "رسالة طلب واتساب بتبدأ بكلمة طلب المحل بتتطبع على طابعة المطبخ الحرارية والموبايل محدش بيلمسه."
             : lang === "tr"
               ? "Sipariş kelimenizle başlayan WhatsApp sipariş mesajı, telefona dokunulmadan mutfaktaki termal yazıcıdan çıkar."
-              : "A WhatsApp order message starting with the shop order word prints on the kitchen thermal printer while the phone stays untouched.",
+              : lang === "pt"
+                ? "Uma mensagem de pedido do WhatsApp que começa com a palavra de pedido da loja sai na impressora térmica da cozinha sem ninguém tocar no celular."
+                : lang === "id"
+                  ? "Pesan pesanan WhatsApp yang diawali kata pesanan toko tercetak di printer termal dapur tanpa ada yang menyentuh HP."
+                  : "A WhatsApp order message starting with the shop order word prints on the kitchen thermal printer while the phone stays untouched.",
         thumbnailUrl: HAMEDPRINT_VIDEO_THUMBNAIL_URL,
         uploadDate: HAMEDPRINT_VIDEO_UPLOAD_DATE,
         duration: "PT41S",
@@ -246,14 +276,14 @@ export default async function HamedPrintAppPage({
         {/* ───── Breadcrumb ───── */}
         <div className="px-5 sm:px-6 md:px-10 lg:px-12 pt-24 sm:pt-28 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
           <Link
-            href={`/${lang}`}
+            href={`/${chromeLang}`}
             className="hover:text-accent transition-colors"
           >
             {data.breadcrumbHome}
           </Link>
           <span>/</span>
           <Link
-            href={`/${lang}/apps`}
+            href={`/${chromeLang}/apps`}
             className="hover:text-accent transition-colors"
           >
             {data.breadcrumbApps}
@@ -466,6 +496,33 @@ export default async function HamedPrintAppPage({
           </div>
         </section>
 
+        {/* ───── REMOTE INSTALLATION ───── */}
+        <section
+          id="remote-installation"
+          className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border"
+        >
+          <div className="max-w-6xl mx-auto w-full">
+            <h2 className="section-label mb-4">{data.remoteLabel}</h2>
+            <p className="font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-6">
+              {data.remoteHeading}
+            </p>
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl mb-10">
+              {data.remoteText}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {data.remoteSteps.map((step, i) => (
+                <div key={i} className="p-6 border border-border bg-surface rounded-[6px]">
+                  <div className="text-3xl font-bold tracking-tight text-foreground/50 tabular-nums mb-4">
+                    0{i + 1}
+                  </div>
+                  <h3 className="text-base font-bold text-foreground mb-3">{step.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ───── SAMPLE TICKET ───── */}
         <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 md:py-20 border-b border-border">
           <div className="max-w-6xl mx-auto w-full flex flex-col md:flex-row items-start gap-10 md:gap-16">
@@ -644,13 +701,13 @@ export default async function HamedPrintAppPage({
             {/* Related links: the article and the sibling app */}
             <div className="mt-16 pt-8 border-t border-border flex flex-col gap-3">
               <Link
-                href={`/${lang}/blog/whatsapp-order-printing`}
+                href={`/${chromeLang}/blog/whatsapp-order-printing`}
                 className="text-sm text-muted-foreground hover:text-accent transition-colors"
               >
                 {data.articleLinkText}
               </Link>
               <Link
-                href={`/${lang}/apps/sila`}
+                href={`/${chromeLang}/apps/sila`}
                 className="text-sm text-muted-foreground hover:text-accent transition-colors"
               >
                 {data.siblingLinkText}
@@ -660,7 +717,7 @@ export default async function HamedPrintAppPage({
             {/* Back to portfolio link */}
             <div className="mt-8">
               <Link
-                href={`/${lang}`}
+                href={`/${chromeLang}`}
                 className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground hover:text-accent transition-colors uppercase tracking-widest"
               >
                 <svg
@@ -680,7 +737,11 @@ export default async function HamedPrintAppPage({
                   ? "العودة إلى الموقع الشخصي"
                   : lang === "tr"
                     ? "Portföye Dön"
-                    : "Back to Portfolio"}
+                    : lang === "pt"
+                      ? "Voltar ao portfólio"
+                      : lang === "id"
+                        ? "Kembali ke portofolio"
+                        : "Back to Portfolio"}
               </Link>
             </div>
           </div>

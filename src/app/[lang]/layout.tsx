@@ -308,7 +308,7 @@ export default async function LangLayout({
         ],
         availableChannel: {
           "@type": "ServiceChannel",
-          serviceUrl: `${siteUrl}/${lang}#contact`,
+          serviceUrl: `${siteUrl}/${lang === "ar" || lang === "tr" ? lang : "en"}#contact`,
           servicePhone: "+905060453906"
         }
       },
@@ -360,7 +360,7 @@ export default async function LangLayout({
         <div className="flex-1 flex flex-col">
           {children}
         </div>
-        <Footer lang={lang} />
+        <Footer lang={lang === "ar" || lang === "tr" ? lang : "en"} />
         <Analytics />
         <DeferredAnalytics />
         <DeferredEnhancements />

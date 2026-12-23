@@ -143,7 +143,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: {
         languages: {
           "x-default": `${baseUrl}/en/apps/hamedprint`,
-          ...Object.fromEntries(locales.map((l) => [l, `${baseUrl}/${l}/apps/hamedprint`])),
+          ...Object.fromEntries(
+            [...locales, "pt", "id"].map((l) => [l, `${baseUrl}/${l}/apps/hamedprint`])
+          ),
         },
       },
     });
@@ -194,6 +196,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       });
     }
+  }
+
+  for (const locale of ["pt", "id"]) {
+    entries.push({
+      url: `${baseUrl}/${locale}/apps/hamedprint`,
+      lastModified: new Date(CONTENT_LAST_MODIFIED.hamedprint),
+      images: [`${baseUrl}/apps/hamedprint/og.jpg`],
+      alternates: {
+        languages: {
+          "x-default": `${baseUrl}/en/apps/hamedprint`,
+          ...Object.fromEntries(
+            [...locales, "pt", "id"].map((l) => [l, `${baseUrl}/${l}/apps/hamedprint`])
+          ),
+        },
+      },
+    });
   }
 
   return entries;
