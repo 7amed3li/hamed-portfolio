@@ -5,10 +5,10 @@ export const INDEXNOW_KEY = "8f4c2e19a7b64d309e51c8a2f7b4d6e3";
 // Update an entry ONLY when that section's content materially changes.
 export const CONTENT_LAST_MODIFIED = {
   home: "2026-12-22",
-  hire: "2026-12-21",
-  faq: "2026-12-21",
-  pricingGuide: "2026-12-22",
-  services: "2026-12-22",
+  hire: "2026-12-23",
+  faq: "2026-12-23",
+  pricingGuide: "2026-12-23",
+  services: "2026-12-23",
   caseStudies: "2026-12-21",
   sila: "2026-12-04",
   hamedprint: "2026-12-23",

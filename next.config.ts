@@ -128,6 +128,12 @@ const nextConfig: NextConfig = {
       { source: "/cv", destination: "/en/hire", permanent: true },
       { source: "/:lang(en|ar|tr)/resume", destination: "/:lang/hire", permanent: true },
       { source: "/:lang(en|ar|tr)/cv", destination: "/:lang/hire", permanent: true },
+      // Cycle 210: guessed English price slug and CRM short URL were
+      // dead ends (404 after the locale hop).
+      { source: "/:lang(en|ar|tr)/web-design-prices", destination: "/:lang/web-tasarim-fiyatlari", permanent: true },
+      { source: "/web-design-prices", destination: "/en/web-tasarim-fiyatlari", permanent: true },
+      { source: "/crm", destination: "/en/services/custom-business-systems", permanent: true },
+      { source: "/:lang(en|ar|tr)/crm", destination: "/:lang/services/custom-business-systems", permanent: true },
     ];
   },
 };

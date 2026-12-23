@@ -44,7 +44,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     metaTitle:
       "İstanbul Web Tasarım Fiyatları 2026 | Web Sitesi Ne Kadar? | Hamed Mohamed",
     metaDesc:
-      "2026'da Türkiye'de web sitesi fiyatları: proje türüne göre aralıklar, fiyatı değiştiren 6 unsur ve ₺9.500'den başlayan net fiyatlarım. WhatsApp'tan hızlı teklif.",
+      "2026'da Türkiye'de web sitesi fiyatları: proje türüne göre aralıklar, fiyatı değiştiren 6 unsur ve ₺9.500'den başlayan fiyatlarım. WhatsApp'tan hızlı teklif.",
     backToPortfolio: "← Portföye Dön",
     eyebrow: "Fiyat Rehberi · 2026",
     h1: "İstanbul web tasarım fiyatları 2026: Türkiye'de bir web sitesi ne kadar?",

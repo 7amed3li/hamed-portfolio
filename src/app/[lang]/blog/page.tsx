@@ -37,11 +37,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: 'en
       type: 'website',
       images: [
         {
-          url: "/logo.png",
-          width: 1024,
-          height: 1024,
-          alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher",
-          type: "image/png",
+          url: "/og-home.jpg",
+          width: 1200,
+          height: 630,
+          alt: "Hamed Mohamed",
+          type: "image/jpeg",
         },
       ],
     },
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: 'en
       card: 'summary_large_image',
       title: pageTitle,
       description: pageDescription,
-      images: ["/logo.png"],
+      images: ["/og-home.jpg"],
     },
   }
 }

@@ -144,11 +144,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
         : "Full-Stack Engineer & Security Researcher",
       images: [
         {
-          url: "/logo.png",
-          width: 1024,
-          height: 1024,
-          alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher",
-          type: "image/png",
+          url: "/og-home.jpg",
+          width: 1200,
+          height: 630,
+          alt: "Hamed Mohamed",
+          type: "image/jpeg",
         },
       ],
     },
@@ -165,7 +165,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
         : lang === "tr"
         ? "Hızlı ve güvenli backend sistemleri inşa ediyorum."
         : "I build fast, secure backends. Open-source contributor to NodeSecure.",
-      images: ["/logo.png"],
+      images: ["/og-home.jpg"],
     },
 
     icons: {

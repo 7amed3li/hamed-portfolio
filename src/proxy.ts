@@ -6,6 +6,15 @@ const locales = ["en", "ar", "tr"];
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Uppercase locale prefix (/TR, /EN/services) 404ed after the /en hop.
+  // Redirect rules match case-insensitively and would self-loop /tr, so
+  // handle the exact uppercase form here instead (cycle 210).
+  const upperLocale = pathname.match(/^\/(EN|AR|TR)(\/.*)?$/);
+  if (upperLocale) {
+    request.nextUrl.pathname = `/${upperLocale[1].toLowerCase()}${upperLocale[2] ?? ""}`;
+    return NextResponse.redirect(request.nextUrl, 308);
+  }
+
   // Handle Chrome DevTools workspace inspection gracefully
   if (pathname.includes("com.chrome.devtools.json")) {
     return NextResponse.json({}, { status: 200 });

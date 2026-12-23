@@ -56,20 +56,14 @@ export async function generateMetadata({
       images: [
         slug === "clinic-whatsapp-assistant"
           ? { url: "/clinic-whatsapp/og-intake.jpg", width: 1200, height: 630, alt: service.title, type: "image/jpeg" }
-          : {
-              url: "/logo.png",
-              width: 1024,
-              height: 1024,
-              alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher",
-              type: "image/png",
-            },
+          : { url: "/og-home.jpg", width: 1200, height: 630, alt: "Hamed Mohamed", type: "image/jpeg" },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title: service.metaTitle,
       description: service.metaDescription,
-      images: [slug === "clinic-whatsapp-assistant" ? "/clinic-whatsapp/og-intake.jpg" : "/logo.png"],
+      images: [slug === "clinic-whatsapp-assistant" ? "/clinic-whatsapp/og-intake.jpg" : "/og-home.jpg"],
     },
   };
 }

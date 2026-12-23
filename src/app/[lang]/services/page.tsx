@@ -87,20 +87,14 @@ export async function generateMetadata({
       description: data.metaDesc,
       url: `${siteUrl}/${lang}/services`,
       images: [
-        {
-          url: "/logo.png",
-          width: 1024,
-          height: 1024,
-          alt: "Hamed Mohamed: Full-Stack Engineer & Security Researcher",
-          type: "image/png",
-        },
+        { url: "/og-home.jpg", width: 1200, height: 630, alt: "Hamed Mohamed", type: "image/jpeg" },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title: data.metaTitle,
       description: data.metaDesc,
-      images: ["/logo.png"],
+      images: ["/og-home.jpg"],
     },
   };
 }
