@@ -108,7 +108,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   en: {
     metaTitle: "WhatsApp Order Printing App | HamedPrint",
     metaDescription:
-      "HamedPrint prints WhatsApp and WhatsApp Business messages that start with your order word on the kitchen thermal printer, automatically. No PC needed, no monthly fee. Android app for restaurants and shops.",
+      "HamedPrint automatically prints WhatsApp messages starting with your order word on the kitchen thermal printer. No PC, no monthly fee. Android app for shops.",
     heroTitle: "HamedPrint",
     heroSubtitle: "WhatsApp orders print themselves in the kitchen",
     heroDescription:
@@ -322,7 +322,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   ar: {
     metaTitle: "تطبيق طباعة طلبات واتساب | HamedPrint",
     metaDescription:
-      "HamedPrint بيطبع أوتوماتيك رسايل واتساب وواتساب للأعمال اللي بتبدأ بكلمة الطلب بتاعة محلك، على الطابعة الحرارية في المطبخ. من غير كمبيوتر ومن غير اشتراك شهري. تطبيق أندرويد للمطاعم والمحلات.",
+      "HamedPrint بيطبع أوتوماتيك رسايل واتساب اللي بتبدأ بكلمة طلب محلك على طابعة المطبخ الحرارية. من غير كمبيوتر ولا اشتراك شهري. تطبيق أندرويد للمطاعم والمحلات.",
     heroTitle: "HamedPrint",
     heroSubtitle: "طلبات واتساب بتتطبع لوحدها في المطبخ",
     heroDescription:
@@ -535,7 +535,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   tr: {
     metaTitle: "WhatsApp Sipariş Yazdırma Uygulaması | HamedPrint",
     metaDescription:
-      "HamedPrint, WhatsApp ve WhatsApp Business üzerinden sipariş kelimenizle başlayan mesajları mutfaktaki termal yazıcıdan otomatik yazdırır. Bilgisayar gerekmez, aylık ücret yok. Restoran ve dükkanlar için Android uygulaması.",
+      "HamedPrint, sipariş kelimenizle başlayan WhatsApp mesajlarını termal yazıcıdan otomatik yazdırır. Bilgisayar ve aylık ücret yok. Dükkanlar için Android.",
     heroTitle: "HamedPrint",
     heroSubtitle: "WhatsApp siparişleri mutfakta kendiliğinden yazdırılır",
     heroDescription:

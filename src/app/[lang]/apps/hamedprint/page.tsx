@@ -138,7 +138,6 @@ export default async function HamedPrintAppPage({
         "@type": "SoftwareApplication",
         "@id": `${siteUrl}/${lang}/apps/hamedprint/#app`,
         name: data.heroTitle,
-        alternateName: ["HamedPrint"],
         description: data.metaDescription,
         applicationCategory: "BusinessApplication",
         operatingSystem: "Android",
@@ -147,7 +146,33 @@ export default async function HamedPrintAppPage({
         author: { "@id": `${siteUrl}/#person` },
         creator: { "@id": `${siteUrl}/#person` },
         image: `${siteUrl}/apps/hamedprint/og.jpg`,
-        featureList: data.features.map((f) => f.title),
+        featureList:
+          lang === "ar"
+            ? [
+                "طباعة أوتوماتيك",
+                "تقليل الطباعة المكررة",
+                "طابور طباعة بيعيد المحاولة",
+                "شبكة وبلوتوث وUSB",
+                "معالجة رسايل الطلب على الموبايل",
+                "كود تفعيل مربوط بجهاز واحد",
+              ]
+            : lang === "tr"
+              ? [
+                  "Otomatik yazdırma",
+                  "Çift yazdırmayı önlemeye yardımcı olur",
+                  "Tekrar denemeli yazdırma kuyruğu",
+                  "LAN, Bluetooth ve USB",
+                  "Sipariş mesajları telefonda işlenir",
+                  "Tek cihaza bağlı aktivasyon kodu",
+                ]
+              : [
+                  "Automatic printing",
+                  "Designed to avoid double prints",
+                  "Print queue with retry",
+                  "LAN, Bluetooth and USB",
+                  "Order messages processed on the phone",
+                  "Activation code tied to one device",
+                ],
         releaseNotes: `Version ${HAMEDPRINT_VERSION}`,
       },
       // 2. BreadcrumbList: helps Google understand site hierarchy
@@ -343,6 +368,7 @@ export default async function HamedPrintAppPage({
                   title={HAMEDPRINT_VIDEO_TITLE}
                   playLabel={data.videoPlayLabel}
                   posterUrl={HAMEDPRINT_VIDEO_POSTER_PATH}
+                  posterAlt={data.videoCaption}
                 />
               </div>
               <figcaption className="mt-3 text-center text-xs font-mono text-muted-foreground">

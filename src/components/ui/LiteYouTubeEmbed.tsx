@@ -8,6 +8,7 @@ type LiteYouTubeEmbedProps = {
   title: string;
   playLabel: string;
   posterUrl: string;
+  posterAlt?: string;
 };
 
 export default function LiteYouTubeEmbed({
@@ -15,6 +16,7 @@ export default function LiteYouTubeEmbed({
   title,
   playLabel,
   posterUrl,
+  posterAlt = "",
 }: LiteYouTubeEmbedProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isWarm, setIsWarm] = useState(false);
@@ -53,7 +55,7 @@ export default function LiteYouTubeEmbed({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={posterUrl}
-          alt=""
+          alt={posterAlt}
           width={720}
           height={1280}
           loading="lazy"

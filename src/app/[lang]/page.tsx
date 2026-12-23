@@ -19,22 +19,22 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: "en
   const copy = {
     tr: {
       title: "İstanbul Web Tasarım ve Yazılım | ₺9.500'den Başlayan Siteler",
-      description: "İstanbul'da restoranlar, klinikler ve küçük işletmeler için komisyonsuz sipariş ve rezervasyon alan web siteleri. Başlangıç ₺9.500, kurumsal site ₺19.500'den. Kapsam ve sabit fiyat yazılı verilir.",
+      description: "İstanbul'da restoran, klinik ve küçük işletmelere komisyonsuz sipariş ve rezervasyon siteleri. Başlangıç ₺9.500, kurumsal ₺19.500'den, sabit fiyat yazılı.",
     },
     en: {
       title: "Website Design in Istanbul | Sites from $350, No Commission",
-      description: "Websites for restaurants, clinics and small businesses in Istanbul that take orders and bookings directly. Starter sites from $350 (₺9,500), corporate sites from $750 (₺19,500), with written scope and fixed price.",
+      description: "Istanbul sites for restaurants, clinics and small businesses: commission-free orders, bookings. From $350 (₺9,500), corporate from $750 (₺19,500), in writing.",
     },
     ar: {
       title: "تصميم مواقع في إسطنبول | مواقع تبدأ من 350 دولاراً",
-      description: "أبني في إسطنبول مواقع للمطاعم والعيادات والشركات الصغيرة تستقبل الطلبات والحجوزات مباشرة بدون عمولة. البداية من 350 دولاراً (9,500 ليرة)، وموقع الشركات من 750 دولاراً (19,500 ليرة)، بنطاق وسعر ثابتين كتابة.",
+      description: "مواقع في إسطنبول للمطاعم والعيادات والشركات الصغيرة، طلبات وحجوزات بدون عمولة. البداية 350 دولاراً (9,500 ليرة)، والشركات 750 دولاراً (19,500 ليرة)، بسعر مكتوب.",
     },
   }[lang];
   return {
     title: { absolute: copy.title },
     description: copy.description,
-    openGraph: { title: copy.title, description: copy.description, images: [{ url: "/logo.png", width: 1024, height: 1024, alt: "Hamed Mohamed", type: "image/png" }] },
-    twitter: { card: "summary_large_image", title: copy.title, description: copy.description, images: ["/logo.png"] },
+    openGraph: { type: "website", url: `https://www.hamedmohamed.dev/${lang}`, title: copy.title, description: copy.description, images: [{ url: "/og-home.jpg", width: 1200, height: 630, alt: "Hamed Mohamed", type: "image/jpeg" }] },
+    twitter: { card: "summary_large_image", title: copy.title, description: copy.description, images: ["/og-home.jpg"] },
   };
 }
 
