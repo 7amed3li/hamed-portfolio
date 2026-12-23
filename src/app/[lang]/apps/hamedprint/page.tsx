@@ -24,7 +24,6 @@ import {
   HAMEDPRINT_VIDEO_EMBED_URL,
   HAMEDPRINT_VIDEO_THUMBNAIL_URL,
   HAMEDPRINT_VIDEO_TITLE,
-  HAMEDPRINT_VIDEO_DESCRIPTION,
   HAMEDPRINT_VIDEO_UPLOAD_DATE,
 } from "@/lib/hamedprint-app-data";
 import {
@@ -149,7 +148,7 @@ export default async function HamedPrintAppPage({
         featureList:
           lang === "ar"
             ? [
-                "طباعة أوتوماتيك",
+                "طباعة أوتوماتيك للرسايل اللي بتبدأ بكلمة طلب محلك",
                 "تقليل الطباعة المكررة",
                 "طابور طباعة بيعيد المحاولة",
                 "شبكة وبلوتوث وUSB",
@@ -158,7 +157,7 @@ export default async function HamedPrintAppPage({
               ]
             : lang === "tr"
               ? [
-                  "Otomatik yazdırma",
+                  "Sipariş kelimenizle başlayan mesajların otomatik yazdırılması",
                   "Çift yazdırmayı önlemeye yardımcı olur",
                   "Tekrar denemeli yazdırma kuyruğu",
                   "LAN, Bluetooth ve USB",
@@ -166,7 +165,7 @@ export default async function HamedPrintAppPage({
                   "Tek cihaza bağlı aktivasyon kodu",
                 ]
               : [
-                  "Automatic printing",
+                  "Automatic printing of messages starting with your order word",
                   "Designed to avoid double prints",
                   "Print queue with retry",
                   "LAN, Bluetooth and USB",
@@ -190,6 +189,7 @@ export default async function HamedPrintAppPage({
             "@type": "ListItem",
             position: 2,
             name: data.breadcrumbApps,
+            item: `${siteUrl}/${lang}/apps`,
           },
           {
             "@type": "ListItem",
@@ -204,7 +204,12 @@ export default async function HamedPrintAppPage({
         "@type": "VideoObject",
         "@id": `${siteUrl}/${lang}/apps/hamedprint/#video`,
         name: HAMEDPRINT_VIDEO_TITLE,
-        description: HAMEDPRINT_VIDEO_DESCRIPTION,
+        description:
+          lang === "ar"
+            ? "رسالة طلب واتساب بتبدأ بكلمة طلب المحل بتتطبع على طابعة المطبخ الحرارية والموبايل محدش بيلمسه."
+            : lang === "tr"
+              ? "Sipariş kelimenizle başlayan WhatsApp sipariş mesajı, telefona dokunulmadan mutfaktaki termal yazıcıdan çıkar."
+              : "A WhatsApp order message starting with the shop order word prints on the kitchen thermal printer while the phone stays untouched.",
         thumbnailUrl: HAMEDPRINT_VIDEO_THUMBNAIL_URL,
         uploadDate: HAMEDPRINT_VIDEO_UPLOAD_DATE,
         duration: "PT41S",
@@ -247,7 +252,12 @@ export default async function HamedPrintAppPage({
             {data.breadcrumbHome}
           </Link>
           <span>/</span>
-          <span>{data.breadcrumbApps}</span>
+          <Link
+            href={`/${lang}/apps`}
+            className="hover:text-accent transition-colors"
+          >
+            {data.breadcrumbApps}
+          </Link>
           <span>/</span>
           <span className="text-foreground">{data.heroTitle}</span>
         </div>
@@ -276,7 +286,7 @@ export default async function HamedPrintAppPage({
               </p>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-4 text-foreground">
-                {data.heroTitle}
+                {data.heroHeading}
               </h1>
 
               <p className="text-lg sm:text-xl md:text-2xl font-light text-muted-foreground mb-4">

@@ -34,6 +34,7 @@ export type HamedPrintAppData = {
   metaTitle: string;
   metaDescription: string;
   heroTitle: string;
+  heroHeading: string;
   heroSubtitle: string;
   heroDescription: string;
   versionLabel: string;
@@ -110,7 +111,8 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     metaDescription:
       "HamedPrint automatically prints WhatsApp messages starting with your order word on the kitchen thermal printer. No PC, no monthly fee. Android app for shops.",
     heroTitle: "HamedPrint",
-    heroSubtitle: "WhatsApp orders print themselves in the kitchen",
+    heroHeading: "HamedPrint prints WhatsApp orders in your kitchen",
+    heroSubtitle: "Messages starting with your order word go straight to the thermal printer",
     heroDescription:
       "An Android app for restaurants and shops that take orders on WhatsApp and WhatsApp Business. Install it once on the shop phone, connect the thermal printer, and every message that starts with your order word prints automatically in the kitchen, without anyone touching the phone.",
     versionLabel: "Version",
@@ -324,7 +326,8 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     metaDescription:
       "HamedPrint بيطبع أوتوماتيك رسايل واتساب اللي بتبدأ بكلمة طلب محلك على طابعة المطبخ الحرارية. من غير كمبيوتر ولا اشتراك شهري. تطبيق أندرويد للمطاعم والمحلات.",
     heroTitle: "HamedPrint",
-    heroSubtitle: "طلبات واتساب بتتطبع لوحدها في المطبخ",
+    heroHeading: "HamedPrint بيطبع طلبات واتساب في مطبخك",
+    heroSubtitle: "الرسايل اللي بتبدأ بكلمة طلب محلك بتروح على طول للطابعة الحرارية",
     heroDescription:
       "تطبيق أندرويد للمطاعم والمحلات اللي بتستقبل طلباتها على واتساب وواتساب للأعمال. ثبته مرة واحدة على موبايل المحل، ووصله بالطابعة الحرارية، وكل رسالة تبدأ بكلمة الطلب بتاعتك تتطبع أوتوماتيك في المطبخ من غير ما حد يلمس الموبايل.",
     versionLabel: "الإصدار",
@@ -537,7 +540,8 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     metaDescription:
       "HamedPrint, sipariş kelimenizle başlayan WhatsApp mesajlarını termal yazıcıdan otomatik yazdırır. Bilgisayar ve aylık ücret yok. Dükkanlar için Android.",
     heroTitle: "HamedPrint",
-    heroSubtitle: "WhatsApp siparişleri mutfakta kendiliğinden yazdırılır",
+    heroHeading: "HamedPrint, WhatsApp siparişlerini mutfağınızda yazdırır",
+    heroSubtitle: "Sipariş kelimenizle başlayan mesajlar doğrudan termal yazıcıya gider",
     heroDescription:
       "WhatsApp ve WhatsApp Business üzerinden sipariş alan restoranlar ve dükkanlar için bir Android uygulaması. Dükkan telefonuna bir kez kurun, termal yazıcıya bağlayın; sipariş kelimenizle başlayan her mesaj, kimse telefona dokunmadan mutfakta otomatik yazdırılır.",
     versionLabel: "Sürüm",

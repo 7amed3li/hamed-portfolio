@@ -72,12 +72,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/apps",
-        destination: "/en/apps/sila",
-        permanent: true,
-      },
-      {
-        source: "/:lang(en|ar|tr)/apps",
-        destination: "/:lang/apps/sila",
+        destination: "/en/apps",
         permanent: true,
       },
       // Guessed HamedPrint URLs without a locale 404ed (cycle 187).

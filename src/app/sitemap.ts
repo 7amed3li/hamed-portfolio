@@ -139,11 +139,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({
       url: `${baseUrl}/${locale}/apps/hamedprint`,
       lastModified: new Date(CONTENT_LAST_MODIFIED.hamedprint),
-      images: [`${baseUrl}/logo.png`],
+      images: [`${baseUrl}/apps/hamedprint/og.jpg`],
       alternates: {
         languages: {
           "x-default": `${baseUrl}/en/apps/hamedprint`,
           ...Object.fromEntries(locales.map((l) => [l, `${baseUrl}/${l}/apps/hamedprint`])),
+        },
+      },
+    });
+
+    entries.push({
+      url: `${baseUrl}/${locale}/apps`,
+      lastModified: new Date(CONTENT_LAST_MODIFIED.hamedprint),
+      alternates: {
+        languages: {
+          "x-default": `${baseUrl}/en/apps`,
+          ...Object.fromEntries(locales.map((l) => [l, `${baseUrl}/${l}/apps`])),
         },
       },
     });
