@@ -62,6 +62,15 @@ export function proxy(request: NextRequest) {
   // the rest of the site stays en/ar/tr, so only this exact path passes.
   if (/^\/(pt|id)\/apps\/hamedprint\/?$/.test(pathname)) return;
 
+  // PT/ID exist only as the HamedPrint landing (cycle 220): the language
+  // root used to hop to /en/pt and 404 in English. Send it to the one
+  // page that exists in that language instead.
+  const ptIdRoot = pathname.match(/^\/(pt|id)\/?$/);
+  if (ptIdRoot) {
+    request.nextUrl.pathname = `/${ptIdRoot[1]}/apps/hamedprint`;
+    return NextResponse.redirect(request.nextUrl, 308);
+  }
+
   // Redirect if there is no locale (permanent: the locale prefix is canonical)
   request.nextUrl.pathname = `/en${pathname}`;
   return NextResponse.redirect(request.nextUrl, 308);
