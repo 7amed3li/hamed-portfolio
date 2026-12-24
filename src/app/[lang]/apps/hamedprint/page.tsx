@@ -324,8 +324,12 @@ export default async function HamedPrintAppPage({
                 {data.heroSubtitle}
               </p>
 
-              <p className="text-sm text-[#a8a8a2] leading-relaxed max-w-2xl mb-8">
+              <p className="text-sm text-[#a8a8a2] leading-relaxed max-w-2xl mb-4">
                 {data.heroDescription}
+              </p>
+
+              <p className="text-sm font-medium text-accent leading-relaxed max-w-2xl mb-8">
+                {data.remoteSteps[2].title}
               </p>
 
               {/* CTA Buttons */}
@@ -521,6 +525,19 @@ export default async function HamedPrintAppPage({
                 </div>
               ))}
             </div>
+            <a
+              id="hamedprint-ask-remote"
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={tactileButtonClasses(
+                "primary",
+                "mt-8 w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-4 sm:px-10 sm:py-5 tracking-widest text-xs sm:text-sm"
+              )}
+            >
+              <MessageSquare className="w-4 h-4 shrink-0" />
+              <span>{data.ctaButton}</span>
+            </a>
           </div>
         </section>
 

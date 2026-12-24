@@ -441,7 +441,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
           "اختار أنهي تطبيقات وكلمات بتتحسب طلبات. كلمة الطلب بتتطابق في أول الرسالة بالظبط، فالمحادثات العادية عمرها ما تتطبع.",
       },
     ],
-    pilotLabel: "شغال فعليا",
+    pilotLabel: "تشغيل تجريبي",
     pilotText:
       "شغال دلوقتي في مكانين: مطعم Kardeşler Kebap في إسطنبول على طابعة شبكة Sunlux RP8020، ومطعم Ulaş Balıkçılık. التثبيت بيتم معايا: شخصيا في إسطنبول، أو عن بعد أينما كان محلك.",
     remoteLabel: "التركيب عن بعد",
@@ -922,7 +922,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
           "Escolha quais aplicativos e palavras contam como pedido. A palavra de pedido é procurada bem no começo da mensagem, então conversa comum nunca imprime.",
       },
     ],
-    pilotLabel: "Em uso real",
+    pilotLabel: "Piloto",
     pilotText:
       "Funcionando hoje em dois negócios: o Kardeşler Kebap, em Istambul, numa impressora de rede Sunlux RP8020, e o Ulaş Balıkçılık. A instalação é feita comigo: pessoalmente em Istambul, ou remotamente onde a sua loja estiver.",
     remoteLabel: "Instalação remota",
@@ -1163,7 +1163,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
           "Pilih aplikasi dan kata apa saja yang dihitung sebagai pesanan. Kata pesanan dicocokkan tepat di awal pesan, jadi chat biasa tidak pernah tercetak.",
       },
     ],
-    pilotLabel: "Sudah berjalan",
+    pilotLabel: "Pilot",
     pilotText:
       "Berjalan hari ini di dua usaha: Kardeşler Kebap di Istanbul, pada printer jaringan Sunlux RP8020, dan Ulaş Balıkçılık. Pemasangan dilakukan bersama saya: langsung di Istanbul, atau jarak jauh di mana pun toko Anda berada.",
     remoteLabel: "Pemasangan jarak jauh",
