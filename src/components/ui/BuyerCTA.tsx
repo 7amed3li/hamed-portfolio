@@ -4,13 +4,15 @@ import { tactileButtonClasses } from "./TactilePrimitives";
 
 type BuyerCTAProps = {
   lang: string;
-  page: "hire" | "service" | "case-study" | "home" | "services" | "faq" | "prices";
+  page: "hire" | "service" | "case-study" | "home" | "services" | "faq" | "prices" | "hamedprint";
   slug?: string;
   contextTitle: string;
   variant?: "hero" | "bottom" | "sidebar" | "sticky";
   secondaryLink?: { href: string; label: string };
   showPhone?: boolean;
   hideEmail?: boolean;
+  whatsappMessage?: string;
+  whatsappLabel?: string;
 };
 
 const WHATSAPP_NUMBER = "905060453906";
@@ -26,15 +28,23 @@ export function BuyerCTA({
   secondaryLink,
   showPhone = true,
   hideEmail = false,
+  whatsappMessage: whatsappMessageOverride,
+  whatsappLabel,
 }: BuyerCTAProps) {
-  const safeLang = lang === "ar" || lang === "tr" ? lang : "en";
+  const safeLang =
+    lang === "ar" || lang === "tr" || lang === "pt" || lang === "id" ? lang : "en";
 
   const whatsappMessage =
-    safeLang === "ar"
+    whatsappMessageOverride ??
+    (safeLang === "ar"
       ? `مرحباً حامد، أنا مهتم بـ "${contextTitle}". أود مناقشة تفاصيل مشروعي.`
       : safeLang === "tr"
         ? `Merhaba Hamed, "${contextTitle}" hakkında projemi görüşmek istiyorum.`
-        : `Hi Hamed, I'm interested in "${contextTitle}". I'd like to discuss my project.`;
+        : safeLang === "pt"
+          ? `Oi Hamed, tenho interesse em "${contextTitle}". Quero falar sobre o meu projeto.`
+          : safeLang === "id"
+            ? `Halo Hamed, saya tertarik dengan "${contextTitle}". Saya ingin membahas proyek saya.`
+            : `Hi Hamed, I'm interested in "${contextTitle}". I'd like to discuss my project.`);
 
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
   const mailtoHref = `mailto:${EMAIL}?subject=${encodeURIComponent(contextTitle)}`;
@@ -54,6 +64,16 @@ export function BuyerCTA({
       whatsapp: variant === "sidebar" ? "WhatsApp ile İletişim" : variant === "sticky" ? "WhatsApp Teklif" : "WhatsApp'tan Yaz",
       email: "E-posta Gönder",
       call: "Hemen Ara",
+    },
+    pt: {
+      whatsapp: variant === "sidebar" ? "Falar no WhatsApp" : variant === "sticky" ? "Orçamento WhatsApp" : "Chamar no WhatsApp",
+      email: "Enviar e-mail",
+      call: "Ligar agora",
+    },
+    id: {
+      whatsapp: variant === "sidebar" ? "Chat lewat WhatsApp" : variant === "sticky" ? "Tanya WhatsApp" : "Chat WhatsApp",
+      email: "Kirim email",
+      call: "Telepon sekarang",
     },
   }[safeLang];
 
@@ -90,7 +110,7 @@ export function BuyerCTA({
             )}
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
-            <span>{labels.whatsapp}</span>
+            <span>{whatsappLabel ?? labels.whatsapp}</span>
           </a>
           <a
             href={`tel:${PHONE_NUMBER}`}
@@ -124,7 +144,7 @@ export function BuyerCTA({
           )}
         >
           <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-          <span>{labels.whatsapp}</span>
+          <span>{whatsappLabel ?? labels.whatsapp}</span>
         </a>
         <a
           href={mailtoHref}
@@ -161,7 +181,7 @@ export function BuyerCTA({
         )}
       >
         <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-        <span>{labels.whatsapp}</span>
+        <span>{whatsappLabel ?? labels.whatsapp}</span>
       </a>
       {showPhone && (
         <a

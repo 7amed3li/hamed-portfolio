@@ -31,6 +31,7 @@ import {
   TactileIconBadge,
 } from "@/components/ui/TactilePrimitives";
 import LiteYouTubeEmbed from "@/components/ui/LiteYouTubeEmbed";
+import { BuyerCTA } from "@/components/ui/BuyerCTA";
 
 const HAMEDPRINT_FEATURE_ICONS = {
   print: Printer,
@@ -765,6 +766,25 @@ export default async function HamedPrintAppPage({
           </div>
         </section>
       </main>
+      <BuyerCTA
+        lang={lang}
+        page="hamedprint"
+        slug="hamedprint"
+        contextTitle={data.heroTitle}
+        variant="sticky"
+        whatsappMessage={data.whatsappText}
+        whatsappLabel={
+          lang === "ar"
+            ? "اسأل على واتساب"
+            : lang === "tr"
+              ? "WhatsApp'tan sor"
+              : lang === "pt"
+                ? "Falar no WhatsApp"
+                : lang === "id"
+                  ? "Tanya WhatsApp"
+                  : "Ask on WhatsApp"
+        }
+      />
     </>
   );
 }
