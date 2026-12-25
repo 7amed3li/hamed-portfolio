@@ -361,6 +361,10 @@ export default async function HamedPrintAppPage({
                 </a>
               </div>
 
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl -mt-4 mb-8 sm:mb-10">
+                {data.ctaShortNote}
+              </p>
+
               {/* App Info Pills */}
               <div className="flex flex-wrap gap-3">
                 <span className="px-4 py-2 text-xs font-mono border border-border text-muted-foreground">
@@ -716,6 +720,10 @@ export default async function HamedPrintAppPage({
                 {data.androidOnly}
               </span>
             </div>
+
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-xl mt-5">
+              {data.ctaShortNote}
+            </p>
 
             {/* Related links: the article and the sibling app */}
             <div className="mt-16 pt-8 border-t border-border flex flex-col gap-3">

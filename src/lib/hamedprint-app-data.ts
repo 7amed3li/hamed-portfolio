@@ -79,6 +79,7 @@ export type HamedPrintAppData = {
   ctaTitle: string;
   ctaDescription: string;
   ctaButton: string;
+  ctaShortNote: string;
   whatsappText: string;
   androidOnly: string;
   breadcrumbHome: string;
@@ -113,7 +114,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   en: {
     metaTitle: "WhatsApp Order Printing App | HamedPrint",
     metaDescription:
-      "HamedPrint automatically prints WhatsApp messages starting with your order word on the kitchen thermal printer. No PC, no monthly fee. Android app for shops.",
+      "HamedPrint prints WhatsApp messages starting with your order word on your kitchen thermal printer. No PC, no monthly fee. Test on your printer before you pay.",
     heroTitle: "HamedPrint",
     heroHeading: "HamedPrint prints WhatsApp orders in your kitchen",
     heroSubtitle: "Messages starting with your order word go straight to the thermal printer",
@@ -343,7 +344,8 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "No public download yet. I install it with you in person in Istanbul or remotely over WhatsApp, and the price is agreed with me directly for each shop. Message me and tell me about your shop.",
     ctaButton: "Ask on WhatsApp",
-    whatsappText: "Hi Hamed, I want to ask about HamedPrint for my shop. Country and city: . Printer model (if you do not know it, write that and send a photo of the printer): . Connection: network / Bluetooth / USB (delete the others). Orders arrive on WhatsApp / WhatsApp Business (delete one). Paper width 58 or 80 mm: .",
+    ctaShortNote: "No need to fill in everything. Send a short message and ask the price straight away.",
+    whatsappText: "Hi Hamed, I want to ask about HamedPrint for my shop. Country and city: . Printer model (if you do not know it, write that and send a photo of the printer): . Connection: network / Bluetooth / USB (delete the others). Orders arrive on WhatsApp / WhatsApp Business (delete one). Paper width 58 or 80 mm: . What would the price be for my shop?",
     androidOnly: "Android only",
     breadcrumbHome: "Home",
     breadcrumbApps: "Apps",
@@ -354,7 +356,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   ar: {
     metaTitle: "تطبيق طباعة طلبات واتساب | HamedPrint",
     metaDescription:
-      "HamedPrint بيطبع أوتوماتيك رسايل واتساب اللي بتبدأ بكلمة طلب محلك على طابعة المطبخ الحرارية. من غير كمبيوتر ولا اشتراك شهري. تطبيق أندرويد للمطاعم والمحلات.",
+      "HamedPrint بيطبع رسايل واتساب اللي بتبدأ بكلمة طلب محلك على طابعة المطبخ الحرارية. من غير كمبيوتر ولا اشتراك شهري. جرب على طابعتك قبل ما تدفع.",
     heroTitle: "HamedPrint",
     heroHeading: "HamedPrint بيطبع طلبات واتساب في مطبخك",
     heroSubtitle: "الرسايل اللي بتبدأ بكلمة طلب محلك بتروح على طول للطابعة الحرارية",
@@ -583,7 +585,8 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "لسه مفيش تحميل عام. بركبه معاك شخصيا في إسطنبول أو عن بعد على واتساب، والسعر بيتفق عليه معايا مباشرة لكل محل. ابعتلي وقولي عن محلك.",
     ctaButton: "اسأل على واتساب",
-    whatsappText: "أهلا حامد، عايز أسأل عن HamedPrint لمحلي. البلد والمدينة: . موديل الطابعة (لو مش عارفه اكتب كده وابعت صورة الطابعة): . التوصيل: شبكة / بلوتوث / USB (امسح الباقي). الطلبات بتوصل على واتساب / واتساب للأعمال (امسح واحدة). عرض الورق 58 ولا 80 مم: .",
+    ctaShortNote: "مش لازم تملا كل حاجة. ابعت رسالة قصيرة واسأل عن السعر على طول.",
+    whatsappText: "أهلا حامد، عايز أسأل عن HamedPrint لمحلي. البلد والمدينة: . موديل الطابعة (لو مش عارفه اكتب كده وابعت صورة الطابعة): . التوصيل: شبكة / بلوتوث / USB (امسح الباقي). الطلبات بتوصل على واتساب / واتساب للأعمال (امسح واحدة). عرض الورق 58 ولا 80 مم: . والسعر لمحلي هيكون كام؟",
     androidOnly: "أندرويد بس",
     breadcrumbHome: "الرئيسية",
     breadcrumbApps: "التطبيقات",
@@ -594,7 +597,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   tr: {
     metaTitle: "WhatsApp Sipariş Yazdırma Uygulaması | HamedPrint",
     metaDescription:
-      "HamedPrint, sipariş kelimenizle başlayan WhatsApp mesajlarını termal yazıcıdan otomatik yazdırır. Bilgisayar ve aylık ücret yok. Dükkanlar için Android.",
+      "HamedPrint, sipariş kelimenizle başlayan WhatsApp mesajlarını termal yazıcınızdan yazdırır. Bilgisayar ve aylık ücret yok. Ödemeden önce yazıcınızda deneyin.",
     heroTitle: "HamedPrint",
     heroHeading: "HamedPrint, WhatsApp siparişlerini mutfağınızda yazdırır",
     heroSubtitle: "Sipariş kelimenizle başlayan mesajlar doğrudan termal yazıcıya gider",
@@ -824,7 +827,8 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "Henüz herkese açık indirme yok. İstanbul'da yüz yüze, başka her yerde WhatsApp üzerinden uzaktan birlikte kurarız; fiyat her dükkan için benimle doğrudan konuşulur. Yazın, dükkanınızdan bahsedin.",
     ctaButton: "WhatsApp'tan sorun",
-    whatsappText: "Merhaba Hamed, dükkanım için HamedPrint hakkında soru sormak istiyorum. Ülke ve şehir: . Yazıcı modelim (bilmiyorsanız öyle yazın, yazıcının fotoğrafını gönderin): . Bağlantı: ağ / Bluetooth / USB (diğerlerini silin). Siparişler WhatsApp / WhatsApp Business üzerinden geliyor (birini silin). Kağıt genişliği 58 mi 80 mm mi: .",
+    ctaShortNote: "Hepsini doldurmanız gerekmez. Kısa bir mesaj gönderip fiyatı doğrudan sorun.",
+    whatsappText: "Merhaba Hamed, dükkanım için HamedPrint hakkında soru sormak istiyorum. Ülke ve şehir: . Yazıcı modelim (bilmiyorsanız öyle yazın, yazıcının fotoğrafını gönderin): . Bağlantı: ağ / Bluetooth / USB (diğerlerini silin). Siparişler WhatsApp / WhatsApp Business üzerinden geliyor (birini silin). Kağıt genişliği 58 mi 80 mm mi: . Dükkanım için fiyat ne olur?",
     androidOnly: "Yalnızca Android",
     breadcrumbHome: "Ana Sayfa",
     breadcrumbApps: "Uygulamalar",
@@ -834,7 +838,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   pt: {
     metaTitle: "Aplicativo que imprime pedidos do WhatsApp | HamedPrint",
     metaDescription:
-      "O HamedPrint imprime automaticamente as mensagens do WhatsApp que começam com a sua palavra de pedido na impressora térmica da cozinha. Sem computador e sem mensalidade. Android para lojas e restaurantes.",
+      "O HamedPrint imprime as mensagens do WhatsApp com a sua palavra de pedido na impressora térmica da cozinha. Sem computador e sem mensalidade. Teste antes de pagar.",
     heroTitle: "HamedPrint",
     heroHeading: "O HamedPrint imprime os pedidos do WhatsApp na sua cozinha",
     heroSubtitle: "As mensagens que começam com a sua palavra de pedido vão direto para a impressora térmica",
@@ -1064,7 +1068,8 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "Ainda não tem download público. Eu instalo com você pessoalmente em Istambul ou remotamente pelo WhatsApp, e o preço é combinado comigo diretamente para cada loja. Me chame e me conte da sua loja.",
     ctaButton: "Perguntar no WhatsApp",
-    whatsappText: "Oi Hamed, quero perguntar sobre o HamedPrint para a minha loja. País e cidade: . Modelo da impressora (se não souber, escreva isso e envie uma foto da impressora): . Conexão: rede / Bluetooth / USB (apague as outras). Os pedidos chegam no WhatsApp / WhatsApp Business (apague um). Largura do papel 58 ou 80 mm: .",
+    ctaShortNote: "Não precisa preencher tudo. Mande uma mensagem curta e pergunte o preço direto.",
+    whatsappText: "Oi Hamed, quero perguntar sobre o HamedPrint para a minha loja. País e cidade: . Modelo da impressora (se não souber, escreva isso e envie uma foto da impressora): . Conexão: rede / Bluetooth / USB (apague as outras). Os pedidos chegam no WhatsApp / WhatsApp Business (apague um). Largura do papel 58 ou 80 mm: . E qual seria o preço para a minha loja?",
     androidOnly: "Só Android",
     breadcrumbHome: "Início",
     breadcrumbApps: "Aplicativos",
@@ -1075,7 +1080,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   id: {
     metaTitle: "Aplikasi Cetak Pesanan WhatsApp | HamedPrint",
     metaDescription:
-      "HamedPrint mencetak otomatis pesan WhatsApp yang diawali kata pesanan Anda ke printer termal dapur. Tanpa komputer, tanpa biaya bulanan. Aplikasi Android untuk toko dan restoran.",
+      "HamedPrint mencetak pesan WhatsApp yang diawali kata pesanan Anda ke printer termal dapur. Tanpa komputer, tanpa biaya bulanan. Uji dulu sebelum membayar.",
     heroTitle: "HamedPrint",
     heroHeading: "HamedPrint mencetak pesanan WhatsApp di dapur Anda",
     heroSubtitle: "Pesan yang diawali kata pesanan Anda langsung menuju printer termal",
@@ -1305,7 +1310,8 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "Belum ada unduhan publik. Saya pasang bersama Anda langsung di Istanbul atau jarak jauh lewat WhatsApp, dan harganya disepakati langsung dengan saya untuk tiap toko. Kirim pesan dan ceritakan toko Anda.",
     ctaButton: "Tanya lewat WhatsApp",
-    whatsappText: "Halo Hamed, saya ingin bertanya tentang HamedPrint untuk toko saya. Negara dan kota: . Model printer (jika tidak tahu, tulis begitu dan kirim foto printernya): . Koneksi: jaringan / Bluetooth / USB (hapus yang lain). Pesanan masuk ke WhatsApp / WhatsApp Business (hapus satu). Lebar kertas 58 atau 80 mm: .",
+    ctaShortNote: "Tidak perlu mengisi semuanya. Kirim pesan singkat dan tanyakan harganya langsung.",
+    whatsappText: "Halo Hamed, saya ingin bertanya tentang HamedPrint untuk toko saya. Negara dan kota: . Model printer (jika tidak tahu, tulis begitu dan kirim foto printernya): . Koneksi: jaringan / Bluetooth / USB (hapus yang lain). Pesanan masuk ke WhatsApp / WhatsApp Business (hapus satu). Lebar kertas 58 atau 80 mm: . Dan berapa harganya untuk toko saya?",
     androidOnly: "Khusus Android",
     breadcrumbHome: "Beranda",
     breadcrumbApps: "Aplikasi",
