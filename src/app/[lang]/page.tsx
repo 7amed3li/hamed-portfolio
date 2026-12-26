@@ -2,6 +2,7 @@ import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import { LazyHomeWidgets } from "@/components/ui/LazyHomeWidgets";
 import { Hero } from "@/components/sections/Hero";
 import { ClientTrustBar } from "@/components/ui/ClientTrustBar";
+import { AutonodusCard } from "@/components/ui/AutonodusCard";
 import { About } from "@/components/sections/DragonSploit";
 import { EngineeringPrinciples } from "@/components/sections/EngineeringPrinciples";
 import { Experience } from "@/components/sections/Experience";
@@ -50,6 +51,11 @@ export default async function Home({ params }: { params: Promise<{ lang: 'en' | 
       <main className="min-h-screen">
         <Hero lang={lang} />
         <ClientTrustBar lang={lang} />
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-10 sm:py-12 border-b border-border">
+          <div className="max-w-7xl mx-auto">
+            <AutonodusCard lang={lang} />
+          </div>
+        </section>
         <About lang={lang} />
         <EngineeringPrinciples lang={lang} />
         <Experience lang={lang} />
@@ -63,7 +69,7 @@ export default async function Home({ params }: { params: Promise<{ lang: 'en' | 
       <BuyerCTA
         lang={lang}
         page="home"
-        contextTitle={lang === "ar" ? "موقع لعملي" : lang === "tr" ? "İşletmem için web sitesi" : "a website for my business"}
+        contextTitle={lang === "ar" ? "باقة البداية (تبدأ من 350 دولاراً)" : lang === "tr" ? "Başlangıç Paketi (₺9.500'den başlayan)" : "the Starter Package (starting at $350)"}
         variant="sticky"
       />
     </>

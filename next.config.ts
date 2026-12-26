@@ -135,6 +135,8 @@ const nextConfig: NextConfig = {
       { source: "/web-design-prices", destination: "/en/web-tasarim-fiyatlari", permanent: true },
       { source: "/crm", destination: "/en/services/custom-business-systems", permanent: true },
       { source: "/:lang(en|ar|tr)/crm", destination: "/:lang/services/custom-business-systems", permanent: true },
+      { source: "/pt/crm", destination: "/en/services/custom-business-systems", permanent: true },
+      { source: "/id/crm", destination: "/en/services/custom-business-systems", permanent: true },
     ];
   },
 };

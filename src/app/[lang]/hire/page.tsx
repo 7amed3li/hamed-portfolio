@@ -20,6 +20,7 @@ import { comparisonData, storiesData } from "@/lib/hire-proof-data";
 import { cvPathForLang } from "@/lib/cv";
 import { BuyerCTA } from "@/components/ui/BuyerCTA";
 import { ClientTrustBar } from "@/components/ui/ClientTrustBar";
+import { AutonodusCard } from "@/components/ui/AutonodusCard";
 import { FreeAuditOffer } from "@/components/ui/FreeAuditOffer";
 import { PricingTiers } from "@/components/ui/PricingTiers";
 import { ProjectCostCalculator } from "@/components/ui/ProjectCostCalculator";
@@ -212,6 +213,11 @@ export default async function HirePage({
 
         {/* Stats */}
         <ClientTrustBar lang={lang} />
+        <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-10 sm:py-12 border-b border-border">
+          <div className="max-w-4xl">
+            <AutonodusCard lang={lang} />
+          </div>
+        </section>
 
         <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-12 sm:py-16 border-b border-border">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-10">

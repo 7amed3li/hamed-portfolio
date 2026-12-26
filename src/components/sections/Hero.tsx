@@ -99,7 +99,7 @@ export function Hero({ lang }: { lang: "en" | "ar" | "tr" }) {
           <div className="hero-cta-item w-full lg:w-auto">
             <div className="w-full lg:w-auto">
               <a
-                href={`https://wa.me/905060453906?text=${encodeURIComponent(lang === "ar" ? "مرحباً حامد، أريد موقعاً لعملي وأود معرفة النطاق والسعر." : lang === "tr" ? "Merhaba Hamed Bey, işletmem için web sitesi yaptırmak istiyorum. Kapsam ve fiyat bilgisi alabilir miyim?" : "Hi Hamed, I need a website for my business and would like the scope and price.")}`}
+                href={`https://wa.me/905060453906?text=${encodeURIComponent(lang === "ar" ? "مرحباً حامد، مهتم بباقة البداية (تبدأ من 350 دولاراً) وأود معرفة التفاصيل وعرض السعر لموقع عملي." : lang === "tr" ? "Merhaba Hamed Bey, Başlangıç Paketi (₺9.500'den başlayan) hakkında bilgi ve fiyat teklifi almak istiyorum." : "Hi Hamed, I'm interested in the Starter Package (starting at $350). I'd like details and a quote for my business website.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cta="whatsapp"

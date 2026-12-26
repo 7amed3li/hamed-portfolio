@@ -65,6 +65,14 @@ export function proxy(request: NextRequest) {
   // PT/ID exist only as the HamedPrint landing (cycle 220): the language
   // root used to hop to /en/pt and 404 in English. Send it to the one
   // page that exists in that language instead.
+  // /pt/crm and /id/crm fell through to /en/pt/crm and 404ed (cycle 250).
+  // CRM content exists in en/ar/tr only; send them to the English target
+  // the root /crm rule uses.
+  if (/^\/(pt|id)\/crm\/?$/.test(pathname)) {
+    request.nextUrl.pathname = "/en/services/custom-business-systems";
+    return NextResponse.redirect(request.nextUrl, 308);
+  }
+
   const ptIdRoot = pathname.match(/^\/(pt|id)\/?$/);
   if (ptIdRoot) {
     request.nextUrl.pathname = `/${ptIdRoot[1]}/apps/hamedprint`;

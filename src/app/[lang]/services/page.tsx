@@ -9,9 +9,9 @@ const siteUrl = "https://www.hamedmohamed.dev";
 
 const copy = {
   tr: {
-    metaTitle: "İstanbul Web Tasarım ve Yazılım Hizmetleri | ₺9.500'den | Hamed Mohamed",
+    metaTitle: "İstanbul Web Tasarım ve Yazılım Hizmetleri | ₺9.500'den",
     metaDesc:
-      "İstanbul'dan çalışan bir yazılımcının hizmetleri: restoran siteleri, kurumsal ve çok dilli siteler, Node.js backend, yönetim panelleri, hız ve güvenlik işleri. Her hizmetin kapsamı ve canlı örnekleri kendi sayfasında.",
+      "İstanbul'dan restoran ve kurumsal siteler, Node.js backend, yönetim panelleri, hız ve güvenlik işleri. Her hizmet sayfasında kapsam ve canlı örnekler var.",
     back: "Portföye dön",
     head: "Hizmetler",
     h1: "Ne inşa ediyorum, kimin için",
@@ -24,9 +24,9 @@ const copy = {
     whatsapp: "WhatsApp'tan Sor",
   },
   en: {
-    metaTitle: "Web Design and Software Services in Istanbul | From $350 | Hamed Mohamed",
+    metaTitle: "Web Design and Software Services in Istanbul | From $350",
     metaDesc:
-      "Services from a software engineer working out of Istanbul: restaurant websites, corporate and multilingual sites, Node.js backends, admin panels, performance and security work. Each service page carries its scope and live examples.",
+      "Restaurant and corporate websites, Node.js backends, admin panels, speed and security work from Istanbul. Each service page shows scope and live examples.",
     back: "Back to portfolio",
     head: "Services",
     h1: "What I build, and who it is for",
@@ -39,9 +39,9 @@ const copy = {
     whatsapp: "Ask on WhatsApp",
   },
   ar: {
-    metaTitle: "خدمات تصميم المواقع والبرمجيات في إسطنبول | من 350 دولاراً | حامد محمد",
+    metaTitle: "خدمات تصميم المواقع والبرمجيات في إسطنبول | من 350 دولاراً",
     metaDesc:
-      "خدمات مهندس برمجيات يعمل من إسطنبول: مواقع مطاعم، مواقع شركات متعددة اللغات، أنظمة Node.js، لوحات تحكم، وأعمال سرعة وأمان. كل خدمة لها صفحتها بنطاق العمل وأمثلة حية منشورة.",
+      "مواقع مطاعم وشركات، وأنظمة Node.js، ولوحات تحكم، وأعمال سرعة وأمان من إسطنبول. كل خدمة لها صفحتها بنطاق العمل وأمثلة حية.",
     back: "العودة إلى الملف الشخصي",
     head: "الخدمات",
     h1: "ماذا أبني، ولمن",

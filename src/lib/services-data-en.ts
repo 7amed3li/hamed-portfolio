@@ -87,9 +87,9 @@ export const servicesData: ServicePage[] = [
   {
     slug: "restaurant-menu-websites",
     title: "Restaurant Menu Website Development",
-    metaTitle: "Restaurant Website Design in Istanbul | QR Menu Prices from $350 | Hamed Mohamed",
+    metaTitle: "Restaurant Website Design in Istanbul | QR Menu from $350",
     metaDescription:
-      "I build QR menu systems and restaurant websites for restaurants in Istanbul and across Turkey: multilingual menus in Turkish, English and Arabic, direct ordering on your own site with no platform commission, and WhatsApp ordering.",
+      "QR menu systems and restaurant websites in Istanbul and Turkey: multilingual menus, direct ordering with no platform commission, WhatsApp ordering.",
     h1: "QR Menu Systems and Restaurant Website Design in Istanbul",
     intro:
       "I build QR menu systems and full restaurant websites for restaurants in Istanbul and across Turkey. No app download needed: your customers scan a QR code and your full menu appears instantly on their screen, in their language. On the restaurant sites I build, guests order directly from your own website or over WhatsApp, so no platform commission comes out of your orders.",
@@ -910,7 +910,7 @@ export const servicesData: ServicePage[] = [
     title: "WordPress to Next.js Migration",
     metaTitle: "WordPress to Next.js Migration Service | Hamed Mohamed",
     metaDescription:
-      "I migrate WordPress sites to Next.js without losing Google rankings: full content move, a 301 redirect map for every old URL, and an SEO audit before and after launch.",
+      "Migration from $350. I move WordPress sites to Next.js without losing Google rankings: full content move, 301 map for every old URL, SEO audit included.",
     h1: "WordPress to Next.js Migration Service",
     intro:
       "I move WordPress websites to Next.js without losing the Google rankings you already earned. Every page, image and URL is accounted for: content moves across, old URLs get permanent 301 redirects to their new homes, and I audit your titles, meta descriptions and structured data before and after launch. I build production sites on Next.js 16 every day, client platforms and my own portfolio included, so the migration lands on a stack I know in production, not a first experiment.",
@@ -989,9 +989,9 @@ export const servicesData: ServicePage[] = [
   {
     slug: "medical-tourism-website-development",
     title: "Medical Tourism Website Development",
-    metaTitle: "Medical Tourism Website Development for Clinics | Hamed Mohamed",
+    metaTitle: "Medical Tourism Websites for Istanbul Clinics",
     metaDescription:
-      "I build multilingual medical tourism websites for clinics and coordinators in Turkey: native Arabic RTL, privacy-first inquiry forms, and specialty pages patients actually find.",
+      "Clinic websites from $750, multilingual platforms from $1,400: native Arabic RTL, privacy-first inquiry forms, specialty pages patients find.",
     h1: "Medical Tourism Website Development for Clinics and Coordinators",
     intro:
       "I build websites for medical tourism clinics and patient coordination companies in Turkey. Your patients research you from abroad, in their own language, before they ever message you. I build the platform that earns that first message: specialty pages in up to five languages, native Arabic with real RTL, and contact forms designed privacy-first, collecting inquiries without storing patient medical files.",
@@ -1080,7 +1080,7 @@ export const servicesData: ServicePage[] = [
     slug: "clinic-whatsapp-assistant",
     title: "Clinic WhatsApp Revenue Desk",
     metaTitle: "Clinic WhatsApp Assistant for Arabic Patients in Istanbul | Hamed Mohamed",
-    metaDescription: "A WhatsApp revenue desk for Istanbul clinics: Arabic after-hours intake, Turkish staff summaries, quote and deposit tracking, appointments and manager reports. 14-day paid pilot.",
+    metaDescription: "Full setup from TRY 15,000. WhatsApp desk for Istanbul clinics: Arabic after-hours intake, Turkish staff summaries, quotes and deposits. 14-day paid pilot.",
     h1: "Clinic WhatsApp Revenue Desk for Arabic Patient Demand",
     intro: "Arabic-speaking patients message your clinic at night, on weekends and between shifts. If nobody answers in Arabic, the conversation goes cold and the case goes to the clinic that replied first. I built a revenue desk that catches that demand on WhatsApp, replies in Arabic from your approved information, and hands your Turkish team a clear summary with the next step and a deadline.",
     forWho: "Dental, hair transplant, aesthetic and medical tourism clinics in Istanbul that receive Arabic inquiries on WhatsApp and lose cases after hours or in slow follow-up. It fits clinics that already get messages and want fewer lost leads, not a generic chatbot for a website.",

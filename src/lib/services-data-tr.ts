@@ -87,9 +87,9 @@ export const servicesData: ServicePage[] = [
   {
     slug: "restaurant-menu-websites",
     title: "Restoran Web Sitesi ve QR Menü Geliştirme",
-    metaTitle: "İstanbul Restoran Web Sitesi Yapımı | QR Menü ve Fiyatlar ₺9.500'den | Hamed Mohamed",
+    metaTitle: "İstanbul Restoran Web Sitesi | QR Menü ₺9.500'den",
     metaDescription:
-      "Restoranınıza web sitesi yaptırmak mı istiyorsunuz? İstanbul ve Türkiye genelinde restoranlar için ₺9.500'den başlayan fiyatlarla QR menülü, çok dilli ve komisyonsuz sipariş alan web siteleri geliştiriyorum.",
+      "İstanbul ve Türkiye'de restoranlar için ₺9.500'den başlayan QR menülü, çok dilli ve komisyonsuz sipariş alan web siteleri geliştiriyorum.",
     h1: "Restoran Web Sitesi Yaptırmak: QR Menü ve Komisyonsuz Sipariş Sistemi",
     intro:
       "Restoranınıza bir web sitesi yaptırmak istiyorsanız, ₺9.500'den başlayan fiyatlarla QR menülü, çok dilli ve kendi sitenizden komisyonsuz sipariş alan eksiksiz bir restoran web sitesi kuruyorum. İstanbul'da ve Türkiye genelinde çalışıyorum. Uygulama indirmeye gerek yok: müşterileriniz QR kodu tarar, menünüz kendi dillerinde anında ekranlarına gelir. Siparişler kendi web sitenizden veya WhatsApp üzerinden doğrudan size ulaşır, siparişlerinizden platform komisyonu kesilmez.",
@@ -906,7 +906,7 @@ export const servicesData: ServicePage[] = [
     title: "WordPress'ten Next.js'e Geçiş",
     metaTitle: "WordPress'ten Next.js'e Geçiş Hizmeti | Hamed Mohamed",
     metaDescription:
-      "WordPress sitenizi Google sıralamanızı kaybetmeden Next.js'e taşıyorum: eksiksiz içerik aktarımı, her eski URL için 301 yönlendirme haritası ve geçiş öncesi ve sonrası SEO denetimi.",
+      "Taşıma 9.500 TL'den başlar. WordPress sitenizi Google sıralamanızı kaybetmeden Next.js'e taşıyorum: içerik aktarımı, her URL için 301 haritası, SEO denetimi.",
     h1: "WordPress'ten Next.js'e Geçiş Hizmeti",
     intro:
       "WordPress sitelerini, kazandığınız Google sıralamasını kaybetmeden Next.js'e taşıyorum. Her sayfa, görsel ve URL hesaba katılır: içerik taşınır, eski URL'ler kalıcı 301 yönlendirmeleriyle yeni adreslerine bağlanır; başlıklarınızı, meta açıklamalarınızı ve yapısal verinizi geçişten önce ve sonra denetlerim. Next.js 16 üzerinde her gün üretimde çalışan siteler kuruyorum, müşteri platformları ve kendi portföyüm dahil; yani geçiş, ilk denemem olmayan, üretimde tanıdığım bir yığına yapılır.",
@@ -985,9 +985,9 @@ export const servicesData: ServicePage[] = [
   {
     slug: "medical-tourism-website-development",
     title: "Medikal Turizm Web Sitesi Geliştirme",
-    metaTitle: "Klinikler için Medikal Turizm Web Sitesi Geliştirme | Hamed Mohamed",
+    metaTitle: "İstanbul Klinikleri için Medikal Turizm Web Sitesi",
     metaDescription:
-      "Türkiye'deki klinikler ve koordinatörler için çok dilli medikal turizm siteleri geliştiriyorum: anadil Arapça RTL, gizlilik öncelikli başvuru formları ve hastaların bulduğu branş sayfaları.",
+      "Klinik siteleri 19.500 TL'den, çok dilli platformlar 35.000 TL'den: anadil Arapça RTL, gizlilik öncelikli başvuru formları ve branş sayfaları.",
     h1: "Klinikler ve Koordinatörler için Medikal Turizm Web Sitesi Geliştirme",
     intro:
       "Türkiye'de medikal turizm klinikleri ve hasta koordinasyon şirketleri için web siteleri geliştiriyorum. Hastalarınız size mesaj atmadan çok önce, yurt dışından ve kendi dillerinde sizi araştırır. Ben o ilk mesajı kazandıran platformu kurarım: beş dile kadar branş sayfaları, gerçek RTL ile anadil düzeyinde Arapça ve hasta tıbbi dosyası saklamadan başvuru toplayan, gizlilik öncelikli iletişim formları.",
@@ -1076,7 +1076,7 @@ export const servicesData: ServicePage[] = [
     slug: "clinic-whatsapp-assistant",
     title: "Klinikler için WhatsApp Gelir Masası",
     metaTitle: "İstanbul Klinikleri için Arapça WhatsApp Asistanı | Hamed Mohamed",
-    metaDescription: "İstanbul klinikleri için WhatsApp gelir masası: mesai dışı Arapça karşılama, Türkçe ekip özeti, teklif ve kapora takibi, randevu ve yönetici raporları. 14 gün ücretli pilot.",
+    metaDescription: "Tam kurulum ₺15.000'den başlar. İstanbul klinikleri için WhatsApp gelir masası: mesai dışı Arapça karşılama, Türkçe ekip özeti, teklif ve kapora takibi.",
     h1: "Arap Hasta Talebi için Klinik WhatsApp Gelir Masası",
     intro: "Arapça konuşan hasta kliniğinize gece, hafta sonu ve vardiya aralarında yazar. Arapça cevap veren olmazsa konuşma soğur ve vaka ilk cevap veren kliniğe gider. Bu talebi WhatsApp'ta yakalayan, kliniğinizin onayladığı bilgilerle Arapça cevap veren ve Türkçe ekibinize sonraki adım ve süreyle net bir özet teslim eden bir gelir masası kurdum.",
     forWho: "WhatsApp'tan Arapça soru alan ve mesai dışında ya da yavaş takipte vaka kaybeden İstanbul diş, saç ekimi, estetik ve sağlık turizmi klinikleri. Zaten mesaj alan ve daha az kayıp lead isteyen klinikler için uygundur, siteye genel bir sohbet robotu değildir.",
