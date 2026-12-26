@@ -319,7 +319,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       },
       {
         q: "How do I get it?",
-        a: "The app is not in the app stores and there is no public download. You receive the install file and an activation code for your shop from me personally. In Istanbul I install it with you at the shop; anywhere else we do it remotely over WhatsApp. Either way we check your phone and printer first, and you only pay after a test order prints on your printer.",
+        a: "The app is not in the app stores and there is no public download. You receive the install file and an activation code for your shop from me personally. In Istanbul I install it with you at the shop; anywhere else we do it remotely over WhatsApp. Either way we check your phone and printer first, and you only pay after a test order prints on your printer. Android may show a warning when you install an app from a file; that is normal for apps outside the store, so only install the file I send you personally.",
       },
       {
         q: "What does it cost to run?",
@@ -560,7 +560,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       },
       {
         q: "أحصل عليه إزاي؟",
-        a: "التطبيق مش موجود في متاجر التطبيقات ومفيش تحميل عام. ملف التثبيت وكود تفعيل خاص بمحلك بتستلمهم مني شخصيا. في إسطنبول بثبته معاك في المحل، وبره إسطنبول بنعمله عن بعد على واتساب. وفي الحالتين بنتأكد من موبايلك وطابعتك الأول، وما بتدفعش غير بعد ما طلب تجريبي يطبع على طابعتك.",
+        a: "التطبيق مش موجود في متاجر التطبيقات ومفيش تحميل عام. ملف التثبيت وكود تفعيل خاص بمحلك بتستلمهم مني شخصيا. في إسطنبول بثبته معاك في المحل، وبره إسطنبول بنعمله عن بعد على واتساب. وفي الحالتين بنتأكد من موبايلك وطابعتك الأول، وما بتدفعش غير بعد ما طلب تجريبي يطبع على طابعتك. وأندرويد ممكن يطلع تحذير لما تثبت تطبيق من ملف، وده طبيعي للتطبيقات اللي بره المتجر، فما تثبتش غير الملف اللي أبعتهولك بنفسي.",
       },
       {
         q: "تكلفة تشغيله إيه؟",
@@ -802,7 +802,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       },
       {
         q: "Uygulamayı nasıl alırım?",
-        a: "Uygulama mağazalarda yok, herkese açık indirme de yok. Kurulum dosyasını ve dükkanınıza özel aktivasyon kodunu benden bizzat alırsınız. İstanbul'da kurulumu dükkanınızda birlikte yaparız; başka her yerde WhatsApp üzerinden uzaktan yaparız. İki durumda da önce telefonunuzu ve yazıcınızı kontrol ederiz, ödemeyi ancak deneme siparişi yazıcınızdan çıktıktan sonra yaparsınız.",
+        a: "Uygulama mağazalarda yok, herkese açık indirme de yok. Kurulum dosyasını ve dükkanınıza özel aktivasyon kodunu benden bizzat alırsınız. İstanbul'da kurulumu dükkanınızda birlikte yaparız; başka her yerde WhatsApp üzerinden uzaktan yaparız. İki durumda da önce telefonunuzu ve yazıcınızı kontrol ederiz, ödemeyi ancak deneme siparişi yazıcınızdan çıktıktan sonra yaparsınız. Android, bir dosyadan uygulama kurarken uyarı gösterebilir; bu, mağaza dışındaki uygulamalar için normaldir, bu yüzden yalnızca size bizzat gönderdiğim dosyayı kurun.",
       },
       {
         q: "Çalıştırma maliyeti nedir?",
@@ -836,9 +836,9 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     siblingLinkText: "Diğer uygulamam: Sila, azkar ve dua uygulaması",
   },
   pt: {
-    metaTitle: "Aplicativo que imprime pedidos do WhatsApp | HamedPrint",
+    metaTitle: "Imprime pedidos do WhatsApp | HamedPrint",
     metaDescription:
-      "O HamedPrint imprime as mensagens do WhatsApp com a sua palavra de pedido na impressora térmica da cozinha. Sem computador e sem mensalidade. Teste antes de pagar.",
+      "O HamedPrint imprime mensagens do WhatsApp com sua palavra de pedido na impressora térmica da cozinha. Sem computador e sem mensalidade. Teste antes de pagar.",
     heroTitle: "HamedPrint",
     heroHeading: "O HamedPrint imprime os pedidos do WhatsApp na sua cozinha",
     heroSubtitle: "As mensagens que começam com a sua palavra de pedido vão direto para a impressora térmica",
@@ -1043,7 +1043,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       },
       {
         q: "Como eu consigo o aplicativo?",
-        a: "Ele não está nas lojas de aplicativos e não tem download público. O arquivo de instalação e o código de ativação da sua loja você recebe de mim pessoalmente. Em Istambul eu instalo com você na loja; em qualquer outro lugar a gente faz remotamente pelo WhatsApp. Dos dois jeitos, primeiro a gente confere o seu celular e a sua impressora, e você só paga depois que um pedido de teste sair na sua impressora.",
+        a: "Ele não está nas lojas de aplicativos e não tem download público. O arquivo de instalação e o código de ativação da sua loja você recebe de mim pessoalmente. Em Istambul eu instalo com você na loja; em qualquer outro lugar a gente faz remotamente pelo WhatsApp. Dos dois jeitos, primeiro a gente confere o seu celular e a sua impressora, e você só paga depois que um pedido de teste sair na sua impressora. O Android pode mostrar um aviso ao instalar um aplicativo a partir de um arquivo; isso é normal para aplicativos fora da loja, então instale só o arquivo que eu enviar pessoalmente para você.",
       },
       {
         q: "Quanto custa para manter?",
@@ -1285,7 +1285,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       },
       {
         q: "Bagaimana cara mendapatkannya?",
-        a: "Aplikasi ini tidak ada di toko aplikasi dan tidak ada unduhan publik. Berkas pemasangan dan kode aktivasi toko Anda terima langsung dari saya. Di Istanbul saya pasang bersama Anda di toko; di tempat lain kita lakukan jarak jauh lewat WhatsApp. Dua-duanya, kita periksa HP dan printer Anda dulu, dan Anda hanya membayar setelah pesanan uji tercetak di printer Anda.",
+        a: "Aplikasi ini tidak ada di toko aplikasi dan tidak ada unduhan publik. Berkas pemasangan dan kode aktivasi toko Anda terima langsung dari saya. Di Istanbul saya pasang bersama Anda di toko; di tempat lain kita lakukan jarak jauh lewat WhatsApp. Dua-duanya, kita periksa HP dan printer Anda dulu, dan Anda hanya membayar setelah pesanan uji tercetak di printer Anda. Android mungkin menampilkan peringatan saat memasang aplikasi dari berkas; itu normal untuk aplikasi di luar toko, jadi pasang hanya berkas yang saya kirimkan sendiri kepada Anda.",
       },
       {
         q: "Berapa biaya menjalankannya?",
