@@ -41,7 +41,7 @@ export function AutonodusCard({ lang }: { lang: string }) {
         <Package className="w-3.5 h-3.5 shrink-0" />
         {copy.label}
       </p>
-      <h2 className="text-xl sm:text-2xl font-semibold mb-3" dir="ltr">
+      <h2 className={`text-xl sm:text-2xl font-semibold mb-3 ${safeLang === "ar" ? "text-right" : ""}`} dir="ltr">
         {copy.heading}
       </h2>
       <p className="text-muted-foreground leading-relaxed mb-5 max-w-2xl">{copy.body}</p>
