@@ -88,6 +88,7 @@ export function generateLlmsTxt(): string {
     "",
     `- [Sila Islamic App (EN)](${SITE_URL}/en/apps/sila): ${silaAppData.en.metaDescription} ([AR](${SITE_URL}/ar/apps/sila) / [TR](${SITE_URL}/tr/apps/sila))`,
     `- [HamedPrint (EN)](${SITE_URL}/en/apps/hamedprint): ${hamedPrintAppData.en.metaDescription} ([AR](${SITE_URL}/ar/apps/hamedprint) / [TR](${SITE_URL}/tr/apps/hamedprint))`,
+    "- [autonodus (npm)](https://www.npmjs.com/package/autonodus): Open-source Node.js resilience middleware by Hamed Mohamed, published on npm as version 2.0.1, born from the load problem that hit the university QR attendance system he built ([GitHub](https://github.com/7amed3li/autonodus))",
     "",
     "## Optional",
     "",

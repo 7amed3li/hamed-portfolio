@@ -214,7 +214,7 @@ export default async function HirePage({
         {/* Stats */}
         <ClientTrustBar lang={lang} />
         <section className="px-5 sm:px-6 md:px-10 lg:px-12 py-10 sm:py-12 border-b border-border">
-          <div className="max-w-4xl">
+          <div className="max-w-4xl mx-auto w-full">
             <AutonodusCard lang={lang} />
           </div>
         </section>

@@ -8,22 +8,22 @@ const COPY: Record<
 > = {
   en: {
     label: "Open source, published",
-    heading: "autonodus 2.0.0 on npm",
-    body: "My Node.js resilience middleware, published on npm as version 2.0.0. It was born from the load problem that hit the university QR attendance system I built.",
+    heading: "autonodus 2.0.1 on npm",
+    body: "My Node.js resilience middleware, published on npm as version 2.0.1. It was born from the load problem that hit the university QR attendance system I built.",
     npm: "npm package",
     github: "GitHub repo",
   },
   tr: {
     label: "Açık kaynak, yayında",
-    heading: "autonodus 2.0.0 npm'de",
-    body: "Node.js dayanıklılık ara katmanım npm'de 2.0.0 sürümüyle yayında. Üniversitede kurduğum QR yoklama sistemini vuran yük sorunundan doğdu.",
+    heading: "autonodus 2.0.1 npm'de",
+    body: "Node.js dayanıklılık ara katmanım npm'de 2.0.1 sürümüyle yayında. Üniversitede kurduğum QR yoklama sistemini vuran yük sorunundan doğdu.",
     npm: "npm paketi",
     github: "GitHub deposu",
   },
   ar: {
     label: "مفتوح المصدر، منشور",
-    heading: "autonodus 2.0.0 على npm",
-    body: "حزمة Node.js للمرونة تحت الضغط، منشورة على npm بالإصدار 2.0.0. وُلدت من مشكلة الحمل التي ضربت نظام حضور الجامعة بالـ QR الذي بنيته.",
+    heading: "autonodus 2.0.1 على npm",
+    body: "حزمة Node.js للمرونة تحت الضغط، منشورة على npm بالإصدار 2.0.1. وُلدت من مشكلة الحمل التي ضربت نظام حضور الجامعة بالـ QR الذي بنيته.",
     npm: "حزمة npm",
     github: "مستودع GitHub",
   },

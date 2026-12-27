@@ -79,6 +79,17 @@ export function GoogleAdsTracker() {
       loadGtag();
     };
     events.forEach((e) => window.addEventListener(e, onFirstInteraction, { passive: true, once: true }));
+    // Also load when the browser goes idle (2s cap): if the visitor's
+    // first act is tapping WhatsApp, gtag.js is already present and the
+    // conversion is sent instead of sitting in the dataLayer queue while
+    // the page navigates away. Idle loading keeps it off the critical path.
+    let idleId: number | undefined;
+    let timerId: number | undefined;
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(onFirstInteraction, { timeout: 2000 });
+    } else {
+      timerId = window.setTimeout(onFirstInteraction, 2000);
+    }
 
 
     const handleClick = (e: MouseEvent) => {
@@ -100,6 +111,10 @@ export function GoogleAdsTracker() {
     return () => {
       document.removeEventListener("click", handleClick, { capture: true });
       events.forEach((e) => window.removeEventListener(e, onFirstInteraction));
+      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timerId !== undefined) window.clearTimeout(timerId);
     };
   }, []);
 
