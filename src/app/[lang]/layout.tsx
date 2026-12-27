@@ -354,13 +354,19 @@ export default async function LangLayout({
         <GsapPageAnimator />
         <ConsoleMessage />
         <Nav
-          lang={lang === "ar" || lang === "tr" ? lang : "en"}
-          labels={t[lang === "ar" || lang === "tr" ? lang : "en"].nav}
+          lang={lang === "ar" || lang === "tr" || lang === "pt" || lang === "id" ? lang : "en"}
+          labels={
+            lang === "pt"
+              ? { about: "Sobre", services: "Serviços", projects: "Projetos", blog: "Blog", contact: "Contato", resume: "Currículo" }
+              : lang === "id"
+                ? { about: "Tentang", services: "Layanan", projects: "Proyek", blog: "Blog", contact: "Kontak", resume: "CV" }
+                : t[lang === "ar" || lang === "tr" ? lang : "en"].nav
+          }
         />
         <div className="flex-1 flex flex-col">
           {children}
         </div>
-        <Footer lang={lang === "ar" || lang === "tr" ? lang : "en"} />
+        <Footer lang={lang === "ar" || lang === "tr" || lang === "pt" || lang === "id" ? lang : "en"} />
         <Analytics />
         <DeferredAnalytics />
         <DeferredEnhancements />

@@ -54,10 +54,42 @@ export function Footer({ lang }: { lang: string }) {
       aiContext: "Yapay Zeka Bağlamı (llms.txt)",
       copyright: "Hamed Mohamed. Tüm hakları saklıdır.",
       location: "İstanbul, Türkiye / Küresel",
+    },
+    pt: {
+      services: "Serviços",
+      caseStudies: "Casos reais",
+      quickLinks: "Links rápidos",
+      hire: "Contrate-me",
+      faq: "Perguntas frequentes",
+      pricingGuide: "Preços de sites",
+      home: "Início",
+      silaApp: "Aplicativo islâmico Sila",
+      hamedPrintApp: "HamedPrint",
+      aiContext: "Contexto para IA (llms.txt)",
+      copyright: "Hamed Mohamed. Todos os direitos reservados.",
+      location: "Istambul, Turquia / Global",
+    },
+    id: {
+      services: "Layanan",
+      caseStudies: "Studi kasus",
+      quickLinks: "Tautan cepat",
+      hire: "Rekrut Saya",
+      faq: "Tanya jawab",
+      pricingGuide: "Harga pembuatan situs",
+      home: "Beranda",
+      silaApp: "Aplikasi Islam Sila",
+      hamedPrintApp: "HamedPrint",
+      aiContext: "Konteks AI (llms.txt)",
+      copyright: "Hamed Mohamed. Seluruh hak cipta dilindungi.",
+      location: "Istanbul, Turki / Global",
     }
   };
   
   const text = tr[lang as keyof typeof tr] || tr.en;
+  // pt/id exist only for the HamedPrint app page: headings are localized,
+  // but the site pages linked here exist in en/tr/ar, so those links go to
+  // the English editions. Home and HamedPrint stay in the visitor language.
+  const linkLang = lang === "pt" || lang === "id" ? "en" : lang;
 
   return (
     <footer className="border-t border-border bg-surface-2 mt-auto">
@@ -81,6 +113,10 @@ export function Footer({ lang }: { lang: string }) {
                 ? "مهندس برمجيات (Full-Stack) وباحث أمني. أبني أنظمة سريعة، آمنة وقابلة للتوسع." 
                 : lang === "tr"
                 ? "Full-Stack Mühendisi ve Güvenlik Araştırmacısı. Hızlı, güvenli ve ölçeklenebilir sistemler geliştiriyorum."
+                : lang === "pt"
+                ? "Engenheiro full-stack e pesquisador de segurança. Construo sistemas rápidos, seguros e escaláveis."
+                : lang === "id"
+                ? "Insinyur full-stack dan peneliti keamanan. Saya membangun sistem yang cepat, aman, dan dapat diskalakan."
                 : "Full-Stack Engineer & Security Researcher. Building fast, secure, and scalable backend architectures."}
             </p>
             <div className="flex flex-col gap-1.5 text-sm">
@@ -116,7 +152,7 @@ export function Footer({ lang }: { lang: string }) {
             <ul className="flex flex-col gap-3">
               {services.map((service) => (
                 <li key={service.slug}>
-                  <Link prefetch={false} href={`/${lang}/services/${service.slug}`} className="text-xs text-muted-foreground hover:text-accent transition-colors line-clamp-1">
+                  <Link prefetch={false} href={`/${linkLang}/services/${service.slug}`} className="text-xs text-muted-foreground hover:text-accent transition-colors line-clamp-1">
                     {service.title}
                   </Link>
                 </li>
@@ -130,7 +166,7 @@ export function Footer({ lang }: { lang: string }) {
             <ul className="flex flex-col gap-3">
               {caseStudies.map((cs) => (
                 <li key={cs.slug}>
-                  <Link prefetch={false} href={`/${lang}/case-studies/${cs.slug}`} className="text-xs text-muted-foreground hover:text-accent transition-colors line-clamp-1">
+                  <Link prefetch={false} href={`/${linkLang}/case-studies/${cs.slug}`} className="text-xs text-muted-foreground hover:text-accent transition-colors line-clamp-1">
                     {cs.title}
                   </Link>
                 </li>
@@ -148,22 +184,22 @@ export function Footer({ lang }: { lang: string }) {
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href={`/${lang}/hire`} className="text-xs text-muted-foreground hover:text-accent transition-colors">
+                <Link prefetch={false} href={`/${linkLang}/hire`} className="text-xs text-muted-foreground hover:text-accent transition-colors">
                   {text.hire}
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href={`/${lang}/faq`} className="text-xs text-muted-foreground hover:text-accent transition-colors">
+                <Link prefetch={false} href={`/${linkLang}/faq`} className="text-xs text-muted-foreground hover:text-accent transition-colors">
                   {text.faq}
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href={`/${lang}/web-tasarim-fiyatlari`} className="text-xs text-muted-foreground hover:text-accent transition-colors">
+                <Link prefetch={false} href={`/${linkLang}/web-tasarim-fiyatlari`} className="text-xs text-muted-foreground hover:text-accent transition-colors">
                   {text.pricingGuide}
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href={`/${lang}/apps/sila`} className="text-xs text-muted-foreground hover:text-accent transition-colors">
+                <Link prefetch={false} href={`/${linkLang}/apps/sila`} className="text-xs text-muted-foreground hover:text-accent transition-colors">
                   {text.silaApp}
                 </Link>
               </li>

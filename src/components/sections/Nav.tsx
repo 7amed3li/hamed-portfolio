@@ -16,7 +16,7 @@ export interface NavLabels {
   resume: string;
 }
 
-export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLabels }) {
+export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr" | "pt" | "id"; labels: NavLabels }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -25,18 +25,23 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
   const pathname = usePathname();
   const tr = labels;
 
+  // pt/id exist only for the HamedPrint app page; their chrome labels are
+  // localized, but site pages they link to exist in en/tr/ar, so links go
+  // to the English editions instead of dead /pt or /id routes.
+  const linkLang = lang === "pt" || lang === "id" ? "en" : lang;
+
   // Calculate next language and path for SEO-friendly language switcher
   const nextLang = lang === "en" ? "tr" : lang === "tr" ? "ar" : "en";
   let nextPath = `/${nextLang}`;
   if (pathname) {
     const segments = pathname.split("/");
-    if (segments.length >= 2 && ["en", "ar", "tr"].includes(segments[1])) {
+    if (segments.length >= 2 && ["en", "ar", "tr", "pt", "id"].includes(segments[1])) {
       segments[1] = nextLang;
       nextPath = segments.join("/");
     }
   }
 
-  const hireLabel = lang === "ar" ? "وظّفني" : lang === "tr" ? "İşe Al" : "Hire Me";
+  const hireLabel = lang === "ar" ? "وظّفني" : lang === "tr" ? "İşe Al" : lang === "pt" ? "Contrate-me" : lang === "id" ? "Rekrut Saya" : "Hire Me";
 
   // Ad landing pages (/hire, /services/*) get a WhatsApp CTA in the header
   // instead of the CV download: ad visitors are buyers, not recruiters.
@@ -44,22 +49,26 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
     ? pathname.includes(`/${lang}/hire`) || pathname.includes(`/${lang}/services/`)
     : false;
   const whatsappLabel =
-    lang === "ar" ? "تواصل عبر واتساب" : lang === "tr" ? "WhatsApp'tan Yaz" : "Chat on WhatsApp";
+    lang === "ar" ? "تواصل عبر واتساب" : lang === "tr" ? "WhatsApp'tan Yaz" : lang === "pt" ? "Falar no WhatsApp" : lang === "id" ? "Chat WhatsApp" : "Chat on WhatsApp";
   const whatsappMessage =
     lang === "ar"
       ? "مرحباً حامد، أود مناقشة تفاصيل مشروعي."
       : lang === "tr"
         ? "Merhaba Hamed, projem hakkında görüşmek istiyorum."
-        : "Hi Hamed, I'd like to discuss my project.";
+        : lang === "pt"
+          ? "Oi Hamed, quero falar sobre o meu projeto."
+          : lang === "id"
+            ? "Halo Hamed, saya ingin membahas proyek saya."
+            : "Hi Hamed, I'd like to discuss my project.";
   const whatsappHref = `https://wa.me/905060453906?text=${encodeURIComponent(whatsappMessage)}`;
 
   const links = [
-    { label: tr.about, href: `/${lang}#about` },
-    { label: tr.services, href: `/${lang}#services` },
-    { label: tr.projects, href: `/${lang}#projects` },
-    { label: hireLabel, href: `/${lang}/hire` },
-    { label: tr.blog, href: `/${lang}/blog` },
-    { label: tr.contact, href: `/${lang}#contact` },
+    { label: tr.about, href: `/${linkLang}#about` },
+    { label: tr.services, href: `/${linkLang}#services` },
+    { label: tr.projects, href: `/${linkLang}#projects` },
+    { label: hireLabel, href: `/${linkLang}/hire` },
+    { label: tr.blog, href: `/${linkLang}/blog` },
+    { label: tr.contact, href: `/${linkLang}#contact` },
   ];
 
   useEffect(() => {
@@ -99,7 +108,7 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
         <Link prefetch={false}
           href={`/${lang}`}
           className="block rounded-md overflow-hidden"
-          aria-label={lang === "ar" ? "حامد محمد - الرئيسية" : lang === "tr" ? "Hamed Mohamed - Ana Sayfa" : "Hamed Mohamed - Home"}
+          aria-label={lang === "ar" ? "حامد محمد - الرئيسية" : lang === "tr" ? "Hamed Mohamed - Ana Sayfa" : lang === "pt" ? "Hamed Mohamed - Início" : lang === "id" ? "Hamed Mohamed - Beranda" : "Hamed Mohamed - Home"}
         >
           <div>
             <Image
@@ -160,9 +169,9 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
           <Link prefetch={false}
             href={nextPath}
             className="group flex items-center gap-2 w-[4.5rem] justify-center px-0 py-2 text-xs font-mono uppercase tracking-widest border border-border text-muted-foreground hover:border-accent hover:text-accent transition-all duration-300"
-            aria-label={lang === "en" ? "EN - Switch language" : lang === "tr" ? "TR - Dili değiştir" : "ع - تبديل اللغة"}
+            aria-label={lang === "pt" ? "PT - Trocar idioma" : lang === "id" ? "ID - Ganti bahasa" : lang === "en" ? "EN - Switch language" : lang === "tr" ? "TR - Dili değiştir" : "ع - تبديل اللغة"}
 
-            title={lang === "en" ? "Switch language" : lang === "tr" ? "Dili değiştir" : "تبديل اللغة"}
+            title={lang === "pt" ? "Trocar idioma" : lang === "id" ? "Ganti bahasa" : lang === "en" ? "Switch language" : lang === "tr" ? "Dili değiştir" : "تبديل اللغة"}
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-70 group-hover:rotate-180 transition-transform duration-500">
               <circle cx="12" cy="12" r="10"></circle>
@@ -170,7 +179,7 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
               <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
             <span className={`w-4 text-center ${lang === "ar" ? "text-base font-bold leading-none mb-0.5" : ""}`} style={lang === "ar" ? { fontFamily: "inherit" } : {}}>
-              {lang === "en" ? "EN" : lang === "tr" ? "TR" : "ع"}
+              {lang === "pt" ? "PT" : lang === "id" ? "ID" : lang === "en" ? "EN" : lang === "tr" ? "TR" : "ع"}
             </span>
           </Link>
         </div>
@@ -179,7 +188,7 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
         <div className="flex lg:hidden items-center gap-3">
           <Link prefetch={false}
             href={nextPath}
-            aria-label={lang === "en" ? "EN - Switch language" : lang === "tr" ? "TR - Dili değiştir" : "ع - تبديل اللغة"}
+            aria-label={lang === "pt" ? "PT - Trocar idioma" : lang === "id" ? "ID - Ganti bahasa" : lang === "en" ? "EN - Switch language" : lang === "tr" ? "TR - Dili değiştir" : "ع - تبديل اللغة"}
             className="flex items-center justify-center gap-1.5 min-h-[40px] px-2 text-xs font-mono text-muted-foreground hover:text-accent transition-colors"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -188,7 +197,7 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
               <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
             <span className={`w-4 text-center ${lang === "ar" ? "text-sm font-bold leading-none" : ""}`} style={lang === "ar" ? { fontFamily: "inherit" } : {}}>
-              {lang === "en" ? "EN" : lang === "tr" ? "TR" : "ع"}
+              {lang === "pt" ? "PT" : lang === "id" ? "ID" : lang === "en" ? "EN" : lang === "tr" ? "TR" : "ع"}
             </span>
           </Link>
           <button
@@ -196,7 +205,7 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
             id="mobile-menu-trigger"
             onClick={() => setOpen(true)}
             className="flex flex-col items-center justify-center gap-1.5 min-h-[40px] min-w-[40px] p-2 group"
-            aria-label={lang === "ar" ? "فتح القائمة" : lang === "tr" ? "Menüyü Aç" : "Open menu"}
+            aria-label={lang === "ar" ? "فتح القائمة" : lang === "tr" ? "Menüyü Aç" : lang === "pt" ? "Abrir menu" : lang === "id" ? "Buka menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
           >
@@ -223,12 +232,12 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
               id="mobile-menu"
               role="dialog"
               aria-modal="true"
-              aria-label={lang === "ar" ? "قائمة التنقل" : lang === "tr" ? "Gezinme Menüsü" : "Navigation menu"}
+              aria-label={lang === "ar" ? "قائمة التنقل" : lang === "tr" ? "Gezinme Menüsü" : lang === "pt" ? "Menu de navegação" : lang === "id" ? "Menu navigasi" : "Navigation menu"}
               className={`nav-menu-panel fixed top-0 ${isRTL ? "left-0" : "right-0"} h-full w-[340px] max-w-[85vw] z-50 flex flex-col bg-surface-2 border-${isRTL ? "r" : "l"} border-border`}
             >
               <div className="flex items-center justify-between px-6 h-16 border-b border-border">
                 <span className="font-mono text-xs tracking-[0.2em] uppercase text-accent/90">
-                  {lang === "ar" ? "استكشف الموقع" : lang === "tr" ? "Keşfet" : "Directory"}
+                  {lang === "ar" ? "استكشف الموقع" : lang === "tr" ? "Keşfet" : lang === "pt" ? "Explorar" : lang === "id" ? "Jelajahi" : "Directory"}
                 </span>
                 <button
                   ref={closeBtnRef}
@@ -238,7 +247,7 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
                     triggerRef.current?.focus();
                   }}
                   className="w-8 h-8 flex items-center justify-center hover:text-accent transition-colors"
-                  aria-label={lang === "ar" ? "إغلاق القائمة" : lang === "tr" ? "Menüyü Kapat" : "Close menu"}
+                  aria-label={lang === "ar" ? "إغلاق القائمة" : lang === "tr" ? "Menüyü Kapat" : lang === "pt" ? "Fechar menu" : lang === "id" ? "Tutup menu" : "Close menu"}
                 >
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="1.5" />
@@ -247,7 +256,7 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
               </div>
 
               <nav
-                aria-label={lang === "ar" ? "التنقل الرئيسي" : lang === "tr" ? "Ana Gezinme" : "Main navigation"}
+                aria-label={lang === "ar" ? "التنقل الرئيسي" : lang === "tr" ? "Ana Gezinme" : lang === "pt" ? "Navegação principal" : lang === "id" ? "Navigasi utama" : "Main navigation"}
                 className="flex-1 overflow-y-auto flex flex-col justify-center px-6 gap-1"
               >
                 {links.map((l, i) => (
@@ -281,7 +290,7 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr"; labels: NavLab
                     <Download className="w-3.5 h-3.5 shrink-0" />
                   </a>
                   <Link prefetch={false}
-                    href={`/${lang}/hire`}
+                    href={`/${linkLang}/hire`}
                     onClick={() => setOpen(false)}
                     className={tactileButtonClasses(
                       "primary",
