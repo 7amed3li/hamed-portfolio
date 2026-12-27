@@ -306,6 +306,10 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
         a: "Yes. The app watches notifications from both WhatsApp and WhatsApp Business. Version 1.1.0 also captures orders that arrive inside Business group summary notifications. In my own tests, orders sent from regular WhatsApp to the shop WhatsApp Business printed, and the reverse direction did not, so tell me which app your shop receives orders on and we test it before any install.",
       },
       {
+        q: "WhatsApp is removing the Orders tab. Does HamedPrint still work?",
+        a: "Yes. WhatsApp announced on its official help page that the Orders tab and order tools are being removed; the catalog stays, and carts still arrive as messages you confirm in chat. HamedPrint never depended on the Orders tab: it prints the order message itself when it starts with your order word, so orders confirmed in chat print the same way.",
+      },
+      {
         q: "Really no computer?",
         a: "Really. HamedPrint runs on the shop's Android phone and connects to the printer directly. There is no till computer, no server and no program that has to stay open.",
       },
@@ -547,6 +551,10 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
         a: "أيوه. التطبيق بيراقب إشعارات واتساب وواتساب للأعمال الاتنين. وإصدار 1.1.0 بيلقط كمان الطلبات اللي بتوصل جوه إشعارات ملخص مجموعات واتساب للأعمال. وفي اختباراتي، الطلبات اللي اتبعتت من واتساب العادي لواتساب الأعمال بتاع المحل اتطبعت، والعكس ما اتطبعش، فقوللي محلك بيستقبل على أنهي تطبيق ونجرب قبل أي تركيب.",
       },
       {
+        q: "واتساب بيشيل تبويب الطلبات، HamedPrint لسه هيشتغل؟",
+        a: "أيوه. واتساب أعلن في صفحة المساعدة الرسمية بتاعته إنه بيشيل تبويب الطلبات وأدوات الطلب، والكتالوج مكمل، والسلة لسه بتوصل كرسالة بتأكدها في الشات. HamedPrint عمره ما اعتمد على تبويب الطلبات: هو بيطبع رسالة الطلب نفسها لما تبدأ بكلمة الطلب بتاعتك، فالطلبات اللي بتتأكد في الشات بتتطبع بنفس الطريقة.",
+      },
+      {
         q: "فعلا من غير كمبيوتر؟",
         a: "فعلا. HamedPrint بيشتغل على موبايل أندرويد بتاع المحل وبيتوصل بالطابعة مباشرة. مفيش كمبيوتر كاشير ولا خادم ولا برنامج لازم يفضل مفتوح.",
       },
@@ -595,7 +603,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
   },
 
   tr: {
-    metaTitle: "WhatsApp Sipariş Yazdırma Uygulaması | HamedPrint",
+    metaTitle: "WhatsApp Sipariş Yazdırma | HamedPrint",
     metaDescription:
       "HamedPrint, sipariş kelimenizle başlayan WhatsApp mesajlarını termal yazıcınızdan yazdırır. Bilgisayar ve aylık ücret yok. Ödemeden önce yazıcınızda deneyin.",
     heroTitle: "HamedPrint",
@@ -787,6 +795,10 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       {
         q: "WhatsApp Business ile çalışır mı?",
         a: "Evet. Uygulama WhatsApp ve WhatsApp Business bildirimlerinin ikisini de izler. 1.1.0 sürümünde Business grup özeti bildirimlerinin içindeki siparişler de yakalanıyor. Kendi testlerimde normal WhatsApp'tan dükkanın WhatsApp Business'ına gönderilen siparişler yazdırıldı, ters yön yazdırılmadı; dükkanınızın siparişi hangi uygulamadan aldığını söyleyin, kurulumdan önce birlikte test edelim.",
+      },
+      {
+        q: "WhatsApp Siparişler sekmesini kaldırıyor. HamedPrint yine de çalışır mı?",
+        a: "Evet. WhatsApp resmi yardım sayfasında Siparişler sekmesinin ve sipariş araçlarının kaldırıldığını duyurdu; katalog kalıyor, sepetler de sohbette onayladığınız mesajlar olarak gelmeye devam ediyor. HamedPrint hiçbir zaman Siparişler sekmesine bağlı olmadı: sipariş kelimenizle başlayan sipariş mesajının kendisini yazdırır, yani sohbette onaylanan siparişler de aynı şekilde yazdırılır.",
       },
       {
         q: "Gerçekten bilgisayar gerekmiyor mu?",
@@ -1030,6 +1042,10 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
         a: "Sim. O aplicativo acompanha as notificações do WhatsApp e do WhatsApp Business. A versão 1.1.0 também captura pedidos que chegam dentro das notificações de resumo de grupo do Business. Nos meus testes, pedidos enviados do WhatsApp comum para o WhatsApp Business da loja imprimiram, e o sentido contrário não imprimiu, então me diga em qual aplicativo a sua loja recebe os pedidos e a gente testa antes de qualquer instalação.",
       },
       {
+        q: "O WhatsApp está removendo a aba Pedidos. O HamedPrint continua funcionando?",
+        a: "Continua. O WhatsApp anunciou na página oficial de ajuda que a aba Pedidos e as ferramentas de pedido estão sendo removidas; o catálogo fica, e o carrinho continua chegando como mensagem que você confirma na conversa. O HamedPrint nunca dependeu da aba Pedidos: ele imprime a própria mensagem do pedido quando ela começa com a sua palavra de pedido, então pedidos confirmados na conversa imprimem do mesmo jeito.",
+      },
+      {
         q: "Sem computador mesmo?",
         a: "Sem computador mesmo. O HamedPrint roda no celular Android da loja e conecta direto na impressora. Não tem computador de caixa, nem servidor, nem programa que precise ficar aberto.",
       },
@@ -1270,6 +1286,10 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
       {
         q: "Apakah bekerja dengan WhatsApp Business?",
         a: "Ya. Aplikasi ini mengawasi notifikasi WhatsApp dan WhatsApp Business. Versi 1.1.0 juga menangkap pesanan yang tiba di dalam notifikasi ringkasan grup Business. Dalam pengujian saya sendiri, pesanan dari WhatsApp biasa ke WhatsApp Business toko tercetak, dan arah sebaliknya tidak, jadi beri tahu saya toko Anda menerima pesanan di aplikasi yang mana dan kita uji sebelum pemasangan apa pun.",
+      },
+      {
+        q: "WhatsApp menghapus tab Pesanan. Apakah HamedPrint tetap bekerja?",
+        a: "Tetap. WhatsApp mengumumkan di halaman bantuan resminya bahwa tab Pesanan dan alat pesanan dihapus; katalog tetap ada, dan keranjang tetap tiba sebagai pesan yang Anda konfirmasi di chat. HamedPrint tidak pernah bergantung pada tab Pesanan: ia mencetak pesan pesanannya sendiri saat diawali kata pesanan Anda, jadi pesanan yang dikonfirmasi di chat tercetak dengan cara yang sama.",
       },
       {
         q: "Benar-benar tanpa komputer?",
