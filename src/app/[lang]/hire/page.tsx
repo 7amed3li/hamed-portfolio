@@ -428,13 +428,31 @@ export default async function HirePage({
                 <p className="text-sm text-foreground leading-relaxed border-t border-border/50 pt-3 mb-4">
                   {story.metrics}
                 </p>
-                {story.href && (
+                {story.href ? (
                   <Link
                     href={`/${lang}${story.href}`}
                     className="text-xs font-mono uppercase tracking-widest text-accent hover:underline"
                   >
                     {stories.readStory}
                   </Link>
+                ) : (
+                  <a
+                    href={`https://wa.me/905060453906?text=${encodeURIComponent(
+                      lang === 'ar'
+                        ? 'مرحباً حامد، أود الاستفسار عن حزمة CRM للشركات الصغيرة.'
+                        : lang === 'tr'
+                          ? 'Merhaba Hamed, Küçük İşletmeler için CRM Paketi hakkında bilgi almak istiyorum.'
+                          : "Hi Hamed, I'd like to ask about the CRM Package for Small Businesses."
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta="whatsapp"
+                    data-track-event="cta_whatsapp_click"
+                    data-track-props={JSON.stringify({ lang, page: "hire", slug: "crm-package" })}
+                    className="text-xs font-mono uppercase tracking-widest text-accent hover:underline"
+                  >
+                    {lang === 'ar' ? 'اسأل عن حزمة CRM على واتساب' : lang === 'tr' ? "CRM Paketi için WhatsApp'tan sorun" : 'Ask about the CRM Package on WhatsApp'}
+                  </a>
                 )}
               </article>
             ))}
@@ -568,10 +586,10 @@ export default async function HirePage({
                 <a
                   href={`https://wa.me/905060453906?text=${encodeURIComponent(
                     lang === 'ar'
-                      ? 'مرحباً حامد، أود مناقشة تفاصيل مشروعي.'
+                      ? 'مرحباً حامد، جئت من صفحة العمل معك وأود مناقشة تفاصيل مشروعي.'
                       : lang === 'tr'
-                        ? 'Merhaba Hamed, projemi görüşmek istiyorum.'
-                        : "Hi Hamed, I'd like to discuss my project."
+                        ? 'Merhaba Hamed, çalışma sayfanızdan geldim, projemi görüşmek istiyorum.'
+                        : "Hi Hamed, I came from your hire page and I'd like to discuss my project."
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
