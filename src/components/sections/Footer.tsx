@@ -91,6 +91,65 @@ export function Footer({ lang }: { lang: string }) {
   // the English editions. Home and HamedPrint stay in the visitor language.
   const linkLang = lang === "pt" || lang === "id" ? "en" : lang;
 
+  // pt/id have no service or case-study editions, so the footer links go to
+  // the English pages, but the labels read in the visitor language.
+  const footerTitles: Record<string, Record<string, string>> = {
+    pt: {
+      "website-and-landing-page-development": "Sites e landing pages",
+      "restaurant-menu-websites": "Sites de cardápio para restaurantes",
+      "full-stack-web-development": "Desenvolvimento web full-stack",
+      "nodejs-backend-development": "Backend com Node.js",
+      "dashboard-and-admin-panel-development": "Painéis e áreas administrativas",
+      "bug-fixing-and-debugging": "Correção de bugs e depuração",
+      "performance-optimization": "Otimização de desempenho",
+      "application-security-review": "Revisão de segurança de aplicações",
+      "qr-attendance-systems": "Sistemas de presença com QR",
+      "custom-business-systems": "Sistemas sob medida para empresas",
+      "wordpress-to-nextjs-migration": "Migração de WordPress para Next.js",
+      "medical-tourism-website-development": "Sites de turismo médico",
+      "clinic-whatsapp-assistant": "Atendimento de clínicas no WhatsApp",
+      "construction-company-websites": "Sites para construtoras",
+      "interactive-3d-websites": "Sites interativos em 3D",
+      "qr-attendance-system": "Sistema de presença com QR",
+      "kardesler-restaurant-platform": "Kardeşler Cihangir: plataforma de restaurante em produção",
+      "nodesecure-open-source": "NodeSecure: contribuições de segurança open source",
+      "dragonsploit": "DragonSploit: scanner de vulnerabilidades com IA",
+      "genc-group-corporate-platform": "Genç Group: plataforma corporativa de construção e automóveis",
+      "cihangir-ev-yemekleri-platform": "Cihangir Ev Yemekleri e Pide: restaurante em 10 idiomas com painel",
+      "lucky-sushi-multi-branch-platform": "Lucky Sushi e Chinese: delivery asiático com 3 unidades",
+      "healix-medical-platform": "Healix Medical: coordenação internacional de pacientes em 5 idiomas",
+      "ulas-balikcilik-platform": "Ulaş Balıkçılık: plataforma de restaurante de peixe com 2 unidades",
+    },
+    id: {
+      "website-and-landing-page-development": "Pembuatan situs dan landing page",
+      "restaurant-menu-websites": "Situs menu restoran",
+      "full-stack-web-development": "Pengembangan web full-stack",
+      "nodejs-backend-development": "Backend Node.js",
+      "dashboard-and-admin-panel-development": "Dashboard dan panel admin",
+      "bug-fixing-and-debugging": "Perbaikan bug dan debugging",
+      "performance-optimization": "Optimasi performa",
+      "application-security-review": "Tinjauan keamanan aplikasi",
+      "qr-attendance-systems": "Sistem absensi QR",
+      "custom-business-systems": "Sistem bisnis khusus",
+      "wordpress-to-nextjs-migration": "Migrasi WordPress ke Next.js",
+      "medical-tourism-website-development": "Situs wisata medis",
+      "clinic-whatsapp-assistant": "Layanan klinik lewat WhatsApp",
+      "construction-company-websites": "Situs perusahaan konstruksi",
+      "interactive-3d-websites": "Situs interaktif 3D",
+      "qr-attendance-system": "Sistem absensi QR",
+      "kardesler-restaurant-platform": "Kardeşler Cihangir: platform restoran yang berjalan",
+      "nodesecure-open-source": "NodeSecure: kontribusi keamanan open source",
+      "dragonsploit": "DragonSploit: pemindai kerentanan berbasis AI",
+      "genc-group-corporate-platform": "Genç Group: platform korporat konstruksi dan otomotif",
+      "cihangir-ev-yemekleri-platform": "Cihangir Ev Yemekleri dan Pide: restoran 10 bahasa dengan panel admin",
+      "lucky-sushi-multi-branch-platform": "Lucky Sushi dan Chinese: delivery Asia 3 cabang",
+      "healix-medical-platform": "Healix Medical: koordinasi pasien internasional 5 bahasa",
+      "ulas-balikcilik-platform": "Ulaş Balıkçılık: platform restoran ikan 2 cabang",
+    },
+  };
+  const footerTitle = (slug: string, fallback: string) =>
+    footerTitles[lang]?.[slug] || fallback;
+
   return (
     <footer className="border-t border-border bg-surface-2 mt-auto">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 pt-12 pb-24 md:py-16 lg:py-24">
@@ -153,7 +212,7 @@ export function Footer({ lang }: { lang: string }) {
               {services.map((service) => (
                 <li key={service.slug}>
                   <Link prefetch={false} href={`/${linkLang}/services/${service.slug}`} className="text-xs text-muted-foreground hover:text-accent transition-colors line-clamp-1">
-                    {service.title}
+                    {footerTitle(service.slug, service.title)}
                   </Link>
                 </li>
               ))}
@@ -167,7 +226,7 @@ export function Footer({ lang }: { lang: string }) {
               {caseStudies.map((cs) => (
                 <li key={cs.slug}>
                   <Link prefetch={false} href={`/${linkLang}/case-studies/${cs.slug}`} className="text-xs text-muted-foreground hover:text-accent transition-colors line-clamp-1">
-                    {cs.title}
+                    {footerTitle(cs.slug, cs.title)}
                   </Link>
                 </li>
               ))}
