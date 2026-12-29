@@ -84,6 +84,13 @@ const nextConfig: NextConfig = {
       // Guessed HamedPrint URLs without a locale 404ed (cycle 187).
       { source: "/apps/hamedprint", destination: "/en/apps/hamedprint", permanent: true },
       { source: "/hamedprint", destination: "/en/apps/hamedprint", permanent: true },
+      // Locale-prefixed guessed HamedPrint URL 404ed in en/tr/ar and
+      // mis-redirected in pt/id (cycle 287). Keep the typed language.
+      {
+        source: "/:lang(en|ar|tr|pt|id)/hamedprint",
+        destination: "/:lang/apps/hamedprint",
+        permanent: true,
+      },
       // Renamed service slug: the old URL was the top Vercel page
       // (174 views/30d) and returned 404 with no redirect (cycle 137).
       {
