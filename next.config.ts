@@ -137,6 +137,13 @@ const nextConfig: NextConfig = {
       { source: "/:lang(en|ar|tr)/crm", destination: "/:lang/services/custom-business-systems", permanent: true },
       { source: "/pt/crm", destination: "/en/services/custom-business-systems", permanent: true },
       { source: "/id/crm", destination: "/en/services/custom-business-systems", permanent: true },
+      // Cycle 280: pt/id exist only for HamedPrint; their hire/apps/services
+      // paths 308ed to /en-prefixed paths that then 404ed. Send them to the
+      // real English equivalents in one permanent hop.
+      { source: "/:lang(pt|id)/hire", destination: "/en/hire", permanent: true },
+      { source: "/:lang(pt|id)/apps", destination: "/en/apps", permanent: true },
+      { source: "/:lang(pt|id)/services", destination: "/en/services", permanent: true },
+      { source: "/:lang(pt|id)/services/custom-business-systems", destination: "/en/services/custom-business-systems", permanent: true },
     ];
   },
 };

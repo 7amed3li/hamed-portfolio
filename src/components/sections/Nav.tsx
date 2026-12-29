@@ -30,16 +30,24 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr" | "pt" | "id"; 
   // to the English editions instead of dead /pt or /id routes.
   const linkLang = lang === "pt" || lang === "id" ? "en" : lang;
 
-  // Calculate next language and path for SEO-friendly language switcher
-  const nextLang = lang === "en" ? "tr" : lang === "tr" ? "ar" : "en";
-  let nextPath = `/${nextLang}`;
-  if (pathname) {
-    const segments = pathname.split("/");
-    if (segments.length >= 2 && ["en", "ar", "tr", "pt", "id"].includes(segments[1])) {
-      segments[1] = nextLang;
-      nextPath = segments.join("/");
-    }
-  }
+  // Language switcher (cycle 280): offer every other main language in one
+  // tap. The old one-step cycle (en to tr to ar to en) forced an Arabic
+  // visitor who landed on English through Turkish first.
+  const langOptions = (["en", "tr", "ar"] as const)
+    .filter((l) => l !== lang)
+    .map((l) => {
+      let path = `/${l}`;
+      if (pathname) {
+        const segments = pathname.split("/");
+        if (segments.length >= 2 && ["en", "ar", "tr", "pt", "id"].includes(segments[1])) {
+          segments[1] = l;
+          path = segments.join("/");
+        }
+      }
+      const label = l === "ar" ? "عربي" : l === "tr" ? "TR" : "EN";
+      const aria = l === "ar" ? "العربية" : l === "tr" ? "Türkçe" : "English";
+      return { lang: l, path, label, aria };
+    });
 
   const hireLabel = lang === "ar" ? "وظّفني" : lang === "tr" ? "İşe Al" : lang === "pt" ? "Contrate-me" : lang === "id" ? "Rekrut Saya" : "Hire Me";
 
@@ -165,41 +173,38 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr" | "pt" | "id"; 
             </a>
           )}
 
-          {/* Language Toggle (SEO Friendly) */}
-          <Link prefetch={false}
-            href={nextPath}
-            className="group flex items-center gap-2 w-[4.5rem] justify-center px-0 py-2 text-xs font-mono uppercase tracking-widest border border-border text-muted-foreground hover:border-accent hover:text-accent transition-all duration-300"
-            aria-label={lang === "pt" ? "PT - Trocar idioma" : lang === "id" ? "ID - Ganti bahasa" : lang === "en" ? "EN - Switch language" : lang === "tr" ? "TR - Dili değiştir" : "ع - تبديل اللغة"}
-
-            title={lang === "pt" ? "Trocar idioma" : lang === "id" ? "Ganti bahasa" : lang === "en" ? "Switch language" : lang === "tr" ? "Dili değiştir" : "تبديل اللغة"}
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-70 group-hover:rotate-180 transition-transform duration-500">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-            </svg>
-            <span className={`w-4 text-center ${lang === "ar" ? "text-base font-bold leading-none mb-0.5" : ""}`} style={lang === "ar" ? { fontFamily: "inherit" } : {}}>
-              {lang === "pt" ? "PT" : lang === "id" ? "ID" : lang === "en" ? "EN" : lang === "tr" ? "TR" : "ع"}
-            </span>
-          </Link>
+          {/* Language switcher: both other languages, one tap each */}
+          <div className="flex items-center border border-border" role="group" aria-label={lang === "ar" ? "تبديل اللغة" : lang === "tr" ? "Dili değiştir" : lang === "pt" ? "Trocar idioma" : lang === "id" ? "Ganti bahasa" : "Switch language"}>
+            {langOptions.map((o) => (
+              <Link prefetch={false}
+                key={o.lang}
+                href={o.path}
+                hrefLang={o.lang}
+                aria-label={o.aria}
+                title={o.aria}
+                className="px-2.5 py-2 text-xs font-mono uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors"
+              >
+                {o.label}
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Mobile: Lang toggle + Hamburger */}
         <div className="flex lg:hidden items-center gap-3">
-          <Link prefetch={false}
-            href={nextPath}
-            aria-label={lang === "pt" ? "PT - Trocar idioma" : lang === "id" ? "ID - Ganti bahasa" : lang === "en" ? "EN - Switch language" : lang === "tr" ? "TR - Dili değiştir" : "ع - تبديل اللغة"}
-            className="flex items-center justify-center gap-1.5 min-h-[40px] px-2 text-xs font-mono text-muted-foreground hover:text-accent transition-colors"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-            </svg>
-            <span className={`w-4 text-center ${lang === "ar" ? "text-sm font-bold leading-none" : ""}`} style={lang === "ar" ? { fontFamily: "inherit" } : {}}>
-              {lang === "pt" ? "PT" : lang === "id" ? "ID" : lang === "en" ? "EN" : lang === "tr" ? "TR" : "ع"}
-            </span>
-          </Link>
+          <div className="flex items-center" role="group" aria-label={lang === "ar" ? "تبديل اللغة" : lang === "tr" ? "Dili değiştir" : lang === "pt" ? "Trocar idioma" : lang === "id" ? "Ganti bahasa" : "Switch language"}>
+            {langOptions.map((o) => (
+              <Link prefetch={false}
+                key={o.lang}
+                href={o.path}
+                hrefLang={o.lang}
+                aria-label={o.aria}
+                className="flex items-center justify-center min-h-[40px] px-1.5 text-xs font-mono text-muted-foreground hover:text-accent transition-colors"
+              >
+                {o.label}
+              </Link>
+            ))}
+          </div>
           <button
             ref={triggerRef}
             id="mobile-menu-trigger"
