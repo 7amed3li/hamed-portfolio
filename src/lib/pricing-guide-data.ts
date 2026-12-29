@@ -42,12 +42,12 @@ export type PricingGuideLang = {
 export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
   tr: {
     metaTitle:
-      "İstanbul Web Tasarım Fiyatları 2026 | Web Sitesi Ne Kadar? | Hamed Mohamed",
+      "İstanbul Web Tasarım Fiyatları 2027 | Web Sitesi Ne Kadar? | Hamed Mohamed",
     metaDesc:
       "2026'da Türkiye'de web sitesi fiyatları: proje türüne göre aralıklar, fiyatı değiştiren 6 unsur ve ₺9.500'den başlayan fiyatlarım. WhatsApp'tan hızlı teklif.",
     backToPortfolio: "← Portföye Dön",
-    eyebrow: "Fiyat Rehberi · 2026",
-    h1: "İstanbul web tasarım fiyatları 2026: Türkiye'de bir web sitesi ne kadar?",
+    eyebrow: "Fiyat Rehberi · 2027",
+    h1: "İstanbul web tasarım fiyatları 2027: Türkiye'de bir web sitesi ne kadar?",
     intro:
       "Bir web sitesi yaptırmadan önce herkes aynı soruyu soruyor: ne kadar tutar? Cevap tek bir rakam değil, çünkü fiyat kapsamla değişiyor. Bu sayfada önce 2026'da Türkiye'de yayınlanan fiyat rehberlerinin gösterdiği aralıkları, sonra da benim kendi başlangıç fiyatlarımı bulacaksınız. İkisi de açık yazıyor, gizli maliyet yok.",
     marketTitle: "2026'da Türkiye'de web sitesi fiyatları",
@@ -84,7 +84,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       "Kaynaklar: Larigo.ai (Mart 2026), Agend.co (2026), Medyografya (Ağustos 2026), Alis Dijital (2026), Atalay.ai (Temmuz 2026), Premium Dijital (Kasım 2026). Aralıklar rehberlerin ortaklaştığı bantlardır, tek bir kaynağın rakamı değil.",
     myPricesTitle: "Benim başlangıç fiyatlarım",
     myPricesIntro:
-      "Ben tek kişi çalışıyorum, ajans değilim. Bu yüzden fiyatlarım ajans bandının altında kalıyor ama iş ajans işi: aynı Next.js altyapısı, aynı hız ve güvenlik standardı, canlıda çalışan gerçek siteler. Aşağıdaki fiyatlar başlangıç fiyatlarıdır, kesin fiyat kapsam netleşince WhatsApp'tan yazılır. Fiyatlara KDV eklenmez.",
+      "Ben tek kişi çalışıyorum, ajans değilim. Bu yüzden fiyatlarım ajans bandının altında kalıyor ama iş ajans işi: aynı Next.js altyapısı, aynı hız ve güvenlik standardı, canlıda çalışan gerçek siteler. Aşağıdaki fiyatlar başlangıç fiyatlarıdır, kesin fiyat kapsam netleşince WhatsApp'tan yazılır. Fiyatlara KDV eklenmez. Bu başlangıç fiyatları 31 Ocak 2027'ye kadar geçerlidir.",
     tiers: [
       {
         name: "Başlangıç Paketi",
@@ -241,12 +241,12 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
   },
   en: {
     metaTitle:
-      "Web Design Prices in Turkey 2026 | What Does a Website Cost? | Hamed Mohamed",
+      "Web Design Prices in Turkey 2027 | What Does a Website Cost? | Hamed Mohamed",
     metaDesc:
       "Website prices in Turkey in 2026: price bands by project type, the 6 factors that change the price, and my starting prices from $350. Fast quote on WhatsApp.",
     backToPortfolio: "← Back to Portfolio",
-    eyebrow: "Pricing Guide · 2026",
-    h1: "Web design prices in 2026: what does a website cost in Turkey?",
+    eyebrow: "Pricing Guide · 2027",
+    h1: "Web design prices in 2027: what does a website cost in Turkey?",
     intro:
       "Everyone asks the same question before ordering a website: how much will it cost? There is no single number, because the price follows the scope. On this page you will find first the price bands the 2026 Turkish price guides agree on, then my own starting prices. Both are laid out openly, with no hidden costs.",
     marketTitle: "Website prices in Turkey in 2026",
@@ -283,7 +283,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       "Sources: Larigo.ai (Mar 2026), Agend.co (2026), Medyografya (Aug 2026), Alis Dijital (2026), Atalay.ai (Jul 2026), Premium Dijital (Nov 2026). The bands are where the guides agree, not one source's figure.",
     myPricesTitle: "My starting prices",
     myPricesIntro:
-      "I work alone, not as an agency. That is why my prices sit below the agency band, while the standard stays the same: the same Next.js stack, the same speed and security bar, real sites live in production. The prices below are starting prices; once the scope is clear, the exact price is fixed on WhatsApp. No VAT is added to quoted prices.",
+      "I work alone, not as an agency. That is why my prices sit below the agency band, while the standard stays the same: the same Next.js stack, the same speed and security bar, real sites live in production. The prices below are starting prices; once the scope is clear, the exact price is fixed on WhatsApp. No VAT is added to quoted prices. These starting prices are valid through 31 January 2027.",
     tiers: [
       {
         name: "Starter Package",
@@ -436,12 +436,12 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
   },
   ar: {
     metaTitle:
-      "أسعار تصميم المواقع في تركيا 2026 | كم تكلفة موقع إلكتروني؟ | حامد محمد",
+      "أسعار تصميم المواقع في تركيا 2027 | كم تكلفة موقع إلكتروني؟ | حامد محمد",
     metaDesc:
       "أسعار المواقع في تركيا 2026: نطاقات الأسعار حسب نوع المشروع، العوامل الستة التي تغيّر السعر، وأسعاري التي تبدأ من 350 دولاراً. عرض سعر سريع على واتساب.",
     backToPortfolio: "← العودة إلى الأعمال",
-    eyebrow: "دليل الأسعار · 2026",
-    h1: "أسعار تصميم المواقع 2026: كم تكلفة موقع إلكتروني في تركيا؟",
+    eyebrow: "دليل الأسعار · 2027",
+    h1: "أسعار تصميم المواقع 2027: كم تكلفة موقع إلكتروني في تركيا؟",
     intro:
       "الجميع يسأل نفس السؤال قبل طلب موقع: كم سيكلف؟ لا يوجد رقم واحد، لأن السعر يتبع نطاق العمل. في هذه الصفحة ستجد أولاً النطاقات السعرية التي اتفقت عليها أدلة الأسعار التركية لعام 2026، ثم أسعاري أنا. كل شيء مكتوب بصراحة، ولا توجد تكاليف خفية.",
     marketTitle: "أسعار المواقع في تركيا 2026",
@@ -478,7 +478,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
       "المصادر: Larigo.ai (مارس 2026)، Agend.co (2026)، Medyografya (أغسطس 2026)، Alis Dijital (2026)، Atalay.ai (يوليو 2026)، Premium Dijital (نوفمبر 2026). النطاقات هي ما اتفقت عليه الأدلة، وليست رقم مصدر واحد.",
     myPricesTitle: "أسعاري الخاصة",
     myPricesIntro:
-      "أعمل وحدي، لست وكالة. لذلك أسعاري أقل من أسعار الوكالات، لكن مستوى العمل نفسه: نفس بنية Next.js، ونفس السرعة والأمان، ومواقع حقيقية تعمل فعلياً. الأسعار أدناه أسعار بداية، والسعر النهائي يتحدد على واتساب بعد وضوح نطاق العمل. لا تضاف ضريبة قيمة مضافة إلى الأسعار المعروضة.",
+      "أعمل وحدي، لست وكالة. لذلك أسعاري أقل من أسعار الوكالات، لكن مستوى العمل نفسه: نفس بنية Next.js، ونفس السرعة والأمان، ومواقع حقيقية تعمل فعلياً. الأسعار أدناه أسعار بداية، والسعر النهائي يتحدد على واتساب بعد وضوح نطاق العمل. لا تضاف ضريبة قيمة مضافة إلى الأسعار المعروضة. هذه الأسعار الابتدائية سارية حتى 31 يناير 2027.",
     tiers: [
       {
         name: "باقة البداية",

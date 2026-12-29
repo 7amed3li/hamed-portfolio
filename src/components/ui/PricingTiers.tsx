@@ -34,7 +34,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
     subheading:
       "Doğrudan mühendis ile çalışarak İstanbul ajans fiyatlarının %30–40 altında, özel kodlanmış hızlı web sitelerine sahip olun.",
     footnote:
-      "Kesin fiyat, sayfa ve özellik kapsamına göre WhatsApp'tan ücretsiz netleştirilir. Fiyatlara KDV eklenmez.",
+      "Kesin fiyat, sayfa ve özellik kapsamına göre WhatsApp'tan ücretsiz netleştirilir. Fiyatlara KDV eklenmez. Bu başlangıç fiyatları 31 Ocak 2027'ye kadar geçerlidir.",
     tiers: [
       {
         id: "starter",
@@ -104,7 +104,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
     subheading:
       "تتعامل مباشرة مع مهندس Full-Stack للحصول على موقع مبرمج خصيصًا بسرعة عالية وجودة وكالات بتكلفة أوفر 30–40%.",
     footnote:
-      "يُحدد السعر النهائي مجانًا على واتساب حسب عدد الصفحات والمزايا. لا تضاف ضريبة قيمة مضافة إلى الأسعار المعروضة.",
+      "يُحدد السعر النهائي مجانًا على واتساب حسب عدد الصفحات والمزايا. لا تضاف ضريبة قيمة مضافة إلى الأسعار المعروضة. هذه الأسعار الابتدائية سارية حتى 31 يناير 2027.",
     tiers: [
       {
         id: "starter",
@@ -174,7 +174,7 @@ const PRICING_COPY: Record<Lang, PricingCopy> = {
     subheading:
       "Work directly with a full-stack engineer for custom-coded, high-speed websites at 30–40% below typical agency rates.",
     footnote:
-      "Exact scope and quote are shared free on WhatsApp based on pages and features. No VAT is added to quoted prices.",
+      "Exact scope and quote are shared free on WhatsApp based on pages and features. No VAT is added to quoted prices. These starting prices are valid through 31 January 2027.",
     tiers: [
       {
         id: "starter",
