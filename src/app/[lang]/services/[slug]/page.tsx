@@ -581,7 +581,7 @@ export default async function ServicePage({
                       href={`/${lang}/web-tasarim-fiyatlari`}
                       className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-accent hover:underline font-bold"
                     >
-                      {lang === 'ar' ? '← أسعار تصميم المواقع 2026: الدليل الكامل' : lang === 'tr' ? 'İstanbul Web Tasarım Fiyatları 2026: Tam Rehber →' : 'Website Design Prices in Istanbul: The Full Guide →'}
+                      {lang === 'ar' ? '← أسعار تصميم المواقع 2027: الدليل الكامل' : lang === 'tr' ? 'İstanbul Web Tasarım Fiyatları 2027: Tam Rehber →' : 'Website Design Prices in Istanbul: The Full Guide →'}
                     </Link>
                   </div>
                 )}
@@ -668,7 +668,7 @@ export default async function ServicePage({
                 <p className="text-sm text-muted-foreground leading-relaxed mt-4">
                   {local.priceNote}{" "}
                   <Link href={`/${lang}/web-tasarim-fiyatlari`} className="text-accent font-bold hover:underline">
-                    {lang === "ar" ? "دليل أسعار تصميم المواقع 2026" : lang === "tr" ? "İstanbul Web Tasarım Fiyatları 2026 Rehberi" : "Website Design Prices Guide 2026"}
+                    {lang === "ar" ? "دليل أسعار تصميم المواقع 2027" : lang === "tr" ? "İstanbul Web Tasarım Fiyatları 2027 Rehberi" : "Website Design Prices Guide 2027"}
                   </Link>
                 </p>
               </div>

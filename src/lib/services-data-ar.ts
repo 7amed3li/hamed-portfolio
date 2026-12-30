@@ -45,7 +45,7 @@ export const servicesData: ServicePage[] = [
     proof:
       "أعمالي منشورة ويمكنك معاينتها بنفسك: Kardeşler Kebap في جيهانغير (kardeslercihangir.com، 11 لغة، أسعار بـ 6 عملات، طلب واتساب بدون عمولة)، وCihangir Ev Yemekleri (cihangirevyemekler.com.tr، 10 لغات، 950 صفحة، قائمة يومية)، وLucky Sushi & Chinese (luckysushichinese.com.tr، 3 فروع، 5 لغات، 142 منتجاً، لوحة تحكم)، وGenç Group (gencgroupinsaat.com.tr، موقع مؤسسي لعلامتين: الإنشاءات والسيارات، مع سجل مشاريع حي من 8 مراحل).",
     relatedReading: [
-      { label: "أسعار تصميم المواقع في تركيا 2026", href: "/web-tasarim-fiyatlari" },
+      { label: "أسعار تصميم المواقع في تركيا 2027", href: "/web-tasarim-fiyatlari" },
       { label: "دراسة حالة منصة مطعم Kardeşler", href: "/case-studies/kardesler-restaurant-platform" },
       { label: "توظيف مطور مواقع في إسطنبول", href: "/hire" },
     ],

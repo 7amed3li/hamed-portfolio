@@ -44,7 +44,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     metaTitle:
       "İstanbul Web Tasarım Fiyatları 2027 | Web Sitesi Ne Kadar? | Hamed Mohamed",
     metaDesc:
-      "2026'da Türkiye'de web sitesi fiyatları: proje türüne göre aralıklar, fiyatı değiştiren 6 unsur ve ₺9.500'den başlayan fiyatlarım. WhatsApp'tan hızlı teklif.",
+      "Türkiye'de web sitesi fiyatları: 2026 rehber aralıkları, fiyatı değiştiren 6 unsur ve 31 Ocak 2027'ye kadar ₺9.500'den başlayan fiyatlarım.",
     backToPortfolio: "← Portföye Dön",
     eyebrow: "Fiyat Rehberi · 2027",
     h1: "İstanbul web tasarım fiyatları 2027: Türkiye'de bir web sitesi ne kadar?",
@@ -243,7 +243,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     metaTitle:
       "Web Design Prices in Turkey 2027 | What Does a Website Cost? | Hamed Mohamed",
     metaDesc:
-      "Website prices in Turkey in 2026: price bands by project type, the 6 factors that change the price, and my starting prices from $350. Fast quote on WhatsApp.",
+      "Website prices in Turkey: 2026 guide bands by project type, the 6 factors that change the price, and my starting prices from $350 through 31 January 2027.",
     backToPortfolio: "← Back to Portfolio",
     eyebrow: "Pricing Guide · 2027",
     h1: "Web design prices in 2027: what does a website cost in Turkey?",
@@ -438,7 +438,7 @@ export const pricingGuideData: Record<"en" | "ar" | "tr", PricingGuideLang> = {
     metaTitle:
       "أسعار تصميم المواقع في تركيا 2027 | كم تكلفة موقع إلكتروني؟ | حامد محمد",
     metaDesc:
-      "أسعار المواقع في تركيا 2026: نطاقات الأسعار حسب نوع المشروع، العوامل الستة التي تغيّر السعر، وأسعاري التي تبدأ من 350 دولاراً. عرض سعر سريع على واتساب.",
+      "أسعار المواقع في تركيا: نطاقات أدلة 2026 حسب نوع المشروع، العوامل الستة التي تغيّر السعر، وأسعاري التي تبدأ من 350 دولاراً حتى 31 يناير 2027.",
     backToPortfolio: "← العودة إلى الأعمال",
     eyebrow: "دليل الأسعار · 2027",
     h1: "أسعار تصميم المواقع 2027: كم تكلفة موقع إلكتروني في تركيا؟",

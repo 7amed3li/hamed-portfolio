@@ -45,7 +45,7 @@ export const servicesData: ServicePage[] = [
     proof:
       "My work is live and you can inspect it yourself: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 languages, prices in 6 currencies, commission-free WhatsApp ordering), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 languages, 950 pages, daily menu), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 branches, 5 languages, 142 products, admin panel), and Genç Group (gencgroupinsaat.com.tr, a dual-brand corporate site for construction and automotive, with a live 8-stage project diary).",
     relatedReading: [
-      { label: "Web Design Prices in Turkey 2026", href: "/web-tasarim-fiyatlari" },
+      { label: "Web Design Prices in Turkey 2027", href: "/web-tasarim-fiyatlari" },
       { label: "Kardeşler Kebap Platform Case Study", href: "/case-studies/kardesler-restaurant-platform" },
       { label: "Hire a Web Developer in Istanbul", href: "/hire" },
     ],

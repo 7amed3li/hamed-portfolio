@@ -45,7 +45,7 @@ export const servicesData: ServicePage[] = [
     proof:
       "Yaptığım işler yayında ve incelenebilir durumda: Kardeşler Kebap Cihangir (kardeslercihangir.com, 11 dil, 6 para biriminde fiyat, komisyonsuz WhatsApp siparişi), Cihangir Ev Yemekleri (cihangirevyemekler.com.tr, 10 dil, 950 sayfa, günlük menü), Lucky Sushi & Chinese (luckysushichinese.com.tr, 3 şube, 5 dil, 142 ürün, yönetim paneli) ve Genç Group (gencgroupinsaat.com.tr, inşaat ve otomotiv için iki markalı kurumsal site, 8 aşamalı canlı proje günlüğü).",
     relatedReading: [
-      { label: "Web Tasarım Fiyatları 2026: Türkiye’de Web Sitesi Kaça Mal Olur?", href: "/web-tasarim-fiyatlari" },
+      { label: "Web Tasarım Fiyatları 2027: Türkiye’de Web Sitesi Kaça Mal Olur?", href: "/web-tasarim-fiyatlari" },
       { label: "Kardeşler Kebap Platformu: 11 Dil, Komisyonsuz Sipariş", href: "/case-studies/kardesler-restaurant-platform" },
       { label: "İstanbul’da Web Geliştirici ile Doğrudan Çalışmak", href: "/hire" },
     ],
