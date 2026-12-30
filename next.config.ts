@@ -150,7 +150,17 @@ const nextConfig: NextConfig = {
       { source: "/:lang(pt|id)/hire", destination: "/en/hire", permanent: true },
       { source: "/:lang(pt|id)/apps", destination: "/en/apps", permanent: true },
       { source: "/:lang(pt|id)/services", destination: "/en/services", permanent: true },
-      { source: "/:lang(pt|id)/services/custom-business-systems", destination: "/en/services/custom-business-systems", permanent: true },
+      // Cycle 296: the rest of the pt/id footer destinations guessed in
+      // the typed language still 308ed to /en/pt/... and /en/id/... paths
+      // that 404. Same one-hop fix for every footer section. apps/sila is
+      // explicit so the real pt/id HamedPrint page is never redirected.
+      { source: "/:lang(pt|id)/apps/sila", destination: "/en/apps/sila", permanent: true },
+      { source: "/:lang(pt|id)/services/:slug", destination: "/en/services/:slug", permanent: true },
+      { source: "/:lang(pt|id)/case-studies/:slug", destination: "/en/case-studies/:slug", permanent: true },
+      { source: "/:lang(pt|id)/blog", destination: "/en/blog", permanent: true },
+      { source: "/:lang(pt|id)/blog/:slug", destination: "/en/blog/:slug", permanent: true },
+      { source: "/:lang(pt|id)/faq", destination: "/en/faq", permanent: true },
+      { source: "/:lang(pt|id)/web-tasarim-fiyatlari", destination: "/en/web-tasarim-fiyatlari", permanent: true },
     ];
   },
 };
