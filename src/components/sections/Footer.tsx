@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FaDev, FaMedium } from "react-icons/fa";
 import { SiHashnode } from "react-icons/si";
+import { CurrentYear } from "@/components/sections/CurrentYear";
 import { servicesData } from "@/lib/services-data";
 import { caseStudiesData } from "@/lib/case-studies-data";
 
@@ -278,7 +279,7 @@ export function Footer({ lang }: { lang: string }) {
         </div>
 
         <div className={`mt-10 sm:mt-16 pt-6 sm:pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] font-mono text-muted-foreground uppercase tracking-widest text-center md:text-start ${isRTL ? "md:flex-row-reverse" : ""}`}>
-          <p>© {new Date().getFullYear()} {text.copyright}</p>
+          <p>© <CurrentYear /> {text.copyright}</p>
           <p>{text.location}</p>
         </div>
       </div>
