@@ -813,7 +813,7 @@ export default async function ServicePage({
 
         {!isClinic && (
           <>
-            <PricingTiers lang={lang} page="service" slug={slug} />
+            <PricingTiers lang={lang} page="service" slug={slug} contextTitle={service.title} />
             <ProjectCostCalculator lang={lang} page="service" slug={slug} />
             <FreeAuditOffer lang={lang} page="service" slug={slug} />
           </>

@@ -1,7 +1,7 @@
 export const hireData = {
   en: {
     metaTitle: "Hire a Full-Stack Developer in Istanbul | Hamed Mohamed",
-    metaDesc: "Hire Hamed Mohamed, a full-stack engineer in Istanbul who builds websites, dashboards, Node.js backends and QR systems with React, Next.js and PostgreSQL.",
+    metaDesc: "Full-stack developer in Istanbul: websites from $350, company sites from $750, valid through 31 January 2027. React, Next.js, Node.js and PostgreSQL.",
     backToPortfolio: "← Back to Portfolio",
     availableForHire: "Available for Hire",
     hireHamed: "Hire Hamed Mohamed",
@@ -157,7 +157,7 @@ export const hireData = {
   },
   ar: {
     metaTitle: "مطوّر مواقع في تركيا | مطوّر Full-Stack عربي في إسطنبول | حامد محمد",
-    metaDesc: "حامد محمد: مطوّر مواقع عربي في إسطنبول يبني مواقع وأنظمة بـ React وNode.js وPostgreSQL: لوحات تحكم، أنظمة حضور QR، تطبيقات ويب. متاح للعمل الحر والدوام الكامل.",
+    metaDesc: "مطوّر مواقع عربي في إسطنبول: مواقع من 350 دولاراً ومواقع شركات من 750 دولاراً، سارية حتى 31 يناير 2027. React وNode.js وPostgreSQL.",
     backToPortfolio: "← العودة لمعرض الأعمال",
     availableForHire: "متاح للتوظيف",
     hireHamed: "وظّف حامد محمد",
@@ -317,7 +317,7 @@ export const hireData = {
   },
   tr: {
     metaTitle: "İstanbul Freelance Web Geliştirici | Hamed Mohamed",
-    metaDesc: "Hamed Mohamed: React, Next.js, Node.js ve PostgreSQL ile web siteleri, yönetim panelleri ve güvenli arka uç sistemleri geliştiren Full-Stack Mühendis.",
+    metaDesc: "İstanbul'da freelance full-stack geliştirici: siteler ₺9.500'den, kurumsal siteler ₺19.500'den, 31 Ocak 2027'ye kadar geçerli. React, Next.js, Node.js.",
     backToPortfolio: "← Portföye Dön",
     availableForHire: "İşe Alıma Açık",
     hireHamed: "Hamed Mohamed'i İşe Al",

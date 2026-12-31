@@ -58,8 +58,31 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr" | "pt" | "id"; 
     : false;
   const whatsappLabel =
     lang === "ar" ? "تواصل عبر واتساب" : lang === "tr" ? "WhatsApp'tan Yaz" : lang === "pt" ? "Falar no WhatsApp" : lang === "id" ? "Chat WhatsApp" : "Chat on WhatsApp";
+  // Cycle 308: name the page intent in the header prefill on hire and the
+  // two medical service pages, reusing their published service titles.
+  const namedMessage =
+    pathname && pathname.includes(`/${lang}/hire`)
+      ? lang === "ar"
+        ? "مرحباً حامد، أود مناقشة مشروع موقع أو نظام معك."
+        : lang === "tr"
+          ? "Merhaba Hamed, bir web sitesi veya sistem projesi hakkında görüşmek istiyorum."
+          : "Hi Hamed, I'd like to discuss a website or system project with you."
+      : pathname && pathname.includes("/services/medical-tourism-website-development")
+        ? lang === "ar"
+          ? "مرحباً حامد، أود الاستفسار عن \"تطوير مواقع السياحة العلاجية\"."
+          : lang === "tr"
+            ? "Merhaba Hamed, \"Medikal Turizm Web Sitesi Geliştirme\" hizmeti hakkında bilgi almak istiyorum."
+            : "Hi Hamed, I'd like to ask about \"Medical Tourism Website Development\"."
+        : pathname && pathname.includes("/services/clinic-whatsapp-assistant")
+          ? lang === "ar"
+            ? "مرحباً حامد، أود الاستفسار عن \"مكتب إيرادات واتساب للعيادات\"."
+            : lang === "tr"
+              ? "Merhaba Hamed, \"Klinikler için WhatsApp Gelir Masası\" hizmeti hakkında bilgi almak istiyorum."
+              : "Hi Hamed, I'd like to ask about \"Clinic WhatsApp Revenue Desk\"."
+          : null;
   const whatsappMessage =
-    lang === "ar"
+    namedMessage ??
+    (lang === "ar"
       ? "مرحباً حامد، أود مناقشة تفاصيل مشروعي."
       : lang === "tr"
         ? "Merhaba Hamed, projem hakkında görüşmek istiyorum."
@@ -67,7 +90,7 @@ export function Nav({ lang, labels }: { lang: "en" | "ar" | "tr" | "pt" | "id"; 
           ? "Oi Hamed, quero falar sobre o meu projeto."
           : lang === "id"
             ? "Halo Hamed, saya ingin membahas proyek saya."
-            : "Hi Hamed, I'd like to discuss my project.";
+            : "Hi Hamed, I'd like to discuss my project.");
   const whatsappHref = `https://wa.me/905060453906?text=${encodeURIComponent(whatsappMessage)}`;
 
   const links = [

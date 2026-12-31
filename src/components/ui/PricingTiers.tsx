@@ -244,10 +244,12 @@ export function PricingTiers({
   lang,
   page,
   slug,
+  contextTitle,
 }: {
   lang: string;
   page: "hire" | "service";
   slug?: string;
+  contextTitle?: string;
 }) {
   const safeLang: Lang = lang === "ar" || lang === "tr" ? lang : "en";
   const isRTL = safeLang === "ar";
@@ -271,8 +273,17 @@ export function PricingTiers({
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {copy.tiers.map((tier) => {
+            const message = contextTitle
+              ? `${tier.whatsappText} ${
+                  safeLang === "ar"
+                    ? `الخدمة: ${contextTitle}.`
+                    : safeLang === "tr"
+                      ? `Hizmet: ${contextTitle}.`
+                      : `Service: ${contextTitle}.`
+                }`
+              : tier.whatsappText;
             const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-              tier.whatsappText
+              message
             )}`;
             return (
               <div

@@ -22,6 +22,7 @@ const copy = {
     ctaButton: "E-posta gönder",
     view: "Detayı gör",
     whatsapp: "WhatsApp'tan Sor",
+    validity: "Bu başlangıç fiyatları 31 Ocak 2027'ye kadar geçerlidir.",
   },
   en: {
     metaTitle: "Web Design and Software Services in Istanbul | From $350",
@@ -37,6 +38,7 @@ const copy = {
     ctaButton: "Send an email",
     view: "View details",
     whatsapp: "Ask on WhatsApp",
+    validity: "These starting prices are valid through 31 January 2027.",
   },
   ar: {
     metaTitle: "خدمات تصميم المواقع والبرمجيات في إسطنبول | من 350 دولاراً",
@@ -52,6 +54,7 @@ const copy = {
     ctaButton: "ابعت إيميل",
     view: "شوف التفاصيل",
     whatsapp: "اسأل على واتساب",
+    validity: "هذه الأسعار الابتدائية سارية حتى 31 يناير 2027.",
   },
 } as const;
 
@@ -149,6 +152,9 @@ export default async function ServicesIndexPage({
           </h1>
           <p className="text-base text-muted-foreground max-w-2xl leading-relaxed">
             {data.desc}
+          </p>
+          <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed mt-3">
+            {data.validity}
           </p>
           <div className="mt-8">
             <BuyerCTA
