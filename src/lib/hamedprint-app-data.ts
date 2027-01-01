@@ -90,7 +90,13 @@ export type HamedPrintAppData = {
 
 export const HAMEDPRINT_VERSION = "1.1.0";
 
-export const HAMEDPRINT_LANGUAGES = ["Türkçe", "العربية", "English", "Português", "Bahasa Indonesia"];
+export const HAMEDPRINT_LANGUAGES = [
+  { code: "tr", label: "Türkçe" },
+  { code: "ar", label: "العربية" },
+  { code: "en", label: "English" },
+  { code: "pt", label: "Português" },
+  { code: "id", label: "Bahasa Indonesia" },
+];
 
 export const HAMEDPRINT_VIDEO_ID = "cdCDd6D3IwE";
 export const HAMEDPRINT_VIDEO_WATCH_URL =

@@ -371,12 +371,15 @@ export default async function HamedPrintAppPage({
                   {data.versionLabel}: {HAMEDPRINT_VERSION}
                 </span>
                 {HAMEDPRINT_LANGUAGES.map((l) => (
-                  <span
-                    key={l}
-                    className="px-3 py-2 text-xs font-mono border border-border text-muted-foreground"
+                  <a
+                    key={l.code}
+                    href={`/${l.code}/apps/hamedprint`}
+                    hrefLang={l.code}
+                    aria-current={l.code === lang ? "page" : undefined}
+                    className="px-3 py-2 text-xs font-mono border border-border text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
                   >
-                    {l}
-                  </span>
+                    {l.label}
+                  </a>
                 ))}
                 <span className="px-4 py-2 text-xs font-mono border border-border text-muted-foreground">
                   {data.androidOnly}
