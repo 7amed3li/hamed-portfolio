@@ -166,6 +166,7 @@ export default async function SilaAppPage({
             "@type": "ListItem",
             position: 2,
             name: data.breadcrumbApps,
+            item: `${siteUrl}/${lang}/apps`,
           },
           {
             "@type": "ListItem",

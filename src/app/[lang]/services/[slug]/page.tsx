@@ -112,6 +112,7 @@ export default async function ServicePage({
                 "@type": "Offer",
                 priceCurrency: lang === "tr" ? "TRY" : "USD",
                 price: lang === "tr" ? "9500" : "350",
+                priceValidUntil: "2027-01-31",
                 availability: "https://schema.org/InStock",
                 url: `${siteUrl}/${lang}/services/${slug}`,
               },
