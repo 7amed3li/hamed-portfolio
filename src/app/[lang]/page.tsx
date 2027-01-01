@@ -20,15 +20,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: "en
   const copy = {
     tr: {
       title: "İstanbul Web Tasarım ve Yazılım | ₺9.500'den Başlayan Siteler",
-      description: "İstanbul'da restoran, klinik ve küçük işletmelere komisyonsuz sipariş ve rezervasyon siteleri. Başlangıç ₺9.500, kurumsal ₺19.500'den, sabit fiyat yazılı.",
+      description: "İstanbul'da restoran, klinik ve küçük işletmelere komisyonsuz sipariş ve rezervasyon siteleri. ₺9.500'den, kurumsal ₺19.500'den. 31 Ocak 2027'ye kadar geçerli.",
     },
     en: {
       title: "Website Design in Istanbul | Sites from $350, No Commission",
-      description: "Istanbul sites for restaurants, clinics and small businesses: commission-free orders, bookings. From $350 (₺9,500), corporate from $750 (₺19,500), in writing.",
+      description: "Websites in Istanbul for restaurants, clinics and small businesses: commission-free orders and bookings, from $350, corporate from $750 through 31 January 2027.",
     },
     ar: {
       title: "تصميم مواقع في إسطنبول | مواقع تبدأ من 350 دولاراً",
-      description: "مواقع في إسطنبول للمطاعم والعيادات والشركات الصغيرة، طلبات وحجوزات بدون عمولة. البداية 350 دولاراً (9,500 ليرة)، والشركات 750 دولاراً (19,500 ليرة)، بسعر مكتوب.",
+      description: "مواقع في إسطنبول للمطاعم والعيادات والشركات الصغيرة، بطلبات وحجوزات بدون عمولة. البداية 350 دولاراً، والشركات 750 دولاراً، حتى 31 يناير 2027.",
     },
   }[lang];
   return {

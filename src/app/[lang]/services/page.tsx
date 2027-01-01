@@ -11,7 +11,7 @@ const copy = {
   tr: {
     metaTitle: "İstanbul Web Tasarım ve Yazılım Hizmetleri | ₺9.500'den",
     metaDesc:
-      "İstanbul'dan restoran ve kurumsal siteler, Node.js backend, yönetim panelleri, hız ve güvenlik işleri. Her hizmet sayfasında kapsam ve canlı örnekler var.",
+      "İstanbul'dan restoran ve kurumsal siteler, Node.js backend ve yönetim panelleri. Başlangıç ₺9.500, kurumsal ₺19.500'den, 31 Ocak 2027'ye kadar geçerli.",
     back: "Portföye dön",
     head: "Hizmetler",
     h1: "Ne inşa ediyorum, kimin için",
@@ -27,7 +27,7 @@ const copy = {
   en: {
     metaTitle: "Web Design and Software Services in Istanbul | From $350",
     metaDesc:
-      "Restaurant and corporate websites, Node.js backends, admin panels, speed and security work from Istanbul. Each service page shows scope and live examples.",
+      "Restaurant and corporate websites, Node.js backends and admin panels from Istanbul. From $350, corporate from $750, valid through 31 January 2027.",
     back: "Back to portfolio",
     head: "Services",
     h1: "What I build, and who it is for",
@@ -43,7 +43,7 @@ const copy = {
   ar: {
     metaTitle: "خدمات تصميم المواقع والبرمجيات في إسطنبول | من 350 دولاراً",
     metaDesc:
-      "مواقع مطاعم وشركات، وأنظمة Node.js، ولوحات تحكم، وأعمال سرعة وأمان من إسطنبول. كل خدمة لها صفحتها بنطاق العمل وأمثلة حية.",
+      "مواقع مطاعم وشركات وأنظمة Node.js ولوحات تحكم من إسطنبول. البداية 350 دولاراً، والشركات 750 دولاراً، حتى 31 يناير 2027.",
     back: "العودة إلى الملف الشخصي",
     head: "الخدمات",
     h1: "ماذا أبني، ولمن",
