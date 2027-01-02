@@ -168,7 +168,7 @@ export function generateLlmsFullTxt(): string {
     "- **Full Name**: Hamed Mohamed Abdelalim Kamel (حامد محمد عبدالعليم كامل)",
     "- **Nationality**: Egyptian",
     "- **Base Location**: Istanbul, Turkey (UTC+3)",
-    "- **Relocation**: Open to relocation (Saudi Arabia / GCC preferred, open globally and remote)",
+    "- **Location**: Istanbul, Türkiye; Arabic native, Turkish good (B2), English basic",
     "- **Languages**: Arabic (Native), Turkish (Good), English (Limited)",
     "- **Education**: B.Sc. Computer Engineering, Tokat Gaziosmanpaşa University (AGNO 85.42/100)",
     "- **Availability**: Available immediately for full-time engineering roles and freelance client engagements",

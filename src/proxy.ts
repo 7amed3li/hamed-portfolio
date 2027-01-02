@@ -33,6 +33,7 @@ export function proxy(request: NextRequest) {
     "/8f4c2e19a7b64d309e51c8a2f7b4d6e3.txt",
     "/Hamed_Mohamed_CV_EN.pdf",
     "/Hamed_Mohamed_CV_TR.pdf",
+    "/Hamed_Mohamed_Frontend_CV_TR.pdf",
     "/icon.png",
     "/rss.xml",
     "/manifest.webmanifest",

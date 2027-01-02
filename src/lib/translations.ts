@@ -67,7 +67,7 @@ export const t = {
       info: [
         { label: "University", value: "Tokat Gaziosmanpaşa University, Turkey" },
         { label: "Degree", value: "B.Sc. Computer Engineering · AGNO 85.42/100" },
-        { label: "Location", value: "Istanbul, Turkey · From Minya, Egypt · Open to KSA (Riyadh, Jeddah)" },
+        { label: "Location", value: "Istanbul, Turkey" },
       ],
       stackTitle: "My Core Stack (Honest Opinions)",
       stack: [
@@ -148,7 +148,7 @@ export const t = {
       info: [
         { label: "Email", value: "hamed.m.abdelalim@gmail.com", href: "mailto:hamed.m.abdelalim@gmail.com" },
         { label: "Phone", value: "+90 506 045 3906", href: "tel:+905060453906" },
-        { label: "Location", value: "Istanbul, Turkey · From Minya, Egypt · Open to KSA (Riyadh, Jeddah)", href: null },
+        { label: "Location", value: "Istanbul, Turkey", href: null },
         { label: "Available", value: "Full-time & Open to Relocate", href: null },
       ],
       copyHint: "Click to copy",
@@ -771,7 +771,7 @@ export const t = {
       info: [
         { label: "Üniversite", value: "Tokat Gaziosmanpaşa Üniversitesi, Türkiye" },
         { label: "Derece", value: "B.Sc. Bilgisayar Mühendisliği · AGNO 85,42/100" },
-        { label: "Konum", value: "İstanbul, Türkiye · KSA'ya taşınmaya açık" },
+        { label: "Konum", value: "İstanbul, Türkiye" },
       ],
       stackTitle: "Ana Teknolojilerim (Dürüst Yorumlarımla)",
       stack: [
@@ -852,7 +852,7 @@ export const t = {
       info: [
         { label: "E-posta", value: "hamed.m.abdelalim@gmail.com", href: "mailto:hamed.m.abdelalim@gmail.com" },
         { label: "Telefon", value: "+90 506 045 3906", href: "tel:+905060453906" },
-        { label: "Konum", value: "İstanbul, Türkiye · KSA'ya taşınmaya açık", href: null },
+        { label: "Konum", value: "İstanbul, Türkiye", href: null },
         { label: "Durum", value: "Tam zamanlı ve taşınmaya hazır", href: null },
       ],
       copyHint: "Kopyalamak için tıklayın",

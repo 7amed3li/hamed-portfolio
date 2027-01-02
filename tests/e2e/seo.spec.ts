@@ -254,7 +254,7 @@ test("IndexNow key and /apps permanent redirects work without breaking static as
 
 test("public assets and feeds are served without locale redirects", async ({ request }) => {
   for (const path of [
-    "/Hamed_Mohamed_FullStack_NodeJS_CV.pdf",
+    "/Hamed_Mohamed_Frontend_CV_TR.pdf",
     "/llms.txt",
     "/llms-full.txt",
     "/rss.xml",

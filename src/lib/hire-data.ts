@@ -46,7 +46,7 @@ export const hireData = {
         desc: "No jargon. Hamed explains decisions in plain language, gives realistic timelines, and keeps you informed. You always know what's happening and why.",
       },
       {
-        title: "Multilingual: Arabic, English, Turkish",
+        title: "Multilingual: Arabic, Turkish, English",
         desc: "Arabic (native), Turkish (good), English (basic). Communication stays easy for clients across the Middle East, Turkey, and beyond.",
       },
     ],
@@ -86,7 +86,7 @@ export const hireData = {
       { value: "1,713", label: "Users on a system I built" },
       { value: "98%", label: "Latency reduction achieved in production" },
       { value: "16", label: "Open-source security PRs merged" },
-      { value: "3", label: "Languages: Arabic, English, Turkish" },
+      { value: "3", label: "Languages: Arabic, Turkish, English" },
     ],
     faqs: [
       {
@@ -362,7 +362,7 @@ export const hireData = {
         desc: "Karmaşık terimler yok. Hamed kararları sade bir dille açıklar, gerçekçi zaman çizelgeleri sunar ve sizi bilgilendirir. Her zaman neyin neden olduğunu bilirsiniz.",
       },
       {
-        title: "Çok dilli: Arapça, İngilizce, Türkçe",
+        title: "Çok dilli: Arapça, Türkçe, İngilizce",
         desc: "Arapça (ana dil), Türkçe (iyi seviye), İngilizce (temel seviye). Orta Doğu'dan ve Türkiye'den müşterilerle iletişim bu yüzden rahat ilerler.",
       },
     ],
@@ -402,7 +402,7 @@ export const hireData = {
       { value: "1.713", label: "Kurduğum sistemdeki aktif kullanıcı" },
       { value: "%98", label: "Üretimde elde edilen gecikme azalması" },
       { value: "16", label: "Birleştirilen açık kaynak güvenlik PR'ları" },
-      { value: "3", label: "Diller: Arapça, İngilizce, Türkçe" },
+      { value: "3", label: "Diller: Arapça, Türkçe, İngilizce" },
     ],
     faqs: [
       {
