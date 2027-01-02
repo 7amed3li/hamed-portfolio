@@ -354,7 +354,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "No public download yet. I install it with you in person in Istanbul or remotely over WhatsApp, and the price is agreed with me directly for each shop. Message me and tell me about your shop.",
     ctaButton: "Ask on WhatsApp",
-    ctaShortNote: "No need to fill in everything. Send a short message and ask the price straight away.",
+    ctaShortNote: "The message asks five quick things so I can check your printer and give you a clear price. Skip anything you do not know, a photo of the printer helps.",
     whatsappText: "Hi Hamed, what would HamedPrint cost for my shop? Country and city: . Printer model (if you do not know it, write that and send a photo of the printer): . Connection: network / Bluetooth / USB (delete the others). Orders arrive on WhatsApp / WhatsApp Business (delete one). Paper width 58 or 80 mm: .",
     androidOnly: "Android only",
     breadcrumbHome: "Home",
@@ -599,7 +599,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "لسه مفيش تحميل عام. بركبه معاك شخصيا في إسطنبول أو عن بعد على واتساب، والسعر بيتفق عليه معايا مباشرة لكل محل. ابعتلي وقولي عن محلك.",
     ctaButton: "اسأل على واتساب",
-    ctaShortNote: "مش لازم تملا كل حاجة. ابعت رسالة قصيرة واسأل عن السعر على طول.",
+    ctaShortNote: "الرسالة بتسأل عن خمس حاجات سريعة عشان أتأكد إن طابعتك مناسبة وأقولك سعر واضح. سيب أي حاجة متعرفهاش، وصورة الطابعة بتساعد.",
     whatsappText: "أهلا حامد، HamedPrint لمحلي هيكون بكام؟ البلد والمدينة: . موديل الطابعة (لو مش عارفه اكتب كده وابعت صورة الطابعة): . التوصيل: شبكة / بلوتوث / USB (امسح الباقي). الطلبات بتوصل على واتساب / واتساب للأعمال (امسح واحدة). عرض الورق 58 ولا 80 مم: .",
     androidOnly: "أندرويد بس",
     breadcrumbHome: "الرئيسية",
@@ -845,7 +845,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "Henüz herkese açık indirme yok. İstanbul'da yüz yüze, başka her yerde WhatsApp üzerinden uzaktan birlikte kurarız; fiyat her dükkan için benimle doğrudan konuşulur. Yazın, dükkanınızdan bahsedin.",
     ctaButton: "WhatsApp'tan sorun",
-    ctaShortNote: "Hepsini doldurmanız gerekmez. Kısa bir mesaj gönderip fiyatı doğrudan sorun.",
+    ctaShortNote: "Mesaj beş kısa şey soruyor; yazıcınızı kontrol edip net bir fiyat söyleyebilmem için. Bilmediklerinizi boş bırakın, yazıcının fotoğrafı yardımcı olur.",
     whatsappText: "Merhaba Hamed, dükkanım için HamedPrint fiyatı ne olur? Ülke ve şehir: . Yazıcı modelim (bilmiyorsanız öyle yazın, yazıcının fotoğrafını gönderin): . Bağlantı: ağ / Bluetooth / USB (diğerlerini silin). Siparişler WhatsApp / WhatsApp Business üzerinden geliyor (birini silin). Kağıt genişliği 58 mi 80 mm mi: .",
     androidOnly: "Yalnızca Android",
     breadcrumbHome: "Ana Sayfa",
@@ -1090,7 +1090,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "Ainda não tem download público. Eu instalo com você pessoalmente em Istambul ou remotamente pelo WhatsApp, e o preço é combinado comigo diretamente para cada loja. Me chame e me conte da sua loja.",
     ctaButton: "Perguntar no WhatsApp",
-    ctaShortNote: "Não precisa preencher tudo. Mande uma mensagem curta e pergunte o preço direto.",
+    ctaShortNote: "A mensagem pergunta cinco coisas rápidas para eu conferir a sua impressora e passar um preço claro. Pule o que você não souber, uma foto da impressora ajuda.",
     whatsappText: "Oi Hamed, quanto custaria o HamedPrint para a minha loja? País e cidade: . Modelo da impressora (se não souber, escreva isso e envie uma foto da impressora): . Conexão: rede / Bluetooth / USB (apague as outras). Os pedidos chegam no WhatsApp / WhatsApp Business (apague um). Largura do papel 58 ou 80 mm: .",
     androidOnly: "Só Android",
     breadcrumbHome: "Início",
@@ -1336,7 +1336,7 @@ export const hamedPrintAppData: Record<string, HamedPrintAppData> = {
     ctaDescription:
       "Belum ada unduhan publik. Saya pasang bersama Anda langsung di Istanbul atau jarak jauh lewat WhatsApp, dan harganya disepakati langsung dengan saya untuk tiap toko. Kirim pesan dan ceritakan toko Anda.",
     ctaButton: "Tanya lewat WhatsApp",
-    ctaShortNote: "Tidak perlu mengisi semuanya. Kirim pesan singkat dan tanyakan harganya langsung.",
+    ctaShortNote: "Pesan itu menanyakan lima hal singkat supaya saya bisa memeriksa printer Anda dan memberi harga yang jelas. Lewati yang tidak Anda ketahui, foto printer akan membantu.",
     whatsappText: "Halo Hamed, berapa harga HamedPrint untuk toko saya? Negara dan kota: . Model printer (jika tidak tahu, tulis begitu dan kirim foto printernya): . Koneksi: jaringan / Bluetooth / USB (hapus yang lain). Pesanan masuk ke WhatsApp / WhatsApp Business (hapus satu). Lebar kertas 58 atau 80 mm: .",
     androidOnly: "Khusus Android",
     breadcrumbHome: "Beranda",
